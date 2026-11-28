@@ -3310,6 +3310,12 @@
    "origine": "propriétaire : « même la vérification a tranché pour Barcelone en M3 Caput, et aussi la somme des thèmes en M3 et M10, Caput appartenant au pôle R1 des différents thèmes »",
    "theme": "Sabah – Barcelona (principal 10-3-3-14, aucune règle → Sabah par défaut). Vérification 10-14-3-9 : R1 Puella (M10) bloqué par Conjunctio en M16, qui est R7 lui-même ; verdict Barcelone, victoire nette (−5, deux arrêts) ; Caput chez lui en M3, miroir de Conjunctio. Somme 16-9-16-3 : R1 Amissio bloqué par Caput reproduit par Populus en M3 (Caput aussi en M10), mais R7 Aquisitio bloqué par Fortuna Major reproduit par Populus en M12 ; verdict Sabah. Principal : Caput est le protecteur de Fortuna Minor.",
    "mesure": "outils/barcelone_verification.js. Aucune règle, la vérification annonce une victoire (17 cas) : juste 11 fois ; quand elle annonce R7, juste 4 fois sur 6 avec son verdict complet, 4 sur 9 avec son verdict sans sa propre vérification (celui du moteur), 3 sur 6 si elle est « nette ». Un seul pôle bloqué dans la vérification (60 matchs) : le pôle libre gagne 29, nul 13, le bloqué 18 ; bloqué par la figure de l'autre pôle (le cas de Barcelone) : 3 sur 8 ; quand le verdict principal désigne le pôle bloqué, c'est lui qui gagne 14 fois sur 21. Thème somme, aucune règle : 4 justes sur 10."
+  },
+  {
+   "id": "POLES-IDENTIQUES-VERIFICATION-2026-11-28",
+   "statut": "règle du propriétaire, intégrée au verdict (en cours d'étude)",
+   "origine": "propriétaire : « si R1 et R7 sont identiques, la vérification tranche ; d'ailleurs elle tranche toujours, elle confirme le verdict ; thème principal, vérification et somme sont tous liés »",
+   "mesure": "outils/trois_themes.js, 161 matchs. Pôles identiques : 3 cas, la vérification a raison les 3 fois (Aston Villa – Sunderland 0-0 égalité, Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2, où le principal donnait R1) → verdicts 110 → 112 (jamais vus 25 → 26). Les trois thèmes liés : principal et vérification d'accord (75 matchs) justes 56 ; en désaccord (86), le principal a raison 54 fois, la vérification 17 ; vérification et somme d'accord contre le principal (28) : elles ont raison 2 fois, le principal 19. Terre saturée dans la résultante de la maison du pôle : dans les 3 thèmes 48 % de victoires et 1,89 but par pôle, dans 0 ou 1 thème 33–35 % et 1,50–1,58 — tendance dans le sens du modèle du duel."
   }
  ],
  "lectures": [
