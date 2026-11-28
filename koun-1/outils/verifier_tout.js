@@ -1,6 +1,6 @@
 // Vérifie que chaque condition intégrée s'applique à TOUS les thèmes (les 65 536 combinaisons de mères), sans exception (boucles différentes : règle du propriétaire) :
 //   aucun plantage ; R1 / R7 marque = la règle de marquage (le vainqueur annoncé marque toujours, imposé si sa règle dit le contraire) ; un seul pôle marque → R1 gagne, sauf R1 seul par M11 plein → R7 ; deux marquent = les deux pôles marquent ;
-//   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent. Usage : node outils/verifier_tout.js
+//   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent ; même front : le départage par le front direct. Usage : node outils/verifier_tout.js
 const M = require('../moteur4/moteur.js'), err = {}, e = (k, t) => { err[k] = err[k] || { n: 0, ex: t }; err[k].n++; }; let n = 0;
 for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) { const t = [a, b, c, d], s = t.join('-'); n++;
   let L, H; try { L = M.lire(t); H = M.hierarchie(L); M.verdict(L); M.incidentVerdict(L); } catch (x) { e('plantage : ' + x.message, s); continue; }
@@ -11,7 +11,7 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // décision : boucles différentes → la règle du propriétaire (sauf égalité, ou indice à −2 ou moins contre son vainqueur : l'autre pôle) ; même boucle → un seul pôle marque, il gagne
   if (BD.domaine) { if (H.decision !== 'N' && w !== BD.gagnant && !V.decision.contreBoucles) e('boucles différentes : la décision n\'est pas celle de la règle', s);
     if (V.decision.contreBoucles && ((BD.gagnant === 'R1' ? 1 : -1) * M.victoireConvergence(L).score > -2 || w === BD.gagnant)) e('indice contre les boucles sans indice à −2 contre le vainqueur des boucles', s); if (w && !H[w].marque) e('boucles différentes : le vainqueur ne marque pas', s); }
-  else if (p1 !== p7 && V.decision.type !== 'verification' && !V.decision.polesIdentiques && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
+  else if (p1 !== p7 && V.decision.type !== 'verification' && !V.decision.polesIdentiques && !V.decision.frontDirect && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
   if (H.decision === 'N' && !V.egalite.oui && V.decision.type !== 'bloques' && V.decision.type !== 'verification') e('égalité annoncée sans la condition d\'égalité', s);
   // victoire confirmée (2026-11-28, renforcée puis affinée) : exactement quand la chaîne est en cycle de 2 ou de 4, qu'aucun thème du cycle n'annonce le perdant et que la vérification elle-même ne l'annonce pas
   { const cf = !!(V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && V.decision.resultat !== 'N' && !V.verification.verdictsCycle.includes(V.decision.resultat === '1' ? '2' : '1') && V.verification.decision !== (V.decision.resultat === '1' ? '2' : '1')); if (cf !== !!V.decision.confirmee) e('victoire confirmée hors de sa condition', s); }
@@ -21,11 +21,14 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
     // pôles identiques (2026-11-28) : une victoire annoncée devient le verdict du thème de vérification (une égalité reste une égalité)
     if (L.R1.figure === L.R7.figure && V.decision.polesIdentiques && V.decision.resultat !== M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat) e('pôles identiques : le verdict n\'est pas celui de la vérification', s);
     if (L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2') && !V.decision.polesIdentiques) e('pôles identiques : victoire sans passer par la vérification', s);
-    if (cond && V.decision.resultat !== 'N') e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
+    if (cond && V.decision.resultat !== 'N' && !V.decision.frontDirect) e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
   // égalité « pôles bloqués » (2026-11-27) : hors boucles différentes, aucun pôle ne marque et les deux pôles sont bloqués
   if (V.decision.type === 'bloques' && (BD.domaine || p1 || p7 || !M.blocages(L, 'R1').length || !M.blocages(L, 'R7').length)) e('égalité « pôles bloqués » sans sa condition', s);
-  if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N') e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
+  if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N' && !V.decision.frontDirect) e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
   if (H.decision === 'N' && p1 !== p7 && V.decision.type !== 'verification') e('égalité alors qu\'un seul pôle marque', s);
+  // départage du même front (2026-11-28) : R1 et R7 dans le même front, l'un a plus de points (figure chez elle, front direct chez lui) → il gagne ; jamais hors du même front
+  { const mf = L.R1.front === L.R7.front, b = L.theme.bases, pt = p => { const g = L[p].figure, fd = ((g + 3) % 16) + 1; return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, w = mf && pt('R1') !== pt('R7') ? (pt('R1') > pt('R7') ? '1' : '2') : null;
+    if (w && V.decision.resultat !== w) e('même front : le départage par le front direct n\'est pas appliqué', s); if (V.decision.frontDirect && !w) e('départage du front direct hors de sa condition', s); }
   if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e('« deux marquent » différent du marquage final', s);
   if (H.mt1.marqueurs.concat(H.mt2.marqueurs).some(p => !H[p].marque)) e('mi-temps : but pour un pôle qui ne marque pas', s);
   if (H.buts.valeur < (p1 ? 1 : 0) + (p7 ? 1 : 0)) e('buts < pôles qui marquent', s); }

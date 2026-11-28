@@ -3316,6 +3316,20 @@
    "statut": "règle du propriétaire, intégrée au verdict (en cours d'étude)",
    "origine": "propriétaire : « si R1 et R7 sont identiques, la vérification tranche ; d'ailleurs elle tranche toujours, elle confirme le verdict ; thème principal, vérification et somme sont tous liés »",
    "mesure": "outils/trois_themes.js, 161 matchs. Pôles identiques : 3 cas, la vérification a raison les 3 fois (Aston Villa – Sunderland 0-0 égalité, Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2, où le principal donnait R1) → verdicts 110 → 112 (jamais vus 25 → 26). Les trois thèmes liés : principal et vérification d'accord (75 matchs) justes 56 ; en désaccord (86), le principal a raison 54 fois, la vérification 17 ; vérification et somme d'accord contre le principal (28) : elles ont raison 2 fois, le principal 19. Terre saturée dans la résultante de la maison du pôle : dans les 3 thèmes 48 % de victoires et 1,89 but par pôle, dans 0 ou 1 thème 33–35 % et 1,50–1,58 — tendance dans le sens du modèle du duel."
+  },
+  {
+   "id": "DEPARTAGE-FRONT-DIRECT-2026-11-28",
+   "statut": "règle du propriétaire, intégrée au verdict (en cours d'étude)",
+   "origine": "propriétaire, à propos de Club Bruges – Liverpool : « R1 et R7 sont du même front, le départage est que chacun a son front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 » ; « ici la vérification a bien tranché pour Liverpool »",
+   "theme": "Club Bruges – Liverpool 0-3 (principal 3-4-7-14 : R1 Rubeus, R7 Aquisitio, front C ; Aquisitio chez elle en M15). Vérification 3-14-1-5 : R1 Puer, R7 Fortuna Minor, front A ; Fortuna Minor chez elle en M9, son front direct Cauda chez elle en M13 → R7.",
+   "regle": "R1 et R7 dans le même front : chaque pôle compte sa figure posée chez elle (résultante Populus) et son front direct (figure + 4) posé chez lui ; le pôle qui en a le plus gagne, sur tout verdict du même front (égalité comprise) ; à égalité de points, rien ne change. Le départage lit aussi les thèmes de vérification.",
+   "mesure": "161 matchs joués : 21 en même front, le départage tranche 4 fois, 4 justes (Union Berlin – Leipzig 1-5, Middlesbrough – Bristol City 2-0, Club Bruges – Liverpool 0-3, Brest – Paris FC 1-0). Verdicts 112 → 114, aucun perdu. Lectures plus larges écartées : front direct posé en base seulement (7 tranchés, 3 justes), pôle chez lui + front direct posé (8 tranchés, 4 justes). 65 536 thèmes : 1 635 verdicts changent (avec les effets sur la vérification)."
+  },
+  {
+   "id": "SURVEILLANT-2026-11-28",
+   "statut": "instrument de contrôle demandé par le propriétaire (moteur4/surveillant.js)",
+   "origine": "propriétaire : « il me faut un surveillant qui contrôle les erreurs, un algo de contrôle à l'intérieur du système, je donne les instructions sur quoi il veillera » ; « le surveillant doit veiller sur le moteur sur ce qu'il décide, par exemple si le moteur impose une victoire sans justification claire » ; « M16 toujours bloque, car elle n'a pas de résultante, elle reflète elle-même » ; « veille à ce que le moteur puisse bien analyser les choses et que le surveillant veille au respect des instructions »",
+   "mesure": "16 consignes (S1–S16), étape par étape ; rapport : node outils/surveillant.js → validation/RAPPORT-SURVEILLANT.md ; dans la page : panneau « 🛡 Surveillant » en tête du verdict."
   }
  ],
  "lectures": [

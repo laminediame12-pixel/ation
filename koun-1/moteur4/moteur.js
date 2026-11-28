@@ -551,6 +551,18 @@
   // donne au moteur les mères du thème somme : tout le verdict affiché est alors calculé sur ce thème.
   function themeVerification(L) { var b = L.theme.bases; return { meres: [b[1], b[4], b[7], b[10]] }; }
   function themeSomme(L) { var b = L.theme.bases, v = K.construire(themeVerification(L).meres).bases; return { meres: [1, 2, 3, 4].map(function (h) { return K.additionner(b[h], v[h]); }) }; }
+  // DÉPARTAGE DU MÊME FRONT (propriétaire, 2026-11-28, à propos de Club Bruges – Liverpool : « R1 et R7 sont du même front, le départage est que chacun a son
+  // front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 »). Quand R1 et R7 sont dans le même front, chaque pôle compte deux choses : sa figure
+  // posée chez elle (dans la maison de son numéro : résultante Populus, l'énergie passe) et son front direct (figure + 4) posé chez lui. Le pôle qui en a le plus
+  // l'emporte ; à égalité de points, le départage ne dit rien. Matchs joués (161) : 21 en même front, le départage tranche 4 fois, 4 justes (Union Berlin – Leipzig
+  // 1-5, Middlesbrough – Bristol City 2-0, Club Bruges – Liverpool 0-3, Brest – Paris FC 1-0). Lectures plus larges essayées et écartées : front direct seulement posé
+  // en base (7 tranchés, 3 justes), pôle chez lui + front direct posé (8 tranchés, 4 justes). En cours d'étude.
+  var DEPARTAGE_FRONT_OBS = { tranche: 4, juste: 4 };
+  function departageFront(L) { if (L.R1.front !== L.R7.front) return { domaine: false, gagnant: null };
+    var b = L.theme.bases, un = function (p) { var g = L[p].figure, fd = mod(g + 4); return { figure: g, chez: b[g] === g, frontDirect: fd, fdChez: b[fd] === fd, points: (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0) }; },
+      a = un('R1'), c = un('R7'), w = a.points > c.points ? '1' : c.points > a.points ? '2' : null,
+      d = function (p, x) { return p + ' (' + K.nom(x.figure) + ') ' + (x.chez ? 'chez lui en M' + x.figure : 'pas chez lui') + ', son front direct ' + K.nom(x.frontDirect) + (x.fdChez ? ' chez lui en M' + x.frontDirect : ' pas chez lui'); };
+    return { domaine: true, R1: a, R7: c, gagnant: w, texte: 'R1 et R7 dans le même front (' + L.R1.front + ') : départage par le front direct — ' + d('R1', a) + ' ; ' + d('R7', c) }; }
   function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z;
     if (V.v === null && Z.deuxArrets) { var sz = M1M10_STATS; V.v = '1'; V.force = 'avantage'; V.regle = 'H-M1-M10'; V.statut = sz.ok + ' justes, ' + sz.ko + ' faux sur ' + (sz.ok + sz.ko) + ' appels tranchés'; V.raison = 'liaisons Terre M1–M5 et M10–M14 en arrêt : avantage R1'; }
     // DÉCISION FINALE (toujours une victoire ; tout ce qui concernait le nul a été supprimé du système le 2026-11-27, à la demande du propriétaire) :
@@ -621,6 +633,12 @@
     if (!sansVerification && BD.domaine && V.decision.resultat === (BD.gagnant === 'R1' ? '1' : '2')) { var sB = (BD.gagnant === 'R1' ? 1 : -1) * VC.score, oB = INDICE_CONTRE_BOUCLES_OBS;
       if (sB <= -2) { var vB = BD.gagnant === 'R1' ? '2' : '1'; V.decision = { resultat: vB, contreBoucles: true, raison: 'l\'indice de victoire va contre la règle des boucles (score ' + (VC.score > 0 ? '+' : '') + VC.score + ') : victoire de ' + (vB === '1' ? 'R1' : 'R7') + ' (en cours d\'étude : ' + oB.autre + ' victoires de l\'autre pôle, ' + oB.nul + ' nuls, ' + oB.boucles + ' du vainqueur des boucles sur ' + (oB.autre + oB.nul + oB.boucles) + ' cas) · règle des boucles : ' + V.decision.raison }; } }
     etape('contre-boucles');
+    // DÉPARTAGE DU MÊME FRONT (voir departageFront) : il tranche sur tout verdict du même front (une égalité comprise) ; sur les matchs joués, 2 verdicts corrigés
+    // (Club Bruges – Liverpool, Union Berlin – Leipzig), aucun perdu. Il lit aussi les thèmes de vérification.
+    var DF = departageFront(L); V.departageFront = DF;
+    if (DF.gagnant && V.decision.resultat !== DF.gagnant) { var oD = DEPARTAGE_FRONT_OBS; V.decision = { resultat: DF.gagnant, frontDirect: true, avant: V.decision.resultat, raison: DF.texte + ' → victoire de ' + (DF.gagnant === '1' ? 'R1' : 'R7') + ' (en cours d\'étude : ' + oD.juste + ' justes sur ' + oD.tranche + ' matchs joués où ce départage tranche) · avant : ' + V.decision.raison }; }
+    else if (DF.gagnant) V.decision.raison += ' · départage du même front : ' + (DF.gagnant === '1' ? 'R1' : 'R7') + ' aussi';
+    etape('front-direct');
     // PÔLES IDENTIQUES (propriétaire, 2026-11-28 : « si R1 et R7 sont identiques, la vérification tranche ») : quand les deux pôles sont la même figure, le verdict est
     // celui du thème de vérification (calculé une fois, sans reprendre cette règle à l'intérieur). Matchs joués : 3 cas, la vérification a raison les 3 fois —
     // Aston Villa – Sunderland 0-0 (égalité), Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2 (R7), où le principal donnait R1. En cours d'étude.

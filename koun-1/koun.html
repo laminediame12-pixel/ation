@@ -723,6 +723,18 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // donne au moteur les mères du thème somme : tout le verdict affiché est alors calculé sur ce thème.
   function themeVerification(L) { var b = L.theme.bases; return { meres: [b[1], b[4], b[7], b[10]] }; }
   function themeSomme(L) { var b = L.theme.bases, v = K.construire(themeVerification(L).meres).bases; return { meres: [1, 2, 3, 4].map(function (h) { return K.additionner(b[h], v[h]); }) }; }
+  // DÉPARTAGE DU MÊME FRONT (propriétaire, 2026-11-28, à propos de Club Bruges – Liverpool : « R1 et R7 sont du même front, le départage est que chacun a son
+  // front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 »). Quand R1 et R7 sont dans le même front, chaque pôle compte deux choses : sa figure
+  // posée chez elle (dans la maison de son numéro : résultante Populus, l'énergie passe) et son front direct (figure + 4) posé chez lui. Le pôle qui en a le plus
+  // l'emporte ; à égalité de points, le départage ne dit rien. Matchs joués (161) : 21 en même front, le départage tranche 4 fois, 4 justes (Union Berlin – Leipzig
+  // 1-5, Middlesbrough – Bristol City 2-0, Club Bruges – Liverpool 0-3, Brest – Paris FC 1-0). Lectures plus larges essayées et écartées : front direct seulement posé
+  // en base (7 tranchés, 3 justes), pôle chez lui + front direct posé (8 tranchés, 4 justes). En cours d'étude.
+  var DEPARTAGE_FRONT_OBS = { tranche: 4, juste: 4 };
+  function departageFront(L) { if (L.R1.front !== L.R7.front) return { domaine: false, gagnant: null };
+    var b = L.theme.bases, un = function (p) { var g = L[p].figure, fd = mod(g + 4); return { figure: g, chez: b[g] === g, frontDirect: fd, fdChez: b[fd] === fd, points: (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0) }; },
+      a = un('R1'), c = un('R7'), w = a.points > c.points ? '1' : c.points > a.points ? '2' : null,
+      d = function (p, x) { return p + ' (' + K.nom(x.figure) + ') ' + (x.chez ? 'chez lui en M' + x.figure : 'pas chez lui') + ', son front direct ' + K.nom(x.frontDirect) + (x.fdChez ? ' chez lui en M' + x.frontDirect : ' pas chez lui'); };
+    return { domaine: true, R1: a, R7: c, gagnant: w, texte: 'R1 et R7 dans le même front (' + L.R1.front + ') : départage par le front direct — ' + d('R1', a) + ' ; ' + d('R7', c) }; }
   function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z;
     if (V.v === null && Z.deuxArrets) { var sz = M1M10_STATS; V.v = '1'; V.force = 'avantage'; V.regle = 'H-M1-M10'; V.statut = sz.ok + ' justes, ' + sz.ko + ' faux sur ' + (sz.ok + sz.ko) + ' appels tranchés'; V.raison = 'liaisons Terre M1–M5 et M10–M14 en arrêt : avantage R1'; }
     // DÉCISION FINALE (toujours une victoire ; tout ce qui concernait le nul a été supprimé du système le 2026-11-27, à la demande du propriétaire) :
@@ -793,6 +805,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     if (!sansVerification && BD.domaine && V.decision.resultat === (BD.gagnant === 'R1' ? '1' : '2')) { var sB = (BD.gagnant === 'R1' ? 1 : -1) * VC.score, oB = INDICE_CONTRE_BOUCLES_OBS;
       if (sB <= -2) { var vB = BD.gagnant === 'R1' ? '2' : '1'; V.decision = { resultat: vB, contreBoucles: true, raison: 'l\'indice de victoire va contre la règle des boucles (score ' + (VC.score > 0 ? '+' : '') + VC.score + ') : victoire de ' + (vB === '1' ? 'R1' : 'R7') + ' (en cours d\'étude : ' + oB.autre + ' victoires de l\'autre pôle, ' + oB.nul + ' nuls, ' + oB.boucles + ' du vainqueur des boucles sur ' + (oB.autre + oB.nul + oB.boucles) + ' cas) · règle des boucles : ' + V.decision.raison }; } }
     etape('contre-boucles');
+    // DÉPARTAGE DU MÊME FRONT (voir departageFront) : il tranche sur tout verdict du même front (une égalité comprise) ; sur les matchs joués, 2 verdicts corrigés
+    // (Club Bruges – Liverpool, Union Berlin – Leipzig), aucun perdu. Il lit aussi les thèmes de vérification.
+    var DF = departageFront(L); V.departageFront = DF;
+    if (DF.gagnant && V.decision.resultat !== DF.gagnant) { var oD = DEPARTAGE_FRONT_OBS; V.decision = { resultat: DF.gagnant, frontDirect: true, avant: V.decision.resultat, raison: DF.texte + ' → victoire de ' + (DF.gagnant === '1' ? 'R1' : 'R7') + ' (en cours d\'étude : ' + oD.juste + ' justes sur ' + oD.tranche + ' matchs joués où ce départage tranche) · avant : ' + V.decision.raison }; }
+    else if (DF.gagnant) V.decision.raison += ' · départage du même front : ' + (DF.gagnant === '1' ? 'R1' : 'R7') + ' aussi';
+    etape('front-direct');
     // PÔLES IDENTIQUES (propriétaire, 2026-11-28 : « si R1 et R7 sont identiques, la vérification tranche ») : quand les deux pôles sont la même figure, le verdict est
     // celui du thème de vérification (calculé une fois, sans reprendre cette règle à l'intérieur). Matchs joués : 3 cas, la vérification a raison les 3 fois —
     // Aston Villa – Sunderland 0-0 (égalité), Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2 (R7), où le principal donnait R1. En cours d'étude.
@@ -1006,6 +1024,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
    système ; je donne les instructions sur quoi il veillera »).
    Le surveillant est séparé du moteur : il ne calcule aucun verdict et ne corrige rien, il vérifie. Il suit le système étape par étape (ETAPES) ;
    chaque consigne est inscrite ici avec les mots du propriétaire, l'étape qu'elle surveille et son contrôle. Une consigne nouvelle s'ajoute à CONSIGNES.
+   Il veille aussi sur ce que le moteur décide (propriétaire, 2026-11-28) : une victoire sans justification claire est une erreur (S14).
    États : ✔ respectée · ✖ erreur (le système contredit la consigne) · ⚠ à trancher (le moteur s'écarte de la consigne par un choix que le propriétaire
    n'a pas validé) · — sans objet (la consigne ne porte pas sur ce cas, ou se contrôle ailleurs).
    Il tourne dans la page à chaque calcul (panneau « Surveillant » du verdict) et, par l'outil node outils/surveillant.js, sur les 65 536 thèmes et sur l'archive. */
@@ -1033,9 +1052,9 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'poles-identiques': 'pôles identiques : la vérification tranche', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
   };
-  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'poles-identiques', 'nette', 'confirmee'];
+  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'nette', 'confirmee'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
@@ -1095,6 +1114,13 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
         ['R1', 'R7'].forEach(function (p) { if (L[p].maison !== L[p].figure) return; vu = true; var bl = M.blocages(L, p);
           if (bl.length) e.push(p + ' (' + N(L[p].figure) + ') est chez lui en M' + L[p].maison + ', mais le moteur le compte bloqué en M' + bl.join(', M')); });
         return vu ? { erreurs: e } : null; } },
+    { id: 'S15', etape: 3, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« M16 bloque toujours, car elle n\'a pas de résultante : elle se reflète elle-même »',
+      regle: 'l\'antagoniste d\'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours',
+      controle: function (c) { var L = c.L, b = L.theme.bases, e = [], t = [], vu = false;
+        ['R1', 'R7'].forEach(function (p) { var g = L[p].figure, A = mod(g - 3); if (b[16] !== A) return; vu = true; if (M.blocages(L, p).indexOf(16) >= 0) return;
+          if (L[p].maison === g) t.push(p + ' (' + N(g) + ') est chez lui en M' + g + ' : le moteur suit S5 (« Populus en résultante transmet l\'énergie ») et ne le compte pas bloqué par ' + N(A) + ' en M16 ; à vous de dire laquelle des deux consignes l\'emporte');
+          else e.push(p + ' (' + N(g) + ') : son antagoniste ' + N(A) + ' est en M16, mais le moteur ne le compte pas bloqué'); });
+        return vu ? { erreurs: e, aTrancher: t } : null; } },
     { id: 'S6', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« si R1 et R7 sont identiques, la vérification tranche ; d\'ailleurs elle tranche toujours »',
       regle: 'quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (mères M1, M4, M7, M10)',
       controle: function (c) { var L = c.L; if (L.R1.figure !== L.R7.figure) return null;
@@ -1103,6 +1129,18 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
         if (d === 'N' && c.V.etapes.every(function (x) { return x.etape !== 'poles-identiques'; }))
           return { erreurs: [], aTrancher: ['le moteur garde l\'égalité trouvée à l\'étape « ' + REGLES[c.V.decision.etape] + ' » alors que la vérification donne ' + res(Vi) + ' (choix du moteur : la règle ne remplace qu\'une victoire ; à vous de dire si la vérification tranche aussi là)'] };
         return { erreurs: ['verdict ' + res(d) + ', la vérification donne ' + res(Vi)] }; } },
+    { id: 'S14', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« le surveillant doit veiller sur ce que le moteur décide, par exemple s\'il impose une victoire sans justification claire »',
+      regle: 'une victoire vient d\'une lecture du thème : l\'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque',
+      controle: function (c) { var d = c.V.decision, e = []; if (d.resultat === 'N') return null;
+        if (d.etape === 'domicile') e.push('victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l\'avantage du domicile');
+        else if (d.etape === 'marquage' && d.resultat === '1' && !M.marquePole(c.L, 'R1').marque && M.marquePole(c.L, 'R7').marque) e.push('victoire de R1 sans justification claire : seul R7 marque, R1 ne garde que l\'avantage du domicile');
+        return { erreurs: e }; } },
+    { id: 'S16', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« R1 et R7 sont du même front : le départage est que chacun a son front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 »',
+      regle: 'quand R1 et R7 sont dans le même front, chaque pôle compte sa figure posée chez elle et son front direct (figure + 4) posé chez lui ; celui qui en a le plus gagne',
+      controle: function (c) { var L = c.L; if (K.front(L.R1.figure) !== K.front(L.R7.figure)) return null;
+        var b = L.theme.bases, pt = function (p) { var g = L[p].figure, fd = mod(g + 4); return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, a = pt('R1'), z = pt('R7');
+        if (a === z) return null; var w = a > z ? '1' : '2';
+        return { erreurs: c.V.decision.resultat === w ? [] : ['même front : le départage donne ' + res(w) + ' (R1 ' + a + ' point' + (a > 1 ? 's' : '') + ', R7 ' + z + '), le verdict est ' + res(c.V.decision.resultat)] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';
