@@ -3296,6 +3296,13 @@
    "origine": "propriétaire, à propos de Sabah – Barcelona 1-4 (verdict Sabah par défaut) : « puisque Populus permet à une figure de bloquer son adversaire, et que celui qui bloque est en résultante, les résultantes doivent être lues par rapport à leurs alliés et adversaires »",
    "theme": "Sabah – Barcelona (10-3-3-14) : les deux pôles sont Fortuna Minor (R1 en M10, R7 en M16) ; même boucle, les deux marquent, indice 0 → aucune règle, victoire de R1 par défaut. Résultante de la maison de R7 (M16) : sa propre figure, intacte ; de R1 (M10) : Aquisitio. L'antagoniste Amissio n'est nulle part en résultante.",
    "mesure": "outils/resultantes_allies.js. Pôle désigné gagnant (un pôle au hasard 38 %, verdict principal 69 %) : résultante de sa maison plus favorable 53/117 (45 %) ; sa propre figure en résultante, pas l'autre 7/16 ; l'autre a le front qui l'attaque dans sa maison 22/42 (52 %, jamais vus 5/12) ; meilleur bilan alliés − attaquants 45/125 (36 %) ; seul l'autre a son antagoniste en résultante sans protecteur 29/60 (48 %). Dans les 23 matchs sans règle, aucune lecture ne fait mieux que le domicile (13/23). Marquage : résultante de sa maison alliée ou Populus → 83 % ont marqué, contre 74–76 % sinon."
+  },
+  {
+   "id": "RESULTANTE-COMME-BASE-2026-11-28",
+   "statut": "identités vérifiées sur les 65 536 thèmes ; règle de blocage par les résultantes mesurée sur les matchs joués (effet réel mais modéré, en cours d'étude)",
+   "origine": "propriétaire : « si Populus en M8 permet à Tristitia de bloquer Conjunctio, toute résultante agit comme celle de la base ; Tristitia en M8 donne Populus et Populus en M8 donne Tristitia ; Tristitia comme base transmet l'énergie via Populus en résultante ; Populus en base fait bloquer l'adversaire de la maison » ; « si c'est valable pour le thème de Barcelone, rien ne l'empêche ailleurs »",
+   "identites": "outils/resultante_bloque.js : résultante = base + figure de la maison dans les 983 040 cases (65 536 thèmes × M1–M15) ; Tristitia en M8 donne toujours Populus, Populus en M8 donne toujours Tristitia (g + h = r ⇔ r + h = g).",
+   "mesure": "Blocage par les résultantes (la résultante X d'une maison bloque X + 3) : 204 pôles sur 322 ont leur adversaire en résultante ; ils ont marqué 72 %, les autres 83 %. Un seul pôle bloqué ainsi (72 matchs) : le pôle libre gagne 31 fois, nul 18, le pôle bloqué gagne 23 (jamais vus : le libre 8/15). Sabah – Barcelona : les deux pôles sont Fortuna Minor, Amissio n'est pas en résultante — la règle ne les sépare pas."
   }
  ],
  "lectures": [
