@@ -18,8 +18,9 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // égalité « vérification » (2026-11-28) : le thème de vérification ne confirme pas le vainqueur et la figure de M7 ou de M14 est commune aux deux thèmes
   { const X = V.verification, pfOk = X && X.cycle === 1 && X.pointFixe[1] !== 8 && L.theme.bases[16] !== 16, cond = X && X.avant !== 'N' && (pfOk || (X.cycle === 2 && X.communes.length && X.cycle2 && X.cycle2[0] !== X.avant && X.cycle2[1] !== X.avant));
     if (V.decision.type === 'verification' && !cond && !V.decision.polesIdentiques) e('égalité « vérification » sans sa condition', s);
-    // pôles identiques (2026-11-28) : le verdict est celui du thème de vérification
-    if (L.R1.figure === L.R7.figure && V.decision.resultat !== M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat) e('pôles identiques : le verdict n\'est pas celui de la vérification', s);
+    // pôles identiques (2026-11-28) : une victoire annoncée devient le verdict du thème de vérification (une égalité reste une égalité)
+    if (L.R1.figure === L.R7.figure && V.decision.polesIdentiques && V.decision.resultat !== M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat) e('pôles identiques : le verdict n\'est pas celui de la vérification', s);
+    if (L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2') && !V.decision.polesIdentiques) e('pôles identiques : victoire sans passer par la vérification', s);
     if (cond && V.decision.resultat !== 'N') e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
   // égalité « pôles bloqués » (2026-11-27) : hors boucles différentes, aucun pôle ne marque et les deux pôles sont bloqués
   if (V.decision.type === 'bloques' && (BD.domaine || p1 || p7 || !M.blocages(L, 'R1').length || !M.blocages(L, 'R7').length)) e('égalité « pôles bloqués » sans sa condition', s);
