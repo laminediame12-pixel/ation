@@ -3289,6 +3289,13 @@
    "origine": "propriétaire : « M16, M15, M14, M13 comme 4 mères, développé pour le comparer avec le thème normal, pour voir les interactions des deux »",
    "structure": "outils/theme_temoins.js, 65 536 thèmes : M1–M4 du dérivé = M16, M15, M14, M13 du normal (construction) ; toujours M9 du dérivé = M1 du normal, M10 = M15, M13 = M16 ; les autres maisons du dérivé ne sont pas des sommes de maisons du normal (le passage croise les niveaux) ; la somme maison par maison des deux est toujours un thème ; la chaîne (dérivé du dérivé…) finit toujours, en 4 pas au plus, sur l'un de deux points fixes : Populus, Populus, Populus, Populus (32 768 thèmes) ou Puella, Populus, Puella, Puella (32 768).",
    "mesure": "161 matchs : verdict du dérivé juste 63 fois (39 % ; le normal 110) ; quand le normal annonce une victoire, le vainqueur gagne 69 % si le dérivé l'annonce aussi, 74 % s'il annonce l'autre pôle, 64 % s'il annonce une égalité — pas de confirmation ; point fixe Populus : 24 % de nuls, Puella : 22 %."
+  },
+  {
+   "id": "RESULTANTES-ALLIES-ADVERSAIRES-2026-11-28",
+   "statut": "approche du propriétaire, vérifiée sur les matchs joués : pas de règle de vainqueur (en cours d'étude)",
+   "origine": "propriétaire, à propos de Sabah – Barcelona 1-4 (verdict Sabah par défaut) : « puisque Populus permet à une figure de bloquer son adversaire, et que celui qui bloque est en résultante, les résultantes doivent être lues par rapport à leurs alliés et adversaires »",
+   "theme": "Sabah – Barcelona (10-3-3-14) : les deux pôles sont Fortuna Minor (R1 en M10, R7 en M16) ; même boucle, les deux marquent, indice 0 → aucune règle, victoire de R1 par défaut. Résultante de la maison de R7 (M16) : sa propre figure, intacte ; de R1 (M10) : Aquisitio. L'antagoniste Amissio n'est nulle part en résultante.",
+   "mesure": "outils/resultantes_allies.js. Pôle désigné gagnant (un pôle au hasard 38 %, verdict principal 69 %) : résultante de sa maison plus favorable 53/117 (45 %) ; sa propre figure en résultante, pas l'autre 7/16 ; l'autre a le front qui l'attaque dans sa maison 22/42 (52 %, jamais vus 5/12) ; meilleur bilan alliés − attaquants 45/125 (36 %) ; seul l'autre a son antagoniste en résultante sans protecteur 29/60 (48 %). Dans les 23 matchs sans règle, aucune lecture ne fait mieux que le domicile (13/23). Marquage : résultante de sa maison alliée ou Populus → 83 % ont marqué, contre 74–76 % sinon."
   }
  ],
  "lectures": [
