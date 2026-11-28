@@ -1,0 +1,62 @@
+# Rapport du surveillant (2026-11-28)
+
+65 536 thèmes, 161 matchs joués, 123 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
+
+## Étape 1 — Thème : les 16 maisons, bases et résultantes, à partir des 4 mères
+- ✔ **S1** « c'est de la mathématique, 1 + 1 = 2, et c'est universel » — chaque maison est la somme exacte des deux qui la donnent : les Filles sont les lignes des Mères ; M9 = M1+M2, M10 = M3+M4, M11 = M5+M6, M12 = M7+M8, M13 = M9+M10, M14 = M11+M12, M15 = M13+M14, M16 = M15+M1 · 65536 thèmes respectés
+- ✔ **S2** « Tristitia en M8 donne Populus et Populus en M8 donne Tristitia » — la résultante d'une maison est sa base plus la figure de la maison : une figure chez elle donne Populus, Populus en base donne la figure de la maison ; en M16, la résultante est la base · 65536 thèmes respectés
+
+## Étape 2 — Pôles : R1 et R7 : maison, figure, front
+- ✔ **S3** R1 et R7 — R1 est la maison dont le numéro est la figure de M1 ; R7 est R1 + 6 ; la figure d'un pôle est la base de sa maison · 65536 thèmes respectés
+
+## Étape 3 — Blocages : ce qui bloque la figure de chaque pôle
+- ✔ **S4** « Populus en base fait bloquer l'adversaire de la maison » — Populus posé en base dans la maison k y reproduit la figure k, qui bloque son adversaire, la figure k + 3 : un pôle dont la figure est k + 3 est bloqué (sauf s'il est chez lui, consigne S5) · 7881 thèmes respectés, 57655 sans objet
+- ✔ **S5** « Populus en résultante transmet l'énergie (saturation complète) » — un pôle chez lui (sa figure dans la maison du même numéro : résultante Populus) laisse passer son énergie : il n'est jamais bloqué · 12368 thèmes respectés, 53168 sans objet
+
+## Étape 4 — Marquage : chaque pôle marque-t-il ?
+- aucune consigne pour l'instant
+
+## Étape 5 — Verdict : victoire ou égalité : les règles agissent dans l'ordre, la dernière qui pose une décision l'emporte
+- ⚠ **S6** « si R1 et R7 sont identiques, la vérification tranche ; d'ailleurs elle tranche toujours » — quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (mères M1, M4, M7, M10) · 3204 thèmes respectés, 380 à trancher, 61952 sans objet
+  - 2-3-3-3 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R1 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
+  - 2-3-5-1 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R1 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
+  - 2-3-14-14 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R7 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
+
+## Étape 6 — Lignes du verdict : deux marquent, buts, mi-temps : elles suivent le verdict sans le contredire
+- ✔ **S7** le verdict ne se contredit pas — le vainqueur annoncé marque · 49829 thèmes respectés, 15707 sans objet
+- ✖ **S8** le verdict ne se contredit pas — une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible) · 12438 thèmes respectés, 3269 en erreur, 49829 sans objet
+  - 1-1-1-1 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
+  - 1-1-1-8 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
+  - 1-1-1-16 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
+- ✔ **S9** le verdict ne se contredit pas — « deux marquent » dit oui seulement si R1 et R7 marquent ; les mi-temps ne désignent que des pôles qui marquent ; le total de buts n'est pas inférieur au nombre d'équipes qui marquent ; « nette » et « confirmée » ne qualifient qu'une victoire · 65536 thèmes respectés
+
+## Étape 7 — Incidents : rouge et penalty
+- aucune consigne pour l'instant
+
+## Étape 8 — Thèmes liés : vérification (mères M1, M4, M7, M10) et somme
+- aucune consigne pour l'instant
+
+## Étape 9 — Affichage : la page montre ce que le moteur calcule
+- — **S10** « le verdict qui s'affiche doit suivre le calcul du moteur » — chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule · contrôlée dans la page à chaque calcul (et par outils/verifier_affichage.js)
+
+## Étape 10 — Matchs joués : score réel ; on juge sur le passé et le présent seulement
+- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 112 matchs respectés, 49 en erreur
+  - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité, décidé à l'étape « égalité n-n »
+  - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1, décidé à l'étape « aucun appel : avantage du domicile (R1) »
+  - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7, décidé à l'étape « boucles différentes (arme et défense) »
+- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 122 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 1 à confirmer
+  - archive : Burnley – Blackburn (2026-11-22) 2-2 : score retrouvé par le thème et la date seulement (la source écrit « 416159 »)
+- ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 99 matchs respectés, 62 sans objet
+
+## Le verdict sur les matchs joués, par étape qui a décidé
+- appel Terre + coordination : 4 matchs, 3 justes (75 %), 1 nuls manqués
+- liaisons M1–M5 et M10–M14 en arrêt : 10 matchs, 9 justes (90 %), 1 nuls manqués
+- aucun appel : avantage du domicile (R1) : 22 matchs, 13 justes (59 %), 6 faux camp, 3 nuls manqués
+- boucles différentes (arme et défense) : 65 matchs, 44 justes (68 %), 11 faux camp, 10 nuls manqués
+- même boucle : le marquage commande : 19 matchs, 15 justes (79 %), 3 faux camp, 1 nuls manqués
+- les deux pôles bloqués → égalité : 1 matchs, 1 justes (100 %)
+- égalité n-n : 15 matchs, 7 justes (47 %), 8 égalités annoncées sans nul
+- vérification : point fixe ou cycle de 2 → égalité : 13 matchs, 11 justes (85 %), 2 égalités annoncées sans nul
+- indice contre les boucles : 10 matchs, 7 justes (70 %), 1 faux camp, 2 nuls manqués
+- pôles identiques : la vérification tranche : 2 matchs, 2 justes (100 %)
+- en tout : 112 justes sur 161

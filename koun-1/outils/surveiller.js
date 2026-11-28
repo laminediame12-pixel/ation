@@ -12,6 +12,9 @@ ok('moteur 4 : chiffres écrits dans le moteur à jour avec le corpus', lancer('
 ok('moteur 4 : chaque condition s\'applique aux 65 536 thèmes', lancer('verifier_tout.js'));
 ok('invariants de la structure', lancer('invariants.js'));
 ok('cartographie : fichier à jour et vérifications', lancer('cartographie.js', ['--verifier']));
+// le surveillant (moteur4/surveillant.js) : les consignes du propriétaire sur les 65 536 thèmes, les matchs joués et l'archive de la page
+{ let sortie = ''; try { sortie = execFileSync('node', [path.join(racine, 'outils', 'surveillant.js')], { encoding: 'utf8' }); ok('surveillant : consignes respectées', true, sortie.trim().split('\n').pop()); }
+  catch (e) { const l = String(e.stdout || '').split('\n'), x = l.filter(t => /^- ✖/.test(t) && !/\*\*S11\*\*/.test(t)).map(t => t.replace(/^- ✖ \*\*(S\d+)\*\*.*· /, '$1 : ')); ok('surveillant : consignes respectées', false, x.join(' ; ') + ' — ' + l.filter(Boolean).pop()); } }
 
 // 2. aucune règle de verdict dans le moteur : seules les lectures de la liste blanche sont exportées
 const M4 = require(path.join(racine, 'moteur4/moteur.js')), permis = ['version', 'boucles', 'egalite', 'blocages', 'bloqueurs', 'zoneBlocage', 'themeVerification', 'themeSomme', 'lectureCombinaison', 'combinaisonsListe', 'lire', 'fiabilite', 'equilibre', 'analyser', 'poles', 'noeuds', 'faits', 'activation', 'connexions', 'multiplicite', 'paralysie', 'paralysieFigure', 'liaisonsTerre', 'terreSaturee', 'interactions', 'temoins', 'verdict', 'repos', 'chaine', 'marquage', 'incident', 'coordonnees', 'equivalences', 'rythme', 'secondeMiTemps', 'desequilibre', 'temoinsJuge', 'pariteIncident', 'ordre', 'diagonales', 'm1m10', 'defense', 'nulM3M9', 'moulin', 'nulParite', 'arrets', 'incidentVerdict', 'nulConvergence', 'victoireConvergence', 'canauxTerre', 'marquePole', 'butsEstimes', 'hierarchie'];
@@ -27,6 +30,7 @@ const page = lire('koun.html'), noyau = lire('moteur3/noyau.js').trim();
 const m4 = lire('moteur4/moteur.js').replace(/\(typeof require !== 'undefined' && typeof module !== 'undefined'\) \? require\('\.\.\/moteur3\/noyau\.js'\) : root\.KOUN_NOYAU/, 'root.KOUN_NOYAU').trim();
 ok('koun.html : noyau embarqué identique à moteur3/noyau.js', page.includes(noyau));
 ok('koun.html : moteur 4 embarqué identique à moteur4/moteur.js', page.includes(m4));
+const sv = lire('moteur4/surveillant.js'); ok('koun.html : surveillant embarqué identique à moteur4/surveillant.js, branché sur le verdict', page.includes(sv.slice(sv.indexOf('/* koun — surveillant')).trim()) && page.includes(';window.SURV&&SURV.maj()}') && page.includes('id="vSt"'));
 
 // 4. hypothèses : la prédiction inscrite avant le score n'a jamais été modifiée depuis son premier commit
 const git = a => execFileSync('git', a, { cwd: racine, encoding: 'utf8' });

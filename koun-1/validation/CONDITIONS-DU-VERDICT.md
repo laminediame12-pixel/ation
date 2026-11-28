@@ -8,6 +8,8 @@ La règle de marquage (partie 3) s'applique telle quelle à tous les thèmes, av
 
 **Vue « thème somme » (propriétaire, 2026-11-28)** : le moteur calcule le thème de vérification (`themeVerification` : mères M1, M4, M7, M10) et le thème somme (`themeSomme` : principal + vérification, maison par maison, qui est lui-même un thème — mères Populus, M2+M4, M3+M7, M3 ; vérifié sur les 65 536). En vue « thème somme », la page donne au moteur les mères du thème somme : le verdict affiché (titre « Verdict du thème somme »), l'analyse des pôles, les maisons de calcul, le cercle et la cartographie sont tous calculés sur ce thème, avec les mêmes conditions que ci-dessous. Contrôlé par `outils/verifier_affichage.js` (deuxième passe).
 
+**Surveillant (propriétaire, 2026-11-28 : « un algo de contrôle à l'intérieur du système ; je donne les instructions sur quoi il veillera »)** : `moteur4/surveillant.js`, séparé du moteur ; il ne calcule aucun verdict, il vérifie les consignes du propriétaire, étape par étape (10 étapes, du thème aux matchs joués). Le moteur inscrit dans `V.etapes` chaque règle qui pose une décision, dans l'ordre (la trace ne change aucun résultat : sorties identiques sur les 65 536 thèmes) ; `V.decision.etape` est l'étape qui a posé le verdict final. Dans la page : panneau « 🛡 Surveillant » en tête du verdict (✔ / ✖ / ⚠ et le détail). Sur tout le système : `node outils/surveillant.js` → `validation/RAPPORT-SURVEILLANT.md`.
+
 ## 1. Vainqueur (`verdict` → `decision`)
 Les anciennes règles du nul ont été supprimées le 2026-11-27 ; seules l'égalité n-n (d), l'égalité des pôles bloqués (c'') et l'égalité par le thème de vérification (e) peuvent donner un nul.
 **a. Victoire appelée** (une seule des deux voies) :

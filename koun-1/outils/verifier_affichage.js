@@ -4,9 +4,10 @@
 //   l'explication de la victoire (raison du moteur, et la confirmation par la vérification) et le badge « ✔ Confirmée (vérification) » ;
 //   les explications du marquage : la fréquence observée du niveau, et le signal « marquage fragile » exactement quand le moteur le donne ;
 //   pour les 40 premiers thèmes, les « Maisons de calcul » : l'implication de chaque combinaison de la liste et ses remarques en rouge ;
-//   et la pyramide : base et résultante de chaque maison (lues dans les points) et les maisons de R1 et R7.
+//   et la pyramide : base et résultante de chaque maison (lues dans les points) et les maisons de R1 et R7 ;
+//   enfin le surveillant de la page : son badge est celui que donne moteur4/surveillant.js, et sa consigne S10 (affichage = moteur) est respectée.
 // Deuxième passe, vue « thème somme » : les mêmes lignes doivent être celles que le moteur calcule sur le thème somme (M.themeSomme), avec le titre qui le dit.
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js');
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), SV = require('../moteur4/surveillant.js');
 const NUM = {}; for (let f = 1; f <= 16; f++) NUM[K.niveaux(f).join()] = f;
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
 const T = new Set(); lire('validation/themes-25-30-novembre.json').forEach(x => T.add(x.theme));
@@ -33,6 +34,9 @@ for (let i = 0; i < 100; i++) T.add([0, 1, 2, 3].map(() => 1 + Math.floor(Math.r
     if (k <= 40) { calc++; const imp = await p.evaluate(() => { document.getElementById('calc').open = true; const out = [];
         document.querySelectorAll('#cPre button.imp').forEach(bt => { bt.click(); const x = document.querySelector('#cOut .res.imp .t'), n = document.querySelector('#cOut .res.imp .sm[style*="d92d20"]'); out.push({ t: x ? x.textContent : '', n: n ? n.textContent : '' }); }); return out; });
       M.combinaisonsListe().forEach((c, i) => { const r = M.lectureCombinaison(LL, c.maisons); veut('implication ' + c.maisons.join('-'), (imp[i] || {}).t, 'Implication (' + c.nom + ') : ' + r.implication); veut('remarques ' + c.maisons.join('-'), (imp[i] || {}).n, r.notes.join(' · ')); }); }
+    const sv = await p.evaluate(() => { const R = SURV.maintenant(), s10 = R && R.resultats.filter(r => r.id === 'S10')[0]; return { tag: document.getElementById('vSt').textContent.trim(), s10: s10 ? s10.etat : null, d: s10 ? s10.details.join(' ; ') : '' }; });
+    const RS = SV.controler(t.split('-').map(Number), { page: { affiche: Object.assign({ titre }, aff), e1: 'EQ1', e2: 'EQ2', somme } }), tagS = RS.erreurs ? '✖ ' + RS.erreurs + ' erreur' + (RS.erreurs > 1 ? 's' : '') : RS.aTrancher ? '⚠ ' + RS.aTrancher + ' à trancher' : '✔ Aucune erreur';
+    veut('surveillant : affichage = moteur (S10)', sv.s10 + (sv.d ? ' — ' + sv.d : ''), 'ok'); veut('surveillant : badge', sv.tag, tagS);
     if (!ecarts.length) ok++; else ko.push(t0 + (somme ? ' (somme ' + t + ')' : '') + ' → ' + ecarts.join(' ; ')); }
   bilan.push(ko.length); console.log((somme ? 'vue thème somme · ' : 'vue principale · ') + T.size + ' thèmes (dont ' + calc + ' avec les maisons de calcul) : ' + ok + ' identiques, ' + ko.length + ' différents' + (ko.length ? '\n  ' + ko.slice(0, 10).join('\n  ') : '')); await p.close(); }
   console.log('erreurs de page : ' + (err.length ? err.slice(0, 3) : 'aucune'));

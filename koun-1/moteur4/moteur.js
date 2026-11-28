@@ -557,6 +557,10 @@
     // la victoire appelée (accord Terre + coordination, ou M1-M10) ; sinon victoire de R1 (domicile). Le score de convergence de victoire reste un indice.
     var VC = victoireConvergence(L); V.victoireConvergence = VC;
     V.decision = V.v ? { resultat: V.v, raison: (V.regle || '') + ' : ' + V.raison + ' · indice : ' + VC.texte } : { resultat: '1', raison: 'aucun vainqueur appelé : avantage du domicile (R1) · indice : ' + VC.texte };
+    // TRACE DES ÉTAPES (2026-11-28, pour le surveillant) : chaque règle qui pose une nouvelle décision est inscrite dans V.etapes, dans l'ordre où elle agit.
+    // La trace ne change rien au verdict : elle dit seulement quelle étape a décidé, et ce que disait l'étape d'avant.
+    var ET = V.etapes = [], vu0 = null, etape = function (id) { if (V.decision !== vu0) { ET.push({ etape: id, resultat: V.decision.resultat, type: V.decision.type || null, avant: vu0 ? vu0.resultat : null }); vu0 = V.decision; } };
+    etape(V.v ? (V.regle === 'H-M1-M10' ? 'm1m10' : 'appel') : 'domicile');
     // BOUCLES DIFFÉRENTES (règle du propriétaire, 2026-11-27, en cours d'étude) : R1 et R7 dans des boucles différentes (A/C contre B/D) = le front de l'un
     // attaque l'autre. L'arme de l'attaquant (antagoniste de l'attaqué) est dans son front ; la défense de l'attaqué (antagoniste de l'attaquant) est dans la
     // boucle de son binôme (front de son protecteur). Défense posée dans les Filles (M5–M8) → l'attaqué gagne ; sinon, arme ou défense posée → l'attaquant ;
@@ -581,10 +585,12 @@
       var b1 = blocages(L, 'R1'), b7 = blocages(L, 'R7');
       if (b1.length && b7.length) V.decision = { resultat: 'N', type: 'bloques', raison: 'les deux pôles bloqués (R1 en M' + b1.join(', M') + ', R7 en M' + b7.join(', M') + ') et aucun ne marque : égalité (en cours d\'étude : 1 nul sur 1) · indice : ' + VC.texte };
       else V.decision.raison += ' · aucun pôle ne marque selon la règle de marquage'; }
+    etape(BD.domaine ? 'boucles' : Q1 !== Q7 ? 'marquage' : 'bloques');
     // ÉGALITÉ n-n (propriétaire, 2026-11-27 ; en cours d'étude, protocole des 15 essais) : les deux pôles au même niveau de marquage, aucun pôle bloqué, et
     // Populus en base dans la boucle de front d'un pôle → chaque équipe peut marquer le même nombre n de buts. 126 matchs : 11 cas, 5 nuls (45 % ; 21 % en tout ; mesure du 2026-11-28, blocage par les nœuds).
     var EG = egalite(L); V.egalite = EG;
     if (EG.oui) V.decision = { resultat: 'N', type: 'n-n', raison: 'égalité n-n (en cours d\'étude) : ' + EG.raison + ' · indice : ' + VC.texte };
+    etape('n-n');
     // THÈME DE VÉRIFICATION (propriétaire, 2026-11-28 : « l'axe angulaire développé en thème de 16 figures montre les zones d'ombre du thème principal » ;
     // en cours d'étude). Mères : les figures de M1, M4, M7, M10. La vérification d'une vérification… : la chaîne garde la première mère (donc les maisons des pôles)
     // et finit toujours sur un point fixe (thème qui est sa propre vérification : mères a, x, Populus, x), un cycle de 2 ou un cycle de 4 thèmes. Nuls selon la
@@ -608,18 +614,22 @@
       if (pf || mm) V.decision = { resultat: 'N', type: 'verification', raison: (pf ? 'la chaîne des vérifications s\'arrête sur un thème qui est sa propre vérification (point fixe ' + x.join('-') + ') : plus rien ne bouge'
           : 'la chaîne des vérifications oscille entre deux thèmes, et aucun des deux ne désigne ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ' (ils donnent ' + c2.map(function (v) { return v === 'N' ? 'égalité' : v === '1' ? 'R1' : 'R7'; }).join(' et ') + ') ; la figure de M' + communes.join(' et de M') + ' est la même dans le thème et sa vérification')
           + ' : égalité (en cours d\'étude ; 11 nuls sur 13 dans ces cas, 161 matchs) · indice : ' + VC.texte }; }
+    etape('verification');
     // INDICE CONTRE LES BOUCLES (2026-11-28, après Real Salt Lake – Vancouver 0-1, où la règle des boucles donnait R1) : quand la victoire des boucles est restée en place
     // et que l'indice de victoire (score de convergence) est à −2 ou moins contre elle, c'est l'autre pôle qui gagne. Appliqué en dernier, sur le verdict principal :
     // la vérification lit le vainqueur des boucles, comme quand elle a été réglée (placé avant elle, la correction ne gagnait que 2 verdicts au lieu de 6). En cours d'étude.
     if (!sansVerification && BD.domaine && V.decision.resultat === (BD.gagnant === 'R1' ? '1' : '2')) { var sB = (BD.gagnant === 'R1' ? 1 : -1) * VC.score, oB = INDICE_CONTRE_BOUCLES_OBS;
       if (sB <= -2) { var vB = BD.gagnant === 'R1' ? '2' : '1'; V.decision = { resultat: vB, contreBoucles: true, raison: 'l\'indice de victoire va contre la règle des boucles (score ' + (VC.score > 0 ? '+' : '') + VC.score + ') : victoire de ' + (vB === '1' ? 'R1' : 'R7') + ' (en cours d\'étude : ' + oB.autre + ' victoires de l\'autre pôle, ' + oB.nul + ' nuls, ' + oB.boucles + ' du vainqueur des boucles sur ' + (oB.autre + oB.nul + oB.boucles) + ' cas) · règle des boucles : ' + V.decision.raison }; } }
+    etape('contre-boucles');
     // PÔLES IDENTIQUES (propriétaire, 2026-11-28 : « si R1 et R7 sont identiques, la vérification tranche ») : quand les deux pôles sont la même figure, le verdict est
     // celui du thème de vérification (calculé une fois, sans reprendre cette règle à l'intérieur). Matchs joués : 3 cas, la vérification a raison les 3 fois —
     // Aston Villa – Sunderland 0-0 (égalité), Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2 (R7), où le principal donnait R1. En cours d'étude.
     // Elle ne remplace qu'une victoire : une égalité déjà trouvée (vérification, pôles bloqués, n-n) reste une égalité.
     if (!sansVerification && !profondeur && L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2')) { var Vi = verdict(lire(themeVerification(L).meres), false, 1).decision, avI = V.decision.resultat;
       V.decision = { resultat: Vi.resultat, type: Vi.resultat === 'N' ? 'verification' : undefined, polesIdentiques: true, avant: avI, raison: 'R1 et R7 sont la même figure (' + K.nom(L.R1.figure) + ') : le thème de vérification tranche — ' + (Vi.resultat === 'N' ? 'égalité' : 'victoire de ' + (Vi.resultat === '1' ? 'R1' : 'R7')) + ' (en cours d\'étude : la vérification a eu raison dans les 3 cas des matchs joués) · vérification : ' + Vi.raison }; }
+    etape('poles-identiques');
     if ((V.decision.resultat === '1' || V.decision.resultat === '2') && Math.abs(VC.score) >= 2 && arrets(L).nombre >= 1 && (VC.score > 0) === (V.decision.resultat === '1')) { /* une égalité n'est jamais une « victoire nette » */ V.decision.force = 'nette'; V.decision.raison = 'victoire nette (score de victoire ' + (VC.score > 0 ? '+' : '') + VC.score + ' et ' + arrets(L).nombre + ' arrêt' + (arrets(L).nombre > 1 ? 's' : '') + ') · ' + V.decision.raison; }
+    if (V.decision.force === 'nette') ET.push({ etape: 'nette', resultat: V.decision.resultat, qualificatif: true });
     // VICTOIRE CONFIRMÉE PAR LA VÉRIFICATION (2026-11-28, propriétaire « vas-y », puis « renforce-le » ; en cours d'étude). La chaîne des vérifications finit sur un
     // cycle de 2 ou de 4 thèmes, et aucun d'eux n'annonce le perdant (ils annoncent le vainqueur ou une égalité) → victoire confirmée. Qualificatif seulement, la
     // décision ne change pas. Matchs joués : le vainqueur annoncé a gagné 38 fois sur 45 et n'a perdu que 4 fois (jamais vus 7/8 ; cycle de 2 25/29, cycle de 4 13/16) ;
@@ -629,6 +639,8 @@
     // 29 sur 32 (126 premiers 26/29, jamais vus 3/3 ; cycle de 2 19/21, cycle de 4 10/11), autres victoires annoncées 62 sur 100.
     if (!sansVerification && V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && (V.decision.resultat === '1' || V.decision.resultat === '2') && V.verification.verdictsCycle.indexOf(V.decision.resultat === '1' ? '2' : '1') < 0 && V.verification.decision !== (V.decision.resultat === '1' ? '2' : '1')) {
       var oC = VERIF_CONFIRME_OBS, gC = V.verification.verdictsCycle.filter(function (r) { return r === V.decision.resultat; }).length; V.decision.confirmee = { cycle: V.verification.cycle, pour: gC, texte: 'victoire confirmée par la vérification : le thème de vérification n\'annonce pas ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ', et la chaîne des vérifications tourne sur ' + V.verification.cycle + ' thèmes dont aucun ne l\'annonce (' + gC + ' annoncent ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ', ' + (V.verification.cycle - gC) + ' une égalité) — en cours d\'étude : ' + oC.gagne + ' victoires sur ' + oC.sur + ' dans ce cas, ' + oC.nePerdPas + ' sans défaite' }; }
+    if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: true });
+    V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
     return V; }
   // BLOCAGE — une seule définition pour tout le moteur (2026-11-27, chaîne du propriétaire : la figure k attaque k + 3, « M(h+1) attaque M(h+4) », sur les 16 maisons).
   // La figure g est bloquée par son antagoniste A = g − 3 quand A est présent intact :
