@@ -3,20 +3,23 @@
 // Idempotent : le bloc entre les marqueurs ARCHIVE est remplacé à chaque passage. Usage : node outils/archive_koun.js
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), P = path.join(R, 'koun.html');
 const LOTS = [['24 au 30 novembre', 'validation/themes-25-30-novembre.json'], ['20 au 25 novembre', 'validation/themes-20-25-novembre.json']];
-// scores connus (matchs joués) : jugement à l'aveugle et scores réels, retrouvés par le thème et la date (ou le thème seul)
-const SC = new Map(), ajS = (t, d, sc, pen, rouge) => { const v = { sc: sc.join('-'), pen: pen === undefined ? null : pen, rouge: rouge === undefined ? null : rouge }; SC.set(t + '|' + (d || ''), v); if (!SC.has(t)) SC.set(t, v); };
-JSON.parse(fs.readFileSync(path.join(R, 'validation/scores-reels.json'), 'utf8')).forEach(x => ajS(x.themes.join('-'), x.date, x.score, x.penalty, x.rouge));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-aveugles-2026-11-23.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), null, x.score, x.penalty, x.rouge));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-aveugles-2026-11-25.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), null, x.score, x.penalty || (x.match === 'Leipzig – Lens' ? 'incertain (R1 ?)' : x.match === 'Levante – Elche' ? 'Non' : undefined), x.rouge || (x.match === 'Levante – Elche' || x.match === 'Real Madrid – PSV' || x.match === 'Leipzig – Lens' ? 'Non' : undefined)));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-25.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-26.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-27.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge));
-JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-28.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge));
+// scores connus (matchs joués) : jugement à l'aveugle et scores réels, retrouvés par le thème ET la date. Correction du 2026-11-28 (propriétaire : « incohérences entre
+// le système et les scores réels ») : un même thème peut être tiré pour deux matchs (5-13-11-11 : Sevilla – Betis le 21, Como – AEK le 24) ; le repli sur le thème seul
+// donnait à Como – AEK le score de Sevilla – Betis. Le thème seul ne sert plus que pour un résultat sans date, et seulement si l'une des équipes y est nommée.
+const nrmE = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const SC = new Map(), SD = new Map(), ajS = (t, d, sc, pen, rouge, match) => { const v = { sc: sc.join('-'), pen: pen === undefined ? null : pen, rouge: rouge === undefined ? null : rouge, match: match || '' }; if (d) SC.set(t + '|' + d, v); else (SD.get(t) || SD.set(t, []).get(t)).push(v); };
+JSON.parse(fs.readFileSync(path.join(R, 'validation/scores-reels.json'), 'utf8')).forEach(x => ajS(x.themes.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-aveugles-2026-11-23.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), null, x.score, x.penalty, x.rouge, x.match));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-aveugles-2026-11-25.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), null, x.score, x.penalty || (x.match === 'Leipzig – Lens' ? 'incertain (R1 ?)' : x.match === 'Levante – Elche' ? 'Non' : undefined), x.rouge || (x.match === 'Levante – Elche' || x.match === 'Real Madrid – PSV' || x.match === 'Leipzig – Lens' ? 'Non' : undefined, x.match)));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-25.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-26.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-27.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
+JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-28.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
 // incidents cherchés sur le web le 2026-11-27 (validation/incidents-2026-11.json) : complètent penalty et rouge des matchs joués
 { const nrm = t => t.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, ''), TH = new Map(); JSON.parse(fs.readFileSync(path.join(R, 'validation/scores-reels.json'), 'utf8')).forEach(x => TH.set(nrm(x.match), x.themes.join('-')));
   ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')).matchs.forEach(x => TH.set(nrm(x.match), x.theme.join('-'))));
-  JSON.parse(fs.readFileSync(path.join(R, 'validation/incidents-2026-11.json'), 'utf8')).matchs.forEach(([n, pen, rouge]) => { const t = TH.get(nrm(n)); if (!t) return; for (const [k, v] of SC) if (k === t || k.startsWith(t + '|')) { v.pen = pen; v.rouge = rouge; } }); }
-const connu = x => SC.get(x.theme + '|' + x.date) || SC.get(x.theme) || null;
+  JSON.parse(fs.readFileSync(path.join(R, 'validation/incidents-2026-11.json'), 'utf8')).matchs.forEach(([n, pen, rouge]) => { const t = TH.get(nrm(n)); if (!t) return; for (const [k, v] of SC) if (k.startsWith(t + '|') && nrmE(v.match) === nrmE(n)) { v.pen = pen; v.rouge = rouge; } (SD.get(t) || []).forEach(v => { if (nrmE(v.match) === nrmE(n)) { v.pen = pen; v.rouge = rouge; } }); }); }
+const connu = x => SC.get(x.theme + '|' + x.date) || (SD.get(x.theme) || []).find(v => [x.equipe1, x.equipe2].some(e => nrmE(v.match).includes(nrmE(e).slice(0, 5)))) || null;
 const data = LOTS.map(([nom, f]) => ({ lot: nom, m: JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')).map(x => { const k = connu(x); return [x.date, x.championnat, x.equipe1, x.equipe2, x.theme].concat(k ? [k.sc, k.pen, k.rouge] : []); }).sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1])) }));
 let s = fs.readFileSync(P, 'utf8');
 const A = '<!--ARCHIVE-->', B = '<!--/ARCHIVE-->';
