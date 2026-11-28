@@ -3303,6 +3303,13 @@
    "origine": "propriétaire : « si Populus en M8 permet à Tristitia de bloquer Conjunctio, toute résultante agit comme celle de la base ; Tristitia en M8 donne Populus et Populus en M8 donne Tristitia ; Tristitia comme base transmet l'énergie via Populus en résultante ; Populus en base fait bloquer l'adversaire de la maison » ; « si c'est valable pour le thème de Barcelone, rien ne l'empêche ailleurs »",
    "identites": "outils/resultante_bloque.js : résultante = base + figure de la maison dans les 983 040 cases (65 536 thèmes × M1–M15) ; Tristitia en M8 donne toujours Populus, Populus en M8 donne toujours Tristitia (g + h = r ⇔ r + h = g).",
    "mesure": "Blocage par les résultantes (la résultante X d'une maison bloque X + 3) : 204 pôles sur 322 ont leur adversaire en résultante ; ils ont marqué 72 %, les autres 83 %. Un seul pôle bloqué ainsi (72 matchs) : le pôle libre gagne 31 fois, nul 18, le pôle bloqué gagne 23 (jamais vus : le libre 8/15). Sabah – Barcelona : les deux pôles sont Fortuna Minor, Amissio n'est pas en résultante — la règle ne les sépare pas."
+  },
+  {
+   "id": "BARCELONE-VERIFICATION-TRANCHE-2026-11-28",
+   "statut": "lecture du propriétaire, juste pour Sabah – Barcelona ; règles qu'on en tire mesurées sur les matchs joués : pas assez solides (en cours d'étude)",
+   "origine": "propriétaire : « même la vérification a tranché pour Barcelone en M3 Caput, et aussi la somme des thèmes en M3 et M10, Caput appartenant au pôle R1 des différents thèmes »",
+   "theme": "Sabah – Barcelona (principal 10-3-3-14, aucune règle → Sabah par défaut). Vérification 10-14-3-9 : R1 Puella (M10) bloqué par Conjunctio en M16, qui est R7 lui-même ; verdict Barcelone, victoire nette (−5, deux arrêts) ; Caput chez lui en M3, miroir de Conjunctio. Somme 16-9-16-3 : R1 Amissio bloqué par Caput reproduit par Populus en M3 (Caput aussi en M10), mais R7 Aquisitio bloqué par Fortuna Major reproduit par Populus en M12 ; verdict Sabah. Principal : Caput est le protecteur de Fortuna Minor.",
+   "mesure": "outils/barcelone_verification.js. Aucune règle, la vérification annonce une victoire (17 cas) : juste 11 fois ; quand elle annonce R7, juste 4 fois sur 6 avec son verdict complet, 4 sur 9 avec son verdict sans sa propre vérification (celui du moteur), 3 sur 6 si elle est « nette ». Un seul pôle bloqué dans la vérification (60 matchs) : le pôle libre gagne 29, nul 13, le bloqué 18 ; bloqué par la figure de l'autre pôle (le cas de Barcelone) : 3 sur 8 ; quand le verdict principal désigne le pôle bloqué, c'est lui qui gagne 14 fois sur 21. Thème somme, aucune règle : 4 justes sur 10."
   }
  ],
  "lectures": [
