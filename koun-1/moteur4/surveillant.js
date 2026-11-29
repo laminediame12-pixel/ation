@@ -32,10 +32,10 @@
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)'
   };
   // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
-  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique'] };
+  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique', 'confirmee'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique', 'confirmee'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique', 'confirmee'] }; // confirmee : la règle A (verrouillée) pose la décision, quel que soit le duel
   var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
   var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee'];
 
@@ -53,16 +53,17 @@
     var tg = function (X) { return X.impose ? (X.marque ? 'Marque' : 'Ne marque pas') : ({ assure: 'Marque (assuré)', marque: 'Marque', possible: 'Marque possible', non: 'Ne marque pas' })[X.propre.niveau]; };
     return {
       titre: somme ? 'Verdict du thème somme (' + meres.join('-') + ')' : 'Verdict',
-      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'verification' ? 'Égalité (vérification)' : d.type === 'somme-symetrique' ? 'Égalité (somme symétrique)' : 'Égalité (n-n)') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
+      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'contradiction' ? 'Égalité (contradiction vérif.)' : d.type === 'verification' ? 'Égalité (vérification)' : d.type === 'somme-symetrique' ? 'Égalité (somme symétrique)' : d.type === 'n-n' ? 'Égalité (n-n)' : 'Égalité') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
       e: V.noyauTerre.phase, b: H.deux.oui ? 'Oui' : 'Non', m1: tg(H.R1), m7: tg(H.R7), bt: '≈ ' + String(H.buts.valeur).replace('.', ',') + ' buts',
       r: H.mt1.butAttendu ? 'But : ' + (H.mt1.marqueurs.length ? H.mt1.marqueurs.map(nm).join(' et ') : 'équipe non déterminée') : 'Pas de but',
       s: H.mt2.marqueurs.length ? 'But : ' + H.mt2.marqueurs.map(nm).join(' et ') : 'Équipe non désignée',
-      i: (I.rouge.veto ? 'Pas de rouge' : I.rouge.niveau === 'probable' ? 'Rouge probable contre ' + nm(I.rouge.camp) : I.rouge.niveau === 'possible' ? 'Rouge possible contre ' + nm(I.rouge.camp) : 'Rouge peu probable') + ' · ' +
-        (I.penalty.niveau === 'probable' ? 'Penalty probable pour ' + nm(I.penalty.camp) : I.penalty.niveau === 'possible' ? 'Penalty possible pour ' + nm(I.penalty.camp) : 'Penalty peu probable'),
+      // lignes Rouge et Penalty séparées (mise à jour 4.2 du propriétaire, 2026-11-29) : « Oui » seulement quand c'est probable
+      rouge: I.rouge.veto ? 'Non' : I.rouge.niveau === 'probable' ? 'Oui — contre ' + nm(I.rouge.camp) : I.rouge.niveau === 'possible' ? 'Possible contre ' + nm(I.rouge.camp) : 'Non',
+      i: I.penalty.niveau === 'probable' ? 'Oui — pour ' + nm(I.penalty.camp) : I.penalty.niveau === 'possible' ? 'Possible pour ' + nm(I.penalty.camp) : 'Non',
       vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : ''
     };
   }
-  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', i: 'Rouge ou penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »' };
+  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.

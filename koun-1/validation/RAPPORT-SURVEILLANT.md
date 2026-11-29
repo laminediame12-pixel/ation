@@ -10,8 +10,8 @@
   - ⚠ il dérape : **étape 5 — règle « pôles identiques » : elle ne remplace qu'une victoire, l'égalité posée par « vérification : point fixe ou cycle de 2 → égalité » reste** — 70 thèmes (ex. 2-3-15-14 — le moteur garde l'égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité » alors que la vérification donne victoire de R7 ; à vous de dire si la vérification tranche aussi là)
   - ⚠ il dérape : **étape 5 — règle « pôles identiques » : elle ne remplace qu'une victoire, l'égalité posée par « les deux pôles bloqués → égalité » reste** — 37 thèmes (ex. 2-4-3-11 — le moteur garde l'égalité posée par la règle « les deux pôles bloqués → égalité » alors que la vérification donne victoire de R7 ; à vous de dire si la vérification tranche aussi là)
 - ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — la consigne : une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque
-  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : aucune lecture ne désigne de vainqueur, le moteur donne R1 par défaut** — 9365 thèmes (ex. 1-3-1-4 — victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile)
-  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : seul R7 marque, mais la règle rend la victoire à R1 par le domicile** — 2963 thèmes (ex. 1-5-1-11 — victoire de R1 sans justification claire : selon la règle de marquage, seul R7 marque ; la règle rend la victoire à R1 par le domicile ; la hiérarchie impose alors à R1 un but que sa règle de marquage ne donne pas)
+  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : aucune lecture ne désigne de vainqueur, le moteur donne R1 par défaut** — 6686 thèmes (ex. 1-3-2-1 — victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile)
+  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : seul R7 marque, mais la règle rend la victoire à R1 par le domicile** — 2271 thèmes (ex. 1-5-3-11 — victoire de R1 sans justification claire : selon la règle de marquage, seul R7 marque ; la règle rend la victoire à R1 par le domicile ; la hiérarchie impose alors à R1 un but que sa règle de marquage ne donne pas)
 - ⚠ **S17** « lorsqu'ils sont en miroir, chacun a son front direct : la force du front direct peut trancher en attendant la vérification, si elle confirme ; sinon le surveillant le signale » — la consigne : duel de même front (hors pôles identiques, où la vérification tranche) : la vérification doit confirmer le verdict ; sinon le surveillant le signale
   - ⚠ il dérape : **étape 5 — duel de même front (R7 front direct de R1) : la vérification ne confirme pas le verdict** — 1458 thèmes (ex. 2-3-2-11 — duel de même front (R7 front direct de R1) : le verdict donne égalité, la vérification victoire de R7)
   - ⚠ il dérape : **étape 5 — duel de même front (miroir) : la vérification ne confirme pas le verdict** — 1402 thèmes (ex. 2-3-1-7 — duel de même front (miroir) : le verdict donne victoire de R1, la vérification égalité)
@@ -23,16 +23,17 @@
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 »** — 551 thèmes (ex. 1-2-14-14 — égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 », mais R1 marque et R7 ne marque pas)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « pôles identiques : la vérification tranche »** — 92 thèmes (ex. 2-4-10-11 — égalité posée par la règle « pôles identiques : la vérification tranche », mais R1 marque et R7 ne marque pas)
 - ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — la consigne : quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé (verdicts démentis par le score : ce ne sont pas des pannes, chacun dit quelle règle a décidé)
-  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 23 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
-  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : c'est elle qui a posé le verdict démenti par le score** — 13 matchs joués (ex. thème 13-12-8-15 0-3 — score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 22 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
+  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : c'est elle qui a posé le verdict démenti par le score** — 12 matchs joués (ex. thème 13-12-8-15 0-3 — score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « égalité n-n » : c'est elle qui a posé le verdict démenti par le score** — 10 matchs joués (ex. thème 9-13-2-13 2-0 — score réel 2-0 (victoire de R1) : le verdict annonçait égalité)
-  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : c'est elle qui a posé le verdict démenti par le score** — 8 matchs joués (ex. Napoli–Côme 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : c'est elle qui a posé le verdict démenti par le score** — 6 matchs joués (ex. Napoli–Côme 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « victoire confirmée et verrouillée par la vérification (règle A) » : c'est elle qui a posé le verdict démenti par le score** — 6 matchs joués (ex. Lincoln–Wrexham 0-1 — score réel 0-1 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « vérification : point fixe ou cycle de 2 → égalité » : c'est elle qui a posé le verdict démenti par le score** — 5 matchs joués (ex. Argentine–Costa Rica 5-0 — score réel 5-0 (victoire de R1) : le verdict annonçait égalité)
   - ✖ il dérape : **étape 5 — règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 » : c'est elle qui a posé le verdict démenti par le score** — 3 matchs joués (ex. Hibernian–Dundee United 0-4 — score réel 0-4 (victoire de R7) : le verdict annonçait égalité)
   - ✖ il dérape : **étape 5 — règle « indice contre les boucles » : c'est elle qui a posé le verdict démenti par le score** — 3 matchs joués (ex. Mönchengladbach–Dortmund 0-1 — score réel 0-1 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « appel Terre + coordination » : c'est elle qui a posé le verdict démenti par le score** — 3 matchs joués (ex. Torino – Lazio 1-2 — score réel 1-2 (victoire de R7) : le verdict annonçait victoire de R1)
-  - ✖ il dérape : **étape 5 — règle « liaisons M1–M5 et M10–M14 en arrêt » : c'est elle qui a posé le verdict démenti par le score** — 2 matchs joués (ex. Sunderland – Jagiellonia 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
-  - ✖ il dérape : **étape 5 — règle « pôles identiques : la vérification tranche » : c'est elle qui a posé le verdict démenti par le score** — 2 matchs joués (ex. West Ham – Stoke City 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait égalité)
+  - ✖ il dérape : **étape 5 — règle « liaisons M1–M5 et M10–M14 en arrêt » : c'est elle qui a posé le verdict démenti par le score** — 1 matchs joués (ex. Sunderland – Jagiellonia 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « pôles identiques : la vérification tranche » : c'est elle qui a posé le verdict démenti par le score** — 1 matchs joués (ex. West Ham – Stoke City 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait égalité)
 - ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — la consigne : le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème
   - ⚠ il dérape : **étape 10 — archive : le score n'est retrouvé que par le thème et la date (la source ne nomme pas les équipes) ; à confirmer par vous** — 1 scores (ex. archive — Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json))
   - ⚠ il dérape : **étape 10 — données : le thème a été tiré pour une autre date que celle du match ; à vous de dire s'il le cible** — 1 scores (ex. archive — Columbus – Inter Miami : thème tiré pour le 2026-11-28, match joué le 2026-11-27 (resultats-2026-11-28.json))
@@ -60,10 +61,10 @@
   - 2-3-3-3 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
   - 2-3-5-1 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
   - 2-3-10-14 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
-- ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque · 36284 thèmes respectés, 12328 en erreur, 16924 sans objet
-  - 1-3-1-4 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
-  - 1-3-1-5 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
-  - 1-3-1-13 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
+- ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque · 39655 thèmes respectés, 8957 en erreur, 16924 sans objet
+  - 1-3-2-1 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
+  - 1-3-3-2 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
+  - 1-3-3-7 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
 - ✔ **S16** « R1 et R7 sont du même front : le départage est que chacun a son front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 » — quand R1 et R7 sont dans le même front, chaque pôle compte sa figure posée chez elle et son front direct (figure + 4) posé chez lui ; celui qui en a le plus gagne · 1925 thèmes respectés, 63611 sans objet
 - ⚠ **S17** « lorsqu'ils sont en miroir, chacun a son front direct : la force du front direct peut trancher en attendant la vérification, si elle confirme ; sinon le surveillant le signale » — duel de même front (hors pôles identiques, où la vérification tranche) : la vérification doit confirmer le verdict ; sinon le surveillant le signale · 5502 thèmes respectés, 4226 à trancher, 55808 sans objet
   - 2-3-1-7 : duel de même front (miroir) : le verdict donne victoire de R1, la vérification égalité
@@ -102,18 +103,19 @@
 - ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 151 matchs respectés, 62 sans objet
 
 ## Le verdict sur les matchs joués, par étape qui a décidé
-- appel Terre + coordination : 7 matchs, 4 justes (57 %), 1 faux camp, 2 nuls manqués
-- liaisons M1–M5 et M10–M14 en arrêt : 13 matchs, 11 justes (85 %), 2 nuls manqués
-- aucun appel : avantage du domicile (R1) : 29 matchs, 16 justes (55 %), 8 faux camp, 5 nuls manqués
-- boucles différentes (arme et défense) : 73 matchs, 50 justes (68 %), 14 faux camp, 9 nuls manqués
-- même boucle : le marquage commande : 27 matchs, 19 justes (70 %), 6 faux camp, 2 nuls manqués
+- appel Terre + coordination : 5 matchs, 2 justes (40 %), 1 faux camp, 2 nuls manqués
+- liaisons M1–M5 et M10–M14 en arrêt : 10 matchs, 9 justes (90 %), 1 nuls manqués
+- aucun appel : avantage du domicile (R1) : 22 matchs, 10 justes (45 %), 8 faux camp, 4 nuls manqués
+- boucles différentes (arme et défense) : 58 matchs, 36 justes (62 %), 13 faux camp, 9 nuls manqués
+- même boucle : le marquage commande : 17 matchs, 11 justes (65 %), 4 faux camp, 2 nuls manqués
 - les deux pôles bloqués → égalité : 2 matchs, 2 justes (100 %)
 - égalité n-n : 18 matchs, 8 justes (44 %), 10 égalités annoncées sans nul
 - vérification : point fixe ou cycle de 2 → égalité : 17 matchs, 12 justes (71 %), 5 égalités annoncées sans nul
 - indice contre les boucles : 12 matchs, 9 justes (75 %), 1 faux camp, 2 nuls manqués
 - même front : départage par le front direct : 2 matchs, 2 justes (100 %)
-- pôles identiques : la vérification tranche : 4 matchs, 2 justes (50 %), 1 faux camp, 1 égalités annoncées sans nul
+- pôles identiques : la vérification tranche : 3 matchs, 2 justes (67 %), 1 égalités annoncées sans nul
 - somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 : 9 matchs, 6 justes (67 %), 3 égalités annoncées sans nul
+- victoire confirmée et verrouillée par la vérification (règle A) : 38 matchs, 32 justes (84 %), 4 faux camp, 2 nuls manqués
 
 ## Le verdict sur les matchs joués, par duel (propriétaire, 2026-11-29)
 - **duel 1** — même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste : 64 matchs, 45 justes (70 %)

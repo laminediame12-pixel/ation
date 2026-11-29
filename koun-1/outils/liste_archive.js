@@ -19,7 +19,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
   const L = [];
   for (const x of reste) {
     await p.goto('file://' + path.join(R, 'koun.html') + '?theme=' + x.theme + '&e1=' + encodeURIComponent(x.equipe1) + '&e2=' + encodeURIComponent(x.equipe2));
-    const aff = await p.evaluate(() => { const g = k => document.getElementById(k + 't').textContent.trim(), c = document.getElementById('vVc'); return { conf: c && !c.hidden ? c.textContent.trim() : '', v: g('vV'), deux: g('vB'), m1: g('vM1'), m7: g('vM7'), inc: g('vI'), buts: g('vT'), mt1: g('vR'), mt2: g('v2'), eq: g('vE') }; });
+    const aff = await p.evaluate(() => { const g = k => document.getElementById(k + 't').textContent.trim(), c = document.getElementById('vVc'); return { conf: c && !c.hidden ? c.textContent.trim() : '', v: g('vV'), deux: g('vB'), m1: g('vM1'), m7: g('vM7'), inc: document.getElementById('vRt2').textContent.trim() + ' · ' + g('vP'), buts: g('vT'), mt1: g('vR'), mt2: g('v2'), eq: g('vE') }; });
     const sv = await p.evaluate(() => { const R = SURV.maintenant(), vu = {}; return R.derapages.filter(d => !vu[d.id] && (vu[d.id] = 1)).map(d => ({ id: d.id, etat: d.etat, point: d.point, texte: d.texte })); });
     const T = M.lire(x.theme.split('-').map(Number)), H = M.hierarchie(T), V = M.verdict(T), I = M.incidentVerdict(T), a = M.lectureCombinaison(T, [3, 7, 11]), c = M.lectureCombinaison(T, [1, 7, 15, 16]);
     const nom = q => q === 'R1' ? x.equipe1 : x.equipe2, d = V.decision.resultat;
