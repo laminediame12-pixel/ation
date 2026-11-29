@@ -19,9 +19,11 @@ lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match,
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', null);
 const fichiers = fs.readdirSync(path.join(R, 'validation')).filter(f => /^resultats-.*\.json$/.test(f)).sort();
 fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => aj(x.theme, x.score, x.match, x.date || null)));
-const parEtape = {}, dementis = [];
+const parEtape = {}, dementis = [], parDuel = {};
 for (const m of joues.values()) { const r = S.controler(m.t, { seulement: ['match'], match: { score: m.sc.join('-'), date: m.date }, aujourdhui: AUJ }); compter(r, (nomme(m.nom) ? m.nom : 'thème ' + m.t.join('-')) + ' ' + m.sc.join('-'));
   const V = M.verdict(M.lire(m.t)), et = V.decision.etape, vrai = m.sc[0] > m.sc[1] ? '1' : m.sc[0] < m.sc[1] ? '2' : 'N', p = parEtape[et] = parEtape[et] || { n: 0, juste: 0, nulManque: 0, fauxCamp: 0, nulAnnonce: 0 };
+  { const du = V.duel, k = du.type + '|' + (du.type === 1 ? '' : du.sous), q = parDuel[k] = parDuel[k] || { type: du.type, sous: du.type === 1 ? '' : du.sous, n: 0, juste: 0, nul: 0, verif: 0, nonConfirme: 0, nonConfirmeJuste: 0 }; q.n++; if (V.decision.resultat === vrai) q.juste++; if (vrai === 'N') q.nul++;
+    if (du.verification) { if (du.verification.resultat === vrai) q.verif++; if (!du.verification.confirme) { q.nonConfirme++; if (V.decision.resultat === vrai) q.nonConfirmeJuste++; } } }
   p.n++; if (V.decision.resultat === vrai) p.juste++; else if (vrai === 'N') p.nulManque++; else if (V.decision.resultat === 'N') p.nulAnnonce++; else p.fauxCamp++;
   if (V.decision.resultat !== vrai) dementis.push({ nom: m.nom, sc: m.sc, et, v: V.decision.resultat }); }
 
@@ -65,6 +67,9 @@ S.ETAPES.forEach(E => { const L = S.CONSIGNES.filter(s => s.etape === E.id); dir
   dire(''); });
 dire('## Le verdict sur les matchs joués, par étape qui a décidé');
 S.ORDRE.filter(e => parEtape[e]).forEach(e => { const p = parEtape[e]; dire('- ' + S.REGLES[e] + ' : ' + p.n + ' matchs, ' + p.juste + ' justes (' + Math.round(100 * p.juste / p.n) + ' %)' + (p.fauxCamp ? ', ' + p.fauxCamp + ' faux camp' : '') + (p.nulManque ? ', ' + p.nulManque + ' nuls manqués' : '') + (p.nulAnnonce ? ', ' + p.nulAnnonce + ' égalités annoncées sans nul' : '')); });
+dire('\n## Le verdict sur les matchs joués, par duel (propriétaire, 2026-11-29)');
+[1, 2, 3].forEach(t => { const Q = Object.values(parDuel).filter(q => q.type === t), n = Q.reduce((a, q) => a + q.n, 0), j = Q.reduce((a, q) => a + q.juste, 0); dire('- **duel ' + t + '** — ' + S.DUELS[t] + ' : ' + n + ' matchs, ' + j + ' justes (' + (n ? Math.round(100 * j / n) : 0) + ' %)');
+  if (t !== 1) Q.sort((a, b) => b.n - a.n).forEach(q => dire('  - ' + q.sous + ' : ' + q.n + ' matchs, ' + q.juste + ' justes' + (t === 2 && q.sous !== 'identiques' ? ' · la vérification juste ' + q.verif + ' fois ; elle ne confirme pas le verdict dans ' + q.nonConfirme + ' cas (le verdict y est juste ' + q.nonConfirmeJuste + ' fois)' : ''))); });
 const total = Object.values(parEtape).reduce((a, p) => a + p.juste, 0); dire('- en tout : ' + total + ' justes sur ' + joues.size);
 fs.writeFileSync(path.join(R, 'validation/RAPPORT-SURVEILLANT.md'), out.join('\n') + '\n');
 const err = Object.values(C).reduce((a, c) => a + (c.s.ou === 'match' && c.s.id === 'S11' ? 0 : c.erreur), 0);

@@ -3336,6 +3336,12 @@
    "statut": "étude demandée par le propriétaire : aucune règle retenue (ne renforce pas le verdict)",
    "origine": "propriétaire : « on fait une étude pour renforcer le moteur ; vérifie bien comment se comportent les canaux dans les 4 fronts de la cartographie, compare avec celui du thème principal »",
    "mesure": "outils/canaux_fronts.js → validation/ETUDE-CANAUX-FRONTS.md, 161 matchs joués (126 + 35 jamais vus). Carte des 4 fronts : Feu plein en A et C, Eau en B, rien en D. Thème réel : les canaux de la carte restent pleins 26 % du temps (hasard 25 %). Front du pôle qui perd des canaux sur la carte : R1 gagne 36 % (46 % en tout), R7 21 % (31 %) ; qui en garde autant : R1 51 %, R7 44 % (sens tenu sur les deux lots). Duels par les canaux : 43 à 54 justes là où le moteur en a 75 à 85. Le moteur lit les nœuds comme la cartographie (3 932 160 sur 3 932 160) sauf la concrétisation (49 % de ses nœuds pleins sont en puissance) ; avec elle, verdicts 114 → 113. Victoires sans justification (S14, 28 matchs) : aucune lecture des canaux ne fait mieux que le domicile (19)."
+  },
+  {
+   "id": "DUELS-R1-R7-2026-11-29",
+   "statut": "organisation du verdict demandée par le propriétaire (intégrée ; aucune décision changée)",
+   "origine": "propriétaire : « il y a différentes approches du duel de R1 et R7 : 1 même boucle mais fronts différents (le pôle en confrontation avec son binôme, chacun a sa boucle antagoniste) ; 2 même front (la vérification devient très intéressante ; en miroir, chacun a son front direct, la force du front direct peut trancher en attendant la vérification, si elle confirme, sinon le surveillant le signale) ; 3 boucles différentes (R1 attaque R7 ou R7 attaque R1). Maintenant réorganise les approches du duel de R1 et R7 »",
+   "mesure": "161 matchs joués : duel 1 47 matchs, 35 justes ; duel 2 21 matchs, 16 justes (identiques 3/3 ; miroir 4/6 ; front direct 9/12) ; duel 3 93 matchs, 63 justes. Duel 1 : lectures « chacun face à sa boucle antagoniste » (antagoniste posé, bloqué, protecteur posé, front antagoniste) départagent moins bien que le moteur (5 à 15 justes, contre 11 à 26 pour le moteur sur les mêmes matchs). Duel 2 hors identiques : la vérification juste 6 fois sur 18 (le moteur 13) ; elle ne confirme pas 11 fois, le verdict y est juste 9 fois → signal du surveillant (S17), pas de décision. 65 536 thèmes : décisions identiques avant et après la réorganisation."
   }
  ],
  "lectures": [

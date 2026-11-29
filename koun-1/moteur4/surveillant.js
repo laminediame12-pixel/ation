@@ -34,6 +34,9 @@
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
     'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
   };
+  // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
+  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification'] };
+  var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
   var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'nette', 'confirmee'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
@@ -128,6 +131,14 @@
         var et = c.V.etapes.map(function (x) { return x.etape; }), i = et.indexOf('front-direct'), apres = i >= 0 ? et.slice(i + 1).filter(function (x) { return x !== 'nette' && x !== 'confirmee'; }) : [];
         return { erreurs: [X('même front : le départage donne ' + res(w) + ' (R1 ' + a + ' point' + (a > 1 ? 's' : '') + ', R7 ' + z + '), le verdict est ' + res(c.V.decision.resultat),
           apres.length ? 'étape 5 — la règle « ' + REGLES[apres[apres.length - 1]] + ' », après le départage, l\'a remplacé' : 'étape 5 — règle « même front : départage par le front direct » : elle n\'a pas agi', 5, apres.length ? apres[apres.length - 1] : c.V.decision.etape)] }; } },
+    { id: 'S17', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-29', mots: '« lorsqu\'ils sont en miroir, chacun a son front direct : la force du front direct peut trancher en attendant la vérification, si elle confirme ; sinon le surveillant le signale »',
+      regle: 'duel de même front (hors pôles identiques, où la vérification tranche) : la vérification doit confirmer le verdict ; sinon le surveillant le signale',
+      controle: function (c) { var Dl = c.V.duel; if (!Dl || Dl.type !== 2 || Dl.sous === 'identiques' || !Dl.verification) return null;
+        return Dl.verification.confirme ? { erreurs: [] } : { erreurs: [], aTrancher: [X('duel de même front (' + Dl.sous + ') : le verdict donne ' + res(c.V.decision.resultat) + ', la vérification ' + res(Dl.verification.resultat), 'étape 5 — duel de même front (' + Dl.sous + ') : la vérification ne confirme pas le verdict', 5, c.V.decision.etape)] }; } },
+    { id: 'S18', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-29', mots: '« réorganise les approches du duel de R1 et R7 »',
+      regle: 'chaque verdict est posé par une règle de l\'approche de son duel : boucles différentes → règle des boucles, indice contre les boucles, égalités ; même boucle (fronts binômes) → appel, domicile, marquage, égalités ; même front → départage par le front direct, pôles identiques, et les règles de la même boucle',
+      controle: function (c) { var t = c.V.duel.type, e = c.V.decision.etape;
+        return { erreurs: APPROCHE[t].indexOf(e) >= 0 ? [] : [X('duel ' + t + ' (' + c.V.duel.nom + ') : le verdict est posé par la règle « ' + REGLES[e] + ' », qui n\'est pas de son approche', 'étape 5 — duel ' + t + ' : une règle d\'une autre approche pose le verdict', 5, e)] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';
@@ -177,11 +188,12 @@
     var D = []; R.forEach(function (r) { r.derapages.forEach(function (d) { D.push({ id: r.id, mots: r.mots, regle: r.regle, texte: d.texte, point: d.point, etape: d.etapePoint, regleMoteur: d.regleMoteur, etat: d.etat }); }); });
     var rang = function (d) { return d.etape * 100 + (d.regleMoteur && ORDRE.indexOf(d.regleMoteur) >= 0 ? ORDRE.indexOf(d.regleMoteur) : 50) + (d.etat === 'erreur' ? 0 : 1000); };
     D.sort(function (a, b) { return rang(a) - rang(b); });
-    return { resultats: R, erreurs: R.filter(function (r) { return r.etat === 'erreur'; }).length, aTrancher: R.filter(function (r) { return r.etat === 'atrancher'; }).length, derapages: D, premier: D[0] || null,
+    var Dl = V.duel, duelInfo = Dl ? { type: Dl.type, nom: Dl.nom, sous: Dl.sous, texte: Dl.texte, approche: DUELS[Dl.type], verification: Dl.verification || null } : null;
+    return { duel: duelInfo, resultats: R, erreurs: R.filter(function (r) { return r.etat === 'erreur'; }).length, aTrancher: R.filter(function (r) { return r.etat === 'atrancher'; }).length, derapages: D, premier: D[0] || null,
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.1.0', X: X, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu };
+  var API = { version: '1.2.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

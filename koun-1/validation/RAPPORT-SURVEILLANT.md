@@ -12,6 +12,10 @@
 - ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — la consigne : une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque
   - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : aucune lecture ne désigne de vainqueur, le moteur donne R1 par défaut** — 9365 thèmes (ex. 1-3-1-4 — victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile)
   - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : seul R7 marque, mais la règle rend la victoire à R1 par le domicile** — 2963 thèmes (ex. 1-5-1-11 — victoire de R1 sans justification claire : selon la règle de marquage, seul R7 marque ; la règle rend la victoire à R1 par le domicile ; la hiérarchie impose alors à R1 un but que sa règle de marquage ne donne pas)
+- ⚠ **S17** « lorsqu'ils sont en miroir, chacun a son front direct : la force du front direct peut trancher en attendant la vérification, si elle confirme ; sinon le surveillant le signale » — la consigne : duel de même front (hors pôles identiques, où la vérification tranche) : la vérification doit confirmer le verdict ; sinon le surveillant le signale
+  - ⚠ il dérape : **étape 5 — duel de même front (R7 front direct de R1) : la vérification ne confirme pas le verdict** — 1461 thèmes (ex. 2-3-2-11 — duel de même front (R7 front direct de R1) : le verdict donne égalité, la vérification victoire de R7)
+  - ⚠ il dérape : **étape 5 — duel de même front (miroir) : la vérification ne confirme pas le verdict** — 1402 thèmes (ex. 2-3-1-7 — duel de même front (miroir) : le verdict donne victoire de R1, la vérification égalité)
+  - ⚠ il dérape : **étape 5 — duel de même front (R1 front direct de R7) : la vérification ne confirme pas le verdict** — 1366 thèmes (ex. 2-3-2-8 — duel de même front (R1 front direct de R7) : le verdict donne victoire de R1, la vérification égalité)
 - ✖ **S8** le verdict ne se contredit pas — la consigne : une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité »** — 3196 thèmes (ex. 1-1-1-1 — égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « pôles identiques : la vérification tranche »** — 92 thèmes (ex. 2-4-10-11 — égalité posée par la règle « pôles identiques : la vérification tranche », mais R1 marque et R7 ne marque pas)
@@ -55,6 +59,11 @@
   - 1-3-1-5 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
   - 1-3-1-13 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
 - ✔ **S16** « R1 et R7 sont du même front : le départage est que chacun a son front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 » — quand R1 et R7 sont dans le même front, chaque pôle compte sa figure posée chez elle et son front direct (figure + 4) posé chez lui ; celui qui en a le plus gagne · 1925 thèmes respectés, 63611 sans objet
+- ⚠ **S17** « lorsqu'ils sont en miroir, chacun a son front direct : la force du front direct peut trancher en attendant la vérification, si elle confirme ; sinon le surveillant le signale » — duel de même front (hors pôles identiques, où la vérification tranche) : la vérification doit confirmer le verdict ; sinon le surveillant le signale · 5499 thèmes respectés, 4229 à trancher, 55808 sans objet
+  - 2-3-1-7 : duel de même front (miroir) : le verdict donne victoire de R1, la vérification égalité
+  - 2-3-1-9 : duel de même front (miroir) : le verdict donne victoire de R1, la vérification égalité
+  - 2-3-1-11 : duel de même front (miroir) : le verdict donne égalité, la vérification victoire de R1
+- ✔ **S18** « réorganise les approches du duel de R1 et R7 » — chaque verdict est posé par une règle de l'approche de son duel : boucles différentes → règle des boucles, indice contre les boucles, égalités ; même boucle (fronts binômes) → appel, domicile, marquage, égalités ; même front → départage par le front direct, pôles identiques, et les règles de la même boucle · 65536 thèmes respectés
 
 ## Étape 6 — Lignes du verdict : deux marquent, buts, mi-temps : elles suivent le verdict sans le contredire
 - ✔ **S7** le verdict ne se contredit pas — le vainqueur annoncé marque · 50150 thèmes respectés, 15386 sans objet
@@ -94,4 +103,15 @@
 - indice contre les boucles : 10 matchs, 7 justes (70 %), 1 faux camp, 2 nuls manqués
 - même front : départage par le front direct : 2 matchs, 2 justes (100 %)
 - pôles identiques : la vérification tranche : 2 matchs, 2 justes (100 %)
+
+## Le verdict sur les matchs joués, par duel (propriétaire, 2026-11-29)
+- **duel 1** — même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste : 47 matchs, 35 justes (74 %)
+- **duel 2** — même front : identiques, front direct ou miroir : 21 matchs, 16 justes (76 %)
+  - R7 front direct de R1 : 7 matchs, 5 justes · la vérification juste 2 fois ; elle ne confirme pas le verdict dans 5 cas (le verdict y est juste 4 fois)
+  - miroir : 6 matchs, 4 justes · la vérification juste 2 fois ; elle ne confirme pas le verdict dans 4 cas (le verdict y est juste 3 fois)
+  - R1 front direct de R7 : 5 matchs, 4 justes · la vérification juste 2 fois ; elle ne confirme pas le verdict dans 2 cas (le verdict y est juste 2 fois)
+  - identiques : 3 matchs, 3 justes
+- **duel 3** — boucles différentes : R1 attaque R7 ou R7 attaque R1 : 93 matchs, 63 justes (68 %)
+  - R1 attaque R7 : 56 matchs, 36 justes
+  - R7 attaque R1 : 37 matchs, 27 justes
 - en tout : 114 justes sur 161

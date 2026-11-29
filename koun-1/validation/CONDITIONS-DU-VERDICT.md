@@ -11,6 +11,16 @@ La règle de marquage (partie 3) s'applique telle quelle à tous les thèmes, av
 **Surveillant (propriétaire, 2026-11-28 : « un algo de contrôle à l'intérieur du système ; je donne les instructions sur quoi il veillera »)** : `moteur4/surveillant.js`, séparé du moteur ; il ne calcule aucun verdict, il vérifie les consignes du propriétaire, étape par étape (10 étapes, du thème aux matchs joués). Le moteur inscrit dans `V.etapes` chaque règle qui pose une décision, dans l'ordre (la trace ne change aucun résultat : sorties identiques sur les 65 536 thèmes) ; `V.decision.etape` est l'étape qui a posé le verdict final. Dans la page : panneau « 🛡 Surveillant » en tête du verdict (✔ / ✖ / ⚠ et le détail). Sur tout le système : `node outils/surveillant.js` → `validation/RAPPORT-SURVEILLANT.md`.
 
 ## 1. Vainqueur (`verdict` → `decision`)
+**Les trois duels de R1 et R7 (propriétaire, 2026-11-29 : « réorganise les approches du duel de R1 et R7 »)** — le moteur dit d'abord de quel duel il s'agit (`duel`, `V.duel`, en tête de l'explication de la victoire), puis applique l'approche de ce duel. Boucle impaire : A et C ; paire : B et D. A attaque D, D attaque C, C attaque B, B attaque A (la figure k attaque k + 3).
+
+| Duel | Cas | Approche (règles qui peuvent poser le verdict) | Matchs joués |
+|---|---|---|---|
+| 1. Même boucle, fronts binômes (A/C ou B/D) | Puer (A) et Caput (C) : A attaqué par B, C par D ; chacun a sa boucle antagoniste | appel (Terre + coordination, M1–M10), sinon domicile ; le marquage commande ; égalités (pôles bloqués, n-n, vérification) | 47, 35 justes |
+| 2. Même front | identiques (Barcelone) · front direct (Puer et Via, même niveau) · miroir (k et k + 8, chacun son front direct) | identiques : la vérification tranche ; miroir : la force du front direct tranche, en attendant la vérification ; front direct : la vérification fait comprendre qui gagne ; sinon les règles de la même boucle | 21, 16 justes |
+| 3. Boucles différentes | Puer (A) et Albus (D) : R1 attaque R7 · Puer (A) et Puella (B) : R7 attaque R1 | règle des boucles (arme et défense), indice contre les boucles ; égalités (n-n, vérification) | 93, 63 justes |
+
+Le surveillant contrôle que chaque verdict vient de l'approche de son duel (S18) et, dans le même front hors pôles identiques, signale quand la vérification ne confirme pas le verdict (S17). Matchs joués : la vérification ne confirme pas 11 fois ; le verdict y est juste 9 fois. La vérification seule y serait juste 6 fois sur 18 : elle signale, elle ne décide pas. 65 536 thèmes : verdicts inchangés par la réorganisation.
+
 Les anciennes règles du nul ont été supprimées le 2026-11-27 ; seules l'égalité n-n (d), l'égalité des pôles bloqués (c'') et l'égalité par le thème de vérification (e) peuvent donner un nul.
 **a. Victoire appelée** (une seule des deux voies) :
 - **Accord** : dans le front de chaque pôle, ses deux nœuds diagonaux (A : M13, M1 · B : M10, M6 · C : M7, M11 · D : M4, M16) ; on compte ceux dont la résultante a la Terre saturée.

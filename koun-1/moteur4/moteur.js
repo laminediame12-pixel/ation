@@ -551,6 +551,27 @@
   // donne au moteur les mères du thème somme : tout le verdict affiché est alors calculé sur ce thème.
   function themeVerification(L) { var b = L.theme.bases; return { meres: [b[1], b[4], b[7], b[10]] }; }
   function themeSomme(L) { var b = L.theme.bases, v = K.construire(themeVerification(L).meres).bases; return { meres: [1, 2, 3, 4].map(function (h) { return K.additionner(b[h], v[h]); }) }; }
+  // LES TROIS DUELS DE R1 ET R7 (propriétaire, 2026-11-29 : « réorganise les approches du duel de R1 et R7 »). Boucle impaire : fronts A et C ; boucle paire : B et D.
+  // Un front attaque l'autre par l'antagoniste (la figure k attaque k + 3) : A attaque D, D attaque C, C attaque B, B attaque A.
+  //  1. MÊME BOUCLE, FRONTS DIFFÉRENTS (A/C ou B/D) : les deux fronts sont binômes ; le duel du pôle se fait en confrontation avec celui de son binôme, mais chacun a
+  //     sa propre boucle antagoniste (Puer en A est attaqué par B, Caput en C par D). Approche : appel (Terre + coordination, M1–M10), le marquage commande, égalités.
+  //  2. MÊME FRONT : même boucle antagoniste, même niveau. Identiques : la vérification tranche. Miroir (k et k + 8) : chacun a son front direct, la force du front
+  //     direct tranche en attendant la vérification ; si elle ne confirme pas, le surveillant le signale. Front direct (l'un est k + 4 de l'autre, Puer et Via) : la
+  //     vérification est la lecture qui fait comprendre qui remporte réellement la victoire (le surveillant signale quand elle ne confirme pas le verdict).
+  //  3. BOUCLES DIFFÉRENTES : R1 attaque R7 (Puer en A contre Albus en D) ou R7 attaque R1 (Puer en A contre Puella en B). Approche : règle des boucles (arme et
+  //     défense), indice contre les boucles, égalités.
+  var FR_DUEL = 'ABCD', ATTAQUE_FRONT = { 0: 3, 1: 0, 3: 2, 2: 1 };
+  function duel(L) { var g1 = L.R1.figure, g7 = L.R7.figure, z1 = (g1 - 1) % 4, z7 = (g7 - 1) % 4, Nm = K.nom, bcl = function (z) { return z % 2 === 0 ? 'impaire' : 'paire'; },
+      par = function (z) { for (var k = 0; k < 4; k++) if (ATTAQUE_FRONT[k] === z) return FR_DUEL[k]; },
+      pole = function (g, z) { return { figure: g, front: FR_DUEL[z], boucle: bcl(z), attaquePar: par(z), frontDirect: mod(g + 4) }; }, o = { R1: pole(g1, z1), R7: pole(g7, z7) },
+      lab = function (p) { return p + ' (' + Nm(o[p].figure) + ', ' + o[p].front + ')'; };
+    if (z1 === z7) { var d = ((g7 - g1) % 16 + 16) % 16; o.type = 2; o.nom = 'même front'; o.sous = d === 0 ? 'identiques' : d === 8 ? 'miroir' : d === 4 ? 'R7 front direct de R1' : 'R1 front direct de R7';
+      o.texte = lab('R1') + ' et ' + lab('R7') + ' dans le même front, même boucle antagoniste (' + o.R1.attaquePar + ') : ' + (d === 0 ? 'pôles identiques, la vérification tranche' : d === 8 ? 'en miroir, chacun a son front direct (' + Nm(o.R1.frontDirect) + ', ' + Nm(o.R7.frontDirect) + ') : la force du front direct tranche en attendant la vérification' : (d === 4 ? 'R7 est le front direct de R1' : 'R1 est le front direct de R7') + ', même niveau : la vérification fait comprendre qui remporte'); }
+    else if (z1 % 2 === z7 % 2) { o.type = 1; o.nom = 'même boucle, fronts binômes'; o.sous = o.R1.front + '/' + o.R7.front;
+      o.texte = lab('R1') + ' et ' + lab('R7') + ' dans la même boucle ' + bcl(z1) + ', fronts binômes : chacun a sa boucle antagoniste (' + o.R1.front + ' attaqué par ' + o.R1.attaquePar + ', ' + o.R7.front + ' par ' + o.R7.attaquePar + ')'; }
+    else { o.type = 3; o.nom = 'boucles différentes'; o.attaquant = ATTAQUE_FRONT[z1] === z7 ? 'R1' : 'R7'; o.attaque = o.attaquant === 'R1' ? 'R7' : 'R1'; o.sous = o.attaquant + ' attaque ' + o.attaque;
+      o.texte = lab('R1') + ' et ' + lab('R7') + ' dans des boucles différentes : le front de ' + o.attaquant + ' attaque la boucle de front de ' + o.attaque; }
+    return o; }
   // DÉPARTAGE DU MÊME FRONT (propriétaire, 2026-11-28, à propos de Club Bruges – Liverpool : « R1 et R7 sont du même front, le départage est que chacun a son
   // front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 »). Quand R1 et R7 sont dans le même front, chaque pôle compte deux choses : sa figure
   // posée chez elle (dans la maison de son numéro : résultante Populus, l'énergie passe) et son front direct (figure + 4) posé chez lui. Le pôle qui en a le plus
@@ -563,7 +584,7 @@
       a = un('R1'), c = un('R7'), w = a.points > c.points ? '1' : c.points > a.points ? '2' : null,
       d = function (p, x) { return p + ' (' + K.nom(x.figure) + ') ' + (x.chez ? 'chez lui en M' + x.figure : 'pas chez lui') + ', son front direct ' + K.nom(x.frontDirect) + (x.fdChez ? ' chez lui en M' + x.frontDirect : ' pas chez lui'); };
     return { domaine: true, R1: a, R7: c, gagnant: w, texte: 'R1 et R7 dans le même front (' + L.R1.front + ') : départage par le front direct — ' + d('R1', a) + ' ; ' + d('R7', c) }; }
-  function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z;
+  function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z; V.duel = duel(L);
     if (V.v === null && Z.deuxArrets) { var sz = M1M10_STATS; V.v = '1'; V.force = 'avantage'; V.regle = 'H-M1-M10'; V.statut = sz.ok + ' justes, ' + sz.ko + ' faux sur ' + (sz.ok + sz.ko) + ' appels tranchés'; V.raison = 'liaisons Terre M1–M5 et M10–M14 en arrêt : avantage R1'; }
     // DÉCISION FINALE (toujours une victoire ; tout ce qui concernait le nul a été supprimé du système le 2026-11-27, à la demande du propriétaire) :
     // la victoire appelée (accord Terre + coordination, ou M1-M10) ; sinon victoire de R1 (domicile). Le score de convergence de victoire reste un indice.
@@ -657,6 +678,9 @@
     // 29 sur 32 (126 premiers 26/29, jamais vus 3/3 ; cycle de 2 19/21, cycle de 4 10/11), autres victoires annoncées 62 sur 100.
     if (!sansVerification && V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && (V.decision.resultat === '1' || V.decision.resultat === '2') && V.verification.verdictsCycle.indexOf(V.decision.resultat === '1' ? '2' : '1') < 0 && V.verification.decision !== (V.decision.resultat === '1' ? '2' : '1')) {
       var oC = VERIF_CONFIRME_OBS, gC = V.verification.verdictsCycle.filter(function (r) { return r === V.decision.resultat; }).length; V.decision.confirmee = { cycle: V.verification.cycle, pour: gC, texte: 'victoire confirmée par la vérification : le thème de vérification n\'annonce pas ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ', et la chaîne des vérifications tourne sur ' + V.verification.cycle + ' thèmes dont aucun ne l\'annonce (' + gC + ' annoncent ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ', ' + (V.verification.cycle - gC) + ' une égalité) — en cours d\'étude : ' + oC.gagne + ' victoires sur ' + oC.sur + ' dans ce cas, ' + oC.nePerdPas + ' sans défaite' }; }
+    // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
+    if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
+    V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
     if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: true });
     V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
     return V; }
@@ -844,7 +868,7 @@
   var INCIDENT_PARITE_OBS = { seul: { incident: 10, sur: 16 }, autres: { incident: 3, sur: 15 } };
   function pariteIncident(L) { var Q = marquage(L), a = Q.R1.parite.impairs === 3, b = Q.R7.parite.impairs === 3, pole = a !== b ? (a ? 'R1' : 'R7') : null;
     return { pole: pole, impairsR1: Q.R1.parite.impairs, impairsR7: Q.R7.parite.impairs, obs: pole ? INCIDENT_PARITE_OBS.seul : INCIDENT_PARITE_OBS.autres }; }
-  var API = { themeVerification: themeVerification, themeSomme: themeSomme, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.1.0-noyau-indices', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
+  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.1.0-noyau-indices', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
   root.KOUN4 = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
