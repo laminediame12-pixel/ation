@@ -179,5 +179,6 @@ dire('- Criblage : ' + pl(SEL.length, 'lecture', 'lectures') + ' à p < 0,05 sur
 dire('- Comptes gradués : ' + (TENDOK.length ? 'tendance sur les deux lots pour ' + TENDOK.map(k => '« ' + k + ' »').join(', ') + '.' : 'aucune tendance qui tienne sur les deux lots.'));
 { const obs = ROWA.filter(o => sgn(o.ta) > 0 && o.sd > 0 && o.sj > 0).slice(0, 3);
   dire('- ' + (obs.length ? 'En observation seulement (même sens sur les deux lots, non prouvé) : ' + obs.map(o => '« ' + o.k + ' » (' + o.ta.a + ' nuls sur ' + (o.ta.a + o.ta.b) + ', ' + pc(o.ta.a, o.ta.a + o.ta.b) + ' contre ' + pc(o.ta.c, o.ta.c + o.ta.d) + ')').join(', ') + '.' : 'Aucune lecture ne va vers plus de nuls sur les deux lots.')); }
+dire('- Examen détaillé de M10+M11 dans le thème somme (les 16 figures, base et résultante, contrôle d\'un lot à l\'autre) : validation/PISTE-NUL-M10M11-THEME-DOUBLE.md (outils/nul_m10m11_somme.js).');
 dire('- ' + (BON.length || CONF.length || GAGNE.length ? 'Rien n\'entre au moteur sans la décision du propriétaire ; rien n\'y est intégré.' : 'Rien n\'est intégré au moteur : une règle n\'y entre que si elle tient sur les deux lots.'));
 fs.writeFileSync(path.join(V, 'ETUDE-NUL-SOMME-SYMETRIQUE.md'), out.join('\n') + '\n');

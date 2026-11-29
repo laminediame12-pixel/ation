@@ -161,4 +161,5 @@ Les matchs où « M10+M11 : même somme dans les deux thèmes (thème somme : M1
 - Criblage : 4 lectures à p < 0,05 sur le développement pour 6.9 attendues par hasard (autant ou plus dans 88 % des tirages) ; 0 après correction pour tests multiples. Sur les 213 matchs réunis, la meilleure lecture (« M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) », p = 0.002) a une probabilité corrigée de 20 % : le hasard fait aussi bien dans 20 % des tirages.
 - Comptes gradués : aucune tendance qui tienne sur les deux lots.
 - En observation seulement (même sens sur les deux lots, non prouvé) : « M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) » (10 nuls sur 18, 56 % contre 21 %), « Vb·Pb : M2+M3 = M6+M7 » (6 nuls sur 11, 55 % contre 22 %), « principal, M2+M3+M6+M7+M10+M11 : figure-somme attaquée » (29 nuls sur 99, 29 % contre 18 %).
+- Examen détaillé de M10+M11 dans le thème somme (les 16 figures, base et résultante, contrôle d'un lot à l'autre) : validation/PISTE-NUL-M10M11-THEME-DOUBLE.md (outils/nul_m10m11_somme.js).
 - Rien n'entre au moteur sans la décision du propriétaire ; rien n'y est intégré.
