@@ -3,8 +3,10 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), S = require('../moteur4/surveillant.js'), M = require('../moteur4/moteur.js');
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), AUJ = process.env.KOUN_AUJOURDHUI || new Date().toISOString().slice(0, 10);
 const out = [], dire = t => { out.push(t); console.log(t); }, etat = { ok: '✔', erreur: '✖', atrancher: '⚠', na: '—' };
-const C = {}; S.CONSIGNES.forEach(s => { C[s.id] = { s, ok: 0, erreur: 0, atrancher: 0, na: 0, ex: [] }; });
-const compter = (r, ou) => r.resultats.forEach(x => { const c = C[x.id]; c[x.etat]++; if (x.etat !== 'ok' && x.etat !== 'na' && c.ex.length < 3) c.ex.push(ou + ' : ' + x.details[0]); });
+const C = {}; S.CONSIGNES.forEach(s => { C[s.id] = { s, ok: 0, erreur: 0, atrancher: 0, na: 0, ex: [], points: {} }; });
+// pour chaque consigne : les états, quelques exemples, et les points où le moteur dérape (comptés une fois par thème ou par match)
+const compter = (r, ou) => r.resultats.forEach(x => { const c = C[x.id]; c[x.etat]++; if (x.etat !== 'ok' && x.etat !== 'na' && c.ex.length < 3) c.ex.push(ou + ' : ' + x.details[0]);
+  const vus = new Set(); x.derapages.forEach(d => { if (vus.has(d.point)) return; vus.add(d.point); const g = c.points[d.point] = c.points[d.point] || { n: 0, etat: d.etat, ex: ou + ' — ' + d.texte }; g.n++; }); });
 
 // 1. Les 65 536 thèmes : consignes de calcul et de cohérence (étapes 1 à 6)
 for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let d = 1; d <= 16; d++) for (let e = 1; e <= 16; e++) compter(S.controler([a, b, d, e], { seulement: ['theme'] }), [a, b, d, e].join('-'));
@@ -29,25 +31,32 @@ for (; k < page.length; k++) { const ch = page[k]; if (chaine) { if (ch === '\\'
 const ARC = JSON.parse(page.slice(i0, k + 1)), norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // sources des scores : les fichiers de résultats et les scores réels ; équipes lues dans le nom du match (« A – B »), sans accents ni ponctuation
 const equipes = n => String(n || '').split(/\s*[–—]\s*/).map(norm), sources = [];
-lire('validation/scores-reels.json').forEach(x => sources.push({ f: 'scores-reels.json', eq: equipes(x.match), t: x.themes.join('-'), sc: x.score.join('-'), date: x.date || null }));
-fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => sources.push({ f, eq: equipes(x.match), t: x.theme.join('-'), sc: x.score.join('-'), date: x.date || null })));
+lire('validation/scores-reels.json').forEach(x => sources.push({ f: 'scores-reels.json', eq: equipes(x.match), brut: x.match, t: x.themes.join('-'), sc: x.score.join('-'), date: x.date || null }));
+fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => sources.push({ f, eq: equipes(x.match), brut: x.match, t: x.theme.join('-'), sc: x.score.join('-'), date: x.date || null })));
 const arcE = [], arcT = []; let arcScores = 0;
 ARC.forEach(l => l.m.forEach(x => { const [date, , e1, e2, t, sc] = x; if (!sc) return; arcScores++; const n1 = norm(e1), n2 = norm(e2), nom = e1 + ' – ' + e2 + ' (' + date + ')';
-  if (date > AUJ) arcE.push(nom + ' : match à venir, mais un score est inscrit (' + sc + ')');
+  if (date > AUJ) arcE.push(S.X(nom + ' : match à venir, mais un score est inscrit (' + sc + ')', 'étape 10 — données : un score est inscrit pour un match pas encore joué', 10));
   // même équipe : même nom, ou l'un contient l'autre (« Orlando » et « Orlando City », « Real Salt Lake » et « Salt Lake ») ; l'ordre des équipes et la date doivent
   // concorder (« Lille – Lyon » n'est pas « Lyon – Lillestrøm »)
   const meme = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a)));
   const src = sources.filter(s => s.eq.length === 2 && meme(s.eq[0], n1) && meme(s.eq[1], n2) && (!s.date || s.date === date));
-  if (src.length) { const bon = src.filter(s => s.t === t); if (!bon.length) { arcE.push(nom + ' : le résultat de ce match a le thème ' + src[0].t + ', l\'archive lui donne ' + t); return; }
-    if (!bon.some(s => s.sc === sc)) arcE.push(nom + ' : l\'archive affiche ' + sc + ', le résultat du match est ' + bon[0].sc + ' (' + bon[0].f + ')'); return; }
+  if (src.length) { const bon = src.filter(s => s.t === t); if (!bon.length) { arcE.push(S.X(nom + ' : le résultat de ce match a le thème ' + src[0].t + ', l\'archive lui donne ' + t, 'étape 10 — archive (outils/archive_koun.js) : le thème inscrit n\'est pas celui du résultat du match', 10)); return; }
+    if (!bon.some(s => s.sc === sc)) arcE.push(S.X(nom + ' : l\'archive affiche ' + sc + ', le résultat du match est ' + bon[0].sc + ' (' + bon[0].f + ')', 'étape 10 — archive (outils/archive_koun.js) : le score affiché n\'est pas celui du résultat du match', 10)); return; }
   // la source ne nomme pas les équipes (ou autrement) : le score n'est retrouvé que par le thème et la date
-  const td = sources.filter(s => s.t === t && s.date === date); if (td.length && td.some(s => s.sc === sc)) arcT.push(nom + ' ' + sc + ' : score retrouvé par le thème et la date seulement (la source écrit « ' + td[0].eq.join(' – ') + ' »)');
-  else arcT.push(nom + ' ' + sc + ' : aucune source de résultat ne nomme ces deux équipes'); }));
+  const td = sources.filter(s => s.t === t && s.date === date); if (td.length && td.some(s => s.sc === sc)) arcT.push(S.X(nom + ' ' + sc + ' : la source écrit « ' + td[0].brut + ' » (' + td[0].f + ')', 'étape 10 — archive : le score n\'est retrouvé que par le thème et la date (la source ne nomme pas les équipes) ; à confirmer par vous', 10));
+  else arcT.push(S.X(nom + ' ' + sc + ' : aucune source de résultat ne nomme ces deux équipes', 'étape 10 — archive : le score n\'a pas de source qui nomme les équipes', 10)); }));
 compter(S.controler([1, 1, 1, 1], { seulement: ['archive'], archive: { erreurs: arcE, aTrancher: arcT } }), 'archive');
 
 // Rapport
 dire('# Rapport du surveillant (' + AUJ + ')\n');
 dire('65 536 thèmes, ' + joues.size + ' matchs joués, ' + arcScores + ' scores de l\'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.\n');
+// ce que le moteur ne respecte pas, et le point où il dérape (propriétaire, 2026-11-29)
+dire('## Ce que le moteur ne respecte pas, et où il dérape');
+S.ETAPES.forEach(E => S.CONSIGNES.filter(s => s.etape === E.id).forEach(s => { const c = C[s.id], P = Object.entries(c.points).sort((a, b) => b[1].n - a[1].n); if (!P.length) return;
+  const cas = s.ou === 'theme' ? 'thèmes' : s.ou === 'match' ? 'matchs joués' : 'scores';
+  dire('- ' + (c.erreur ? '✖' : '⚠') + ' **' + s.id + '** ' + s.mots + ' — la consigne : ' + s.regle + (s.id === 'S11' ? ' (verdicts démentis par le score : ce ne sont pas des pannes, chacun dit quelle règle a décidé)' : ''));
+  P.forEach(([pt, g]) => dire('  - ' + (g.etat === 'erreur' ? '✖' : '⚠') + ' il dérape : **' + pt + '** — ' + g.n + ' ' + cas + ' (ex. ' + g.ex + ')')); }));
+dire('');
 S.ETAPES.forEach(E => { const L = S.CONSIGNES.filter(s => s.etape === E.id); dire('## Étape ' + E.id + ' — ' + E.nom + ' : ' + E.texte);
   if (!L.length) dire('- aucune consigne pour l\'instant');
   L.forEach(s => { const c = C[s.id], et = c.erreur ? 'erreur' : c.atrancher ? 'atrancher' : c.ok ? 'ok' : 'na', cas = s.ou === 'theme' ? 'thèmes' : s.ou === 'match' ? 'matchs' : s.ou === 'archive' ? 'contrôle' : 'cas';

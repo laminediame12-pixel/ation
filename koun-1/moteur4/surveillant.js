@@ -3,6 +3,8 @@
    Le surveillant est séparé du moteur : il ne calcule aucun verdict et ne corrige rien, il vérifie. Il suit le système étape par étape (ETAPES) ;
    chaque consigne est inscrite ici avec les mots du propriétaire, l'étape qu'elle surveille et son contrôle. Une consigne nouvelle s'ajoute à CONSIGNES.
    Il veille aussi sur ce que le moteur décide (propriétaire, 2026-11-28) : une victoire sans justification claire est une erreur (S14).
+   Pour chaque consigne non respectée, il dit ce que le moteur ne respecte pas et LE POINT OÙ IL DÉRAPE (propriétaire, 2026-11-29) : l'étape du système et la
+   règle ou la partie du moteur en cause (derapages, premier).
    États : ✔ respectée · ✖ erreur (le système contredit la consigne) · ⚠ à trancher (le moteur s'écarte de la consigne par un choix que le propriétaire
    n'a pas validé) · — sans objet (la consigne ne porte pas sur ce cas, ou se contrôle ailleurs).
    Il tourne dans la page à chaque calcul (panneau « Surveillant » du verdict) et, par l'outil node outils/surveillant.js, sur les 65 536 thèmes et sur l'archive. */
@@ -38,6 +40,9 @@
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
   var add = function (a, b) { var x = K.niveaux(a), y = K.niveaux(b); return CLE[x.map(function (v, i) { return v === y[i] ? 2 : 1; }).join()]; };
   var res = function (r) { return r === '1' ? 'victoire de R1' : r === '2' ? 'victoire de R7' : 'égalité'; };
+  // un écart : t = ce que fait le moteur sur ce thème ; p = le point où il dérape (l'étape et la règle ou la partie du moteur, sans détail du thème, pour compter) ;
+  // e = l'étape de ce point ; r = la règle du verdict en cause (marquée dans la trace)
+  var X = function (t, p, e, r) { return { t: t, p: p, e: e, r: r || null }; };
 
   // Lignes que la page doit afficher, recalculées depuis le moteur (consigne S10)
   function attendu(L, e1, e2, somme, meres) {
@@ -64,40 +69,41 @@
       controle: function (c) { var b = c.L.theme.bases, m = c.meres, e = [], x = [null, m[0], m[1], m[2], m[3]];
         for (var l = 0; l < 4; l++) x[5 + l] = CLE[m.map(function (f) { return K.niveaux(f)[l]; }).join()];
         x[9] = add(x[1], x[2]); x[10] = add(x[3], x[4]); x[11] = add(x[5], x[6]); x[12] = add(x[7], x[8]); x[13] = add(x[9], x[10]); x[14] = add(x[11], x[12]); x[15] = add(x[13], x[14]); x[16] = add(x[15], x[1]);
-        for (var h = 1; h <= 16; h++) if (b[h] !== x[h]) e.push('M' + h + ' : le système a ' + N(b[h]) + ', le calcul donne ' + N(x[h]));
+        for (var h = 1; h <= 16; h++) if (b[h] !== x[h]) e.push(X('M' + h + ' : le système a ' + N(b[h]) + ', le calcul donne ' + N(x[h]), 'étape 1 — construction du thème (noyau) : une maison n\'est pas la somme des deux qui la donnent', 1));
         return { erreurs: e }; } },
     { id: 'S2', etape: 1, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« Tristitia en M8 donne Populus et Populus en M8 donne Tristitia »',
       regle: 'la résultante d\'une maison est sa base plus la figure de la maison : une figure chez elle donne Populus, Populus en base donne la figure de la maison ; en M16, la résultante est la base',
       controle: function (c) { var L = c.L, b = L.theme.bases, e = [];
         for (var h = 1; h <= 16; h++) { var r = h === 16 ? b[16] : add(b[h], h);
-          if (L.resu(h) !== r || L.theme.resultantes[h] !== add(b[h], h)) e.push('M' + h + ' : résultante ' + N(L.resu(h)) + ', le calcul donne ' + N(r));
-          if (h < 16 && b[h] === h && L.resu(h) !== 16) e.push('M' + h + ' : ' + N(h) + ' chez elle ne donne pas Populus');
-          if (h < 16 && b[h] === 16 && L.resu(h) !== h) e.push('M' + h + ' : Populus en base ne donne pas ' + N(h)); }
+          var pR = 'étape 1 — lecture des résultantes : la résultante n\'est pas la base plus la figure de la maison';
+          if (L.resu(h) !== r || L.theme.resultantes[h] !== add(b[h], h)) e.push(X('M' + h + ' : résultante ' + N(L.resu(h)) + ', le calcul donne ' + N(r), pR, 1));
+          if (h < 16 && b[h] === h && L.resu(h) !== 16) e.push(X('M' + h + ' : ' + N(h) + ' chez elle ne donne pas Populus', pR, 1));
+          if (h < 16 && b[h] === 16 && L.resu(h) !== h) e.push(X('M' + h + ' : Populus en base ne donne pas ' + N(h), pR, 1)); }
         return { erreurs: e }; } },
     { id: 'S3', etape: 2, ou: 'theme', source: 'définition du système', mots: 'R1 et R7',
       regle: 'R1 est la maison dont le numéro est la figure de M1 ; R7 est R1 + 6 ; la figure d\'un pôle est la base de sa maison',
       controle: function (c) { var L = c.L, b = L.theme.bases, e = [], h1 = b[1], h7 = mod(b[1] + 6);
-        if (L.R1.maison !== h1 || L.R1.figure !== b[h1]) e.push('R1 lu en M' + L.R1.maison + ' (' + N(L.R1.figure) + ') au lieu de M' + h1 + ' (' + N(b[h1]) + ')');
-        if (L.R7.maison !== h7 || L.R7.figure !== b[h7]) e.push('R7 lu en M' + L.R7.maison + ' (' + N(L.R7.figure) + ') au lieu de M' + h7 + ' (' + N(b[h7]) + ')');
+        if (L.R1.maison !== h1 || L.R1.figure !== b[h1]) e.push(X('R1 lu en M' + L.R1.maison + ' (' + N(L.R1.figure) + ') au lieu de M' + h1 + ' (' + N(b[h1]) + ')', 'étape 2 — lecture des pôles : R1 n\'est pas lu à sa maison', 2));
+        if (L.R7.maison !== h7 || L.R7.figure !== b[h7]) e.push(X('R7 lu en M' + L.R7.maison + ' (' + N(L.R7.figure) + ') au lieu de M' + h7 + ' (' + N(b[h7]) + ')', 'étape 2 — lecture des pôles : R7 n\'est pas lu à sa maison', 2));
         return { erreurs: e }; } },
     { id: 'S4', etape: 3, ou: 'theme', source: 'propriétaire, 2026-11-27 et 2026-11-28', mots: '« Populus en base fait bloquer l\'adversaire de la maison »',
       regle: 'Populus posé en base dans la maison k y reproduit la figure k, qui bloque son adversaire, la figure k + 3 : un pôle dont la figure est k + 3 est bloqué (sauf s\'il est chez lui, consigne S5)',
       controle: function (c) { var L = c.L, b = L.theme.bases, e = [], vu = false;
         ['R1', 'R7'].forEach(function (p) { var g = L[p].figure, k = mod(g - 3); if (b[k] !== 16 || L[p].maison === g) return; vu = true;
-          if (M.blocages(L, p).indexOf(k) < 0) e.push(p + ' (' + N(g) + ') : Populus en M' + k + ' reproduit ' + N(k) + ', mais le moteur ne le compte pas bloqué'); });
+          if (M.blocages(L, p).indexOf(k) < 0) e.push(X(p + ' (' + N(g) + ') : Populus en M' + k + ' reproduit ' + N(k) + ', mais le moteur ne le compte pas bloqué', 'étape 3 — blocages : Populus posé dans la maison de l\'antagoniste n\'est pas compté comme bloqueur', 3)); });
         return vu ? { erreurs: e } : null; } },
     { id: 'S5', etape: 3, ou: 'theme', source: 'propriétaire, 2026-11-27 et 2026-11-28', mots: '« Populus en résultante transmet l\'énergie (saturation complète) »',
       regle: 'un pôle chez lui (sa figure dans la maison du même numéro : résultante Populus) laisse passer son énergie : il n\'est jamais bloqué',
       controle: function (c) { var L = c.L, e = [], vu = false;
         ['R1', 'R7'].forEach(function (p) { if (L[p].maison !== L[p].figure) return; vu = true; var bl = M.blocages(L, p);
-          if (bl.length) e.push(p + ' (' + N(L[p].figure) + ') est chez lui en M' + L[p].maison + ', mais le moteur le compte bloqué en M' + bl.join(', M')); });
+          if (bl.length) e.push(X(p + ' (' + N(L[p].figure) + ') est chez lui en M' + L[p].maison + ', mais le moteur le compte bloqué en M' + bl.join(', M'), 'étape 3 — blocages : un pôle chez lui (résultante Populus) est compté bloqué', 3)); });
         return vu ? { erreurs: e } : null; } },
     { id: 'S15', etape: 3, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« M16 bloque toujours, car elle n\'a pas de résultante : elle se reflète elle-même »',
       regle: 'l\'antagoniste d\'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours',
       controle: function (c) { var L = c.L, b = L.theme.bases, e = [], t = [], vu = false;
         ['R1', 'R7'].forEach(function (p) { var g = L[p].figure, A = mod(g - 3); if (b[16] !== A) return; vu = true; if (M.blocages(L, p).indexOf(16) >= 0) return;
-          if (L[p].maison === g) t.push(p + ' (' + N(g) + ') est chez lui en M' + g + ' : le moteur suit S5 (« Populus en résultante transmet l\'énergie ») et ne le compte pas bloqué par ' + N(A) + ' en M16 ; à vous de dire laquelle des deux consignes l\'emporte');
-          else e.push(p + ' (' + N(g) + ') : son antagoniste ' + N(A) + ' est en M16, mais le moteur ne le compte pas bloqué'); });
+          if (L[p].maison === g) t.push(X(p + ' (' + N(g) + ') est chez lui en M' + g + ' : le moteur ne le compte pas bloqué par ' + N(A) + ' en M16 ; à vous de dire laquelle des deux consignes l\'emporte', 'étape 3 — blocages : le moteur s\'arrête dès que le pôle est chez lui (S5 passe avant S15), sans regarder M16', 3));
+          else e.push(X(p + ' (' + N(g) + ') : son antagoniste ' + N(A) + ' est en M16, mais le moteur ne le compte pas bloqué', 'étape 3 — blocages : l\'antagoniste posé en M16 n\'est pas compté comme bloqueur', 3)); });
         return vu ? { erreurs: e, aTrancher: t } : null; } },
     { id: 'S6', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« si R1 et R7 sont identiques, la vérification tranche ; d\'ailleurs elle tranche toujours »',
       regle: 'quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (mères M1, M4, M7, M10)',
@@ -105,67 +111,77 @@
         var Vi = M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat, d = c.V.decision.resultat;
         if (d === Vi) return { erreurs: [] };
         if (d === 'N' && c.V.etapes.every(function (x) { return x.etape !== 'poles-identiques'; }))
-          return { erreurs: [], aTrancher: ['le moteur garde l\'égalité trouvée à l\'étape « ' + REGLES[c.V.decision.etape] + ' » alors que la vérification donne ' + res(Vi) + ' (choix du moteur : la règle ne remplace qu\'une victoire ; à vous de dire si la vérification tranche aussi là)'] };
-        return { erreurs: ['verdict ' + res(d) + ', la vérification donne ' + res(Vi)] }; } },
+          return { erreurs: [], aTrancher: [X('le moteur garde l\'égalité posée par la règle « ' + REGLES[c.V.decision.etape] + ' » alors que la vérification donne ' + res(Vi) + ' ; à vous de dire si la vérification tranche aussi là', 'étape 5 — règle « pôles identiques » : elle ne remplace qu\'une victoire, l\'égalité posée par « ' + REGLES[c.V.decision.etape] + ' » reste', 5, c.V.decision.etape)] };
+        return { erreurs: [X('verdict ' + res(d) + ', la vérification donne ' + res(Vi), 'étape 5 — règle « pôles identiques » : le verdict de la vérification n\'est pas repris', 5, 'poles-identiques')] }; } },
     { id: 'S14', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« le surveillant doit veiller sur ce que le moteur décide, par exemple s\'il impose une victoire sans justification claire »',
       regle: 'une victoire vient d\'une lecture du thème : l\'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque',
-      controle: function (c) { var d = c.V.decision, e = []; if (d.resultat === 'N') return null;
-        if (d.etape === 'domicile') e.push('victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l\'avantage du domicile');
-        else if (d.etape === 'marquage' && d.resultat === '1' && !M.marquePole(c.L, 'R1').marque && M.marquePole(c.L, 'R7').marque) e.push('victoire de R1 sans justification claire : seul R7 marque, R1 ne garde que l\'avantage du domicile');
+      controle: function (c) { var d = c.V.decision, e = [], imp = c.H.R1.impose ? ' ; la hiérarchie impose alors à R1 un but que sa règle de marquage ne donne pas' : ''; if (d.resultat === 'N') return null;
+        if (d.etape === 'domicile') e.push(X('victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l\'avantage du domicile' + imp, 'étape 5 — règle « aucun appel : avantage du domicile (R1) » : aucune lecture ne désigne de vainqueur, le moteur donne R1 par défaut', 5, 'domicile'));
+        else if (d.etape === 'marquage' && d.resultat === '1' && !M.marquePole(c.L, 'R1').marque && M.marquePole(c.L, 'R7').marque) e.push(X('victoire de R1 sans justification claire : selon la règle de marquage, seul R7 marque ; la règle rend la victoire à R1 par le domicile' + imp, 'étape 5 — règle « même boucle : le marquage commande » : seul R7 marque, mais la règle rend la victoire à R1 par le domicile', 5, 'marquage'));
         return { erreurs: e }; } },
     { id: 'S16', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-28', mots: '« R1 et R7 sont du même front : le départage est que chacun a son front direct ; ici R7 est chez lui et aussi son front direct Cauda en M13 »',
       regle: 'quand R1 et R7 sont dans le même front, chaque pôle compte sa figure posée chez elle et son front direct (figure + 4) posé chez lui ; celui qui en a le plus gagne',
       controle: function (c) { var L = c.L; if (K.front(L.R1.figure) !== K.front(L.R7.figure)) return null;
         var b = L.theme.bases, pt = function (p) { var g = L[p].figure, fd = mod(g + 4); return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, a = pt('R1'), z = pt('R7');
         if (a === z) return null; var w = a > z ? '1' : '2';
-        return { erreurs: c.V.decision.resultat === w ? [] : ['même front : le départage donne ' + res(w) + ' (R1 ' + a + ' point' + (a > 1 ? 's' : '') + ', R7 ' + z + '), le verdict est ' + res(c.V.decision.resultat)] }; } },
+        if (c.V.decision.resultat === w) return { erreurs: [] };
+        var et = c.V.etapes.map(function (x) { return x.etape; }), i = et.indexOf('front-direct'), apres = i >= 0 ? et.slice(i + 1).filter(function (x) { return x !== 'nette' && x !== 'confirmee'; }) : [];
+        return { erreurs: [X('même front : le départage donne ' + res(w) + ' (R1 ' + a + ' point' + (a > 1 ? 's' : '') + ', R7 ' + z + '), le verdict est ' + res(c.V.decision.resultat),
+          apres.length ? 'étape 5 — la règle « ' + REGLES[apres[apres.length - 1]] + ' », après le départage, l\'a remplacé' : 'étape 5 — règle « même front : départage par le front direct » : elle n\'a pas agi', 5, apres.length ? apres[apres.length - 1] : c.V.decision.etape)] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';
-        return { erreurs: c.H[p].marque ? [] : ['victoire de ' + p + ', mais la ligne « ' + p + ' marque » dit qu\'il ne marque pas'] }; } },
+        return { erreurs: c.H[p].marque ? [] : [X('victoire de ' + p + ', mais la ligne « ' + p + ' marque » dit qu\'il ne marque pas', 'étape 6 — lignes du verdict (hiérarchie) : le but du vainqueur n\'est pas imposé', 6)] }; } },
     { id: 'S8', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible)',
       controle: function (c) { if (c.V.decision.resultat !== 'N') return null; var a = c.H.R1.marque, b = c.H.R7.marque;
-        return { erreurs: a === b ? [] : ['égalité (étape « ' + REGLES[c.V.decision.etape] + ' »), mais ' + (a ? 'R1' : 'R7') + ' marque et ' + (a ? 'R7' : 'R1') + ' ne marque pas'] }; } },
+        return { erreurs: a === b ? [] : [X('égalité posée par la règle « ' + REGLES[c.V.decision.etape] + ' », mais ' + (a ? 'R1' : 'R7') + ' marque et ' + (a ? 'R7' : 'R1') + ' ne marque pas',
+          'étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n\'est pas accordé (la hiérarchie n\'impose un but qu\'au vainqueur d\'une victoire) ; égalité posée par la règle « ' + REGLES[c.V.decision.etape] + ' »', 6, c.V.decision.etape)] }; } },
     { id: 'S9', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: '« deux marquent » dit oui seulement si R1 et R7 marquent ; les mi-temps ne désignent que des pôles qui marquent ; le total de buts n\'est pas inférieur au nombre d\'équipes qui marquent ; « nette » et « confirmée » ne qualifient qu\'une victoire',
       controle: function (c) { var H = c.H, d = c.V.decision, e = [], n = (H.R1.marque ? 1 : 0) + (H.R7.marque ? 1 : 0);
-        if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e.push('« deux marquent » dit ' + (H.deux.oui ? 'oui' : 'non') + ' alors que ' + n + ' pôle(s) marque(nt)');
-        H.mt1.marqueurs.concat(H.mt2.marqueurs).forEach(function (p) { if (!H[p].marque) e.push('une mi-temps désigne ' + p + ', qui ne marque pas'); });
-        if (H.buts.valeur < n) e.push('≈ ' + H.buts.valeur + ' buts pour ' + n + ' équipes qui marquent');
-        if (d.resultat === 'N' && (d.force === 'nette' || d.confirmee)) e.push('une égalité qualifiée de « ' + (d.confirmee ? 'confirmée' : 'nette') + ' »');
+        if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e.push(X('« deux marquent » dit ' + (H.deux.oui ? 'oui' : 'non') + ' alors que ' + n + ' pôle(s) marque(nt)', 'étape 6 — ligne « deux marquent » : elle ne suit pas le marquage final', 6));
+        H.mt1.marqueurs.concat(H.mt2.marqueurs).forEach(function (p) { if (!H[p].marque) e.push(X('une mi-temps désigne ' + p + ', qui ne marque pas', 'étape 6 — lignes des mi-temps : elles désignent un pôle qui ne marque pas', 6)); });
+        if (H.buts.valeur < n) e.push(X('≈ ' + H.buts.valeur + ' buts pour ' + n + ' équipes qui marquent', 'étape 6 — ligne des buts : moins de buts que d\'équipes qui marquent', 6));
+        if (d.resultat === 'N' && (d.force === 'nette' || d.confirmee)) e.push(X('une égalité qualifiée de « ' + (d.confirmee ? 'confirmée' : 'nette') + ' »', 'étape 5 — qualificatifs : « nette » ou « confirmée » posé sur une égalité', 5));
         return { erreurs: e }; } },
     { id: 'S10', etape: 9, ou: 'page', source: 'propriétaire, 2026-11-28', mots: '« le verdict qui s\'affiche doit suivre le calcul du moteur »',
       regle: 'chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule',
       controle: function (c) { if (!c.page || !c.page.affiche) return null; var A = c.page.affiche, T = attendu(c.L, c.page.e1, c.page.e2, c.page.somme, c.meres), e = [];
-        for (var k in LIGNES) if (A[k] !== undefined && A[k] !== T[k]) e.push(LIGNES[k] + ' : la page affiche « ' + String(A[k]).slice(0, 80) + ' », le moteur calcule « ' + String(T[k]).slice(0, 80) + ' »');
+        for (var k in LIGNES) if (A[k] !== undefined && A[k] !== T[k]) e.push(X(LIGNES[k] + ' : la page affiche « ' + String(A[k]).slice(0, 80) + ' », le moteur calcule « ' + String(T[k]).slice(0, 80) + ' »', 'étape 9 — affichage : la page ne montre pas la ligne « ' + LIGNES[k] + ' » du moteur', 9));
         return { erreurs: e }; } },
     { id: 'S11', etape: 10, ou: 'match', source: 'propriétaire, 2026-11-28', mots: '« il attribue des mauvaises victoires aux deux camps par rapport au score réel »',
       regle: 'quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé',
       controle: function (c) { var m = c.match; if (!m || !m.score) return null; var s = String(m.score).split('-').map(Number); if (s.length !== 2 || isNaN(s[0]) || isNaN(s[1])) return null;
         var r = s[0] > s[1] ? '1' : s[0] < s[1] ? '2' : 'N', d = c.V.decision;
-        return { erreurs: d.resultat === r ? [] : ['score réel ' + s.join('-') + ' (' + res(r) + ') : le verdict annonçait ' + res(d.resultat) + ', décidé à l\'étape « ' + REGLES[d.etape] + ' »'] }; } },
+        return { erreurs: d.resultat === r ? [] : [X('score réel ' + s.join('-') + ' (' + res(r) + ') : le verdict annonçait ' + res(d.resultat), 'étape 5 — règle « ' + REGLES[d.etape] + ' » : c\'est elle qui a posé le verdict démenti par le score', 5, d.etape)] }; } },
     { id: 'S12', etape: 10, ou: 'archive', source: 'propriétaire, 2026-11-28', mots: '« certains thèmes ne ciblent pas le match concerné »',
       regle: 'le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d\'un autre match qui a le même thème',
       controle: function (c) { if (!c.archive) return null; return { erreurs: c.archive.erreurs || [], aTrancher: c.archive.aTrancher || [] }; } },
     { id: 'S13', etape: 10, ou: 'match', source: 'propriétaire, 2026-11-28', mots: '« on ne travaille pas sur des choses qui n\'arrivent pas encore, on travaille sur le passé ou le présent »',
       regle: 'un match pas encore joué n\'a pas de score : il ne compte dans aucune mesure',
       controle: function (c) { var m = c.match; if (!m || !m.date || !c.aujourdhui) return null;
-        return { erreurs: m.score && m.date > c.aujourdhui ? ['le match du ' + m.date + ' (après le ' + c.aujourdhui + ') porte déjà un score (' + m.score + ')'] : [] }; } }
+        return { erreurs: m.score && m.date > c.aujourdhui ? [X('le match du ' + m.date + ' (après le ' + c.aujourdhui + ') porte déjà un score (' + m.score + ')', 'étape 10 — données : un score est inscrit pour un match pas encore joué', 10)] : [] }; } }
   ];
 
   // ── Contrôle d'un thème. opts : { page: { affiche, e1, e2, somme }, match: { date, score }, aujourdhui: 'AAAA-MM-JJ', archive: { erreurs, aTrancher }, seulement: ['theme', …] }
   function controler(meres, opts) {
     opts = opts || {}; var L = M.lire(meres), V = M.verdict(L), H = M.hierarchie(L), c = { meres: meres.slice(), L: L, V: V, H: H, page: opts.page || null, match: opts.match || null, aujourdhui: opts.aujourdhui || null, archive: opts.archive || null };
     var R = CONSIGNES.filter(function (s) { return !opts.seulement || opts.seulement.indexOf(s.ou) >= 0; }).map(function (s) {
-      var o; try { o = s.controle(c); } catch (x) { o = { erreurs: ['le contrôle a échoué : ' + x.message] }; }
+      var o; try { o = s.controle(c); } catch (x) { o = { erreurs: [X('le contrôle a échoué : ' + x.message, 'surveillant : contrôle impossible', s.etape)] }; }
       var etat = !o ? 'na' : o.erreurs && o.erreurs.length ? 'erreur' : o.aTrancher && o.aTrancher.length ? 'atrancher' : 'ok';
-      return { id: s.id, etape: s.etape, ou: s.ou, mots: s.mots, regle: s.regle, source: s.source, etat: etat, details: o ? (o.erreurs || []).concat(o.aTrancher || []) : [] }; });
-    return { resultats: R, erreurs: R.filter(function (r) { return r.etat === 'erreur'; }).length, aTrancher: R.filter(function (r) { return r.etat === 'atrancher'; }).length,
-      trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif }; }), decidePar: V.decision.etape };
+      var norm = function (x, et) { var y = typeof x === 'string' ? X(x, 'étape ' + s.etape + ' — ' + ETAPES[s.etape - 1].nom.toLowerCase(), s.etape) : x; return { texte: y.t, point: y.p, etapePoint: y.e || s.etape, regleMoteur: y.r, etat: et }; };
+      var der = o ? (o.erreurs || []).map(function (x) { return norm(x, 'erreur'); }).concat((o.aTrancher || []).map(function (x) { return norm(x, 'atrancher'); })) : [];
+      return { id: s.id, etape: s.etape, ou: s.ou, mots: s.mots, regle: s.regle, source: s.source, etat: etat, details: der.map(function (d) { return d.texte; }), derapages: der }; });
+    // ce que le moteur ne respecte pas, et où il dérape : dans l'ordre du système (étape du point, puis ordre des règles du verdict) ; les erreurs avant les points à trancher
+    var D = []; R.forEach(function (r) { r.derapages.forEach(function (d) { D.push({ id: r.id, mots: r.mots, regle: r.regle, texte: d.texte, point: d.point, etape: d.etapePoint, regleMoteur: d.regleMoteur, etat: d.etat }); }); });
+    var rang = function (d) { return d.etape * 100 + (d.regleMoteur && ORDRE.indexOf(d.regleMoteur) >= 0 ? ORDRE.indexOf(d.regleMoteur) : 50) + (d.etat === 'erreur' ? 0 : 1000); };
+    D.sort(function (a, b) { return rang(a) - rang(b); });
+    return { resultats: R, erreurs: R.filter(function (r) { return r.etat === 'erreur'; }).length, aTrancher: R.filter(function (r) { return r.etat === 'atrancher'; }).length, derapages: D, premier: D[0] || null,
+      trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.0.0', ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu };
+  var API = { version: '1.1.0', X: X, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

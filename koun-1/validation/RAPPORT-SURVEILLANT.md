@@ -1,6 +1,31 @@
-# Rapport du surveillant (2026-11-28)
+# Rapport du surveillant (2026-11-29)
 
 65 536 thèmes, 161 matchs joués, 123 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
+
+## Ce que le moteur ne respecte pas, et où il dérape
+- ⚠ **S15** « M16 bloque toujours, car elle n'a pas de résultante : elle se reflète elle-même » — la consigne : l'antagoniste d'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours
+  - ⚠ il dérape : **étape 3 — blocages : le moteur s'arrête dès que le pôle est chez lui (S5 passe avant S15), sans regarder M16** — 864 thèmes (ex. 1-1-1-7 — R1 (Puer) est chez lui en M1 : le moteur ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte)
+- ⚠ **S6** « si R1 et R7 sont identiques, la vérification tranche ; d'ailleurs elle tranche toujours » — la consigne : quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (mères M1, M4, M7, M10)
+  - ⚠ il dérape : **étape 5 — règle « pôles identiques » : elle ne remplace qu'une victoire, l'égalité posée par « égalité n-n » reste** — 322 thèmes (ex. 2-3-3-3 — le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là)
+  - ⚠ il dérape : **étape 5 — règle « pôles identiques » : elle ne remplace qu'une victoire, l'égalité posée par « vérification : point fixe ou cycle de 2 → égalité » reste** — 70 thèmes (ex. 2-3-15-14 — le moteur garde l'égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité » alors que la vérification donne victoire de R7 ; à vous de dire si la vérification tranche aussi là)
+  - ⚠ il dérape : **étape 5 — règle « pôles identiques » : elle ne remplace qu'une victoire, l'égalité posée par « les deux pôles bloqués → égalité » reste** — 37 thèmes (ex. 2-4-3-11 — le moteur garde l'égalité posée par la règle « les deux pôles bloqués → égalité » alors que la vérification donne victoire de R7 ; à vous de dire si la vérification tranche aussi là)
+- ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — la consigne : une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque
+  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : aucune lecture ne désigne de vainqueur, le moteur donne R1 par défaut** — 9365 thèmes (ex. 1-3-1-4 — victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile)
+  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : seul R7 marque, mais la règle rend la victoire à R1 par le domicile** — 2963 thèmes (ex. 1-5-1-11 — victoire de R1 sans justification claire : selon la règle de marquage, seul R7 marque ; la règle rend la victoire à R1 par le domicile ; la hiérarchie impose alors à R1 un but que sa règle de marquage ne donne pas)
+- ✖ **S8** le verdict ne se contredit pas — la consigne : une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible)
+  - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité »** — 3196 thèmes (ex. 1-1-1-1 — égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas)
+  - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « pôles identiques : la vérification tranche »** — 92 thèmes (ex. 2-4-10-11 — égalité posée par la règle « pôles identiques : la vérification tranche », mais R1 marque et R7 ne marque pas)
+- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — la consigne : quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé (verdicts démentis par le score : ce ne sont pas des pannes, chacun dit quelle règle a décidé)
+  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 21 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
+  - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : c'est elle qui a posé le verdict démenti par le score** — 9 matchs joués (ex. thème 13-12-8-15 0-3 — score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « égalité n-n » : c'est elle qui a posé le verdict démenti par le score** — 7 matchs joués (ex. thème 9-13-2-13 2-0 — score réel 2-0 (victoire de R1) : le verdict annonçait égalité)
+  - ✖ il dérape : **étape 5 — règle « indice contre les boucles » : c'est elle qui a posé le verdict démenti par le score** — 3 matchs joués (ex. Nice–Lorient 3-3 — score réel 3-3 (égalité) : le verdict annonçait victoire de R7)
+  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : c'est elle qui a posé le verdict démenti par le score** — 3 matchs joués (ex. Napoli–Côme 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « vérification : point fixe ou cycle de 2 → égalité » : c'est elle qui a posé le verdict démenti par le score** — 2 matchs joués (ex. Argentine–Costa Rica 5-0 — score réel 5-0 (victoire de R1) : le verdict annonçait égalité)
+  - ✖ il dérape : **étape 5 — règle « liaisons M1–M5 et M10–M14 en arrêt » : c'est elle qui a posé le verdict démenti par le score** — 1 matchs joués (ex. Sunderland – Jagiellonia 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+  - ✖ il dérape : **étape 5 — règle « appel Terre + coordination » : c'est elle qui a posé le verdict démenti par le score** — 1 matchs joués (ex. Lorient – Rennes 1-1 — score réel 1-1 (égalité) : le verdict annonçait victoire de R1)
+- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — la consigne : le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème
+  - ⚠ il dérape : **étape 10 — archive : le score n'est retrouvé que par le thème et la date (la source ne nomme pas les équipes) ; à confirmer par vous** — 1 scores (ex. archive — Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json))
 
 ## Étape 1 — Thème : les 16 maisons, bases et résultantes, à partir des 4 mères
 - ✔ **S1** « c'est de la mathématique, 1 + 1 = 2, et c'est universel » — chaque maison est la somme exacte des deux qui la donnent : les Filles sont les lignes des Mères ; M9 = M1+M2, M10 = M3+M4, M11 = M5+M6, M12 = M7+M8, M13 = M9+M10, M14 = M11+M12, M15 = M13+M14, M16 = M15+M1 · 65536 thèmes respectés
@@ -13,18 +38,18 @@
 - ✔ **S4** « Populus en base fait bloquer l'adversaire de la maison » — Populus posé en base dans la maison k y reproduit la figure k, qui bloque son adversaire, la figure k + 3 : un pôle dont la figure est k + 3 est bloqué (sauf s'il est chez lui, consigne S5) · 7881 thèmes respectés, 57655 sans objet
 - ✔ **S5** « Populus en résultante transmet l'énergie (saturation complète) » — un pôle chez lui (sa figure dans la maison du même numéro : résultante Populus) laisse passer son énergie : il n'est jamais bloqué · 12368 thèmes respectés, 53168 sans objet
 - ⚠ **S15** « M16 bloque toujours, car elle n'a pas de résultante : elle se reflète elle-même » — l'antagoniste d'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours · 6240 thèmes respectés, 864 à trancher, 58432 sans objet
-  - 1-1-1-7 : R1 (Puer) est chez lui en M1 : le moteur suit S5 (« Populus en résultante transmet l'énergie ») et ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
-  - 1-1-1-15 : R1 (Puer) est chez lui en M1 : le moteur suit S5 (« Populus en résultante transmet l'énergie ») et ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
-  - 1-1-2-8 : R1 (Puer) est chez lui en M1 : le moteur suit S5 (« Populus en résultante transmet l'énergie ») et ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
+  - 1-1-1-7 : R1 (Puer) est chez lui en M1 : le moteur ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
+  - 1-1-1-15 : R1 (Puer) est chez lui en M1 : le moteur ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
+  - 1-1-2-8 : R1 (Puer) est chez lui en M1 : le moteur ne le compte pas bloqué par Puella en M16 ; à vous de dire laquelle des deux consignes l'emporte
 
 ## Étape 4 — Marquage : chaque pôle marque-t-il ?
 - aucune consigne pour l'instant
 
 ## Étape 5 — Verdict : victoire ou égalité : les règles agissent dans l'ordre, la dernière qui pose une décision l'emporte
 - ⚠ **S6** « si R1 et R7 sont identiques, la vérification tranche ; d'ailleurs elle tranche toujours » — quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (mères M1, M4, M7, M10) · 3155 thèmes respectés, 429 à trancher, 61952 sans objet
-  - 2-3-3-3 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R1 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
-  - 2-3-5-1 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R1 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
-  - 2-3-10-14 : le moteur garde l'égalité trouvée à l'étape « égalité n-n » alors que la vérification donne victoire de R1 (choix du moteur : la règle ne remplace qu'une victoire ; à vous de dire si la vérification tranche aussi là)
+  - 2-3-3-3 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
+  - 2-3-5-1 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
+  - 2-3-10-14 : le moteur garde l'égalité posée par la règle « égalité n-n » alors que la vérification donne victoire de R1 ; à vous de dire si la vérification tranche aussi là
 - ✖ **S14** « le surveillant doit veiller sur ce que le moteur décide, par exemple s'il impose une victoire sans justification claire » — une victoire vient d'une lecture du thème : l'avantage du domicile seul ne la justifie pas, ni une victoire donnée à R1 qui ne marque pas quand seul R7 marque · 37822 thèmes respectés, 12328 en erreur, 15386 sans objet
   - 1-3-1-4 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
   - 1-3-1-5 : victoire de R1 sans justification claire : aucune lecture du thème ne la désigne, seulement l'avantage du domicile
@@ -34,9 +59,9 @@
 ## Étape 6 — Lignes du verdict : deux marquent, buts, mi-temps : elles suivent le verdict sans le contredire
 - ✔ **S7** le verdict ne se contredit pas — le vainqueur annoncé marque · 50150 thèmes respectés, 15386 sans objet
 - ✖ **S8** le verdict ne se contredit pas — une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible) · 12098 thèmes respectés, 3288 en erreur, 50150 sans objet
-  - 1-1-1-1 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
-  - 1-1-1-8 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
-  - 1-1-1-16 : égalité (étape « vérification : point fixe ou cycle de 2 → égalité »), mais R1 marque et R7 ne marque pas
+  - 1-1-1-1 : égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas
+  - 1-1-1-8 : égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas
+  - 1-1-1-16 : égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas
 - ✔ **S9** le verdict ne se contredit pas — « deux marquent » dit oui seulement si R1 et R7 marquent ; les mi-temps ne désignent que des pôles qui marquent ; le total de buts n'est pas inférieur au nombre d'équipes qui marquent ; « nette » et « confirmée » ne qualifient qu'une victoire · 65536 thèmes respectés
 
 ## Étape 7 — Incidents : rouge et penalty
@@ -50,11 +75,11 @@
 
 ## Étape 10 — Matchs joués : score réel ; on juge sur le passé et le présent seulement
 - ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 114 matchs respectés, 47 en erreur
-  - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité, décidé à l'étape « égalité n-n »
-  - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1, décidé à l'étape « aucun appel : avantage du domicile (R1) »
-  - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7, décidé à l'étape « boucles différentes (arme et défense) »
+  - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité
+  - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1
+  - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7
 - ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 122 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 1 à confirmer
-  - archive : Burnley – Blackburn (2026-11-22) 2-2 : score retrouvé par le thème et la date seulement (la source écrit « 416159 »)
+  - archive : Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json)
 - ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 99 matchs respectés, 62 sans objet
 
 ## Le verdict sur les matchs joués, par étape qui a décidé
