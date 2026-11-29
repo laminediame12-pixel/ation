@@ -544,7 +544,7 @@
   var INDICE_CONTRE_BOUCLES_OBS = { autre: 7, nul: 2, boucles: 1 };
   // Victoire confirmée par la vérification (2026-11-28, renforcée, puis affinée après Al Ettifaq – Al Hilal) : matchs joués, vainqueur annoncé quand ni le thème de
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
-  var VERIF_CONFIRME_OBS = { gagne: 29, sur: 32, nePerdPas: 30 };
+  var VERIF_CONFIRME_OBS = { gagne: 32, sur: 39, nePerdPas: 35 }; // 213 matchs joués au 2026-11-29 (les 52 du 28 novembre compris : 3 sur 7 ce jour-là)
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
@@ -661,11 +661,13 @@
     else if (DF.gagnant) V.decision.raison += ' · départage du même front : ' + (DF.gagnant === '1' ? 'R1' : 'R7') + ' aussi';
     etape('front-direct');
     // PÔLES IDENTIQUES (propriétaire, 2026-11-28 : « si R1 et R7 sont identiques, la vérification tranche ») : quand les deux pôles sont la même figure, le verdict est
-    // celui du thème de vérification (calculé une fois, sans reprendre cette règle à l'intérieur). Matchs joués : 3 cas, la vérification a raison les 3 fois —
+    // celui du thème de vérification (calculé une fois, sans reprendre cette règle à l'intérieur). Matchs joués (161) : 3 cas, la vérification a raison les 3 fois —
     // Aston Villa – Sunderland 0-0 (égalité), Sabah – Barcelona 1-4 et Dinamo Zagreb – Leverkusen 0-2 (R7), où le principal donnait R1. En cours d'étude.
     // Elle ne remplace qu'une victoire : une égalité déjà trouvée (vérification, pôles bloqués, n-n) reste une égalité.
+    // Matchs du 28 novembre (jamais vus) : 3 cas de plus — West Ham – Stoke 1-0 et Angers – Lens 2-5, où la vérification se trompe ; Houston – San Jose 3-2, où
+    // elle donne Houston mais le moteur garde l'égalité n-n (consigne S6 à trancher). En tout : la vérification juste 4 fois sur 6, le moteur 3.
     if (!sansVerification && !profondeur && L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2')) { var Vi = verdict(lire(themeVerification(L).meres), false, 1).decision, avI = V.decision.resultat;
-      V.decision = { resultat: Vi.resultat, type: Vi.resultat === 'N' ? 'verification' : undefined, polesIdentiques: true, avant: avI, raison: 'R1 et R7 sont la même figure (' + K.nom(L.R1.figure) + ') : le thème de vérification tranche — ' + (Vi.resultat === 'N' ? 'égalité' : 'victoire de ' + (Vi.resultat === '1' ? 'R1' : 'R7')) + ' (en cours d\'étude : la vérification a eu raison dans les 3 cas des matchs joués) · vérification : ' + Vi.raison }; }
+      V.decision = { resultat: Vi.resultat, type: Vi.resultat === 'N' ? 'verification' : undefined, polesIdentiques: true, avant: avI, raison: 'R1 et R7 sont la même figure (' + K.nom(L.R1.figure) + ') : le thème de vérification tranche — ' + (Vi.resultat === 'N' ? 'égalité' : 'victoire de ' + (Vi.resultat === '1' ? 'R1' : 'R7')) + ' (en cours d\'étude : matchs joués, la vérification a eu raison 4 fois sur 6) · vérification : ' + Vi.raison }; }
     etape('poles-identiques');
     if ((V.decision.resultat === '1' || V.decision.resultat === '2') && Math.abs(VC.score) >= 2 && arrets(L).nombre >= 1 && (VC.score > 0) === (V.decision.resultat === '1')) { /* une égalité n'est jamais une « victoire nette » */ V.decision.force = 'nette'; V.decision.raison = 'victoire nette (score de victoire ' + (VC.score > 0 ? '+' : '') + VC.score + ' et ' + arrets(L).nombre + ' arrêt' + (arrets(L).nombre > 1 ? 's' : '') + ') · ' + V.decision.raison; }
     if (V.decision.force === 'nette') ET.push({ etape: 'nette', resultat: V.decision.resultat, qualificatif: true });

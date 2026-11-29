@@ -47,6 +47,8 @@ ARC.forEach(l => l.m.forEach(x => { const [date, , e1, e2, t, sc] = x; if (!sc) 
   // la source ne nomme pas les équipes (ou autrement) : le score n'est retrouvé que par le thème et la date
   const td = sources.filter(s => s.t === t && s.date === date); if (td.length && td.some(s => s.sc === sc)) arcT.push(S.X(nom + ' ' + sc + ' : la source écrit « ' + td[0].brut + ' » (' + td[0].f + ')', 'étape 10 — archive : le score n\'est retrouvé que par le thème et la date (la source ne nomme pas les équipes) ; à confirmer par vous', 10));
   else arcT.push(S.X(nom + ' ' + sc + ' : aucune source de résultat ne nomme ces deux équipes', 'étape 10 — archive : le score n\'a pas de source qui nomme les équipes', 10)); }));
+// un thème tiré pour une date où le match ne s'est pas joué (date_reelle dans le fichier de résultats) : le thème cible-t-il le match ? À trancher par le propriétaire
+fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => { if (x.date_reelle && x.date_reelle !== x.date) arcT.push(S.X(x.match + ' : thème tiré pour le ' + x.date + ', match joué le ' + x.date_reelle + ' (' + f + ')', 'étape 10 — données : le thème a été tiré pour une autre date que celle du match ; à vous de dire s\'il le cible', 10)); }));
 compter(S.controler([1, 1, 1, 1], { seulement: ['archive'], archive: { erreurs: arcE, aTrancher: arcT } }), 'archive');
 
 // Rapport

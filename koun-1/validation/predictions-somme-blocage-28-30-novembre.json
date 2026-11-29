@@ -10,7 +10,11 @@
    "vainqueur_annonce": "Sheffield United",
    "blocage": "Albus bloquée par Puer reproduit par Populus en M1",
    "par_populus": true,
-   "resultat": null
+   "resultat": {
+    "score": "1-1",
+    "victoire": "nul",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -21,7 +25,11 @@
    "vainqueur_annonce": "PSG",
    "blocage": "Albus bloquée par Puer reproduit par Populus en M1",
    "par_populus": true,
-   "resultat": null
+   "resultat": {
+    "score": "2-0",
+    "victoire": "juste",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-29",
@@ -54,7 +62,11 @@
    "vainqueur_annonce": "Betis",
    "blocage": "Laetitia bloquée par Aquisitio en M16",
    "par_populus": false,
-   "resultat": null
+   "resultat": {
+    "score": "0-1",
+    "victoire": "fausse",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-29",
@@ -109,7 +121,11 @@
    "vainqueur_annonce": "Torino",
    "blocage": "Carcer bloquée par Rubeus reproduit par Populus en M7",
    "par_populus": true,
-   "resultat": null
+   "resultat": {
+    "score": "1-2",
+    "victoire": "fausse",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-29",
@@ -175,7 +191,11 @@
    "vainqueur_annonce": "Cambuur",
    "blocage": "Via bloquée par Laetitia intact en M3",
    "par_populus": false,
-   "resultat": null
+   "resultat": {
+    "score": "2-2",
+    "victoire": "nul",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-29",
@@ -197,7 +217,11 @@
    "vainqueur_annonce": "Kalamata",
    "blocage": "Conjunctio bloquée par Tristitia intact en M11",
    "par_populus": false,
-   "resultat": null
+   "resultat": {
+    "score": "2-2",
+    "victoire": "nul",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -208,7 +232,11 @@
    "vainqueur_annonce": "Al Hazem",
    "blocage": "Fortuna Minor bloquée par Amissio intact en M15, Amissio en M16",
    "par_populus": false,
-   "resultat": null
+   "resultat": {
+    "score": "0-1",
+    "victoire": "fausse",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -219,7 +247,11 @@
    "vainqueur_annonce": "Al Ettifaq",
    "blocage": "Albus bloquée par Puer reproduit par Populus en M1",
    "par_populus": true,
-   "resultat": null
+   "resultat": {
+    "score": "1-3",
+    "victoire": "fausse",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -230,7 +262,11 @@
    "vainqueur_annonce": "Philadelphie",
    "blocage": "Aquisitio bloquée par Fortuna Major en M16",
    "par_populus": false,
-   "resultat": null
+   "resultat": {
+    "score": "1-0",
+    "victoire": "juste",
+    "juge_le": "2026-11-29"
+   }
   }
  ]
 }

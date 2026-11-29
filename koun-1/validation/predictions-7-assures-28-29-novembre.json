@@ -7,7 +7,11 @@
    "match": "Leeds – Coventry",
    "action_assuree": "Leeds marque",
    "autres_signaux": "victoire Leeds ; but en 1re mi-temps ; pas de nul",
-   "resultat": null
+   "resultat": {
+    "score": "3-0",
+    "action": "réalisée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -15,7 +19,11 @@
    "match": "Derby County – Watford",
    "action_assuree": "Watford marque",
    "autres_signaux": "victoire Watford ; but en 1re mi-temps ; pas de rouge ; pas de nul",
-   "resultat": null
+   "resultat": {
+    "score": "0-0",
+    "action": "manquée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -23,7 +31,11 @@
    "match": "Frosinone – Parma",
    "action_assuree": "Frosinone marque",
    "autres_signaux": "victoire Frosinone ; but en 1re mi-temps ; pas de nul",
-   "resultat": null
+   "resultat": {
+    "score": "3-0",
+    "action": "réalisée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -31,7 +43,11 @@
    "match": "Stuttgart – Eintracht Francfort",
    "action_assuree": "Eintracht Francfort marque",
    "autres_signaux": "victoire Eintracht Francfort ; but en 1re mi-temps ; pas de nul",
-   "resultat": null
+   "resultat": {
+    "score": "2-2",
+    "action": "réalisée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -39,7 +55,11 @@
    "match": "Al Ettifaq – Al Hilal",
    "action_assuree": "Al Ettifaq marque",
    "autres_signaux": "victoire Al Ettifaq ; but en 1re mi-temps",
-   "resultat": null
+   "resultat": {
+    "score": "1-3",
+    "action": "réalisée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-28",
@@ -47,7 +67,11 @@
    "match": "Real Salt Lake – Vancouver",
    "action_assuree": "Real Salt Lake marque",
    "autres_signaux": "victoire Real Salt Lake ; but en 1re mi-temps",
-   "resultat": null
+   "resultat": {
+    "score": "0-1",
+    "action": "manquée",
+    "juge_le": "2026-11-29"
+   }
   },
   {
    "date": "2026-11-29",
