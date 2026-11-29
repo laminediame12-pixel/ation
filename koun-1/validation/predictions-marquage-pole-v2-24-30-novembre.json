@@ -1,4 +1,5 @@
 {
+ "retrait_S13": "retiré le 2026-11-29 : les matchs pas encore joués (29 et 30 novembre), règle S13 du propriétaire — « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » ; un match pas encore joué n'a pas de score : il ne compte dans aucune mesure : 48 matchs retirés.",
  "fige_le": "2026-11-27",
  "regle": "marquage d'un pôle : lui-même ou son front direct (f+4) saturé en canal Terre (point 1 de la base ou Populus, Terre de la résultante ouverte), ou logé en M11 plein (Eau²)",
  "matchs": [
@@ -179,54 +180,6 @@
    "R7_marque": "oui (M12, M14)"
   },
   {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Everton – Liverpool",
-   "theme": "1-12-13-16",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Brighton – Newcastle",
-   "theme": "8-16-10-12",
-   "R1_marque": "oui (M13, M14)",
-   "R7_marque": "oui (M12, M14)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Crystal Palace – Hull City",
-   "theme": "13-6-16-3",
-   "R1_marque": "oui (M13)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Fulham – Bournemouth",
-   "theme": "2-3-9-4",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Sunderland – Tottenham",
-   "theme": "16-4-10-10",
-   "R1_marque": "oui (M15)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Arsenal – Manchester City",
-   "theme": "7-6-6-15",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
    "date": "2026-11-27",
    "championnat": "Championship",
    "match": "Southampton – Middlesbrough",
@@ -371,30 +324,6 @@
    "R7_marque": "oui (M14)"
   },
   {
-   "date": "2026-11-29",
-   "championnat": "Ligue 1",
-   "match": "Auxerre – Marseille",
-   "theme": "15-7-12-13",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Ligue 1",
-   "match": "Toulouse – Rennes",
-   "theme": "8-2-5-2",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Ligue 1",
-   "match": "Lyon – Monaco",
-   "theme": "5-3-4-5",
-   "R1_marque": "non",
-   "R7_marque": "oui (M14)"
-  },
-  {
    "date": "2026-11-27",
    "championnat": "Liga",
    "match": "Levante – Racing Santander",
@@ -435,132 +364,12 @@
    "R7_marque": "oui (M4, M11)"
   },
   {
-   "date": "2026-11-29",
-   "championnat": "Liga",
-   "match": "Valencia – Osasuna",
-   "theme": "3-9-7-12",
-   "R1_marque": "oui (M15)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga",
-   "match": "Deportivo – Barcelona",
-   "theme": "9-1-11-11",
-   "R1_marque": "oui (M11)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga",
-   "match": "Celta Vigo – Villarreal",
-   "theme": "9-4-1-11",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Liga",
-   "match": "Real Sociedad – Séville",
-   "theme": "6-14-9-12",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Liga",
-   "match": "Espanyol – Getafe",
-   "theme": "5-1-2-11",
-   "R1_marque": "non",
-   "R7_marque": "oui (M11)"
-  },
-  {
    "date": "2026-11-27",
    "championnat": "Liga 2",
    "match": "Leganés – Sabadell",
    "theme": "8-7-16-2",
    "R1_marque": "non",
    "R7_marque": "oui (M13)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Almería – Sporting Gijón",
-   "theme": "8-6-16-2",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Cádiz – Córdoba",
-   "theme": "1-16-5-3",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Albacete – Tenerife",
-   "theme": "13-7-2-1",
-   "R1_marque": "oui (M13)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Ceuta – Granada",
-   "theme": "13-4-14-13",
-   "R1_marque": "oui (M13)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Eibar – Burgos",
-   "theme": "4-16-6-6",
-   "R1_marque": "non",
-   "R7_marque": "oui (M8)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Mallorca – Castellón",
-   "theme": "12-16-10-16",
-   "R1_marque": "oui (M12, M11)",
-   "R7_marque": "oui (M12, M14, M11)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Las Palmas – Andorra",
-   "theme": "15-14-11-8",
-   "R1_marque": "oui (M15, M11)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Eldense – Girona",
-   "theme": "10-7-3-7",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Valladolid – Real Sociedad B",
-   "theme": "9-3-7-4",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Liga 2",
-   "match": "Oviedo – Celta Fortuna",
-   "theme": "1-9-5-13",
-   "R1_marque": "non",
-   "R7_marque": "non"
   },
   {
    "date": "2026-11-27",
@@ -593,54 +402,6 @@
    "theme": "13-13-5-3",
    "R1_marque": "non",
    "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Serie A",
-   "match": "Udinese – Fiorentina",
-   "theme": "16-2-4-14",
-   "R1_marque": "oui (M15)",
-   "R7_marque": "oui (M12)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Serie A",
-   "match": "Sassuolo – Napoli",
-   "theme": "10-4-13-7",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Serie A",
-   "match": "Roma – Monza",
-   "theme": "3-9-7-16",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Serie A",
-   "match": "Como – Juventus",
-   "theme": "2-16-14-1",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Serie A",
-   "match": "Lecce – Atalanta",
-   "theme": "14-4-8-2",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Serie A",
-   "match": "Cagliari – AC Milan",
-   "theme": "14-16-2-16",
-   "R1_marque": "oui (M14, M11)",
-   "R7_marque": "oui (M12)"
   },
   {
    "date": "2026-11-27",
@@ -691,30 +452,6 @@
    "R7_marque": "non"
   },
   {
-   "date": "2026-11-29",
-   "championnat": "Bundesliga",
-   "match": "Fribourg – RB Leipzig",
-   "theme": "1-10-12-11",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Bundesliga",
-   "match": "Hoffenheim – Augsburg",
-   "theme": "11-9-15-8",
-   "R1_marque": "oui (M11)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Bundesliga",
-   "match": "Dortmund – Leverkusen",
-   "theme": "6-4-10-8",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
    "date": "2026-11-27",
    "championnat": "Belgique",
    "match": "OH Louvain – Courtrai",
@@ -755,38 +492,6 @@
    "R7_marque": "oui (M12)"
   },
   {
-   "date": "2026-11-29",
-   "championnat": "Belgique",
-   "match": "Saint-Trond – Genk",
-   "theme": "1-6-6-3",
-   "R1_marque": "non",
-   "R7_marque": "oui (M4, M11)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Belgique",
-   "match": "Royal Antwerp – Anderlecht",
-   "theme": "12-5-1-10",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Belgique",
-   "match": "Standard – Club Bruges",
-   "theme": "3-4-1-12",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Belgique",
-   "match": "Union Saint-Gilloise – La Gantoise",
-   "theme": "14-13-3-3",
-   "R1_marque": "non",
-   "R7_marque": "oui (M4)"
-  },
-  {
    "date": "2026-11-27",
    "championnat": "Pays-Bas",
    "match": "Groningue – Willem II",
@@ -816,46 +521,6 @@
    "match": "Cambuur – Sparta Rotterdam",
    "theme": "14-14-7-1",
    "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Pays-Bas",
-   "match": "ADO La Haye – Utrecht",
-   "theme": "6-3-5-13",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Pays-Bas",
-   "match": "Fortuna Sittard – Heerenveen",
-   "theme": "3-6-8-5",
-   "R1_marque": "oui (M13)",
-   "R7_marque": "oui (M4)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Pays-Bas",
-   "match": "Feyenoord – Ajax",
-   "theme": "16-5-6-10",
-   "R1_marque": "oui (M15)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Pays-Bas",
-   "match": "NEC Nimègue – Twente",
-   "theme": "2-11-13-7",
-   "R1_marque": "oui (M12)",
-   "R7_marque": "oui (M8)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Pays-Bas",
-   "match": "PEC Zwolle – AZ Alkmaar",
-   "theme": "13-8-14-15",
-   "R1_marque": "oui (M11)",
    "R7_marque": "non"
   },
   {
@@ -896,38 +561,6 @@
    "match": "Vitória Guimarães – Estrela Amadora",
    "theme": "3-1-8-15",
    "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Portugal",
-   "match": "Gil Vicente – Estoril",
-   "theme": "14-6-14-4",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Portugal",
-   "match": "FC Porto – Sporting",
-   "theme": "4-5-16-8",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Portugal",
-   "match": "Benfica – Famalicão",
-   "theme": "9-9-14-9",
-   "R1_marque": "oui (M12, M14, M11)",
-   "R7_marque": "oui (M13)"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Portugal",
-   "match": "Casa Pia – Braga",
-   "theme": "13-8-15-10",
-   "R1_marque": "oui (M13, M11)",
    "R7_marque": "non"
   },
   {
@@ -1160,22 +793,6 @@
    "match": "FC Cincinnati – Nashville",
    "theme": "14-4-11-11",
    "R1_marque": "oui (M14)",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "MLS",
-   "match": "LAFC – St. Louis",
-   "theme": "4-13-9-8",
-   "R1_marque": "non",
-   "R7_marque": "non"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "MLS",
-   "match": "Portland – FC Dallas",
-   "theme": "5-8-4-11",
-   "R1_marque": "non",
    "R7_marque": "non"
   }
  ]

@@ -1,5 +1,6 @@
 {
  "note": "Prédictions figées le 2026-11-27 avant les matchs (lot du 27 au 30 novembre). Signe testé : le dragon en M6/M12 (Rubeus ou Puer posé en base de M6 ou M12, qui produit Caput ou Cauda) → rouge probable ; le pôle dont le front est allié à celui de la figure martiale est épargné (0/13 dans les 108 matchs). Rappel des autres signes : front de R7 qui attaque R1 (1 rouge sur 31), pôle bloqué. Origine : piste du propriétaire (Rubeus en M6/M12), outils/fouille_dragon.js.",
+ "retrait_S13": "retiré le 2026-11-29 : les matchs pas encore joués (29 et 30 novembre), règle S13 du propriétaire — « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » ; un match pas encore joué n'a pas de score : il ne compte dans aucune mesure : 48 matchs retirés.",
  "matchs": [
   {
    "date": "2026-11-27",
@@ -39,66 +40,6 @@
    "rouge_dragon": "sans indice",
    "camp_epargne": [],
    "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Everton – Liverpool",
-   "theme": "1-12-13-16",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Brighton – Newcastle",
-   "theme": "8-16-10-12",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Crystal Palace – Hull City",
-   "theme": "13-6-16-3",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Fulham – Bournemouth",
-   "theme": "2-3-9-4",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Sunderland – Tottenham",
-   "theme": "16-4-10-10",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Arsenal – Manchester City",
-   "theme": "7-6-6-15",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
    "pole_bloque": true
   },
   {
@@ -288,38 +229,6 @@
    "pole_bloque": false
   },
   {
-   "date": "2026-11-29",
-   "match": "Auxerre – Marseille",
-   "theme": "15-7-12-13",
-   "dragon": "Puer en M6 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Toulouse – Rennes",
-   "theme": "8-2-5-2",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Lyon – Monaco",
-   "theme": "5-3-4-5",
-   "dragon": "Puer en M6 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [
-    "R7"
-   ],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
    "date": "2026-11-27",
    "match": "Levante – Racing Santander",
    "theme": "9-1-13-1",
@@ -370,56 +279,6 @@
    "pole_bloque": true
   },
   {
-   "date": "2026-11-29",
-   "match": "Valencia – Osasuna",
-   "theme": "3-9-7-12",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Deportivo – Barcelona",
-   "theme": "9-1-11-11",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Celta Vigo – Villarreal",
-   "theme": "9-4-1-11",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Real Sociedad – Séville",
-   "theme": "6-14-9-12",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Espanyol – Getafe",
-   "theme": "5-1-2-11",
-   "dragon": "Puer en M6 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
    "date": "2026-11-27",
    "match": "Leganés – Sabadell",
    "theme": "8-7-16-2",
@@ -428,106 +287,6 @@
    "camp_epargne": [
     "R7"
    ],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Almería – Sporting Gijón",
-   "theme": "8-6-16-2",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Cádiz – Córdoba",
-   "theme": "1-16-5-3",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Albacete – Tenerife",
-   "theme": "13-7-2-1",
-   "dragon": "Puer en M6 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Ceuta – Granada",
-   "theme": "13-4-14-13",
-   "dragon": "Puer en M12 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Eibar – Burgos",
-   "theme": "4-16-6-6",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Mallorca – Castellón",
-   "theme": "12-16-10-16",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Las Palmas – Andorra",
-   "theme": "15-14-11-8",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Eldense – Girona",
-   "theme": "10-7-3-7",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Valladolid – Real Sociedad B",
-   "theme": "9-3-7-4",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Oviedo – Celta Fortuna",
-   "theme": "1-9-5-13",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
    "front_R7_attaque_R1": false,
    "pole_bloque": false
   },
@@ -567,66 +326,6 @@
    "date": "2026-11-28",
    "match": "Inter – Genoa",
    "theme": "13-13-5-3",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Udinese – Fiorentina",
-   "theme": "16-2-4-14",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Sassuolo – Napoli",
-   "theme": "10-4-13-7",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Roma – Monza",
-   "theme": "3-9-7-16",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Como – Juventus",
-   "theme": "2-16-14-1",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Lecce – Atalanta",
-   "theme": "14-4-8-2",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Cagliari – AC Milan",
-   "theme": "14-16-2-16",
    "dragon": null,
    "rouge_dragon": "sans indice",
    "camp_epargne": [],
@@ -694,36 +393,6 @@
    "pole_bloque": false
   },
   {
-   "date": "2026-11-29",
-   "match": "Fribourg – RB Leipzig",
-   "theme": "1-10-12-11",
-   "dragon": "Puer en M12 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Hoffenheim – Augsburg",
-   "theme": "11-9-15-8",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Dortmund – Leverkusen",
-   "theme": "6-4-10-8",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
    "date": "2026-11-27",
    "match": "OH Louvain – Courtrai",
    "theme": "15-3-15-14",
@@ -779,48 +448,6 @@
    "pole_bloque": true
   },
   {
-   "date": "2026-11-29",
-   "match": "Saint-Trond – Genk",
-   "theme": "1-6-6-3",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Royal Antwerp – Anderlecht",
-   "theme": "12-5-1-10",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Standard – Club Bruges",
-   "theme": "3-4-1-12",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Union Saint-Gilloise – La Gantoise",
-   "theme": "14-13-3-3",
-   "dragon": "Rubeus en M12 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [
-    "R1"
-   ],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
    "date": "2026-11-27",
    "match": "Groningue – Willem II",
    "theme": "15-16-8-9",
@@ -856,58 +483,6 @@
    "theme": "14-14-7-1",
    "dragon": null,
    "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "ADO La Haye – Utrecht",
-   "theme": "6-3-5-13",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Fortuna Sittard – Heerenveen",
-   "theme": "3-6-8-5",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Feyenoord – Ajax",
-   "theme": "16-5-6-10",
-   "dragon": "Rubeus en M6 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [
-    "R1"
-   ],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "NEC Nimègue – Twente",
-   "theme": "2-11-13-7",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "PEC Zwolle – AZ Alkmaar",
-   "theme": "13-8-14-15",
-   "dragon": "Puer en M12 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
    "camp_epargne": [],
    "front_R7_attaque_R1": false,
    "pole_bloque": false
@@ -961,48 +536,6 @@
    "camp_epargne": [],
    "front_R7_attaque_R1": false,
    "pole_bloque": true
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Gil Vicente – Estoril",
-   "theme": "14-6-14-4",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "FC Porto – Sporting",
-   "theme": "4-5-16-8",
-   "dragon": "Rubeus en M6 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Benfica – Famalicão",
-   "theme": "9-9-14-9",
-   "dragon": "Puer en M6 → Caput",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [
-    "R7"
-   ],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-30",
-   "match": "Casa Pia – Braga",
-   "theme": "13-8-15-10",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
   },
   {
    "date": "2026-11-28",
@@ -1152,26 +685,6 @@
    "date": "2026-11-28",
    "match": "FC Cincinnati – Nashville",
    "theme": "14-4-11-11",
-   "dragon": null,
-   "rouge_dragon": "sans indice",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": false,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "LAFC – St. Louis",
-   "theme": "4-13-9-8",
-   "dragon": "Puer en M12 → Cauda Draconis",
-   "rouge_dragon": "rouge probable",
-   "camp_epargne": [],
-   "front_R7_attaque_R1": true,
-   "pole_bloque": false
-  },
-  {
-   "date": "2026-11-29",
-   "match": "Portland – FC Dallas",
-   "theme": "5-8-4-11",
    "dragon": null,
    "rouge_dragon": "sans indice",
    "camp_epargne": [],

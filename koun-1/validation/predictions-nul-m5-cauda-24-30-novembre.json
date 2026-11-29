@@ -1,4 +1,5 @@
 {
+ "retrait_S13": "retiré le 2026-11-29 : les matchs pas encore joués (29 et 30 novembre), règle S13 du propriétaire — « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » ; un match pas encore joué n'a pas de score : il ne compte dans aucune mesure : 4 matchs retirés.",
  "fige_le": "2026-11-27",
  "regle": "M5 = Cauda Draconis (Feu ouvert en M1, M2, M3, saturé en M4 ; résultante de M5 Tristitia, équilibre en suspens) : nul",
  "matchs": [
@@ -38,38 +39,10 @@
    "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
   },
   {
-   "date": "2026-11-30",
-   "championnat": "Liga",
-   "match": "Real Sociedad – Séville",
-   "theme": "6-14-9-12",
-   "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
-  },
-  {
-   "date": "2026-11-30",
-   "championnat": "Liga",
-   "match": "Espanyol – Getafe",
-   "theme": "5-1-2-11",
-   "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
-  },
-  {
    "date": "2026-11-28",
    "championnat": "Serie A",
    "match": "Inter – Genoa",
    "theme": "13-13-5-3",
-   "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Belgique",
-   "match": "Saint-Trond – Genk",
-   "theme": "1-6-6-3",
-   "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Portugal",
-   "match": "Gil Vicente – Estoril",
-   "theme": "14-6-14-4",
    "appel": "nul (M5 = Cauda Draconis, résultante Tristitia)"
   },
   {

@@ -1,14 +1,8 @@
 {
+ "retrait_S13": "retiré le 2026-11-29 : les matchs pas encore joués (29 et 30 novembre), règle S13 du propriétaire — « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » ; un match pas encore joué n'a pas de score : il ne compte dans aucune mesure : 2 matchs retirés.",
  "fige_le": "2026-11-25",
  "regle": "Terre saturée en M1, M2, M3 et M14 : nul",
  "matchs": [
-  {
-   "date": "2026-11-29",
-   "championnat": "Premier League",
-   "match": "Arsenal – Manchester City",
-   "theme": "7-6-6-15",
-   "appel": "nul (H-NUL-TERRE-M1M2M3-M14)"
-  },
   {
    "date": "2026-11-28",
    "championnat": "Championship",
@@ -21,13 +15,6 @@
    "championnat": "Liga",
    "match": "Betis – Rayo Vallecano",
    "theme": "9-7-11-15",
-   "appel": "nul (H-NUL-TERRE-M1M2M3-M14)"
-  },
-  {
-   "date": "2026-11-29",
-   "championnat": "Liga 2",
-   "match": "Eibar – Burgos",
-   "theme": "4-16-6-6",
    "appel": "nul (H-NUL-TERRE-M1M2M3-M14)"
   }
  ]
