@@ -3330,6 +3330,12 @@
    "statut": "instrument de contrôle demandé par le propriétaire (moteur4/surveillant.js)",
    "origine": "propriétaire : « il me faut un surveillant qui contrôle les erreurs, un algo de contrôle à l'intérieur du système, je donne les instructions sur quoi il veillera » ; « le surveillant doit veiller sur le moteur sur ce qu'il décide, par exemple si le moteur impose une victoire sans justification claire » ; « M16 toujours bloque, car elle n'a pas de résultante, elle reflète elle-même » ; « veille à ce que le moteur puisse bien analyser les choses et que le surveillant veille au respect des instructions »",
    "mesure": "16 consignes (S1–S16), étape par étape ; rapport : node outils/surveillant.js → validation/RAPPORT-SURVEILLANT.md ; dans la page : panneau « 🛡 Surveillant » en tête du verdict."
+  },
+  {
+   "id": "CANAUX-FRONTS-2026-11-29",
+   "statut": "étude demandée par le propriétaire : aucune règle retenue (ne renforce pas le verdict)",
+   "origine": "propriétaire : « on fait une étude pour renforcer le moteur ; vérifie bien comment se comportent les canaux dans les 4 fronts de la cartographie, compare avec celui du thème principal »",
+   "mesure": "outils/canaux_fronts.js → validation/ETUDE-CANAUX-FRONTS.md, 161 matchs joués (126 + 35 jamais vus). Carte des 4 fronts : Feu plein en A et C, Eau en B, rien en D. Thème réel : les canaux de la carte restent pleins 26 % du temps (hasard 25 %). Front du pôle qui perd des canaux sur la carte : R1 gagne 36 % (46 % en tout), R7 21 % (31 %) ; qui en garde autant : R1 51 %, R7 44 % (sens tenu sur les deux lots). Duels par les canaux : 43 à 54 justes là où le moteur en a 75 à 85. Le moteur lit les nœuds comme la cartographie (3 932 160 sur 3 932 160) sauf la concrétisation (49 % de ses nœuds pleins sont en puissance) ; avec elle, verdicts 114 → 113. Victoires sans justification (S14, 28 matchs) : aucune lecture des canaux ne fait mieux que le domicile (19)."
   }
  ],
  "lectures": [
