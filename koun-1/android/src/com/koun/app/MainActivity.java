@@ -3,6 +3,7 @@ package com.koun.app;
 import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
@@ -11,6 +12,7 @@ import android.os.Environment;
 import android.os.Handler;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -44,6 +46,8 @@ public class MainActivity extends Activity {
             + "x.send();return}return c.apply(this,arguments)}})();";
 
     private WebView vue;
+    private ValueCallback<Uri[]> choix; // le fichier que la page demande (logo d'une équipe, collection de logos)
+    private static final int CHOIX_FICHIER = 7;
     private boolean fini = false;
     private final Handler minuterie = new Handler();
     private final Runnable controle = new Runnable() {
@@ -64,7 +68,22 @@ public class MainActivity extends Activity {
         r.setAllowFileAccess(true);
         r.setUseWideViewPort(true);
         r.setLoadWithOverviewMode(true);
-        vue.setWebChromeClient(new WebChromeClient());
+        // la page peut demander un fichier (bouton 🖼 du logo d'une équipe, import d'une collection) : on ouvre le sélecteur d'Android (galerie, fichiers)
+        vue.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> rappel, FileChooserParams params) {
+                if (choix != null) choix.onReceiveValue(null);
+                choix = rappel;
+                try {
+                    startActivityForResult(params.createIntent(), CHOIX_FICHIER);
+                } catch (Exception e) {
+                    choix = null;
+                    Toast.makeText(MainActivity.this, "Aucune application pour choisir un fichier", Toast.LENGTH_LONG).show();
+                    return false;
+                }
+                return true;
+            }
+        });
         vue.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView v, String url) {
@@ -92,6 +111,14 @@ public class MainActivity extends Activity {
             return;
         }
         if (Config.FIN_MS > 0) Toast.makeText(this, "Koun : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onActivityResult(int code, int resultat, Intent donnees) {
+        if (code == CHOIX_FICHIER && choix != null) {
+            choix.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(resultat, donnees));
+            choix = null;
+        } else super.onActivityResult(code, resultat, donnees);
     }
 
     @Override
