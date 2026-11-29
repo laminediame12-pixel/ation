@@ -557,7 +557,9 @@
   function themesDerives(L) { var x = L.theme.meres.slice(), vu = {}, ch = [];
     while (!vu[x.join('-')]) { vu[x.join('-')] = ch.length + 1; ch.push(x); x = themeVerification(lire(x)).meres; }
     var d = vu[x.join('-')] - 1, boucle = ch.slice(d), sup = [0, 1, 2, 3].map(function (i) { return boucle.map(function (m) { return m[i]; }).reduce(K.additionner); });
-    return { avant: ch.slice(1, d), boucle: boucle, longueur: boucle.length, superposition: sup, annulee: sup.every(function (f) { return f === 16; }) }; }
+    // derives : tous les thèmes dérivés dans l'ordre, jusqu'à ce que la chaîne revienne sur un thème déjà vu ; retour : 0 = elle revient sur le principal, k = sur le
+    // k-ième dérivé. Sur les 65 536 thèmes : retour sur le principal 512, sur le 1er dérivé 3 584, sur le 2e 28 672, sur le 3e 32 768.
+    return { derives: ch.slice(1), retour: d, avant: ch.slice(1, d), boucle: boucle, longueur: boucle.length, superposition: sup, annulee: sup.every(function (f) { return f === 16; }) }; }
   function themeSomme(L) { var b = L.theme.bases, v = K.construire(themeVerification(L).meres).bases; return { meres: [1, 2, 3, 4].map(function (h) { return K.additionner(b[h], v[h]); }) }; }
   // SOMME SYMÉTRIQUE M10/M11 DU THÈME DOUBLE (piste du propriétaire, 2026-11-29 : « pour le nul vérifie la somme symétrique M2,3 et M6,7, M10,11 », « le test concerne
   // le thème double, base et résultante », « je t'ai dit de trouver le nul ») : le thème double fondu en un seul, le thème somme. Quand la base de M11 y reprend M10 (la
