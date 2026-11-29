@@ -29,7 +29,8 @@ aapt package -f -M "$ICI/AndroidManifest.xml" -S "$T/res" -A "$T/assets" -I "$JA
 (cd "$T" && aapt add koun.non-signe.apk classes.dex >/dev/null)
 zipalign -f -p 4 "$T/koun.non-signe.apk" "$T/koun.aligne.apk"
 
-# signature : clé de l'application, gardée hors du dépôt (android/cle/) ; la même clé est nécessaire pour installer une version par-dessus la précédente
+# signature : clé de l'application, dans le dépôt (android/cle/koun.keystore, mot de passe « android » ; demandé par le propriétaire le 2026-11-29) :
+# la même clé signe chaque version, qui s'installe ainsi par-dessus la précédente sans perdre les scores saisis dans l'application
 CLE="$ICI/cle/koun.keystore"
 mkdir -p "$ICI/cle"
 [ -f "$CLE" ] || keytool -genkeypair -keystore "$CLE" -storepass android -keypass android -alias koun -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Koun" >/dev/null 2>&1
