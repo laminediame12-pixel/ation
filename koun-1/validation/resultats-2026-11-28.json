@@ -1,5 +1,5 @@
 {
- "note": "Scores et incidents des matchs du 28/11/2026 de l'archive (lot du 24 au 30, thèmes tirés avant les matchs). Real Salt Lake – Vancouver fourni par le propriétaire ; les autres cherchés sur le web le 2026-11-29 (chaque score par au moins deux sources concordantes : ESPN, Sky Sports, CBS Sports, Ouest-France, Foot Mercato, LaLiga, Infobae, Sky TG24, bundesliga.com, hessenschau, Sporza, RTBF, NOS, O Jogo, VAVEL, Gazzetta, The National, MLS…). Penalty et rouge : temps réglementaire ; renseignés seulement quand une source les rapporte (null = pas encore renseigné). mi_temps : score à la pause, déduit quand les minutes des buts sont connues. Swansea – Cardiff n'est pas joué le 28 (programmé le dimanche 29) ; Columbus – Inter Miami s'est joué le vendredi 27 (date_reelle), son thème a été tiré pour le 28. Ces matchs n'ont servi à régler aucune règle : ils jugent le moteur à l'aveugle.",
+ "note": "Scores et incidents des matchs du 28/11/2026 de l'archive (lot du 24 au 30, thèmes tirés avant les matchs). Real Salt Lake – Vancouver fourni par le propriétaire ; les autres cherchés sur le web le 2026-11-29 (chaque score par au moins deux sources concordantes : ESPN, Sky Sports, CBS Sports, Ouest-France, Foot Mercato, LaLiga, Infobae, Sky TG24, bundesliga.com, hessenschau, Sporza, RTBF, NOS, O Jogo, VAVEL, Gazzetta, The National, MLS…). Penalty et rouge : temps réglementaire ; cherchés le 2026-11-29 ; « Non » quand un compte rendu du match ne rapporte aucun incident ; null = sources insuffisantes (pas de compte rendu trouvé). mi_temps : score à la pause, déduit quand les minutes des buts sont connues. Swansea – Cardiff n'est pas joué le 28 (programmé le dimanche 29) ; Columbus – Inter Miami s'est joué le vendredi 27 (date_reelle), son thème a été tiré pour le 28. Ces matchs n'ont servi à régler aucune règle : ils jugent le moteur à l'aveugle.",
  "matchs": [
   {
    "match": "Real Salt Lake – Vancouver",
@@ -43,9 +43,9 @@
     3,
     0
    ],
-   "penalty": null,
-   "rouge": null,
-   "source": "doublé de Sean Longstaff (ESPN, CBS Sports)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "doublé de Sean Longstaff (ESPN, CBS Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Football360, Flashscore)"
   },
   {
    "match": "Manchester United – Brentford",
@@ -74,9 +74,9 @@
      "90+1'"
     ]
    },
-   "penalty": null,
-   "rouge": null,
-   "source": "Wilson 19e et 32e, Ajer 82e, Schade 90e+1 (ESPN, CBS Sports, Yahoo Sports)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Wilson 19e et 32e, Ajer 82e, Schade 90e+1 (ESPN, CBS Sports, Yahoo Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Flashscore, Onefootball)"
   },
   {
    "match": "Ipswich – Aston Villa",
@@ -106,9 +106,9 @@
      "27'"
     ]
    },
-   "penalty": null,
-   "rouge": null,
-   "source": "Alysson 16e, Emersonn 18e, Gomes 27e, Palacios 56e (Football Web Pages, CBS Sports)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Alysson 16e, Emersonn 18e, Gomes 27e, Palacios 56e (Football Web Pages, CBS Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Onefootball, Football360)"
   },
   {
    "match": "Lincoln City – Wolverhampton",
@@ -222,9 +222,9 @@
     1,
     0
    ],
-   "penalty": null,
-   "rouge": null,
-   "source": "London Stadium (Sky Sports, ESPN)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "London Stadium (Sky Sports, ESPN) · incidents (cherchés le 2026-11-29) : Mavropanos 71e ; seulement des jaunes (Sky Sports, VAVEL)"
   },
   {
    "match": "Wrexham – Portsmouth",
@@ -277,8 +277,8 @@
     1
    ],
    "penalty": null,
-   "rouge": null,
-   "source": "Sky Sports, ESPN"
+   "rouge": "R7",
+   "source": "Sky Sports, ESPN · incidents (cherchés le 2026-11-29) : Kalvin Phillips (Sheffield United) expulsé à la 77e (Sky Sports, Dave Sport)"
   },
   {
    "match": "Birmingham – Bolton",
@@ -412,7 +412,7 @@
    },
    "penalty": null,
    "rouge": "R1",
-   "source": "Harder 7e, Nanasi 58e, El Mourabet 88e, Nakamura 90e ; Samatta (Le Havre) expulsé juste après la pause (Ouest-France, Sofascore, Matrix News)"
+   "source": "Harder 7e, Nanasi 58e, El Mourabet 88e, Nakamura 90e ; Samatta (Le Havre) expulsé juste après la pause (Ouest-France, Sofascore, Matrix News) · incidents (cherchés le 2026-11-29) : rouge de Samatta à la 49e pour jeu dangereux (Ouest-France)"
   },
   {
    "match": "Nice – Troyes",
@@ -428,9 +428,9 @@
     4,
     1
    ],
-   "penalty": null,
-   "rouge": null,
-   "source": "triplé de Wahi (36e, 65e, 69e) ; les sources ne s'accordent pas sur les autres buteurs (Sofascore, Ouest-France Made in Foot, Homme du match)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "triplé de Wahi (36e, 65e, 69e) ; les sources ne s'accordent pas sur les autres buteurs (Sofascore, Ouest-France Made in Foot, Homme du match) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans le compte rendu (Ouest-France)"
   },
   {
    "match": "Betis – Rayo Vallecano",
@@ -527,9 +527,9 @@
      "61'"
     ]
    },
-   "penalty": null,
+   "penalty": "Non (penalty pour R1 annulé par la VAR, simulation)",
    "rouge": "R1",
-   "source": "Toni Martínez 22e, Ángel Pérez 61e, Mbappé 69e ; Bellingham expulsé (88e) ; fin d'une série de dix victoires du Real (TNT Sports, AllFootball)"
+   "source": "Toni Martínez 22e, Ángel Pérez 61e, Mbappé 69e ; Bellingham expulsé (88e) ; fin d'une série de dix victoires du Real (TNT Sports, AllFootball) · incidents (cherchés le 2026-11-29) : penalty sifflé pour Bellingham puis annulé par la VAR : second jaune pour simulation (El Universal, Sud Radio)"
   },
   {
    "match": "Frosinone – Parma",
@@ -581,9 +581,9 @@
     4,
     0
    ],
-   "penalty": null,
+   "penalty": "R1",
    "rouge": null,
-   "source": "San Siro (Sky TG24, Calciomagazine)"
+   "source": "San Siro (Sky TG24, Calciomagazine) · incidents (cherchés le 2026-11-29) : 3-0 de Sucic sur penalty juste avant la pause (Sky TG24, Football Italia, ANSA)"
   },
   {
    "match": "Mainz – Union Berlin",
@@ -629,9 +629,9 @@
     "R1": [],
     "R7": []
    },
-   "penalty": null,
+   "penalty": "Non",
    "rouge": "R7",
-   "source": "Kimmich expulsé (44e) (bundesliga.com, hessenschau)"
+   "source": "Kimmich expulsé (44e) (bundesliga.com, hessenschau) · incidents (cherchés le 2026-11-29) : Kimmich expulsé (44e) pour un coup sur Røssing-Lelesiit ; plusieurs penalties examinés par la VAR, aucun accordé (Sportschau, weltfussball)"
   },
   {
    "match": "Cologne – Elversberg",
@@ -669,9 +669,9 @@
     3,
     0
    ],
-   "penalty": null,
+   "penalty": "R1",
    "rouge": null,
-   "source": "8-1 (3-0 à la pause) (hessenschau, Sportschau)"
+   "source": "8-1 (3-0 à la pause) (hessenschau, Sportschau) · incidents (cherchés le 2026-11-29) : penalty accordé par la VAR à Paderborn (weltfussball)"
   },
   {
    "match": "Stuttgart – Eintracht Francfort",
@@ -1112,9 +1112,9 @@
     2,
     1
    ],
-   "penalty": null,
-   "rouge": null,
-   "source": "Saint-Maximin, Haile-Selassie, Toklomati dans le temps additionnel (MLS)"
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Saint-Maximin, Haile-Selassie, Toklomati dans le temps additionnel (MLS) · incidents (cherchés le 2026-11-29) : compte rendu du match 2 sans penalty ni rouge (Chicago Fire FC, MLS)"
   },
   {
    "match": "Houston – San Jose",
