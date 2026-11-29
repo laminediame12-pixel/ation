@@ -3,10 +3,12 @@ package com.koun.app;
 import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -15,18 +17,23 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 /**
  * Koun : la page koun.html (moteur, surveillant, archive) dans une application Android, sans connexion.
- * La page est dans les ressources de l'application (assets/koun.html) ; ses réglages et les scores saisis restent dans le stockage de la page (localStorage),
- * gardé par l'application d'une ouverture à l'autre.
+ * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
+ * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
  */
 public class MainActivity extends Activity {
 
-    private static final String PAGE = "file:///android_asset/koun.html";
+    private static final String BASE = "file:///android_asset/";
 
     // Les téléchargements de la page (export des scores saisis : un lien « download » vers un blob) passent par le pont KounApp :
     // le fichier est enregistré dans Téléchargements (Android 10 et plus) ou dans le dossier de l'application (avant).
@@ -37,6 +44,14 @@ public class MainActivity extends Activity {
             + "x.send();return}return c.apply(this,arguments)}})();";
 
     private WebView vue;
+    private boolean fini = false;
+    private final Handler minuterie = new Handler();
+    private final Runnable controle = new Runnable() {
+        public void run() {
+            if (!verifier()) return;
+            minuterie.postDelayed(this, 60 * 1000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle etat) {
@@ -53,30 +68,74 @@ public class MainActivity extends Activity {
         vue.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView v, String url) {
-                v.evaluateJavascript(PONT_JS, null);
+                if (!fini) v.evaluateJavascript(PONT_JS, null);
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                return !url.startsWith("file:///android_asset/"); // la page ne quitte jamais l'application
+                return !url.startsWith(BASE); // la page ne quitte jamais l'application
             }
         });
         vue.addJavascriptInterface(new Pont(), "KounApp");
         setContentView(vue);
-        if (etat != null) vue.restoreState(etat);
-        else vue.loadUrl(PAGE);
+        if (!verifier()) return;
+        try {
+            InputStream in = getAssets().open("koun.bin");
+            ByteArrayOutputStream b = new ByteArrayOutputStream();
+            byte[] t = new byte[16384];
+            int n;
+            while ((n = in.read(t)) > 0) b.write(t, 0, n);
+            in.close();
+            vue.loadDataWithBaseURL(BASE, Coffre.ouvrir(b.toByteArray(), Config.CLE, Config.IV), "text/html", "UTF-8", null);
+        } catch (Exception e) {
+            ecran("Koun ne peut pas s'ouvrir", "La page de l'application est illisible : " + e.getMessage());
+            return;
+        }
+        if (Config.FIN_MS > 0) Toast.makeText(this, "Koun : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle etat) {
-        super.onSaveInstanceState(etat);
-        vue.saveState(etat);
+    protected void onResume() {
+        super.onResume();
+        minuterie.removeCallbacks(controle);
+        if (Config.FIN_MS > 0) minuterie.post(controle);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        minuterie.removeCallbacks(controle);
     }
 
     @Override
     public void onBackPressed() {
-        if (vue.canGoBack()) vue.goBack();
+        if (!fini && vue.canGoBack()) vue.goBack();
         else super.onBackPressed();
+    }
+
+    /** Contrôle la durée d'utilisation ; si elle est dépassée, affiche l'écran de fin et rend false. */
+    private boolean verifier() {
+        if (fini) return false;
+        SharedPreferences p = getSharedPreferences("koun", MODE_PRIVATE);
+        long maintenant = System.currentTimeMillis(), vu = p.getLong("vu", 0);
+        int e = Duree.etat(maintenant, vu, Config.DEBUT_MS, Config.FIN_MS);
+        if (maintenant > vu) p.edit().putLong("vu", maintenant).apply();
+        if (e == Duree.UTILISABLE) return true;
+        if (e == Duree.TERMINEE) ecran("La période d'utilisation est terminée", "Cette version de Koun était utilisable du " + date(Config.DEBUT_MS) + " au " + date(Config.FIN_MS) + ". Demande une nouvelle version.");
+        else if (e == Duree.HORLOGE_RECULEE) ecran("L'heure du téléphone a reculé", "Remets le téléphone à l'heure exacte pour utiliser Koun (utilisable jusqu'au " + date(Config.FIN_MS) + ").");
+        else ecran("L'heure du téléphone n'est pas juste", "La date du téléphone est avant la création de cette version de Koun (" + date(Config.DEBUT_MS) + "). Remets le téléphone à l'heure exacte.");
+        return false;
+    }
+
+    private void ecran(String titre, String texte) {
+        fini = true;
+        minuterie.removeCallbacks(controle);
+        String h = Ecran.html(titre, texte);
+        vue.loadDataWithBaseURL(null, h, "text/html", "UTF-8", null);
+    }
+
+    private static String date(long ms) {
+        return new SimpleDateFormat("dd/MM/yyyy 'à' HH:mm", Locale.FRANCE).format(new Date(ms));
     }
 
     /** Pont appelé par la page pour enregistrer un fichier qu'elle télécharge (data URL en base 64). */
