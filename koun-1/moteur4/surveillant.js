@@ -32,12 +32,12 @@
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)'
   };
   // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
   var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique', 'confirmee'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique', 'confirmee'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique', 'confirmee'] }; // confirmee : la règle A (verrouillée) pose la décision, quel que soit le duel
   var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
-  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee'];
+  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee', 'contredite'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
@@ -60,7 +60,7 @@
       // lignes Rouge et Penalty séparées (mise à jour 4.2 du propriétaire, 2026-11-29) : « Oui » seulement quand c'est probable
       rouge: I.rouge.veto ? 'Non' : I.rouge.niveau === 'probable' ? 'Oui — contre ' + nm(I.rouge.camp) : I.rouge.niveau === 'possible' ? 'Possible contre ' + nm(I.rouge.camp) : 'Non',
       i: I.penalty.niveau === 'probable' ? 'Oui — pour ' + nm(I.penalty.camp) : I.penalty.niveau === 'possible' ? 'Possible pour ' + nm(I.penalty.camp) : 'Non',
-      vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : ''
+      vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : d.contredite ? '⚠ Contredite (vérification)' : ''
     };
   }
   var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »' };

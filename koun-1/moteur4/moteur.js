@@ -544,13 +544,20 @@
   var INDICE_CONTRE_BOUCLES_OBS = { autre: 9, nul: 2, boucles: 1 }; // 213 matchs joués (2026-11-29), verdicts finals après la somme symétrique M10/M11 (2 cas lui passent la main)
   // Victoire confirmée par la vérification (2026-11-28, renforcée, puis affinée après Al Ettifaq – Al Hilal) : matchs joués, vainqueur annoncé quand ni le thème de
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
-  var REGLE_B_CONTRADICTION = false; // règle B du propriétaire (mise à jour 4.2), en attente : voir l'étape de la vérification dans verdict
+  var CONTREDITE_OBS = { gagne: 46, sur: 71, nul: 11, nePerdPas: 57, autres: { gagne: 67, sur: 95 } }; // règle B corrigée : 213 matchs joués (2026-11-29)
   var VERIF_CONFIRME_OBS = { gagne: 32, sur: 38, nePerdPas: 34 }; // 213 matchs joués au 2026-11-29 (les 52 du 28 novembre compris) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
   // donne au moteur les mères du thème somme : tout le verdict affiché est alors calculé sur ce thème.
   function themeVerification(L) { var b = L.theme.bases; return { meres: [b[1], b[4], b[7], b[10]] }; }
+  // THÈMES DÉRIVÉS DE L'AXE ANGULAIRE (propriétaire, 2026-11-29 : « intègre la superposition des thèmes dérivés, expose-les ») : chaque thème dérivé a pour mères
+  // M1, M4, M7, M10 du précédent ; la chaîne passe par 0 à 2 thèmes puis tourne en boucle de 1, 2 ou 4 (65 536 thèmes). Superposés, les 4 thèmes d'une boucle
+  // de 4 donnent Populus dans les 16 maisons ; une boucle de 2, les mères Populus, z, Populus, z (outils/barcelone_boucles.js).
+  function themesDerives(L) { var x = L.theme.meres.slice(), vu = {}, ch = [];
+    while (!vu[x.join('-')]) { vu[x.join('-')] = ch.length + 1; ch.push(x); x = themeVerification(lire(x)).meres; }
+    var d = vu[x.join('-')] - 1, boucle = ch.slice(d), sup = [0, 1, 2, 3].map(function (i) { return boucle.map(function (m) { return m[i]; }).reduce(K.additionner); });
+    return { avant: ch.slice(1, d), boucle: boucle, longueur: boucle.length, superposition: sup, annulee: sup.every(function (f) { return f === 16; }) }; }
   function themeSomme(L) { var b = L.theme.bases, v = K.construire(themeVerification(L).meres).bases; return { meres: [1, 2, 3, 4].map(function (h) { return K.additionner(b[h], v[h]); }) }; }
   // SOMME SYMÉTRIQUE M10/M11 DU THÈME DOUBLE (piste du propriétaire, 2026-11-29 : « pour le nul vérifie la somme symétrique M2,3 et M6,7, M10,11 », « le test concerne
   // le thème double, base et résultante », « je t'ai dit de trouver le nul ») : le thème double fondu en un seul, le thème somme. Quand la base de M11 y reprend M10 (la
@@ -656,11 +663,7 @@
       V.verification = { meres: TV.meres, decision: dV, communes: communes, avant: V.decision.resultat, cycle: cycle, pointFixe: cycle === 1 ? x.slice() : null, pointFixeRetenu: pf, cycle2: c2, verdictsCycle: dC };
       if (pf || mm) V.decision = { resultat: 'N', type: 'verification', raison: (pf ? 'la chaîne des vérifications s\'arrête sur un thème qui est sa propre vérification (point fixe ' + x.join('-') + ') : plus rien ne bouge'
           : 'la chaîne des vérifications oscille entre deux thèmes, et aucun des deux ne désigne ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ' (ils donnent ' + c2.map(function (v) { return v === 'N' ? 'égalité' : v === '1' ? 'R1' : 'R7'; }).join(' et ') + ') ; la figure de M' + communes.join(' et de M') + ' est la même dans le thème et sa vérification')
-          + ' : égalité (en cours d\'étude ; 12 nuls sur 17 dans ces cas, 213 matchs) · indice : ' + VC.texte };
-      // RÈGLE B — CONTRADICTION (propriétaire, mise à jour 4.2 du 2026-11-29) : le thème de vérification annonce l'autre pôle → égalité. EN ATTENTE, désactivée
-      // (REGLE_B_CONTRADICTION) : sur les 213 matchs joués, elle change 67 victoires en égalités dont 11 seulement ont été nulles, et perd 43 victoires justes
-      // (verdicts justes 141 → 109 ; 126 premiers 90 → 69, jamais vus 51 → 40). À activer sur décision du propriétaire.
-      else if (REGLE_B_CONTRADICTION && dV === (V.decision.resultat === '1' ? '2' : '1')) V.decision = { resultat: 'N', type: 'contradiction', raison: 'contradiction de la vérification : le thème principal annonce ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ' mais sa vérification (mères ' + TV.meres.join('-') + ') annonce ' + (dV === '1' ? 'R1' : 'R7') + ' · égalité (règle B) · indice : ' + VC.texte }; }
+          + ' : égalité (en cours d\'étude ; 12 nuls sur 17 dans ces cas, 213 matchs) · indice : ' + VC.texte }; }
     etape('verification');
     // INDICE CONTRE LES BOUCLES (2026-11-28, après Real Salt Lake – Vancouver 0-1, où la règle des boucles donnait R1) : quand la victoire des boucles est restée en place
     // et que l'indice de victoire (score de convergence) est à −2 ou moins contre elle, c'est l'autre pôle qui gagne. Appliqué en dernier, sur le verdict principal :
@@ -710,10 +713,19 @@
       var oC = VERIF_CONFIRME_OBS, gC = V.verification.verdictsCycle.filter(function (r) { return r === V.decision.resultat; }).length;
       V.decision.confirmee = { cycle: V.verification.cycle, pour: gC, texte: 'victoire confirmée et verrouillée par la vérification : le thème de vérification n\'annonce pas ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ', chaîne de ' + V.verification.cycle + ' thèmes sans contre-verdict (' + gC + ' pour ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ', ' + (V.verification.cycle - gC) + ' égalité) — ' + oC.gagne + ' victoires sur ' + oC.sur + ' matchs joués dans ce cas, ' + oC.nePerdPas + ' sans défaite' };
       V.decision.verrouille = true; V.decision.type = 'confirmation'; }
+    // RÈGLE B CORRIGÉE (propriétaire, 2026-11-29 : « corrige la règle B »). La règle B de la mise à jour 4.2 changeait en égalité toute victoire que la vérification
+    // contredit (elle annonce l'autre pôle) : sur les 213 matchs joués, 11 nuls sur 71 (15 %, moins que la moyenne de 23 %), 46 victoires justes perdues, verdicts
+    // justes 141 → 109. Aucune des 20 restrictions essayées (boucle, 2e dérivé, thème somme, duel, indice, domicile…) ne gagne, ni sur les 126 premiers ni sur les
+    // 87 jamais vus : la contradiction n'annonce pas le nul. Corrigée, elle signale la victoire « contredite » sans la changer — pendant de la règle A : la victoire
+    // annoncée a tenu 46 fois sur 71 quand la vérification la contredit, 67 sur 95 sinon.
+    if (!sansVerification && V.verification && (V.decision.resultat === '1' || V.decision.resultat === '2') && V.verification.decision === (V.decision.resultat === '1' ? '2' : '1')) {
+      var oB = CONTREDITE_OBS; V.decision.contredite = { texte: 'victoire contredite par la vérification : son thème (mères ' + V.verification.meres.join('-') + ') annonce ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ' — la victoire annoncée a tenu ' + oB.gagne + ' fois sur ' + oB.sur + ' dans ce cas (' + oB.autres.gagne + ' sur ' + oB.autres.sur + ' sans contradiction), ' + oB.nul + ' nuls : la contradiction n\'annonce pas le nul (règle B corrigée)' };
+      V.decision.raison += ' · ' + V.decision.contredite.texte; }
     // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
     if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
     V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
     if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: !V.decision.verrouille });
+    if (V.decision.contredite) ET.push({ etape: 'contredite', resultat: V.decision.resultat, qualificatif: true });
     V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
     return V; }
   // BLOCAGE — une seule définition pour tout le moteur (2026-11-27, chaîne du propriétaire : la figure k attaque k + 3, « M(h+1) attaque M(h+4) », sur les 16 maisons).
@@ -907,7 +919,7 @@
   var INCIDENT_PARITE_OBS = { seul: { incident: 10, sur: 16 }, autres: { incident: 3, sur: 15 } };
   function pariteIncident(L) { var Q = marquage(L), a = Q.R1.parite.impairs === 3, b = Q.R7.parite.impairs === 3, pole = a !== b ? (a ? 'R1' : 'R7') : null;
     return { pole: pole, impairsR1: Q.R1.parite.impairs, impairsR7: Q.R7.parite.impairs, obs: pole ? INCIDENT_PARITE_OBS.seul : INCIDENT_PARITE_OBS.autres }; }
-  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, sommeSymetrique: sommeSymetrique, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
+  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
   root.KOUN4 = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

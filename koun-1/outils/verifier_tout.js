@@ -33,6 +33,9 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // départage du même front (2026-11-28) : R1 et R7 dans le même front, l'un a plus de points (figure chez elle, front direct chez lui) → il gagne ; jamais hors du même front
   { const mf = L.R1.front === L.R7.front, b = L.theme.bases, pt = p => { const g = L[p].figure, fd = ((g + 3) % 16) + 1; return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, w = mf && pt('R1') !== pt('R7') ? (pt('R1') > pt('R7') ? '1' : '2') : null;
     if (w && V.decision.resultat !== w) e('même front : le départage par le front direct n\'est pas appliqué', s); if (V.decision.frontDirect && !w) e('départage du front direct hors de sa condition', s); }
+  // règle B corrigée (2026-11-29) : « contredite » exactement quand la victoire finale est annoncée à l'opposé par le thème de vérification ; jamais avec « confirmée »
+  { const ct = !!(V.verification && V.decision.resultat !== 'N' && V.verification.decision === (V.decision.resultat === '1' ? '2' : '1'));
+    if (ct !== !!V.decision.contredite) e('victoire contredite : le signal ne suit pas sa condition', s); if (V.decision.contredite && V.decision.confirmee) e('victoire à la fois confirmée et contredite', s); }
   if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e('« deux marquent » différent du marquage final', s);
   if (H.mt1.marqueurs.concat(H.mt2.marqueurs).some(p => !H[p].marque)) e('mi-temps : but pour un pôle qui ne marque pas', s);
   if (H.buts.valeur < (p1 ? 1 : 0) + (p7 ? 1 : 0)) e('buts < pôles qui marquent', s); }
