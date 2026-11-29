@@ -67,6 +67,13 @@ for (const [nom, a] of [['base de M11 = M10 (Populus, Carcer)', gB], ['résultan
   const vj = a => { const v = a.filter(d => d.moteur !== 'N'); return v.filter(d => d.juste).length + '/' + v.length + ' (' + pc(v.filter(d => d.juste).length, v.length) + ')'; };
   dire('La victoire annoncée par le moteur tient : quand la résultante de M11 reprend M10, ' + vj(gR) + ' (développement ' + vj(lot(gR, 'dev')) + ', jamais vus ' + vj(lot(gR, 'jv')) + ') ; quand c\'est la base, ' + vj(gB) + ' ; ni l\'un ni l\'autre, ' + vj(gA) + ' ; toutes les victoires annoncées, ' + vj(D) + '.\n'); }
 
+// ── 3 bis. la règle dans le moteur (intégrée le 2026-11-29) : le verdict d'avant est gardé par le moteur (decision.avant) ; on compte les verdicts justes avant et après
+{ const jst = (r, d) => r === 'N' ? d.nul === 1 : r === '1' ? d.sc[0] > d.sc[1] : d.sc[1] > d.sc[0], X = D.map(d => { const V2 = M.verdict(M.lire(d.t)).decision; return { d, ch: V2.type === 'somme-symetrique', apres: V2.resultat, avant: V2.type === 'somme-symetrique' ? V2.avant : V2.resultat }; });
+  const bilan = l => { const a = X.filter(x => !l || x.d.lot === l); return a.filter(x => jst(x.avant, x.d)).length + ' → ' + a.filter(x => jst(x.apres, x.d)).length + ' sur ' + a.length; }, chg = X.filter(x => x.ch);
+  dire('### La règle dans le moteur\n');
+  dire('Intégrée au verdict le 2026-11-29 (en observation) : dans le thème somme, quand la base de M11 reprend M10, une victoire annoncée de R7 devient une égalité ; une égalité annoncée est confirmée ; R1, le domicile, garde sa victoire ; le départage du même front et les pôles identiques gardent leur règle (le surveillant le signale : consigne S19). La page affiche « Égalité (somme symétrique) ».\n');
+  dire('Verdicts justes sur les matchs joués : ' + bilan() + ' (développement ' + bilan('dev') + ', jamais vus ' + bilan('jv') + '). Verdicts changés : ' + chg.length + ', dont ' + chg.filter(x => x.d.nul).length + ' nuls — ' + chg.map(x => (x.d.nom || x.d.t.join('-')) + ' ' + x.d.sc.join('-')).join(' · ') + '.\n'); }
+
 // ── 4. les matchs, un par un
 dire('## 4. Les matchs\n');
 for (const [i, j] of [[10, 11]]) for (const [g, nom, f] of REL(i, j)) { const o = D.filter(d => som(d, i, j) === f);

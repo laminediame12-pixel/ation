@@ -32,12 +32,12 @@
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée (qualificatif)'
   };
   // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
-  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification'] };
+  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique'] };
   var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
-  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'nette', 'confirmee'];
+  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
@@ -53,7 +53,7 @@
     var tg = function (X) { return X.impose ? (X.marque ? 'Marque' : 'Ne marque pas') : ({ assure: 'Marque (assuré)', marque: 'Marque', possible: 'Marque possible', non: 'Ne marque pas' })[X.propre.niveau]; };
     return {
       titre: somme ? 'Verdict du thème somme (' + meres.join('-') + ')' : 'Verdict',
-      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'verification' ? 'Égalité (vérification)' : 'Égalité (n-n)') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
+      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'verification' ? 'Égalité (vérification)' : d.type === 'somme-symetrique' ? 'Égalité (somme symétrique)' : 'Égalité (n-n)') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
       e: V.noyauTerre.phase, b: H.deux.oui ? 'Oui' : 'Non', m1: tg(H.R1), m7: tg(H.R7), bt: '≈ ' + String(H.buts.valeur).replace('.', ',') + ' buts',
       r: H.mt1.butAttendu ? 'But : ' + (H.mt1.marqueurs.length ? H.mt1.marqueurs.map(nm).join(' et ') : 'équipe non déterminée') : 'Pas de but',
       s: H.mt2.marqueurs.length ? 'But : ' + H.mt2.marqueurs.map(nm).join(' et ') : 'Équipe non désignée',
@@ -139,6 +139,15 @@
       regle: 'chaque verdict est posé par une règle de l\'approche de son duel : boucles différentes → règle des boucles, indice contre les boucles, égalités ; même boucle (fronts binômes) → appel, domicile, marquage, égalités ; même front → départage par le front direct, pôles identiques, et les règles de la même boucle',
       controle: function (c) { var t = c.V.duel.type, e = c.V.decision.etape;
         return { erreurs: APPROCHE[t].indexOf(e) >= 0 ? [] : [X('duel ' + t + ' (' + c.V.duel.nom + ') : le verdict est posé par la règle « ' + REGLES[e] + ' », qui n\'est pas de son approche', 'étape 5 — duel ' + t + ' : une règle d\'une autre approche pose le verdict', 5, e)] }; } },
+    { id: 'S19', etape: 5, ou: 'theme', source: 'propriétaire, 2026-11-29', mots: '« je t\'ai dit de trouver le nul, je t\'ai donné une piste » — la somme symétrique M2,3 · M6,7 · M10,11 du thème double, base et résultante',
+      regle: 'dans le thème somme (principal + vérification), quand la base de M11 reprend M10 (sa base ou sa résultante), le moteur n\'annonce pas la victoire de R7 ; si le départage du même front ou les pôles identiques la gardent, c\'est à trancher',
+      controle: function (c) { var th = function (m) { var x = [null, m[0], m[1], m[2], m[3]]; for (var l = 0; l < 4; l++) x[5 + l] = CLE[m.map(function (f) { return K.niveaux(f)[l]; }).join()];
+          x[9] = add(x[1], x[2]); x[10] = add(x[3], x[4]); x[11] = add(x[5], x[6]); x[12] = add(x[7], x[8]); x[13] = add(x[9], x[10]); x[14] = add(x[11], x[12]); x[15] = add(x[13], x[14]); x[16] = add(x[15], x[1]); return x; };
+        var b = th(c.meres), v = th([b[1], b[4], b[7], b[10]]), S = th([1, 2, 3, 4].map(function (h) { return add(b[h], v[h]); }));
+        if (!(S[11] === S[10] || S[11] === add(S[10], 10))) return null; var d = c.V.decision; if (d.resultat !== '2') return { erreurs: [] };
+        var gd = d.frontDirect || d.polesIdentiques || (c.V.departageFront && c.V.departageFront.gagnant === '2');
+        return gd ? { erreurs: [], aTrancher: [X('la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par ' + (d.polesIdentiques ? 'les pôles identiques' : 'le départage du même front'), 'étape 5 — règle « ' + REGLES['somme-symetrique'] + ' » : deux règles du propriétaire se contredisent', 5, 'somme-symetrique')] }
+          : { erreurs: [X('la base de M11 reprend M10 dans le thème somme, et le verdict reste la victoire de R7', 'étape 5 — règle « ' + REGLES['somme-symetrique'] + ' » : l\'égalité n\'est pas posée', 5, 'somme-symetrique')] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';

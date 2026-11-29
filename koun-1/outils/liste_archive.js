@@ -13,7 +13,7 @@ const connus = new Set(); lire('validation/scores-reels.json').forEach(x => conn
 const reste = lire('validation/themes-25-30-novembre.json').filter(x => x.date >= AUJ && !connus.has(x.theme + '|' + x.date));
 // taux observés des actions inévitables, moteur actuel, recalculés le 2026-11-29 sur les 213 matchs joués (les 52 du 28 novembre compris) ; une action n'est en vert
 // que si elle tient au moins 9 fois sur 10 (la 1re mi-temps est tombée à 30 sur 38 avec les matchs du 28 : elle n'est plus inévitable)
-const TAUX = { mt1: '30 sur 38', m3711: '80 sur 89', rouge: '40 sur 42', nul: '78 sur 88' }, pct = k => { const x = TAUX[k].split(' sur ').map(Number); return x[0] / x[1]; }, INEV = k => pct(k) >= 0.9;
+const TAUX = { mt1: '30 sur 38', m3711: '80 sur 89', rouge: '41 sur 43', nul: '76 sur 85' }, pct = k => { const x = TAUX[k].split(' sur ').map(Number); return x[0] / x[1]; }, INEV = k => pct(k) >= 0.9;
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 (async () => { const b = await chromium.launch(), p = await b.newPage(), err = []; p.on('pageerror', e => err.push(e.message));
   const L = [];
@@ -34,7 +34,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
   const ligne = (lab, val, cls, note) => '<li class="' + (cls || '') + '"><span class="lab">' + esc(lab) + '</span><span class="val">' + esc(val) + (note ? ' <small>' + esc(note) + '</small>' : '') + '</span></li>';
   const carte = y => { const x = y.x, A = y.aff, inc = A.inc.split(' · '), clsV = y.d === '1' ? 'r1' : y.d === '2' ? 'r7' : 'eg';
     let h = '<article class="m"><header><span class="ch">' + esc(x.championnat) + '</span><b>' + esc(x.equipe1) + ' – ' + esc(x.equipe2) + '</b><span class="th">' + esc(x.theme) + '</span></header><ul>';
-    h += ligne('🏆 Verdict', A.v + (A.conf ? ' · ' + A.conf : ''), 'v ' + clsV, A.conf ? 'ni la vérification ni son cycle n\'annoncent le perdant : 32 victoires sur 39 (213 matchs joués)' : '');
+    h += ligne('🏆 Verdict', A.v + (A.conf ? ' · ' + A.conf : ''), 'v ' + clsV, A.conf ? 'ni la vérification ni son cycle n\'annoncent le perdant : 32 victoires sur 38 (213 matchs joués)' : '');
     h += ligne('⚽ ' + x.equipe1 + ' (R1) marque', A.m1, y.vert.m1 ? 'vert' : '', y.vert.m1 ? 'M3+M7+M11 · ' + TAUX.m3711 : '');
     h += ligne('⚽ ' + x.equipe2 + ' (R7) marque', A.m7, y.vert.m7 ? 'vert' : '', y.vert.m7 ? 'M3+M7+M11 · ' + TAUX.m3711 : '');
     h += ligne('⚽ Deux marquent', A.deux);

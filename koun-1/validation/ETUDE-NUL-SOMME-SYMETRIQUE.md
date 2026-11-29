@@ -141,17 +141,17 @@ Les lectures à p < 0,05 sur le développement :
 
 ## 5. Avec le moteur
 
-Le moteur annonce une égalité dans 38 matchs, 22 nuls (58 %) ; une victoire dans 175 matchs, dont 28 nuls qu'il manque.
+Le moteur annonce une égalité dans 47 matchs, 28 nuls (60 %) ; une victoire dans 166 matchs, dont 22 nuls qu'il manque.
 
 Les lectures confirmées :
 
 | Lecture | Victoires annoncées avec : nuls · justes | Victoires annoncées sans : nuls | Égalités annoncées avec : nuls | Égalités annoncées sans : nuls | Ces victoires changées en égalité (développement / jamais vus) |
 |---|---|---|---|---|---|
-| M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) | 3/9 (33 %) · 3 justes | 25/166 (15 %) | 7/9 (78 %) | 15/29 (52 %) | 0 / 0 |
+| M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) | 2/7 (29 %) · 3 justes | 20/159 (13 %) | 8/11 (73 %) | 20/36 (56 %) | -1 / 0 |
 
 Changer en égalité les victoires annoncées sous l'une de ces lectures rapporterait des matchs sur les deux lots : aucune.
 
-Quand le moteur annonce l'égalité, avec « M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) » contre sans : développement 4 nuls sur 5 contre 9 sur 15 ; jamais vus 3 nuls sur 4 contre 6 sur 14.
+Quand le moteur annonce l'égalité, avec « M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) » contre sans : développement 5 nuls sur 6 contre 11 sur 18 ; jamais vus 3 nuls sur 5 contre 9 sur 18.
 
 Les matchs où « M10+M11 : même somme dans les deux thèmes (thème somme : M10 = M11) » est vraie (18) : Nice–Lorient 3-3 (nul) · Argentine–Costa Rica 5-0 · Paris Saint-Germain–Real Madrid 4-5 · équipes à préciser 4-2 · Tijuana–Pumas 1-1 (nul) · Bayern–Cologne 1-1 (nul) · Aston Villa–Sunderland 0-0 (nul) · Falkirk–St Johnstone 2-1 · Lille–Lyon 0-1 · Sporting – Manchester United 2-2 (nul) · Beşiktaş – Hapoel Beer-Sheva 2-1 [jamais vu] · Abha – Al Shabab 0-1 [jamais vu] · Al Faisaly – Al Diriyah 2-2 (nul) [jamais vu] · Leganés – Sabadell 0-0 (nul) [jamais vu] · Werder Brême – Mönchengladbach 3-3 (nul) [jamais vu] · Groningue – Willem II 1-1 (nul) [jamais vu] · Cercle Bruges – Malines 3-1 [jamais vu] · Atalanta – Inter 4-4 (nul).
 

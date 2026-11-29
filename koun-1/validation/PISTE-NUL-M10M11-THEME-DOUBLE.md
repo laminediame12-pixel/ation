@@ -60,19 +60,25 @@ Pour M10+M11, la carte des figures **se retrouve d'un lot à l'autre, dans les d
 
 | Groupe | Égalité annoncée : nuls | Victoire annoncée : nuls | Victoires annoncées justes |
 |---|---|---|---|
-| base de M11 = M10 (Populus, Carcer) | 9/11 | 9/23 | 10 |
+| base de M11 = M10 (Populus, Carcer) | 15/20 | 3/14 | 8 |
 | résultante de M11 = M10 (Conjunctio, Via) | 2/4 | 1/30 | 25 |
 | ni l'un ni l'autre | 11/23 | 18/122 | 80 |
 
-Quand le moteur annonce l'égalité et que la base de M11 reprend M10 : 9/11 nuls. Quand il annonce une victoire dans ce groupe : 9 nuls, 10 victoires justes, 4 fausses : changer ces victoires en égalité ne rapporte rien. Égalités annoncées alors que la résultante de M11 reprend M10 : 2/4 nuls (Viktoria Plzeň – Benfica 4-0, Preston – Norwich 1-1, West Ham – Stoke City 1-0, Zulte Waregem – Royal Antwerp 2-2).
+Quand le moteur annonce l'égalité et que la base de M11 reprend M10 : 15/20 nuls. Quand il annonce une victoire dans ce groupe : 3 nuls, 8 victoires justes, 3 fausses : changer ces victoires en égalité ne rapporte rien. Égalités annoncées alors que la résultante de M11 reprend M10 : 2/4 nuls (Viktoria Plzeň – Benfica 4-0, Preston – Norwich 1-1, West Ham – Stoke City 1-0, Zulte Waregem – Royal Antwerp 2-2).
 
-La victoire annoncée par le moteur tient : quand la résultante de M11 reprend M10, 25/30 (83 %) (développement 18/20 (90 %), jamais vus 7/10 (70 %)) ; quand c'est la base, 10/23 (43 %) ; ni l'un ni l'autre, 80/122 (66 %) ; toutes les victoires annoncées, 115/175 (66 %).
+La victoire annoncée par le moteur tient : quand la résultante de M11 reprend M10, 25/30 (83 %) (développement 18/20 (90 %), jamais vus 7/10 (70 %)) ; quand c'est la base, 8/14 (57 %) ; ni l'un ni l'autre, 80/122 (66 %) ; toutes les victoires annoncées, 113/166 (68 %).
+
+### La règle dans le moteur
+
+Intégrée au verdict le 2026-11-29 (en observation) : dans le thème somme, quand la base de M11 reprend M10, une victoire annoncée de R7 devient une égalité ; une égalité annoncée est confirmée ; R1, le domicile, garde sa victoire ; le départage du même front et les pôles identiques gardent leur règle (le surveillant le signale : consigne S19). La page affiche « Égalité (somme symétrique) ».
+
+Verdicts justes sur les matchs joués : 137 → 141 sur 213 (développement 88 → 90 sur 126, jamais vus 49 → 51 sur 87). Verdicts changés : 9, dont 6 nuls — Nice–Lorient 3-3 · Hibernian–Dundee United 0-4 · Beşiktaş – Hapoel Beer-Sheva 2-1 · Ferencváros – Celje 0-0 · Real Salt Lake – Vancouver 0-1 · QPR – Sheffield United 1-1 · Kifisia – Kalamata 2-2 · Lens – Toulouse 1-1 · Bologna – Udinese 1-1.
 
 ## 4. Les matchs
 
 **même base (b10 = b11, somme Populus) — 10/18 nuls**
 
-- Nice–Lorient 3-3 — **nul** · thème 2-9-6-5 · moteur : R7
+- Nice–Lorient 3-3 — **nul** · thème 2-9-6-5 · moteur : égalité
 - Argentine–Costa Rica 5-0 · thème 2-12-15-14 · moteur : égalité
 - Paris Saint-Germain–Real Madrid 4-5 · thème 7-16-3-12 · moteur : R1
 - équipes à préciser 4-2 · thème 1-3-15-4 · moteur : R1
@@ -82,7 +88,7 @@ La victoire annoncée par le moteur tient : quand la résultante de M11 reprend 
 - Falkirk–St Johnstone 2-1 · thème 1-1-11-13 · moteur : R1
 - Lille–Lyon 0-1 · thème 9-5-12-10 · moteur : R1
 - Sporting – Manchester United 2-2 — **nul** · thème 9-5-13-2 · moteur : R1
-- Beşiktaş – Hapoel Beer-Sheva 2-1 · thème 10-14-12-16 · moteur : R7 · jamais vu
+- Beşiktaş – Hapoel Beer-Sheva 2-1 · thème 10-14-12-16 · moteur : égalité · jamais vu
 - Abha – Al Shabab 0-1 · thème 16-7-6-14 · moteur : égalité · jamais vu
 - Al Faisaly – Al Diriyah 2-2 — **nul** · thème 1-8-3-4 · moteur : R1 · jamais vu
 - Leganés – Sabadell 0-0 — **nul** · thème 8-7-16-2 · moteur : égalité · jamais vu
@@ -95,20 +101,20 @@ La victoire annoncée par le moteur tient : quand la résultante de M11 reprend 
 
 - Westerlo–Charleroi 2-1 · thème 4-7-10-10 · moteur : R1
 - Southampton–Derby 2-0 · thème 11-16-4-13 · moteur : R1
-- Hibernian–Dundee United 0-4 · thème 11-1-2-16 · moteur : R7
+- Hibernian–Dundee United 0-4 · thème 11-1-2-16 · moteur : égalité
 - Strasbourg–Brest 0-1 · thème 3-1-15-1 · moteur : R1
 - Schalke–Stuttgart 0-0 — **nul** · thème 3-16-2-1 · moteur : égalité
 - 4·16·15·9 2-2 — **nul** · thème 4-16-15-9 · moteur : égalité
 - Hoffenheim – Sturm Graz 3-1 · thème 5-10-4-11 · moteur : R1 · jamais vu
-- Ferencváros – Celje 0-0 — **nul** · thème 12-9-5-5 · moteur : R7 · jamais vu
-- Real Salt Lake – Vancouver 0-1 · thème 6-9-2-8 · moteur : R7 · jamais vu
+- Ferencváros – Celje 0-0 — **nul** · thème 12-9-5-5 · moteur : égalité · jamais vu
+- Real Salt Lake – Vancouver 0-1 · thème 6-9-2-8 · moteur : égalité · jamais vu
 - Blackburn – Charlton 1-0 · thème 3-8-10-1 · moteur : R1 · jamais vu
-- QPR – Sheffield United 1-1 — **nul** · thème 5-8-2-9 · moteur : R7 · jamais vu
+- QPR – Sheffield United 1-1 — **nul** · thème 5-8-2-9 · moteur : égalité · jamais vu
 - Charleroi – Beveren 0-0 — **nul** · thème 5-8-13-12 · moteur : R1 · jamais vu
-- Kifisia – Kalamata 2-2 — **nul** · thème 11-8-15-8 · moteur : R7 · jamais vu
+- Kifisia – Kalamata 2-2 — **nul** · thème 11-8-15-8 · moteur : égalité · jamais vu
 - Philadelphie – New England 1-0 · thème 3-9-15-8 · moteur : R1 · jamais vu
-- Lens – Toulouse 1-1 — **nul** · thème 12-8-10-16 · moteur : R7
-- Bologna – Udinese 1-1 — **nul** · thème 5-13-3-7 · moteur : R7
+- Lens – Toulouse 1-1 — **nul** · thème 12-8-10-16 · moteur : égalité
+- Bologna – Udinese 1-1 — **nul** · thème 5-13-3-7 · moteur : égalité
 
 **croisée (b10 = r11, somme Conjunctio) — 3/21 nuls**
 

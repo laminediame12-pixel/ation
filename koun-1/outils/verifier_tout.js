@@ -11,8 +11,12 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // décision : boucles différentes → la règle du propriétaire (sauf égalité, ou indice à −2 ou moins contre son vainqueur : l'autre pôle) ; même boucle → un seul pôle marque, il gagne
   if (BD.domaine) { if (H.decision !== 'N' && w !== BD.gagnant && !V.decision.contreBoucles) e('boucles différentes : la décision n\'est pas celle de la règle', s);
     if (V.decision.contreBoucles && ((BD.gagnant === 'R1' ? 1 : -1) * M.victoireConvergence(L).score > -2 || w === BD.gagnant)) e('indice contre les boucles sans indice à −2 contre le vainqueur des boucles', s); if (w && !H[w].marque) e('boucles différentes : le vainqueur ne marque pas', s); }
-  else if (p1 !== p7 && V.decision.type !== 'verification' && !V.decision.polesIdentiques && !V.decision.frontDirect && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
-  if (H.decision === 'N' && !V.egalite.oui && V.decision.type !== 'bloques' && V.decision.type !== 'verification') e('égalité annoncée sans la condition d\'égalité', s);
+  else if (p1 !== p7 && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique' && !V.decision.polesIdentiques && !V.decision.frontDirect && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
+  if (H.decision === 'N' && !V.egalite.oui && V.decision.type !== 'bloques' && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique') e('égalité annoncée sans la condition d\'égalité', s);
+  // somme symétrique M10/M11 du thème double (2026-11-29) : base de M11 qui reprend M10 dans le thème somme → jamais R7, sauf départage du même front ou pôles identiques
+  { const SS = M.sommeSymetrique(L), gS = V.decision.frontDirect || V.decision.polesIdentiques || (V.departageFront && V.departageFront.gagnant === '2');
+    if (SS.cote === 'base' && V.decision.resultat === '2' && !gS) e('somme symétrique : la base de M11 reprend M10, mais victoire de R7', s);
+    if (V.decision.type === 'somme-symetrique' && (SS.cote !== 'base' || V.decision.avant !== '2')) e('égalité « somme symétrique » sans sa condition', s); }
   // victoire confirmée (2026-11-28, renforcée puis affinée) : exactement quand la chaîne est en cycle de 2 ou de 4, qu'aucun thème du cycle n'annonce le perdant et que la vérification elle-même ne l'annonce pas
   { const cf = !!(V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && V.decision.resultat !== 'N' && !V.verification.verdictsCycle.includes(V.decision.resultat === '1' ? '2' : '1') && V.verification.decision !== (V.decision.resultat === '1' ? '2' : '1')); if (cf !== !!V.decision.confirmee) e('victoire confirmée hors de sa condition', s); }
   // égalité « vérification » (2026-11-28) : le thème de vérification ne confirme pas le vainqueur et la figure de M7 ou de M14 est commune aux deux thèmes
@@ -25,7 +29,7 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // égalité « pôles bloqués » (2026-11-27) : hors boucles différentes, aucun pôle ne marque et les deux pôles sont bloqués
   if (V.decision.type === 'bloques' && (BD.domaine || p1 || p7 || !M.blocages(L, 'R1').length || !M.blocages(L, 'R7').length)) e('égalité « pôles bloqués » sans sa condition', s);
   if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N' && !V.decision.frontDirect) e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
-  if (H.decision === 'N' && p1 !== p7 && V.decision.type !== 'verification') e('égalité alors qu\'un seul pôle marque', s);
+  if (H.decision === 'N' && p1 !== p7 && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique') e('égalité alors qu\'un seul pôle marque', s);
   // départage du même front (2026-11-28) : R1 et R7 dans le même front, l'un a plus de points (figure chez elle, front direct chez lui) → il gagne ; jamais hors du même front
   { const mf = L.R1.front === L.R7.front, b = L.theme.bases, pt = p => { const g = L[p].figure, fd = ((g + 3) % 16) + 1; return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, w = mf && pt('R1') !== pt('R7') ? (pt('R1') > pt('R7') ? '1' : '2') : null;
     if (w && V.decision.resultat !== w) e('même front : le départage par le front direct n\'est pas appliqué', s); if (V.decision.frontDirect && !w) e('départage du front direct hors de sa condition', s); }
