@@ -72,11 +72,15 @@
     }).join('') + '</div>';
   }
 
+  // Infobulle d'une maison : noms de la base et de la résultante, niveaux activés.
+  function infobulle(L, h) {
+    var b = L.base(h), r = L.resu(h), act = actives(b, r);
+    return 'M' + h + ' · base : ' + K.nom(b) + ' · résultante : ' + K.nom(r) + (h === 16 ? ' (en M16, la base)' : '') +
+      (act.length ? ' · ' + (act.length > 1 ? 'niveaux activés : ' : 'niveau activé : ') + act.map(function (i) { return NIVEAUX[i]; }).join(', ') : '');
+  }
   // Une maison : base, trait, résultante ; en vue superposée, les figures des dérivés (D1 … Dn) à côté de celles du principal.
   function cellule(L, h, D) {
-    var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r);
-    var tip = 'M' + h + ' · base : ' + K.nom(b) + ' · résultante : ' + K.nom(r) + (h === 16 ? ' (en M16, la base)' : '') +
-      (act.length ? ' · ' + (act.length > 1 ? 'niveaux activés : ' : 'niveau activé : ') + act.map(function (i) { return NIVEAUX[i]; }).join(', ') : '');
+    var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r), tip = infobulle(L, h);
     function sup(k) {
       if (!D) return '';
       return '<div class="k-sup">' + D.map(function (x) {
@@ -93,11 +97,26 @@
     return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D); }).join('') + '</div>'; }).join('') + (fenetre || '');
   }
 
-  function legende() {
+  function legende(suite) {
     var sw = function (c) { return '<i class="k-sw ' + c + '"></i>'; };
     return '<div class="k-leg">Haut de chaque case : <b>base</b> · sous le trait : <b>résultante</b> (en M16, la base) · <b>niveau activé</b> : 2 points dans la résultante nés d’un niveau à 1 point de la base, coloré selon le front de la figure de base — ' +
-      sw('k-a1') + ' front de R1 · ' + sw('k-a7') + ' front de R7 · ' + sw('k-a17') + ' R1 et R7 du même front · ' + sw('k-aj') + ' autre front · cadre <span class="k-t1">jaune</span> : R1 · cadre <span class="k-t7">violet</span> : R7</div>';
+      sw('k-a1') + ' front de R1 · ' + sw('k-a7') + ' front de R7 · ' + sw('k-a17') + ' R1 et R7 du même front · ' + sw('k-aj') + ' autre front · cadre <span class="k-t1">jaune</span> : R1 · cadre <span class="k-t7">violet</span> : R7' + (suite ? ' · ' + suite : '') + '</div>';
   }
+
+  // Fenêtre CARRÉ (demande du propriétaire, 2026-12-04 : « enlève les noms des figures dans les maisons et aussi les directions ; laisse seulement
+  // la figure et les indications des maisons ; applique l'activation des figures de R1 et R7 comme dans le thème principal ») : la page appelle ces
+  // trois fonctions pour dessiner chaque maison du carré comme une maison de la pyramide (base, trait, résultante, niveaux activés).
+  root.kounLectureTheme = function (theme) {
+    if (!K || !M) return null;
+    var m = [1, 2, 3, 4].map(function (h) { return K.numero(theme && theme[h]); });
+    return m.some(function (x) { return !x; }) ? null : M.lire(m);
+  };
+  root.kounMaisonHTML = function (L, h) {
+    var b = L.base(h), r = L.resu(h);
+    return '<div class="k-part k-base">' + points(b) + '</div><div class="k-part k-res">' + points(r, actives(b, r), classeActivation(b, L)) + '</div>';
+  };
+  root.kounMaisonTitre = function (L, h) { return esc(infobulle(L, h)); };
+  root.kounLegendeActivation = legende;
 
   // Figures absentes : ni en base ni en résultante dans les 16 maisons du thème affiché.
   function absentes(L, titre) {
