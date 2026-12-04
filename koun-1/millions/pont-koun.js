@@ -70,7 +70,7 @@
     var k = e4.koun, tm = e4.tribunal || {}, h = [];
     if (!k) { host.innerHTML = '<div class="koun-verdict koun-err"><b>!</b><span>MOTEUR KOUN INDISPONIBLE</span></div><div class="tree">' + esc(e4.kounError) + '</div>'; return; }
     h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b>' + k.resultat + '</b><span>' + esc(libelle(k)) + '</span></div>');
-    if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par MILLIONS : le verdict est montré pour l’audit, il n’est pas publié.</div>');
+    if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par Koun (FI-5) : le verdict est montré pour l’audit, il n’est pas publié.</div>');
     h.push('<div class="tree">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
     h.push('<div class="tree"><b>Étape qui décide :</b> ' + esc(k.regle) + '</div>');
     h.push('<div class="tree"><b>Explication du moteur :</b> ' + esc(k.raison) + '</div>');

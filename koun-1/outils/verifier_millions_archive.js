@@ -2,7 +2,8 @@
 //   · l'archive de la page MILLIONS est celle de koun.html : mêmes lots, mêmes matchs dans le même ordre, mêmes scores ;
 //   · chaque lot affiche toutes ses lignes, avec le score connu ; les filtres date, championnat et équipe ne gardent que les bons matchs ;
 //   · « ▶ CHARGER » sur chacune des lignes : mères = figures du thème, équipes, date et championnat dans les champs de la page ; verdict Koun de la page
-//     = moteur Koun calculé ici (FI-5 avec le jour de la date) ; case VERDICT FINAL ; étiquette « validé par MILLIONS » = validation de la page ;
+//     = moteur Koun calculé ici (FI-5 avec le jour de la date) ; validation de la page (validation Koun) = FI-5 du moteur, panneau VALIDATION DU THÈME
+//     et ligne du compte d'accord ; case VERDICT FINAL ; étiquette « ✗ THÈME NON VALIDÉ » présente seulement quand la page refuse le thème ;
 //   · saisie d'un score : erreur sur un score mal écrit, enregistrement gardé après rechargement, export JSON (même format que koun.html), effacement ;
 //   · onglet « SAUVEGARDÉS » : la liste des thèmes sauvegardés de la page revient, et l'onglet choisi est retrouvé à la réouverture ;
 //   · de 320 à 1920 px : le panneau commence sous la barre du haut, tient dans l'écran et ne défile pas en largeur.
@@ -31,12 +32,12 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   // 2. chaque lot, sans filtre : toutes les lignes, dans l'ordre, avec leur score ; puis chaque ligne chargée dans la page
   await p.evaluate(() => { try { localStorage.removeItem('koun_archive_scores'); localStorage.removeItem('millions_archive_onglet'); } catch (e) {} });
   await ouvrir(p); await panneau(p);
-  const st = { lignes: 0, valides: 0, nonValides: 0, scores: 0 };
+  const st = { lignes: 0, valides: 0, nonValides: 0, scores: 0, fiValides: 0 };
   for (let l = 0; l < ARC.length; l++) {
     await panneau(p); await p.selectOption('#kaLot', String(l)); await p.selectOption('#kaDate', ''); await p.selectOption('#kaChamp', ''); await p.fill('#kaQ', '');
     const lignes = await p.evaluate(() => [...document.querySelectorAll('#kaL .ka-ligne')].map(r => ({ k: r.getAttribute('data-k'), sc: (r.querySelector('.ka-score') || {}).textContent || null,
       ok: !!r.querySelector('.ka-ok'), non: !!r.querySelector('.ka-non') })));
-    const att = ARC[l].m;
+    const att = ARC[l].m, compte = await p.evaluate(() => document.getElementById('kaN').textContent);
     if (lignes.length !== att.length) ecarts.push('lot ' + ARC[l].lot + ' : ' + lignes.length + ' lignes affichées, ' + att.length + ' attendues');
     att.forEach((x, i) => { const q = lignes[i] || {}; if (q.k !== cle(x)) ecarts.push('lot ' + ARC[l].lot + ' ligne ' + (i + 1) + ' : ' + q.k + ' au lieu de ' + cle(x));
       if ((q.sc || null) !== (x[5] || null)) ecarts.push(cle(x) + ' : score affiché ' + q.sc + ', archive ' + x[5]); if (x[5]) st.scores++; });
@@ -46,23 +47,29 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
       return { k: r.getAttribute('data-k'), tagOk: !!r.querySelector('.ka-ok'), tagNon: !!r.querySelector('.ka-non'), meres: [...document.querySelectorAll('#visibleMotherInputs select')].map(s => s.value),
         m: [1, 2, 3, 4].map(i => v('m' + i)), home: v('infoHome'), away: v('infoAway'), date: v('infoDate'), comp: v('infoCompetition'), nomR1: g('homeName').textContent, nomR7: g('awayName').textContent,
         ok: !!(z && z.integrity && z.integrity.ok), koun: z && z.e4 && z.e4.koun && z.e4.koun.resultat, fi: z && z.e4 && z.e4.koun && z.e4.koun.fiabilite, v1n2: g('v1n2').textContent.trim(),
-        panneau: (g('kounVerdictPanel').innerText || '').split('\n')[0], statut: g('controlStatus').textContent, ouvert: g('archivePanel').classList.contains('open') };
+        panneau: (g('kounVerdictPanel').innerText || '').split('\n')[0], statut: g('controlStatus').textContent, ouvert: g('archivePanel').classList.contains('open'),
+        validation: (g('axesUI').querySelector('.kv-f') || {}).textContent || null, haut: g('topThemeStatus').textContent };
     }));
     charges.forEach((q, i) => {
       const x = att[i], t = x[4].split('-').map(Number), L = M.lire(t), V = M.verdict(L).decision.resultat, fi = M.fiabilite(L, jourDe(x[0])), noms = t.map(n => FIG[n - 1]), nom = cle(x);
-      st.lignes++; if (q.ok) st.valides++; else st.nonValides++;
+      st.lignes++; if (q.ok) st.valides++; else st.nonValides++; if (fi.valide) st.fiValides++;
+      if (q.ok !== fi.valide) ecarts.push(nom + ' : validation de la page ' + (q.ok ? 'validé' : 'non validé') + ', FI-5 du moteur ' + (fi.valide ? 'valide' : 'non valide'));
+      const vt = q.ok ? '✓ THÈME VALIDÉ' : '✗ THÈME NON VALIDÉ';
+      if (q.validation !== vt || q.haut !== vt) ecarts.push(nom + ' : panneau de validation « ' + q.validation + ' », statut du haut « ' + q.haut + ' », attendu « ' + vt + ' »');
       if (q.meres.join() !== noms.join() || q.m.join() !== noms.join()) ecarts.push(nom + ' : mères ' + q.meres.join(' · ') + ', attendu ' + noms.join(' · '));
       if (q.home !== x[2] || q.away !== x[3] || q.date !== x[0] || q.comp !== x[1]) ecarts.push(nom + ' : champs ' + [q.home, q.away, q.date, q.comp].join(' | '));
       if (q.nomR1 !== x[2] || q.nomR7 !== x[3]) ecarts.push(nom + ' : équipes affichées ' + q.nomR1 + ' – ' + q.nomR7);
       if (q.koun !== V) ecarts.push(nom + ' : verdict Koun de la page ' + q.koun + ', moteur ' + V);
       if (!q.fi || q.fi.niveau !== fi.niveau || q.fi.total !== fi.total) ecarts.push(nom + ' : FI-5 de la page ' + JSON.stringify(q.fi) + ', moteur ' + JSON.stringify(fi));
       if (q.ok && q.v1n2 !== V) ecarts.push(nom + ' : case VERDICT FINAL « ' + q.v1n2 + ' », moteur ' + V);
-      if (!q.ok && q.v1n2 !== 'THÈME NON VALIDÉ') ecarts.push(nom + ' : thème non validé par MILLIONS mais la case affiche « ' + q.v1n2 + ' »');
+      if (!q.ok && q.v1n2 !== 'THÈME NON VALIDÉ') ecarts.push(nom + ' : thème non validé mais la case affiche « ' + q.v1n2 + ' »');
       if (!q.panneau.startsWith(V)) ecarts.push(nom + ' : panneau Koun « ' + q.panneau + ' », moteur ' + V);
-      if (q.tagOk !== q.ok || q.tagNon === q.ok) ecarts.push(nom + ' : étiquette de validation ' + (q.tagOk ? '✓' : q.tagNon ? '✗' : 'absente') + ', page ' + (q.ok ? 'validé' : 'non validé'));
+      if (q.tagOk || q.tagNon === q.ok) ecarts.push(nom + ' : étiquette de validation ' + (q.tagOk ? '✓' : q.tagNon ? '✗' : 'absente') + ', page ' + (q.ok ? 'validé' : 'non validé'));
       if (q.statut.indexOf('Match de l’archive chargé : ' + x[2] + ' – ' + x[3]) !== 0) ecarts.push(nom + ' : statut « ' + q.statut.slice(0, 90) + ' »');
       if (q.ouvert) ecarts.push(nom + ' : le panneau reste ouvert après le chargement');
     });
+    const nv = charges.filter(q => q.ok).length, ligneCompte = nv + ' thème' + (nv > 1 ? 's' : '') + ' validé' + (nv > 1 ? 's' : '') + ' par la page (validation Koun, figure du jour comprise)';
+    if (compte.indexOf(' · ' + ligneCompte + ' · ') < 0) ecarts.push('lot ' + ARC[l].lot + ' : ligne du compte « ' + compte + ' », attendu « ' + ligneCompte + ' »');
   }
   // la dernière ligne chargée est surlignée à la réouverture
   await panneau(p);
@@ -147,7 +154,7 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   await b.close();
 
   console.log('Archive MILLIONS : ' + ARC.map(l => l.lot + ' (' + l.m.length + ')').join(', ') + ' · ' + st.scores + ' scores connus');
-  console.log(st.lignes + ' lignes chargées dans la page : ' + st.valides + ' thèmes validés aussi par MILLIONS, ' + st.nonValides + ' non validés (verdict Koun montré pour l’audit)');
+  console.log(st.lignes + ' lignes chargées dans la page : ' + st.valides + ' thèmes validés par la page (validation Koun), ' + st.nonValides + ' non validés · FI-5 du moteur avec le jour de la date : ' + st.fiValides + ' valides');
   console.log('Écarts : ' + ecarts.length); ecarts.slice(0, 30).forEach(e => console.log('  ' + e));
   console.log('Erreurs de page : ' + erreurs.length); [...new Set(erreurs)].slice(0, 20).forEach(e => console.log('  ' + e));
   process.exit(ecarts.length || erreurs.length ? 1 : 0);

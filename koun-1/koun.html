@@ -204,17 +204,31 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     return { ecartBase: eb, ecartRes: er, equilibre: eb + er === 0 };
   }
   // FI-5 : binôme de M1 en maison angulaire ; somme de l'axe angulaire présente (son emplacement est ignoré) ; somme 3-5-11-15 présente ; figure du jour présente (si jour donné).
-  var FIGURE_DU_JOUR = [[12], [16, 5], [1, 7], [11], [15, 3], [6, 3], [10, 8]];
+  // criteres (2026-12-04, pour l'affichage) : pour chaque critère, la figure, ses maisons (base ou résultante) et celles qui sont dans l'axe angulaire ou en 3-5-11-15.
+  // Propriétaire : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour le binôme de M1 et la somme de l'axe angulaire, « dans cet axe-là ou axe
+  // angulaire » pour la somme 3-5-11-15 (adequate). La place adéquate est montrée ; elle ne change pas la validation ci-dessus.
+  var FIGURE_DU_JOUR = [[12], [16, 5], [1, 7], [11], [15, 3], [6, 3], [10, 8]], AXE_ANGULAIRE = [1, 4, 7, 10], AXE_3_5_11_15 = [3, 5, 11, 15];
   function fiabilite(L, jour) {
-    var ANG = [1, 4, 7, 10], T = L.theme.bases;
+    var ANG = AXE_ANGULAIRE, Q = AXE_3_5_11_15, T = L.theme.bases;
     var maisons = function (f) { var l = []; for (var h = 1; h <= 16; h++) if (T[h] === f || L.resu(h) === f) l.push(h); return l; };
     var somme = function (hs) { return hs.map(function (h) { return T[h]; }).reduce(K.additionner); };
-    var m1 = T[1], bin = (m1 - 1) % 4 < 2 ? m1 + 2 : m1 - 2;
+    var m1 = T[1], bin = (m1 - 1) % 4 < 2 ? m1 + 2 : m1 - 2, sa = somme(ANG), sq = somme(Q), aJour = jour !== undefined && jour !== null && jour >= 0 && jour <= 6;
     var enAxe = function (f) { return maisons(f).some(function (h) { return ANG.indexOf(h) >= 0; }); };
-    var c = [enAxe(bin), maisons(somme([1, 4, 7, 10])).length > 0, maisons(somme([3, 5, 11, 15])).length > 0];
-    if (jour !== undefined && jour !== null && jour >= 0 && jour <= 6) c.push(FIGURE_DU_JOUR[jour].some(function (f) { return maisons(f).length > 0; }));
+    var c = [enAxe(bin), maisons(sa).length > 0, maisons(sq).length > 0];
+    if (aJour) c.push(FIGURE_DU_JOUR[jour].some(function (f) { return maisons(f).length > 0; }));
     var n = c.filter(Boolean).length;
-    return { niveau: n, total: c.length, valide: n === c.length };
+    // place d'une figure : ses maisons et la couche de chacune (en M16, la résultante est la base), celles de l'axe angulaire et celles de 3-5-11-15
+    var place = function (f) {
+      var ms = maisons(f);
+      return { figure: f, maisons: ms.map(function (h) { return { maison: h, couche: T[h] !== f ? 'résultante' : h !== 16 && L.resu(h) === f ? 'base et résultante' : 'base' }; }),
+        angulaire: ms.filter(function (h) { return ANG.indexOf(h) >= 0; }), axe3_5_11_15: ms.filter(function (h) { return Q.indexOf(h) >= 0; }) };
+    };
+    var cr = [{ id: 'binome', nom: 'binôme de M1', regle: 'en maison angulaire', figures: [place(bin)], ok: c[0] },
+      { id: 'sommeAngulaire', nom: 'somme de l\'axe angulaire (M1+M4+M7+M10)', regle: 'présente', figures: [place(sa)], ok: c[1] },
+      { id: 'somme3_5_11_15', nom: 'somme de 3-5-11-15 (M3+M5+M11+M15)', regle: 'présente', figures: [place(sq)], ok: c[2] }];
+    cr.forEach(function (x) { var p = x.figures[0]; x.adequate = p.angulaire.length + p.axe3_5_11_15.length > 0; });
+    if (aJour) cr.push({ id: 'jour', nom: 'figure du jour', regle: 'présente', jour: jour, figures: FIGURE_DU_JOUR[jour].map(place), ok: c[3] });
+    return { niveau: n, total: c.length, valide: n === c.length, criteres: cr };
   }
 
 

@@ -6,8 +6,9 @@
    - Le panneau ▤ ARCHIVES reçoit deux onglets : « ARCHIVE KOUN » (ce module) et « SAUVEGARDÉS » (les thèmes sauvegardés dans la page, inchangés).
    - « ▶ CHARGER » met les quatre mères (numéro Koun → figure : les noms sont les mêmes dans les deux systèmes), les équipes, la date et le championnat
      dans la page, puis relance le calcul. Le verdict Koun lit la date (figure du jour).
-   - Chaque ligne dit si la validation de la page (verifyTheme16, sans la figure du jour) accepte le thème. Quand elle le refuse, la page affiche
-     « thème non validé » et montre le verdict Koun pour l'audit, comme pour un thème saisi à la main.
+   - La validation de la page est celle de Koun (FI-5, millions/validation-koun.js) : chaque thème de l'archive, tiré avec FI-5 pour le jour de son
+     match, est validé avec la date du match. Une ligne n'est marquée que si la page refuse le thème (« ✗ THÈME NON VALIDÉ ») ; la ligne du compte
+     donne le nombre de thèmes validés par la page.
    - Un score peut être saisi. Il est gardé dans le navigateur (clé koun_archive_scores, la même que koun.html) et s'exporte dans le même fichier JSON. */
 (function () {
   'use strict';
@@ -28,8 +29,8 @@
   function saisi(k) { var s = SAI[k]; return s && !s.edit && s.score ? s : null; }
   function logo(n) { try { return typeof logoEquipeV7 === 'function' ? logoEquipeV7(n, 16) : ''; } catch (e) { return ''; } }
   function garder() { try { localStorage.setItem(CLE, JSON.stringify(SAI)); return true; } catch (e) { return false; } }
-  // validation structurelle de la page (sans la figure du jour, comme pour un thème saisi à la main) : true, false, ou null si elle n'a pas pu être lue
-  function valideMillions(x) {
+  // validation de la page (validation Koun, avec la date du match : figure du jour comprise) : true, false, ou null si elle n'a pas pu être lue
+  function validePage(x) {
     var k = x[4] + '|' + x[0];
     if (!(k in VALIDE)) {
       try { VALIDE[k] = !!verifyTheme16(buildTheme(meres(x)), x[0], { requireFigureDuJour: false }).ok; } catch (e) { VALIDE[k] = null; }
@@ -60,7 +61,7 @@
     + '.ka-ligne>.btn{flex:none}'
     + '.ka-det{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:10px;line-height:1.5;color:#b9cfdb}'
     + '.ka-det .btn{padding:5px 8px}.ka-det input{width:78px}'
-    + '.ka-mu{color:#8faabd}.ka-pen{color:#ffad18}.ka-rg{color:#ff315e}.ka-ok{color:#20f39c}.ka-non{color:#ffad18}.ka-err{flex-basis:100%;color:#ff6683;font-weight:900}'
+    + '.ka-mu{color:#8faabd}.ka-pen{color:#ffad18}.ka-rg{color:#ff315e}.ka-non{color:#ffad18}.ka-err{flex-basis:100%;color:#ff6683;font-weight:900}'
     // le panneau commence sous la barre du haut (--koun-nav-bas, mesuré par la barre) : sous 800 px, elle a plusieurs rangées et le panneau cachait ses boutons
     + '#archivePanel{top:max(92px,calc(var(--koun-nav-bas,56px) + 8px));max-height:calc(100vh - max(92px,calc(var(--koun-nav-bas,56px) + 8px)) - 28px)}'
     + '@media(max-width:600px){.ka-champ{width:auto}.ka-match{flex-basis:100%;order:3}.ka-det{order:4}'
@@ -107,7 +108,7 @@
     return '<select data-f="' + f + '" aria-label="' + f + '">' + op.map(function (o) { return '<option value="' + esc(o) + '"' + (o === (v || '') ? ' selected' : '') + '>' + esc(o || '?') + '</option>'; }).join('') + '</select>';
   }
   function ligne(x) {
-    var k = cle(x), s = saisi(k), sc = s ? s.score : x[5], ed = edition[k], v = valideMillions(x), noms = meres(x);
+    var k = cle(x), s = saisi(k), sc = s ? s.score : x[5], ed = edition[k], v = validePage(x), noms = meres(x);
     var h = '<div class="ka-ligne' + (k === actif ? ' on' : '') + '" data-k="' + esc(k) + '">'
       + '<span class="ka-champ">' + esc(x[1]) + '</span>'
       + '<span class="ka-match">' + logo(x[2]) + ' ' + esc(x[2]) + ' – ' + logo(x[3]) + ' ' + esc(x[3]) + (sc ? '<b class="ka-score">' + esc(sc) + '</b>' : '') + '</span>'
@@ -115,8 +116,8 @@
       + '<button type="button" class="btn blue" data-charger="1">▶ CHARGER</button><div class="ka-det">';
     if (x[8]) h += '<span class="ka-mu" title="sources en désaccord sur le jour : le thème est valide pour chacun des jours possibles">📅 date à confirmer, ou ' + x[8].map(jour).join(', ') + '</span>';
     h += '<span class="ka-mu">' + esc(noms.join(' · ')) + '</span>';
-    if (v === true) h += '<span class="ka-ok" title="la validation de la page MILLIONS accepte ce thème">✓ VALIDÉ PAR MILLIONS</span>';
-    else if (v === false) h += '<span class="ka-non" title="thème valide pour Koun, refusé par la validation de la page MILLIONS : la page affichera « thème non validé » et montrera le verdict Koun pour l’audit">✗ NON VALIDÉ PAR MILLIONS</span>';
+    if (v === false) h += '<span class="ka-non" title="la validation Koun de la page refuse ce thème pour la date du match : la page affichera « thème non validé » et montrera le verdict pour l’audit">✗ THÈME NON VALIDÉ</span>';
+    else if (v === null) h += '<span class="ka-non" title="la validation de la page n’a pas pu être lue pour ce thème">? VALIDATION ILLISIBLE</span>';
     if (ed) {
       h += '<input data-f="sc" inputmode="numeric" placeholder="SCORE 2-1" aria-label="score" value="' + esc(ed.score || '') + '">'
         + '<span class="ka-mu">penalty</span>' + selecteur('pen', ed.pen) + '<span class="ka-mu">rouge</span>' + selecteur('rouge', ed.rouge)
@@ -141,11 +142,11 @@
       if (x[0] !== cur) { cur = x[0]; h += '<div class="ka-jour">' + jour(cur) + '</div>'; }
       h += ligne(x);
       if (x[5] || saisi(cle(x))) joues++;
-      if (valideMillions(x) === true) valides++;
+      if (validePage(x) === true) valides++;
     });
     $('kaL').innerHTML = h || '<div class="archive-empty">Aucun match.</div>';
-    $('kaN').textContent = m.length + ' match' + (m.length > 1 ? 's' : '') + ' · ' + joues + ' avec score · thèmes valides pour Koun (figure du jour comprise), '
-      + valides + ' validé' + (valides > 1 ? 's' : '') + ' aussi par MILLIONS · R1 = équipe à domicile';
+    $('kaN').textContent = m.length + ' match' + (m.length > 1 ? 's' : '') + ' · ' + joues + ' avec score · ' + valides + ' thème' + (valides > 1 ? 's' : '')
+      + ' validé' + (valides > 1 ? 's' : '') + ' par la page (validation Koun, figure du jour comprise) · R1 = équipe à domicile';
     maj();
   }
   function ligneDe(k) { var r = $('kaL').querySelectorAll('.ka-ligne'); for (var i = 0; i < r.length; i++) if (r[i].getAttribute('data-k') === k) return r[i]; return null; }

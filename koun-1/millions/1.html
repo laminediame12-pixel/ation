@@ -616,17 +616,31 @@ window.kounRetour = function () {
     return { ecartBase: eb, ecartRes: er, equilibre: eb + er === 0 };
   }
   // FI-5 : binôme de M1 en maison angulaire ; somme de l'axe angulaire présente (son emplacement est ignoré) ; somme 3-5-11-15 présente ; figure du jour présente (si jour donné).
-  var FIGURE_DU_JOUR = [[12], [16, 5], [1, 7], [11], [15, 3], [6, 3], [10, 8]];
+  // criteres (2026-12-04, pour l'affichage) : pour chaque critère, la figure, ses maisons (base ou résultante) et celles qui sont dans l'axe angulaire ou en 3-5-11-15.
+  // Propriétaire : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour le binôme de M1 et la somme de l'axe angulaire, « dans cet axe-là ou axe
+  // angulaire » pour la somme 3-5-11-15 (adequate). La place adéquate est montrée ; elle ne change pas la validation ci-dessus.
+  var FIGURE_DU_JOUR = [[12], [16, 5], [1, 7], [11], [15, 3], [6, 3], [10, 8]], AXE_ANGULAIRE = [1, 4, 7, 10], AXE_3_5_11_15 = [3, 5, 11, 15];
   function fiabilite(L, jour) {
-    var ANG = [1, 4, 7, 10], T = L.theme.bases;
+    var ANG = AXE_ANGULAIRE, Q = AXE_3_5_11_15, T = L.theme.bases;
     var maisons = function (f) { var l = []; for (var h = 1; h <= 16; h++) if (T[h] === f || L.resu(h) === f) l.push(h); return l; };
     var somme = function (hs) { return hs.map(function (h) { return T[h]; }).reduce(K.additionner); };
-    var m1 = T[1], bin = (m1 - 1) % 4 < 2 ? m1 + 2 : m1 - 2;
+    var m1 = T[1], bin = (m1 - 1) % 4 < 2 ? m1 + 2 : m1 - 2, sa = somme(ANG), sq = somme(Q), aJour = jour !== undefined && jour !== null && jour >= 0 && jour <= 6;
     var enAxe = function (f) { return maisons(f).some(function (h) { return ANG.indexOf(h) >= 0; }); };
-    var c = [enAxe(bin), maisons(somme([1, 4, 7, 10])).length > 0, maisons(somme([3, 5, 11, 15])).length > 0];
-    if (jour !== undefined && jour !== null && jour >= 0 && jour <= 6) c.push(FIGURE_DU_JOUR[jour].some(function (f) { return maisons(f).length > 0; }));
+    var c = [enAxe(bin), maisons(sa).length > 0, maisons(sq).length > 0];
+    if (aJour) c.push(FIGURE_DU_JOUR[jour].some(function (f) { return maisons(f).length > 0; }));
     var n = c.filter(Boolean).length;
-    return { niveau: n, total: c.length, valide: n === c.length };
+    // place d'une figure : ses maisons et la couche de chacune (en M16, la résultante est la base), celles de l'axe angulaire et celles de 3-5-11-15
+    var place = function (f) {
+      var ms = maisons(f);
+      return { figure: f, maisons: ms.map(function (h) { return { maison: h, couche: T[h] !== f ? 'résultante' : h !== 16 && L.resu(h) === f ? 'base et résultante' : 'base' }; }),
+        angulaire: ms.filter(function (h) { return ANG.indexOf(h) >= 0; }), axe3_5_11_15: ms.filter(function (h) { return Q.indexOf(h) >= 0; }) };
+    };
+    var cr = [{ id: 'binome', nom: 'binôme de M1', regle: 'en maison angulaire', figures: [place(bin)], ok: c[0] },
+      { id: 'sommeAngulaire', nom: 'somme de l\'axe angulaire (M1+M4+M7+M10)', regle: 'présente', figures: [place(sa)], ok: c[1] },
+      { id: 'somme3_5_11_15', nom: 'somme de 3-5-11-15 (M3+M5+M11+M15)', regle: 'présente', figures: [place(sq)], ok: c[2] }];
+    cr.forEach(function (x) { var p = x.figures[0]; x.adequate = p.angulaire.length + p.axe3_5_11_15.length > 0; });
+    if (aJour) cr.push({ id: 'jour', nom: 'figure du jour', regle: 'présente', jour: jour, figures: FIGURE_DU_JOUR[jour].map(place), ok: c[3] });
+    return { niveau: n, total: c.length, valide: n === c.length, criteres: cr };
   }
 
 
@@ -1593,7 +1607,7 @@ window.kounRetour = function () {
     var k = e4.koun, tm = e4.tribunal || {}, h = [];
     if (!k) { host.innerHTML = '<div class="koun-verdict koun-err"><b>!</b><span>MOTEUR KOUN INDISPONIBLE</span></div><div class="tree">' + esc(e4.kounError) + '</div>'; return; }
     h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b>' + k.resultat + '</b><span>' + esc(libelle(k)) + '</span></div>');
-    if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par MILLIONS : le verdict est montré pour l’audit, il n’est pas publié.</div>');
+    if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par Koun (FI-5) : le verdict est montré pour l’audit, il n’est pas publié.</div>');
     h.push('<div class="tree">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
     h.push('<div class="tree"><b>Étape qui décide :</b> ' + esc(k.regle) + '</div>');
     h.push('<div class="tree"><b>Explication du moteur :</b> ' + esc(k.raison) + '</div>');
@@ -1815,6 +1829,131 @@ window.kounRetour = function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <!--/KOUN-THEME-->
+<!--KOUN-VALIDATION-->
+<script id="koun-validation">
+/* Validation du thème recopiée par outils/millions_validation.py depuis millions/validation-koun.js. Ne pas modifier ici. */
+/* koun — validation du thème de la page MILLIONS (millions/1.html) : celle de Koun.
+   Propriétaire, 2026-12-04 : « La validation du thème prend celle de koun pour le fichier 1 : figure du jour ; binôme de M1 (présence plus adéquate en axe
+   angulaire ou en 3-5-11-15) ; figure somme de l'axe angulaire (présence plus adéquate en axe angulaire ou 3-5-11-15) ; figure somme de 3-5-11-15 (présence
+   plus adéquate dans cet axe-là ou axe angulaire) ».
+   · La validation est celle du moteur Koun (KOUN4.fiabilite, FI-5), la même que dans koun.html et que pour les lots de l'archive : binôme de M1 en maison
+     angulaire, somme de l'axe angulaire présente, somme de 3-5-11-15 présente, figure du jour présente quand la date est saisie (jour de la semaine de la date,
+     figures du jour de Koun). Sans date, la figure du jour n'est pas vérifiée, comme dans koun.html.
+   · Une figure est présente si elle est en base ou en résultante dans une des 16 maisons.
+   · Le panneau VALIDATION DU THÈME montre, pour chaque critère, la figure, ses maisons, et si sa présence est à la place que le propriétaire juge la plus
+     adéquate (axe angulaire ou 3-5-11-15). Cette place est montrée ; elle ne change pas la validation de Koun.
+   · verifyTheme16, la validation de la page, renvoie ce résultat avec les champs que la page lit (ok, complete, invalid, axes, validation, validationRules) :
+     publication du verdict, tirage 4D, statut du haut, archive. L'ancienne validation MILLIONS reste dans la page sous le nom verifyTheme16Millions, inutilisée.
+   Recopié dans 1.html par outils/millions_validation.py, après le moteur Koun. */
+(function (root) {
+  'use strict';
+  var K = root.KOUN_NOYAU, M = root.KOUN4;
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var VERT = '#32f4a5', ROUGE = '#ff6683', JAUNE = '#ffd52b';
+
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // jour de la semaine d'une date « AAAA-MM-JJ », lu en GMT comme pour les lots (le même calcul que le pont du verdict) ; null sans date lisible
+  function jourDe(date) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''); if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
+  }
+  function couche(x) { return (x.couche === 'base' ? 'B' : x.couche === 'résultante' ? 'R' : 'B+R') + ' M' + x.maison; }
+  function lieux(p) { return p.maisons.map(couche).join(', '); }
+  function nomsFigures(c) { return c.figures.map(function (p) { return K.nom(p.figure); }).join(' ou '); }
+  function maisonsDe(c) { var o = []; c.figures.forEach(function (p) { p.maisons.forEach(function (x) { if (o.indexOf(x.maison) < 0) o.push(x.maison); }); }); return o.sort(function (a, b) { return a - b; }); }
+
+  // raison du refus, critère par critère (statut de la page)
+  function raison(c) {
+    var p = c.figures[0], n = K.nom(p.figure);
+    if (c.id === 'binome') return p.maisons.length ? 'binôme de M1 (' + n + ') hors des maisons angulaires (' + lieux(p) + ')' : 'binôme de M1 (' + n + ') absent';
+    if (c.id === 'sommeAngulaire') return 'somme de l’axe angulaire (' + n + ') absente';
+    if (c.id === 'somme3_5_11_15') return 'somme de 3-5-11-15 (' + n + ') absente';
+    return 'figure du jour (' + JOURS[c.jour] + ' : ' + nomsFigures(c) + ') absente';
+  }
+
+  root.kounValidationTheme = function (t, dateStr, options) {
+    options = options || {};
+    var invalid = [], h, raisons = [];
+    for (h = 1; h <= 16; h++) if (!t || !t[h] || !K.numero(t[h])) invalid.push({ house: h, figure: (t && t[h]) || '—' });
+    var complete = !!t && Object.keys(t).length === 16;
+    var r = { ok: false, complete: complete, invalid: invalid, raisons: raisons, axes: { rows: [], allSumsExist: false, verdictAxis: null },
+      validation: { binomeM1: { figure: null, houses: [], present: false, verdictHouses: [] }, figureDuJour: { date: dateStr || null, planet: null, figure: null, houses: [], present: null }, allAxisSumsExist: false },
+      validationRules: { source: 'KOUN FI-5', binomeM1EnMaisonAngulaire: true, sommeAxeAngulairePresente: true, somme3_5_11_15Presente: true, figureDuJourMustExist: false, presenceAdequate: 'axe angulaire ou 3-5-11-15' },
+      koun: null };
+    if (invalid.length) { raisons.push('codes invalides M' + invalid.map(function (x) { return x.house; }).join(', M')); return r; }
+    var m = [1, 2, 3, 4].map(function (h) { return K.numero(t[h]); }), L = M.lire(m), j = jourDe(dateStr), fi = M.fiabilite(L, j === null ? undefined : j), c = {};
+    fi.criteres.forEach(function (x) { c[x.id] = x; });
+    // tirage 4D sans date : la figure du jour est exigée mais ne peut pas être vérifiée
+    var sansDate = options.requireFigureDuJour === true && j === null;
+    fi.criteres.forEach(function (x) { if (!x.ok) raisons.push(raison(x)); });
+    if (sansDate) raisons.push('date absente : la figure du jour ne peut pas être vérifiée');
+    r.ok = complete && fi.valide && !sansDate;
+    var b = c.binome.figures[0], sa = c.sommeAngulaire, sq = c.somme3_5_11_15;
+    r.axes.rows = [{ name: 'SOMME DE L’AXE ANGULAIRE', houses: [1, 4, 7, 10], figures: [1, 4, 7, 10].map(function (h) { return t[h]; }), sum: K.nom(sa.figures[0].figure), exists: sa.ok },
+      { name: 'SOMME DE 3-5-11-15', houses: [3, 5, 11, 15], figures: [3, 5, 11, 15].map(function (h) { return t[h]; }), sum: K.nom(sq.figures[0].figure), exists: sq.ok }];
+    r.axes.allSumsExist = sa.ok && sq.ok; r.axes.verdictAxis = r.axes.rows[0];
+    r.validation.binomeM1 = { figure: K.nom(b.figure), houses: b.maisons.map(function (x) { return x.maison; }), present: b.maisons.length > 0, verdictHouses: b.angulaire.slice() };
+    r.validation.allAxisSumsExist = r.axes.allSumsExist;
+    if (c.jour) r.validation.figureDuJour = { date: dateStr, planet: JOURS[j], figure: nomsFigures(c.jour), houses: maisonsDe(c.jour), present: c.jour.ok };
+    r.validationRules.figureDuJourMustExist = j !== null || options.requireFigureDuJour === true;
+    r.koun = { fiabilite: fi, criteres: fi.criteres, jour: j, nomJour: j === null ? null : JOURS[j] };
+    return r;
+  };
+
+  // Panneau « VALIDATION DU THÈME » (zone des axes de la page) : les quatre critères de Koun, la place de chaque figure, le résultat.
+  function ligne(titre, detail, etat, couleur) {
+    return '<div class="kv-l"><span><b>' + titre + '</b>' + (detail ? ' · ' + detail : '') + '</span><span style="color:' + couleur + '">' + etat + '</span></div>';
+  }
+  function adequation(c, axes) {
+    var p = c.figures[0], a = p.angulaire.map(function (h) { return 'M' + h; }), q = p.axe3_5_11_15.map(function (h) { return 'M' + h; }), o = [];
+    if (!p.maisons.length) return '';
+    if (c.id === 'somme3_5_11_15') { if (q.length) o.push(q.join(', ') + ' (3-5-11-15)'); if (a.length) o.push(a.join(', ') + ' (angulaire)'); }
+    else { if (a.length) o.push(a.join(', ') + ' (angulaire)'); if (q.length) o.push(q.join(', ') + ' (3-5-11-15)'); }
+    var note = c.id === 'binome' && !c.ok && q.length ? ' · la validation Koun demande la maison angulaire' : '';
+    return '<div class="kv-a">présence plus adéquate (' + axes + ') : ' + (o.length ? '<b style="color:' + VERT + '">✓ ' + o.join(' · ') + '</b>' : '<span>— hors de ces axes</span>') + note + '</div>';
+  }
+  root.kounValidationHTML = function (integrity) {
+    var k = integrity && integrity.koun;
+    if (!k) return '<div class="kv"><div class="kv-t">VALIDATION DU THÈME · KOUN (FI-5)</div><div class="kv-f" style="color:' + ROUGE + '">✗ THÈME NON VALIDÉ' +
+      (integrity && integrity.raisons && integrity.raisons.length ? ' — ' + esc(integrity.raisons.join(' · ')) : '') + '</div></div>';
+    var c = {}, fi = k.fiabilite, h = '';
+    k.criteres.forEach(function (x) { c[x.id] = x; });
+    if (c.jour) {
+      var pj = c.jour.figures.filter(function (p) { return p.maisons.length; }).map(function (p) { return K.nom(p.figure) + ' ' + lieux(p); });
+      h += ligne('FIGURE DU JOUR', esc(k.nomJour) + ' · ' + esc(nomsFigures(c.jour)), c.jour.ok ? '✓ PRÉSENTE · ' + esc(pj.join(' · ')) : '✗ ABSENTE', c.jour.ok ? VERT : ROUGE);
+    } else {
+      var exige = integrity.validationRules && integrity.validationRules.figureDuJourMustExist;
+      h += ligne('FIGURE DU JOUR', 'sans date', exige ? '✗ DATE ABSENTE' : '↷ NON VÉRIFIÉE (DATE NON SAISIE)', exige ? ROUGE : JAUNE);
+    }
+    var b = c.binome.figures[0];
+    h += ligne('BINÔME DE M1', esc(K.nom(b.figure)) + (b.maisons.length ? ' · ' + esc(lieux(b)) : ''),
+      c.binome.ok ? '✓ EN MAISON ANGULAIRE' : b.maisons.length ? '✗ HORS MAISON ANGULAIRE' : '✗ ABSENT', c.binome.ok ? VERT : ROUGE) + adequation(c.binome, 'axe angulaire ou 3-5-11-15');
+    [['sommeAngulaire', 'SOMME DE L’AXE ANGULAIRE', 'M1+M4+M7+M10', 'axe angulaire ou 3-5-11-15'], ['somme3_5_11_15', 'SOMME DE 3-5-11-15', 'M3+M5+M11+M15', '3-5-11-15 ou axe angulaire']].forEach(function (s) {
+      var x = c[s[0]], p = x.figures[0];
+      h += ligne(s[1], s[2] + ' = ' + esc(K.nom(p.figure)) + (p.maisons.length ? ' · ' + esc(lieux(p)) : ''), x.ok ? '✓ PRÉSENTE' : '✗ ABSENTE', x.ok ? VERT : ROUGE) + adequation(x, s[3]);
+    });
+    var ok = !!integrity.ok;
+    return '<div class="kv"><div class="kv-t">VALIDATION DU THÈME · KOUN (FI-5) · ' + fi.niveau + '/' + fi.total + ' CRITÈRES</div>' + h +
+      '<div class="kv-f" style="color:' + (ok ? VERT : ROUGE) + '">' + (ok ? '✓ THÈME VALIDÉ' : '✗ THÈME NON VALIDÉ') + '</div>' +
+      (ok ? '' : '<div class="kv-r">' + esc(integrity.raisons.join(' · ')) + '</div>') + '</div>';
+  };
+
+  var d = root.document;
+  if (d && d.head && !d.getElementById('koun-validation-style')) {
+    var st = d.createElement('style');
+    st.id = 'koun-validation-style';
+    st.textContent = '.kv{border:1px solid #164a68;border-radius:6px;padding:7px;margin-bottom:9px;background:#061522}'
+      + '.kv-t{font-size:10px;color:#56ddff;font-weight:1000;margin-bottom:5px}'
+      + '.kv-l{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:3px 0 2px;border-top:1px solid #102b3c;font-size:8px;line-height:1.45}'
+      + '.kv-l>span:last-child{font-weight:900;text-align:right;margin-left:auto}'
+      + '.kv-a{font-size:7.5px;line-height:1.45;color:#8ea8bb;padding:0 0 3px 8px}'
+      + '.kv-f{margin-top:6px;text-align:center;font-size:9px;font-weight:1000}'
+      + '.kv-r{margin-top:3px;text-align:center;font-size:7.5px;line-height:1.45;color:#ff9db0}';
+    d.head.appendChild(st);
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<!--/KOUN-VALIDATION-->
 <!--KOUN-SCHEMAS-->
 <script id="koun-schemas">
 /* koun — schémas des fronts de la fenêtre « RÉSULTANTE » de la page MILLIONS (millions/1.html).
@@ -3038,7 +3177,11 @@ function figureDuJourValidation(dateStr){
   const planet=planets[safe.getDay()];
   return {date:`${safe.getFullYear()}-${String(safe.getMonth()+1).padStart(2,'0')}-${String(safe.getDate()).padStart(2,'0')}`,planet,figure:governors[planet]||null};
 }
-function verifyTheme16(t, dateStr='', options={}){
+// Propriétaire, 2026-12-04 : la validation du thème de la page est celle de Koun (FI-5) : figure du jour, binôme de M1 en maison angulaire,
+// somme de l'axe angulaire présente, somme de 3-5-11-15 présente (millions/validation-koun.js, recopié par outils/millions_validation.py).
+function verifyTheme16(t, dateStr='', options={}){ return kounValidationTheme(t, dateStr, options); }
+// Ancienne validation MILLIONS (axe du verdict ∧ (succédent ∨ cadent) ∧ binôme de M1 ∧ figure planétaire du jour) : gardée pour mémoire, inutilisée.
+function verifyTheme16Millions(t, dateStr='', options={}){
  const requireFigureDuJour = options.requireFigureDuJour === true;
  const expected=new Set(Object.values(LOIS.figures));
  const invalid=[];
@@ -4553,7 +4696,8 @@ function axisUI(t,integrity){
  const v=integrity?.validation||{};
  const fd=v.figureDuJour||{};
  const b1=v.binomeM1||{};
- const validationHtml=`<div style="border:1px solid #164a68;border-radius:6px;padding:7px;margin-bottom:9px;background:#061522"><div style="font-size:10px;color:#56ddff;font-weight:1000;margin-bottom:5px">VALIDATION DU THÈME · CONDITIONS</div>${validation.rows.map(r=>`<div style="display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid #102b3c;font-size:8px"><span><b>${r.name==='VERDICT'?'AXE DE VÉRIFICATION DU VERDICT':r.name}</b> · M${r.houses.join(' · M')}</span><span style="color:${r.exists?'#32f4a5':'#ff6683'};font-weight:900">Σ ${r.sum||'—'} · ${r.exists?'PRÉSENTE':'ABSENTE'}</span></div>`).join('')}<div style="display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid #102b3c;font-size:8px"><span><b>BINÔME DE M1</b> · ${b1.figure||'—'}${b1.verdictHouses?.length?' · Axe verdict M'+b1.verdictHouses.join(', M'):''}</span><span style="color:${b1.present?'#32f4a5':'#ff6683'};font-weight:900">${b1.present?'✓ PRÉSENT':'✗ ABSENT'}${b1.verdictHouses?.length?' · ✓ ANGULAIRE':' · — hors angulaire'}</span></div><div style="display:flex;justify-content:space-between;gap:6px;padding:3px 0;font-size:8px"><span><b>FIGURE DU JOUR</b> · ${fd.figure||'—'} · ${fd.planet||'—'} · ${fd.date||'—'}</span><span style="color:${integrity?.validationRules?.figureDuJourMustExist?(fd.present?'#32f4a5':'#ff6683'):'#ffd52b'};font-weight:900">${integrity?.validationRules?.figureDuJourMustExist?(fd.present?'✓ PRÉSENTE':'✗ ABSENTE'):'↷ IGNORÉE · SAISIE 4 MÈRES'}</span></div><div style="margin-top:6px;text-align:center;font-size:9px;font-weight:1000;color:${integrity?.ok?'#32f4a5':'#ff6683'}">${integrity?.ok?'✓ THÈME VALIDÉ':'✗ THÈME NON VALIDÉ'}</div></div>`;
+ // Propriétaire, 2026-12-04 : panneau de la validation Koun (FI-5) : les quatre critères, les maisons de chaque figure, la place la plus adéquate.
+ const validationHtml=kounValidationHTML(integrity);
  const body=Object.entries(LOIS.axes).map(([a,hs])=>{const vals=hs.map(h=>t[h]);const res=vals.reduce((acc,f)=>acc?xorFigure(acc,f):f,null);return `<div style="margin-bottom:8px"><div style="font-size:10px;color:#b6c7d1;margin-bottom:4px"><b>${a}</b> <span style="color:#6f8998">(${hs.join(' · ')})</span> · Rés. <b class="result">${res}</b></div><div class="axis-row">${hs.map(h=>`<div class="axis-box"><b>M${h} · ${t[h]}</b><span>${elem(h)} · ${localResultant(t,h)}</span></div>`).join('')}</div></div>`}).join('');
  document.getElementById('axesUI').innerHTML=validationHtml+body;
 }
@@ -6267,7 +6411,8 @@ function run(options={}){
      if(badCodes) reasons.push('codes invalides '+badCodes);
      if(badAxes) reasons.push('sommes d’axes absentes : '+badAxes);
      if(missing.length) reasons.push(missing.join(' · '));
-     const msg='THÈME NON VALIDÉ — '+(reasons.join(' · ')||'conditions structurelles incomplètes')+' · calcul poursuivi pour contrôle manuel.';
+     const raisonsKoun=effectiveIntegrity.raisons&&effectiveIntegrity.raisons.length?effectiveIntegrity.raisons:reasons;
+     const msg='THÈME NON VALIDÉ — '+(raisonsKoun.join(' · ')||'conditions structurelles incomplètes')+' · calcul poursuivi pour contrôle manuel.';
      if(st){st.className='control-status error';st.textContent=msg;}
      setUI('v1n2','textContent','THÈME NON VALIDÉ');
      setUI('mainPred','textContent','Thème non validé · audit manuel');
@@ -7138,7 +7283,7 @@ document.getElementById('archiveClose')?.addEventListener('click',()=>document.g
       _tirage4DRunning=false;
       setStatus(
         'error',
-        `✗ Aucun thème validé après ${maxAttempts} essais aléatoires (Verdict ∧ (Succ∨Cad) ∧ binôme M1 ∧ figure du jour).`,
+        `✗ Aucun thème validé après ${maxAttempts} essais aléatoires (validation Koun : binôme de M1 en maison angulaire ∧ somme de l’axe angulaire ∧ somme de 3-5-11-15 ∧ figure du jour).`,
         'error',
         'Tirage 4D : échec après recherche aléatoire exhaustive.'
       );
@@ -7202,9 +7347,9 @@ initInformation4D();
 initControlModes();
 initSum8();
 // Aucun lancement automatique.
-// Mode Mères : CALCULER LE THÈME valide axes + binôme de M1 sans exiger la Figure du jour.
+// Validation Koun (FI-5) : binôme de M1 en maison angulaire, sommes de l'axe angulaire et de 3-5-11-15 présentes, figure du jour quand la date est saisie.
 // Mode Information 4D : CALCULER LE THÈME / LANCER L’ANALYSE délègue au tirage 4D,
-// qui exige les conditions structurelles + la Figure du jour, puis restitue le thème.
+// qui exige la date (figure du jour) et tous les critères de Koun, puis restitue le thème.
 </script>
 
 
@@ -7361,8 +7506,9 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
    - Le panneau ▤ ARCHIVES reçoit deux onglets : « ARCHIVE KOUN » (ce module) et « SAUVEGARDÉS » (les thèmes sauvegardés dans la page, inchangés).
    - « ▶ CHARGER » met les quatre mères (numéro Koun → figure : les noms sont les mêmes dans les deux systèmes), les équipes, la date et le championnat
      dans la page, puis relance le calcul. Le verdict Koun lit la date (figure du jour).
-   - Chaque ligne dit si la validation de la page (verifyTheme16, sans la figure du jour) accepte le thème. Quand elle le refuse, la page affiche
-     « thème non validé » et montre le verdict Koun pour l'audit, comme pour un thème saisi à la main.
+   - La validation de la page est celle de Koun (FI-5, millions/validation-koun.js) : chaque thème de l'archive, tiré avec FI-5 pour le jour de son
+     match, est validé avec la date du match. Une ligne n'est marquée que si la page refuse le thème (« ✗ THÈME NON VALIDÉ ») ; la ligne du compte
+     donne le nombre de thèmes validés par la page.
    - Un score peut être saisi. Il est gardé dans le navigateur (clé koun_archive_scores, la même que koun.html) et s'exporte dans le même fichier JSON. */
 (function () {
   'use strict';
@@ -7383,8 +7529,8 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
   function saisi(k) { var s = SAI[k]; return s && !s.edit && s.score ? s : null; }
   function logo(n) { try { return typeof logoEquipeV7 === 'function' ? logoEquipeV7(n, 16) : ''; } catch (e) { return ''; } }
   function garder() { try { localStorage.setItem(CLE, JSON.stringify(SAI)); return true; } catch (e) { return false; } }
-  // validation structurelle de la page (sans la figure du jour, comme pour un thème saisi à la main) : true, false, ou null si elle n'a pas pu être lue
-  function valideMillions(x) {
+  // validation de la page (validation Koun, avec la date du match : figure du jour comprise) : true, false, ou null si elle n'a pas pu être lue
+  function validePage(x) {
     var k = x[4] + '|' + x[0];
     if (!(k in VALIDE)) {
       try { VALIDE[k] = !!verifyTheme16(buildTheme(meres(x)), x[0], { requireFigureDuJour: false }).ok; } catch (e) { VALIDE[k] = null; }
@@ -7415,7 +7561,7 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
     + '.ka-ligne>.btn{flex:none}'
     + '.ka-det{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:10px;line-height:1.5;color:#b9cfdb}'
     + '.ka-det .btn{padding:5px 8px}.ka-det input{width:78px}'
-    + '.ka-mu{color:#8faabd}.ka-pen{color:#ffad18}.ka-rg{color:#ff315e}.ka-ok{color:#20f39c}.ka-non{color:#ffad18}.ka-err{flex-basis:100%;color:#ff6683;font-weight:900}'
+    + '.ka-mu{color:#8faabd}.ka-pen{color:#ffad18}.ka-rg{color:#ff315e}.ka-non{color:#ffad18}.ka-err{flex-basis:100%;color:#ff6683;font-weight:900}'
     // le panneau commence sous la barre du haut (--koun-nav-bas, mesuré par la barre) : sous 800 px, elle a plusieurs rangées et le panneau cachait ses boutons
     + '#archivePanel{top:max(92px,calc(var(--koun-nav-bas,56px) + 8px));max-height:calc(100vh - max(92px,calc(var(--koun-nav-bas,56px) + 8px)) - 28px)}'
     + '@media(max-width:600px){.ka-champ{width:auto}.ka-match{flex-basis:100%;order:3}.ka-det{order:4}'
@@ -7462,7 +7608,7 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
     return '<select data-f="' + f + '" aria-label="' + f + '">' + op.map(function (o) { return '<option value="' + esc(o) + '"' + (o === (v || '') ? ' selected' : '') + '>' + esc(o || '?') + '</option>'; }).join('') + '</select>';
   }
   function ligne(x) {
-    var k = cle(x), s = saisi(k), sc = s ? s.score : x[5], ed = edition[k], v = valideMillions(x), noms = meres(x);
+    var k = cle(x), s = saisi(k), sc = s ? s.score : x[5], ed = edition[k], v = validePage(x), noms = meres(x);
     var h = '<div class="ka-ligne' + (k === actif ? ' on' : '') + '" data-k="' + esc(k) + '">'
       + '<span class="ka-champ">' + esc(x[1]) + '</span>'
       + '<span class="ka-match">' + logo(x[2]) + ' ' + esc(x[2]) + ' – ' + logo(x[3]) + ' ' + esc(x[3]) + (sc ? '<b class="ka-score">' + esc(sc) + '</b>' : '') + '</span>'
@@ -7470,8 +7616,8 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
       + '<button type="button" class="btn blue" data-charger="1">▶ CHARGER</button><div class="ka-det">';
     if (x[8]) h += '<span class="ka-mu" title="sources en désaccord sur le jour : le thème est valide pour chacun des jours possibles">📅 date à confirmer, ou ' + x[8].map(jour).join(', ') + '</span>';
     h += '<span class="ka-mu">' + esc(noms.join(' · ')) + '</span>';
-    if (v === true) h += '<span class="ka-ok" title="la validation de la page MILLIONS accepte ce thème">✓ VALIDÉ PAR MILLIONS</span>';
-    else if (v === false) h += '<span class="ka-non" title="thème valide pour Koun, refusé par la validation de la page MILLIONS : la page affichera « thème non validé » et montrera le verdict Koun pour l’audit">✗ NON VALIDÉ PAR MILLIONS</span>';
+    if (v === false) h += '<span class="ka-non" title="la validation Koun de la page refuse ce thème pour la date du match : la page affichera « thème non validé » et montrera le verdict pour l’audit">✗ THÈME NON VALIDÉ</span>';
+    else if (v === null) h += '<span class="ka-non" title="la validation de la page n’a pas pu être lue pour ce thème">? VALIDATION ILLISIBLE</span>';
     if (ed) {
       h += '<input data-f="sc" inputmode="numeric" placeholder="SCORE 2-1" aria-label="score" value="' + esc(ed.score || '') + '">'
         + '<span class="ka-mu">penalty</span>' + selecteur('pen', ed.pen) + '<span class="ka-mu">rouge</span>' + selecteur('rouge', ed.rouge)
@@ -7496,11 +7642,11 @@ window.KOUN_ARC = [{"lot":"1er au 14 décembre","m":[["2026-12-01","Premier Leag
       if (x[0] !== cur) { cur = x[0]; h += '<div class="ka-jour">' + jour(cur) + '</div>'; }
       h += ligne(x);
       if (x[5] || saisi(cle(x))) joues++;
-      if (valideMillions(x) === true) valides++;
+      if (validePage(x) === true) valides++;
     });
     $('kaL').innerHTML = h || '<div class="archive-empty">Aucun match.</div>';
-    $('kaN').textContent = m.length + ' match' + (m.length > 1 ? 's' : '') + ' · ' + joues + ' avec score · thèmes valides pour Koun (figure du jour comprise), '
-      + valides + ' validé' + (valides > 1 ? 's' : '') + ' aussi par MILLIONS · R1 = équipe à domicile';
+    $('kaN').textContent = m.length + ' match' + (m.length > 1 ? 's' : '') + ' · ' + joues + ' avec score · ' + valides + ' thème' + (valides > 1 ? 's' : '')
+      + ' validé' + (valides > 1 ? 's' : '') + ' par la page (validation Koun, figure du jour comprise) · R1 = équipe à domicile';
     maj();
   }
   function ligneDe(k) { var r = $('kaL').querySelectorAll('.ka-ligne'); for (var i = 0; i < r.length; i++) if (r[i].getAttribute('data-k') === k) return r[i]; return null; }
