@@ -30,9 +30,10 @@ m.filename = fichier; m.paths = Module._nodeModulePaths(path.dirname(fichier)); 
 const M = m.exports;
 
 const mod = n => ((n - 1) % 16 + 16) % 16 + 1;
-function forces(L) { const T = L.theme, pres = new Set(); for (let h = 1; h <= 16; h++) { pres.add(T.bases[h]); if (h < 16) pres.add(T.resultantes[h]); }
+// base : ne compter que les figures posées en base (M1 à M16)
+function forces(L, base) { const T = L.theme, pres = new Set(); for (let h = 1; h <= 16; h++) { pres.add(T.bases[h]); if (!base && h < 16) pres.add(T.resultantes[h]); }
   return [0, 1, 2, 3].map(z => [1, 5, 9, 13].filter(k => pres.has(k + z)).length); }
-function fronts(L, att, vic) { const F = forces(L), zX = (L[att].figure - 1) % 4, zY = (L[vic].figure - 1) % 4, zZ = (zX + 1) % 4, zW = (zX + 2) % 4;
+function fronts(L, att, vic, base) { const F = forces(L, base), zX = (L[att].figure - 1) % 4, zY = (L[vic].figure - 1) % 4, zZ = (zX + 1) % 4, zW = (zX + 2) % 4;
   return { F, zX, zY, zZ, zW, X: F[zX], Y: F[zY], Z: F[zZ], W: F[zW] }; }
 const parSigne = (s, att, vic) => s > 0 ? att : s < 0 ? vic : null;
 const LECTURES = {
@@ -40,7 +41,11 @@ const LECTURES = {
   S: { nom: 'S — boucle contre boucle (X + W contre Y + Z)', f: (L, att, vic) => { const q = fronts(L, att, vic); return parSigne((q.X + q.W) - (q.Y + q.Z), att, vic); } },
   P2: { nom: 'P2 — attaquant incomplet et son prédateur complet', f: (L, att, vic) => { const q = fronts(L, att, vic); return q.X < 4 && q.Z === 4 ? vic : null; } },
   F1: { nom: 'F1 — arme et défense neutralisées par le protecteur (f − 6)', f: (L, att, vic, ha, hd, pos) => { const armeActive = ha.length > 0 && !pos(mod(L[vic].figure - 6)).length,
-    defActive = hd.length > 0 && !pos(mod(L[att].figure - 6)).length; return defActive && !armeActive ? vic : armeActive && !defActive ? att : null; } }
+    defActive = hd.length > 0 && !pos(mod(L[att].figure - 6)).length; return defActive && !armeActive ? vic : armeActive && !defActive ? att : null; } },
+  // l'expérience du propriétaire (section 4) : le camp d'un pôle = ses amis (son front) + ses protecteurs (son front binôme) ; attaquant X + W, attaqué Y + Z
+  A1: { nom: 'A1 — l\'expérience : camp complet (8/8) contre camp incomplet', f: (L, att, vic) => { const q = fronts(L, att, vic), a = q.X + q.W, v = q.Y + q.Z;
+    return a === 8 && v < 8 ? att : v === 8 && a < 8 ? vic : null; } },
+  SB: { nom: 'SB — camp contre camp, figures en base seulement', f: (L, att, vic) => { const q = fronts(L, att, vic, true); return parSigne((q.X + q.W) - (q.Y + q.Z), att, vic); } }
 };
 
 // 1. Le thème de l'exemple
@@ -73,3 +78,40 @@ for (const k of Object.keys(LECTURES)) { globalThis.__LECTURE = LECTURES[k].f;
   console.log('   ' + LECTURES[k].nom + ' : règle des boucles juste ' + bj + '/' + bn + ' (' + bch + ' changées) · verdict complet ' + j + ' justes / ' + ms.length +
     ' (' + (j - j0 >= 0 ? '+' : '') + (j - j0) + ') · ' + ch + ' verdicts changés : ' + g + ' gagnés, ' + p + ' perdus · lots ' + Object.keys(lots).map(x => x + ' ' + lots[x].j + '/' + lots[x].n).join(', ')); }
 globalThis.__LECTURE = null;
+
+// 4. L'expérience du propriétaire (2026-12-04) : « Fais l'expérience : si tous mes amis (front du pôle) et protecteurs (front binôme) sont robustes et forts,
+// contrairement à ceux de mon ennemi, là je gagne la bataille facilement. C'est la même chose avec les fronts. »
+// Camp d'un pôle = son front + son front binôme (8 figures). Dans les boucles différentes, les deux camps se partagent les 16 figures ; dans les autres duels,
+// les deux pôles ont le même camp : il n'y a rien à comparer. Robuste = toutes ses figures présentes (base ou résultante), comme « incomplet » dans l'exemple.
+// Le résultat est compté pour le camp désigné : gagne, nul, perd. Le test (Fisher, matchs décisifs) garde l'avantage du domicile dans les marges.
+const lf = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
+function fisher(a, b, c, d) { const n = a + b + c + d, r1 = a + b, c1 = a + c, lp = x => lf(r1) + lf(n - r1) + lf(c1) + lf(n - c1) - lf(n) - lf(x) - lf(r1 - x) - lf(c1 - x) - lf(n - r1 - c1 + x);
+  const p0 = lp(a); let p = 0; for (let x = Math.max(0, c1 - (n - r1)); x <= Math.min(r1, c1); x++) { const q = lp(x); if (q <= p0 + 1e-9) p += Math.exp(q); } return Math.min(1, p); }
+const camps = ms.map((d, i) => { if (!ref[i].BD.domaine) return null; const L = M0.lire(d.m), F = forces(L), FB = forces(L, true), z = p => (L[p].figure - 1) % 4;
+  const c = (p, T) => T[z(p)] + T[(z(p) + 2) % 4], P = M0.poles(L), e = p => P[p].front_.emplacements + P[p].frontBinome.emplacements, s = p => P[p].front_.saturation + P[p].frontBinome.saturation;
+  return { d, o: ref[i].o, v: ref[i].v, BD: ref[i].BD, R1: c('R1', F), R7: c('R7', F), R1b: c('R1', FB), R7b: c('R7', FB), e1: e('R1'), e7: e('R7'), s1: s('R1'), s7: s('R7') }; }).filter(Boolean);
+function compte(nom, desig) { const t = { gagne: 0, nul: 0, perd: 0 }, lots = {}; let a = 0, b = 0, c = 0, e = 0;
+  camps.forEach(x => { const w = desig(x); if (!w) return; const r = x.o === 'N' ? 'nul' : (w === 'R1') === (x.o === '1') ? 'gagne' : 'perd', l = lots[x.d.lot] = lots[x.d.lot] || { gagne: 0, nul: 0, perd: 0 };
+    t[r]++; l[r]++; if (x.o !== 'N') { if (w === 'R1') { if (x.o === '1') a++; else b++; } else { if (x.o === '1') c++; else e++; } } });
+  console.log('   ' + nom + ' : ' + (t.gagne + t.nul + t.perd) + ' matchs · le camp désigné gagne ' + t.gagne + ', nul ' + t.nul + ', perd ' + t.perd + ' · p = ' + fisher(a, b, c, e).toFixed(2) +
+    ' · lots ' + Object.keys(lots).map(k => k + ' ' + lots[k].gagne + '/' + lots[k].nul + '/' + lots[k].perd).join(', ')); }
+console.log('\n4. L\'expérience des amis et des protecteurs : camp (front + front binôme) contre camp, sur les ' + camps.length + ' duels de boucles différentes joués');
+const complet = x => x.R1 === 8 && x.R7 < 8 ? 'R1' : x.R7 === 8 && x.R1 < 8 ? 'R7' : null;
+compte('camp complet (8/8) contre camp incomplet', complet);
+// fort : plus d'emplacements (places en base ou en résultante, sur 31) ou plus de saturation (niveaux saturés des résultantes où se trouvent ses figures : analysePole du moteur)
+compte('camp complet et plus d\'emplacements (robuste et fort)', x => { const w = complet(x); return w && (w === 'R1' ? x.e1 > x.e7 : x.e7 > x.e1) ? w : null; });
+compte('camp complet et plus de saturation (robuste et fort)', x => { const w = complet(x); return w && (w === 'R1' ? x.s1 > x.s7 : x.s7 > x.s1) ? w : null; });
+compte('camp le plus fort (emplacements)', x => x.e1 > x.e7 ? 'R1' : x.e7 > x.e1 ? 'R7' : null);
+compte('camp le plus fort (saturation)', x => x.s1 > x.s7 ? 'R1' : x.s7 > x.s1 ? 'R7' : null);
+compte('camp le plus complet (base ou résultante)', x => x.R1 > x.R7 ? 'R1' : x.R7 > x.R1 ? 'R7' : null);
+compte('camp le plus complet (base seulement)', x => x.R1b > x.R7b ? 'R1' : x.R7b > x.R1b ? 'R7' : null);
+{ const ec = l => l.length ? (l.reduce((t, x) => t + Math.abs(x.d.sc[0] - x.d.sc[1]), 0) / l.length).toFixed(2) : '—', dec = camps.filter(x => x.o !== 'N');
+  console.log('   « facilement » : écart moyen quand le camp complet gagne ' + ec(dec.filter(x => { const w = complet(x); return w && (w === 'R1') === (x.o === '1'); })) + ' but · toutes les victoires de ces duels ' + ec(dec)); }
+{ const gr = {}; camps.forEach(x => { const k = x.R1 - x.R7, g = gr[k] = gr[k] || { 1: 0, N: 0, 2: 0 }; g[x.o]++; });
+  console.log('   écart des camps (figures présentes, R1 − R7) : R1 gagne / nul / R7 gagne');
+  Object.keys(gr).map(Number).sort((a, b) => a - b).forEach(k => console.log('     ' + (k > 0 ? '+' : '') + k + ' : ' + gr[k][1] + ' / ' + gr[k].N + ' / ' + gr[k][2])); }
+if (process.argv.includes('--liste')) {
+  console.log('   les matchs du camp complet contre camp incomplet :');
+  camps.filter(x => (x.R1 === 8) !== (x.R7 === 8)).forEach(x => { const w = x.R1 === 8 ? 'R1' : 'R7';
+    console.log('     ' + x.d.m.join('-') + ' · ' + x.d.nom + ' · ' + x.d.sc.join('-') + ' · camps R1 ' + x.R1 + '/8, R7 ' + x.R7 + '/8 · camp complet ' + w + ' : ' +
+      (x.o === 'N' ? 'nul' : (w === 'R1') === (x.o === '1') ? 'gagne' : 'perd') + ' · attaquant ' + x.BD.attaquant + ' · verdict du moteur ' + x.v + ' · lot ' + x.d.lot); }); }
