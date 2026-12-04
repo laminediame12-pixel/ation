@@ -94,3 +94,9 @@ const nul = l => l.filter(x => x.o === 'N').length;
     if (gl.every(x => x >= 0) && gl.some(x => x > 0)) bon++; lignes.push(n + ' = ' + k + ' : ' + q.length + ' matchs, ' + nul(q) + ' nuls, ' + q.filter(r => r.o === r.v).length + ' justes, gain si → nul ' + gl.join(' / ')); }
   console.log('\n7. Motif du nul et victoire annoncée : ' + l.length + ' matchs, ' + nul(l) + ' nuls, ' + l.filter(r => r.o === r.v).length + ' verdicts justes · croisements qui gagnent dans les trois lots : ' + bon);
   lignes.forEach(x => console.log('   ' + x)); }
+
+// 8. Neutralisation : dans la vérification, chaque pôle occupe le front protecteur (binôme) de l'autre pôle du principal (cas de 9-4-1-11)
+{ const neutre = rows.filter(r => { const L = M.lire(r.d.m), LV = M.lire(M.themeVerification(L).meres);
+    return fr(LV.R1.figure) === (fr(L.R7.figure) + 2) % 4 && fr(LV.R7.figure) === (fr(L.R1.figure) + 2) % 4; });
+  console.log('\n8. Chaque pôle dans le front protecteur de l\'autre : ' + neutre.length + ' matchs · R1 gagne / nul / R7 gagne ' + f3(tri(neutre)) + ' · nuls ' + nul(neutre) + '/' + neutre.length +
+    ' (ailleurs ' + (nul(rows) - nul(neutre)) + '/' + (rows.length - neutre.length) + ') · par lot ' + LOTS.map(x => x + ' ' + f3(tri(neutre.filter(r => r.d.lot === x)))).join(', ')); }
