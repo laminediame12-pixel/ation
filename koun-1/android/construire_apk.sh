@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Construit l'application Android de Koun : koun.html dans une WebView plein écran, sans connexion.
+# Construit une application Android : une page HTML dans une WebView plein écran, sans connexion.
+#   koun     : koun.html (moteur, surveillant, archive)     → paquet com.koun.app, application « Koun »
+#   millions : millions/1.html, la page MILLIONS              → paquet com.koun.millions, application « MILLIONS », qui s'installe à côté de Koun
+#              (propriétaire, 2026-12-04 : « fais le fichier 1 en APK »)
 # Outils : paquets Ubuntu aapt, dalvik-exchange, zipalign, apksigner, android-sdk-platform-23 ; Java (javac, keytool) ; openssl ; Python 3 avec Pillow (icônes).
 #   apt-get install -y aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
-# Usage : bash android/construire_apk.sh          → android/sortie/koun.apk, sans limite de durée
-#         bash android/construire_apk.sh 48       → android/sortie/koun-48h.apk, utilisable 48 heures à partir de maintenant (date fixe : réinstaller
-#                                                    l'application ne remet pas le compteur à zéro ; propriétaire, 2026-11-29 : « utilisable deux jours seulement »)
+# Usage : bash android/construire_apk.sh               → android/sortie/koun.apk, sans limite de durée
+#         bash android/construire_apk.sh 48            → android/sortie/koun-48h.apk, utilisable 48 heures à partir de maintenant (date fixe : réinstaller
+#                                                         l'application ne remet pas le compteur à zéro ; propriétaire, 2026-11-29 : « utilisable deux jours seulement »)
+#         bash android/construire_apk.sh millions      → android/sortie/millions.apk, sans limite de durée
+#         bash android/construire_apk.sh millions 48   → android/sortie/millions-48h.apk, utilisable 48 heures
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
 RACINE="$(dirname "$ICI")"
@@ -13,25 +18,44 @@ for t in aapt dalvik-exchange zipalign apksigner javac keytool openssl python3; 
   command -v "$t" >/dev/null || { echo "outil manquant : $t (apt-get install -y aapt dalvik-exchange zipalign apksigner android-sdk-platform-23)"; exit 1; }
 done
 [ -f "$JAR" ] || { echo "android.jar manquant (apt-get install -y android-sdk-platform-23)"; exit 1; }
+APP=koun
+if [ "${1:-}" = koun ] || [ "${1:-}" = millions ]; then APP="$1"; shift; fi
 DUREE_H="${1:-0}"
 [[ "$DUREE_H" =~ ^[0-9]+$ ]] || { echo "durée en heures attendue (ex. 48)"; exit 1; }
+# la page, le paquet, le nom de l'application et les couleurs de son écran de fin (Ecran.java)
+case "$APP" in
+  koun)     PAGE="$RACINE/koun.html";       PAQUET=com.koun.app;      NOM_APP=Koun;     FOND='#8a4b12'; TEXTE='#fff4de' ;;
+  millions) PAGE="$RACINE/millions/1.html"; PAQUET=com.koun.millions; NOM_APP=MILLIONS; FOND='#03101c'; TEXTE='#dff7ff' ;;
+esac
+[ -f "$PAGE" ] || { echo "page introuvable : $PAGE"; exit 1; }
 
 T="$ICI/construction"
 rm -rf "$T"
 mkdir -p "$T/assets" "$T/gen/com/koun/app" "$T/classes" "$T/res" "$ICI/sortie"
-python3 "$ICI/icone.py" "$T/res"
+python3 "$ICI/icone.py" "$T/res" "$APP"
+
+# manifeste : paquet et nom de l'application ; l'activité garde sa classe com.koun.app.MainActivity (même code pour les deux applications)
+sed -e "s/package=\"com.koun.app\"/package=\"$PAQUET\"/" -e "s/android:label=\"Koun\"/android:label=\"$NOM_APP\"/" \
+    -e 's/android:name="\.MainActivity"/android:name="com.koun.app.MainActivity"/' "$ICI/AndroidManifest.xml" > "$T/AndroidManifest.xml"
+for m in "package=\"$PAQUET\"" "android:label=\"$NOM_APP\"" 'android:name="com.koun.app.MainActivity"'; do
+  grep -qF "$m" "$T/AndroidManifest.xml" || { echo "manifeste : $m absent"; exit 1; }
+done
 
 # durée d'utilisation et page chiffrée (clé tirée à chaque construction, seulement dans l'APK)
 DEBUT_MS=$(( $(date -u +%s) * 1000 ))
 FIN_MS=$(( DUREE_H > 0 ? DEBUT_MS + DUREE_H * 3600 * 1000 : 0 ))
 CLE=$(openssl rand -hex 16)
 IV=$(openssl rand -hex 16)
-openssl enc -aes-128-cbc -K "$CLE" -iv "$IV" -in "$RACINE/koun.html" -out "$T/assets/koun.bin"
+openssl enc -aes-128-cbc -K "$CLE" -iv "$IV" -in "$PAGE" -out "$T/assets/koun.bin"
+openssl enc -d -aes-128-cbc -K "$CLE" -iv "$IV" -in "$T/assets/koun.bin" | cmp -s - "$PAGE" || { echo "la page chiffrée ne redonne pas la page"; exit 1; }
 cat > "$T/gen/com/koun/app/Config.java" <<EOF
 package com.koun.app;
 
-/** Écrit par android/construire_apk.sh : début et fin de la durée d'utilisation (FIN_MS = 0 : sans limite), clé de la page chiffrée. */
+/** Écrit par android/construire_apk.sh : nom et couleurs de l'application, début et fin de la durée d'utilisation (FIN_MS = 0 : sans limite), clé de la page chiffrée. */
 final class Config {
+    static final String NOM = "${NOM_APP}";
+    static final String FOND = "${FOND}";
+    static final String TEXTE = "${TEXTE}";
     static final long DEBUT_MS = ${DEBUT_MS}L;
     static final long FIN_MS = ${FIN_MS}L;
     static final String CLE = "${CLE}";
@@ -42,23 +66,23 @@ EOF
 # version : la date de construction (le code croît à chaque construction, une heure près)
 VC=$(date -u +%y%m%d%H)
 VN=$(date -u +%Y-%m-%d)
-NOM=koun.apk
-if [ "$DUREE_H" -gt 0 ]; then VN="$VN ($DUREE_H h)"; NOM="koun-${DUREE_H}h.apk"; fi
+NOM="$APP.apk"
+if [ "$DUREE_H" -gt 0 ]; then VN="$VN ($DUREE_H h)"; NOM="$APP-${DUREE_H}h.apk"; fi
 
-aapt package -f -m -J "$T/gen" -M "$ICI/AndroidManifest.xml" -S "$T/res" -I "$JAR"
+aapt package -f -m -J "$T/gen" -M "$T/AndroidManifest.xml" -S "$T/res" -I "$JAR"
 javac -nowarn -Xlint:-options -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$JAR" -d "$T/classes" $(find "$ICI/src" "$T/gen" -name '*.java')
 dalvik-exchange --dex --output="$T/classes.dex" "$T/classes"
-aapt package -f -M "$ICI/AndroidManifest.xml" -S "$T/res" -A "$T/assets" -I "$JAR" --version-code "$VC" --version-name "$VN" -F "$T/koun.non-signe.apk"
-(cd "$T" && aapt add koun.non-signe.apk classes.dex >/dev/null)
-zipalign -f -p 4 "$T/koun.non-signe.apk" "$T/koun.aligne.apk"
+aapt package -f -M "$T/AndroidManifest.xml" -S "$T/res" -A "$T/assets" -I "$JAR" --version-code "$VC" --version-name "$VN" -F "$T/$APP.non-signe.apk"
+(cd "$T" && aapt add "$APP.non-signe.apk" classes.dex >/dev/null)
+zipalign -f -p 4 "$T/$APP.non-signe.apk" "$T/$APP.aligne.apk"
 
 # signature : clé de l'application, dans le dépôt (android/cle/koun.keystore, mot de passe « android » ; demandé par le propriétaire le 2026-11-29) :
 # la même clé signe chaque version, qui s'installe ainsi par-dessus la précédente sans perdre les scores saisis dans l'application
 CLE_SIGNATURE="$ICI/cle/koun.keystore"
 mkdir -p "$ICI/cle"
 [ -f "$CLE_SIGNATURE" ] || keytool -genkeypair -keystore "$CLE_SIGNATURE" -storepass android -keypass android -alias koun -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Koun" >/dev/null 2>&1
-apksigner sign --ks "$CLE_SIGNATURE" --ks-pass pass:android --key-pass pass:android --ks-key-alias koun --out "$ICI/sortie/$NOM" "$T/koun.aligne.apk"
+apksigner sign --ks "$CLE_SIGNATURE" --ks-pass pass:android --key-pass pass:android --ks-key-alias koun --out "$ICI/sortie/$NOM" "$T/$APP.aligne.apk"
 apksigner verify "$ICI/sortie/$NOM"
 rm -f "$ICI/sortie/$NOM.idsig"
-echo "→ android/sortie/$NOM ($(du -h "$ICI/sortie/$NOM" | cut -f1)) · version $VN ($VC)"
+echo "→ android/sortie/$NOM ($(du -h "$ICI/sortie/$NOM" | cut -f1)) · $NOM_APP ($PAQUET) · version $VN ($VC)"
 if [ "$DUREE_H" -gt 0 ]; then echo "  utilisable du $(date -u -d @$((DEBUT_MS / 1000)) '+%d/%m/%Y %H:%M') au $(date -u -d @$((FIN_MS / 1000)) '+%d/%m/%Y %H:%M') (heure GMT)"; fi

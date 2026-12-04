@@ -29,7 +29,8 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Koun : la page koun.html (moteur, surveillant, archive) dans une application Android, sans connexion.
+ * Koun ou MILLIONS : une page (koun.html, ou millions/1.html pour MILLIONS ; voir android/construire_apk.sh) dans une application Android,
+ * sans connexion. Le nom et les couleurs de l'application sont dans Config, écrite à la construction.
  * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
  * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
  */
@@ -107,10 +108,10 @@ public class MainActivity extends Activity {
             in.close();
             vue.loadDataWithBaseURL(BASE, Coffre.ouvrir(b.toByteArray(), Config.CLE, Config.IV), "text/html", "UTF-8", null);
         } catch (Exception e) {
-            ecran("Koun ne peut pas s'ouvrir", "La page de l'application est illisible : " + e.getMessage());
+            ecran(Config.NOM + " ne peut pas s'ouvrir", "La page de l'application est illisible : " + e.getMessage());
             return;
         }
-        if (Config.FIN_MS > 0) Toast.makeText(this, "Koun : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
+        if (Config.FIN_MS > 0) Toast.makeText(this, Config.NOM + " : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
     }
 
     @Override
@@ -134,10 +135,23 @@ public class MainActivity extends Activity {
         minuterie.removeCallbacks(controle);
     }
 
+    /**
+     * Bouton Retour : si la page sait fermer ce qui est ouvert (fonction kounRetour de la page MILLIONS : feuille, fenêtre THÈME, CARRÉ, BASE,
+     * RÉSULTANTE, archives), elle le ferme et l'application reste ouverte, avec le thème calculé. Sinon, comme avant : page précédente ou sortie.
+     */
     @Override
     public void onBackPressed() {
-        if (!fini && vue.canGoBack()) vue.goBack();
-        else super.onBackPressed();
+        if (fini) {
+            super.onBackPressed();
+            return;
+        }
+        vue.evaluateJavascript("(function(){try{return !!(window.kounRetour&&window.kounRetour())}catch(e){return false}})()", new ValueCallback<String>() {
+            public void onReceiveValue(String ferme) {
+                if ("true".equals(ferme)) return;
+                if (vue.canGoBack()) vue.goBack();
+                else MainActivity.super.onBackPressed();
+            }
+        });
     }
 
     /** Contrôle la durée d'utilisation ; si elle est dépassée, affiche l'écran de fin et rend false. */
@@ -148,9 +162,9 @@ public class MainActivity extends Activity {
         int e = Duree.etat(maintenant, vu, Config.DEBUT_MS, Config.FIN_MS);
         if (maintenant > vu) p.edit().putLong("vu", maintenant).apply();
         if (e == Duree.UTILISABLE) return true;
-        if (e == Duree.TERMINEE) ecran("La période d'utilisation est terminée", "Cette version de Koun était utilisable du " + date(Config.DEBUT_MS) + " au " + date(Config.FIN_MS) + ". Demande une nouvelle version.");
-        else if (e == Duree.HORLOGE_RECULEE) ecran("L'heure du téléphone a reculé", "Remets le téléphone à l'heure exacte pour utiliser Koun (utilisable jusqu'au " + date(Config.FIN_MS) + ").");
-        else ecran("L'heure du téléphone n'est pas juste", "La date du téléphone est avant la création de cette version de Koun (" + date(Config.DEBUT_MS) + "). Remets le téléphone à l'heure exacte.");
+        if (e == Duree.TERMINEE) ecran("La période d'utilisation est terminée", "Cette version de " + Config.NOM + " était utilisable du " + date(Config.DEBUT_MS) + " au " + date(Config.FIN_MS) + ". Demande une nouvelle version.");
+        else if (e == Duree.HORLOGE_RECULEE) ecran("L'heure du téléphone a reculé", "Remets le téléphone à l'heure exacte pour utiliser " + Config.NOM + " (utilisable jusqu'au " + date(Config.FIN_MS) + ").");
+        else ecran("L'heure du téléphone n'est pas juste", "La date du téléphone est avant la création de cette version de " + Config.NOM + " (" + date(Config.DEBUT_MS) + "). Remets le téléphone à l'heure exacte.");
         return false;
     }
 

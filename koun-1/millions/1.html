@@ -274,6 +274,18 @@
   if (window.ResizeObserver) new ResizeObserver(maj).observe(nav);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(maj);
 })();
+/* Bouton Retour d'Android (application MILLIONS) : ferme ce qui est ouvert, du plus haut au plus bas ; false si rien ne l'est. */
+window.kounRetour = function () {
+  var d = document, pk = d.getElementById('kcPk'), arc = d.getElementById('archivePanel');
+  if (pk && !pk.hidden) { var f = d.getElementById('kcPkClose'); if (f) f.click(); else pk.hidden = true; return true; }
+  if (arc && arc.classList.contains('open')) { arc.classList.remove('open'); return true; }
+  var fen = [['resultWindow', 'closeResultWindow'], ['themeWindow', 'closeThemeWindow'], ['squareWindow', 'closeSquareWindow'], ['baseWindow', 'closeBaseWindow']];
+  for (var i = 0; i < fen.length; i++) {
+    var w = d.getElementById(fen[i][0]);
+    if (w && w.classList.contains('open') && typeof window[fen[i][1]] === 'function') { window[fen[i][1]](); return true; }
+  }
+  return false;
+};
 </script>
 <!--/KOUN-BARRE-->
 <section class="theme-window" id="themeWindow" aria-hidden="true"><div class="theme-window-inner"><div class="theme-window-head"><div><div class="theme-window-title">◈ THÈME — REPRÉSENTATION PYRAMIDALE</div><div class="theme-window-sub">MOTEUR KOUN · BASE ET RÉSULTANTE DANS CHAQUE MAISON · NIVEAUX ACTIVÉS · THÈMES DÉRIVÉS · FIGURES ABSENTES</div></div><button class="btn blue" id="themeWindowClose" type="button">FERMER</button></div><div id="kounThemeBar" class="k-bar"></div><div id="themePyramid" class="theme-pyramid"></div><div id="kounThemeNote" class="k-note"></div><div id="themeWindowInfo" class="theme-window-info"></div></div></section>

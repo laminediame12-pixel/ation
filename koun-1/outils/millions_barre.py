@@ -6,6 +6,9 @@
 #   · sous 800 px, la barre prend la hauteur de ses rangées (comme elle le faisait déjà sous 700 px) ;
 #   · la page mesure le bas de la barre (--koun-nav-bas) et le contenu des fenêtres et le haut de la page commencent dessous.
 #     Sur ordinateur, rien ne bouge : la barre finit à 56 px, et les marges restent celles d'avant (76 px pour les fenêtres, 64 px pour la page).
+# Et le bouton Retour d'Android, dans l'application MILLIONS (android/construire_apk.sh millions) : l'application appelle kounRetour(), qui
+# ferme ce qui est ouvert (feuille de choix d'une figure, archives, puis la fenêtre RÉSULTANTE, THÈME, CARRÉ ou BASE) et répond true ;
+# l'application ne se ferme (et ne perd le thème calculé) que si rien n'est ouvert. Dans un navigateur, la fonction ne sert pas.
 # À passer après outils/millions_resultante.py. Chaque bloc est remplacé s'il existe déjà. Contrôle : node outils/verifier_millions_barre.js
 import re
 D = '/home/user/ation/koun-1/'
@@ -37,6 +40,18 @@ SCRIPT = '''<script id="koun-barre">
   if (window.ResizeObserver) new ResizeObserver(maj).observe(nav);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(maj);
 })();
+/* Bouton Retour d'Android (application MILLIONS) : ferme ce qui est ouvert, du plus haut au plus bas ; false si rien ne l'est. */
+window.kounRetour = function () {
+  var d = document, pk = d.getElementById('kcPk'), arc = d.getElementById('archivePanel');
+  if (pk && !pk.hidden) { var f = d.getElementById('kcPkClose'); if (f) f.click(); else pk.hidden = true; return true; }
+  if (arc && arc.classList.contains('open')) { arc.classList.remove('open'); return true; }
+  var fen = [['resultWindow', 'closeResultWindow'], ['themeWindow', 'closeThemeWindow'], ['squareWindow', 'closeSquareWindow'], ['baseWindow', 'closeBaseWindow']];
+  for (var i = 0; i < fen.length; i++) {
+    var w = d.getElementById(fen[i][0]);
+    if (w && w.classList.contains('open') && typeof window[fen[i][1]] === 'function') { window[fen[i][1]](); return true; }
+  }
+  return false;
+};
 </script>
 '''
 b = '<!--KOUN-BARRE-->\n' + SCRIPT + '<!--/KOUN-BARRE-->\n'

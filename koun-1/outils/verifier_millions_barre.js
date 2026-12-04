@@ -4,7 +4,9 @@
 //   · dans chaque fenêtre (THÈME, CARRÉ, BASE, RÉSULTANTE), le titre et le bouton FERMER sont entiers sous la barre, rien ne les couvre,
 //     et un vrai clic sur FERMER ferme la fenêtre ;
 //   · sur ordinateur (801 px et plus), rien ne bouge : marge de 76 px pour les fenêtres, 64 px pour la page ;
-//   · sur un téléphone émulé (iPhone 13, écran tactile) : toucher un bouton de la barre ouvre sa fenêtre, toucher FERMER la ferme.
+//   · sur un téléphone émulé (iPhone 13, écran tactile) : toucher un bouton de la barre ouvre sa fenêtre, toucher FERMER la ferme ;
+//   · bouton Retour d'Android (kounRetour, appelée par l'application MILLIONS) : il ferme la feuille de choix, puis la fenêtre ouverte, les
+//     archives, et répond false quand rien n'est ouvert (l'application se ferme alors).
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_barre.js
 const path = require('path'), { chromium, devices } = require('playwright');
 const R = path.join(__dirname, '..');
@@ -80,10 +82,29 @@ const FENETRES = [['THÈME', 'themeWindow', 'openThemeWindow', 'themeWindowClose
     if (await t.evaluate(i => document.getElementById(i).classList.contains('open'), id)) ecarts.push('iPhone 13 ' + nomF + ' : toucher FERMER ne ferme pas la fenêtre');
     else touches++;
   }
+  // Bouton Retour d'Android : kounRetour ferme, une par une, ce qui est ouvert
+  const retour = await t.evaluate(F => {
+    const out = [], $ = id => document.getElementById(id), ouv = id => $(id).classList.contains('open');
+    if (kounRetour() !== false) out.push('rien d\'ouvert : kounRetour ne répond pas false');
+    for (const [nom, id, ouvrir] of F) {
+      window[ouvrir]();
+      if (kounRetour() !== true || ouv(id)) out.push(nom + ' : Retour ne ferme pas la fenêtre');
+      if (kounRetour() !== false) out.push(nom + ' : après fermeture, Retour devrait laisser l\'application se fermer');
+    }
+    openResultWindow();
+    $('kcGrille').querySelector('g.kc-pk').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    if ($('kcPk').hidden) out.push('feuille de choix non ouverte');
+    if (kounRetour() !== true || !$('kcPk').hidden || !ouv('resultWindow')) out.push('Retour devrait fermer la feuille de choix et laisser la fenêtre RÉSULTANTE ouverte');
+    if (kounRetour() !== true || ouv('resultWindow')) out.push('second Retour : la fenêtre RÉSULTANTE reste ouverte');
+    $('archivePanel').classList.add('open');
+    if (kounRetour() !== true || $('archivePanel').classList.contains('open')) out.push('Retour ne ferme pas les archives');
+    return out;
+  }, FENETRES);
+  retour.forEach(e => ecarts.push('Retour : ' + e));
   await b.close();
   console.log('Barre de navigation, de 320 à 1920 px : 15 largeurs, 4 fenêtres à chaque largeur (titre, FERMER, vrai clic)');
   mesures.forEach(x => console.log('  ' + x));
-  console.log('  iPhone 13 : ' + touches + ' fenêtres ouvertes par la barre et fermées au doigt');
+  console.log('  iPhone 13 : ' + touches + ' fenêtres ouvertes par la barre et fermées au doigt ; bouton Retour : feuille, 4 fenêtres et archives fermées une à une');
   console.log('Écarts : ' + ecarts.length); ecarts.slice(0, 30).forEach(e => console.log('  ' + e));
   console.log('Erreurs de page : ' + erreurs.length); [...new Set(erreurs)].slice(0, 20).forEach(e => console.log('  ' + e));
   process.exit(ecarts.length || erreurs.length ? 1 : 0);
