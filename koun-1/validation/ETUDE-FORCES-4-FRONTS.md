@@ -7,7 +7,7 @@ Propriétaire, sur 9-4-4-8 (Galatasaray – Rizespor, 3-2 pour R1) :
 
 Le premier message parlait de 9-4-4-3. Le seul thème de Galatasaray qui commence par 9-4-4 est 9-4-4-8, et la description (B attaque A, B incomplet, C prédateur de B) est la sienne.
 
-- **Outil :** `node outils/forces_fronts.js` (`--liste` pour les matchs de l'expérience, un par un). Le moteur n'est pas modifié : l'outil compile une copie de `moteur4/moteur.js` où la règle des boucles prend la lecture essayée, puis compare le verdict complet, toutes étapes comprises, au verdict actuel.
+- **Outil :** `node outils/forces_fronts.js` (`--liste` pour les matchs de l'expérience, un par un ; section 5 pour le thème de vérification). Le moteur n'est pas modifié : l'outil compile une copie de `moteur4/moteur.js` où la règle des boucles prend la lecture essayée, puis compare le verdict complet, toutes étapes comprises, au verdict actuel.
 - **Règle du surveillant (S13) :** matchs joués seulement (`outils/corpus.js`, 282 matchs, dont 152 duels de boucles différentes).
 
 ## 1. Le système
@@ -70,7 +70,7 @@ On prend les 152 duels de boucles différentes joués et on compare les deux cam
 - **Les deux matchs les plus déséquilibrés vont contre :** Strasbourg – Brest (8/8 contre 4/8, 0-1) et Marítimo – Nacional (8/8 contre 4/8, 1-2). Dans les deux, c'est le camp à moitié vide qui gagne.
 - **« Facilement » :** quand le camp complet gagne, c'est par 1,97 but d'écart en moyenne ; toutes victoires confondues, dans ces duels, l'écart moyen est de 2,22.
 - **La variante en base seulement** va dans le sens de l'idée dans les trois lots (51 victoires, 36 défaites). Mais p = 0,14, et c'est l'un des sept comptes essayés : ce n'est pas établi. Dans le moteur, elle fait perdre 10 bons verdicts (lecture SB, § 4).
-- Les 88 matchs de l'expérience sont listés au § 6, pour vérification.
+- Les 88 matchs de l'expérience sont listés au § 7, pour vérification.
 
 ## 4. Les lectures du système, essayées dans le moteur
 
@@ -96,7 +96,37 @@ Les quatre premières lectures ont été fixées avant la mesure. N2, S et P2 do
 - **La règle n'est pas changée.** Le moteur reste tel quel ; aucune consigne n'est ajoutée au surveillant.
 - **Ce qui reste ouvert :** la mesure de la force d'un front. Ici, c'est le nombre de figures présentes (aussi essayé : en base seulement, les emplacements, la saturation). Une autre mesure, donnée par le propriétaire, se teste avec le même outil (une lecture de plus dans `LECTURES`). L'expérience est à relancer quand de nouveaux scores entrent dans `outils/corpus.js` ; on juge sur le passé et le présent seulement.
 
-## 6. Les 88 matchs de l'expérience
+## 6. Le thème de vérification
+
+Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2), tiré au hasard parmi les 152 duels : « Le thème de la vérification : examine-le. » Puis : « Si on y regarde bien, le front du pôle de R1 dans la vérification est le front prédateur de R1 dans le thème principal. »
+
+Le thème de vérification a pour mères les figures de M1, M4, M7 et M10 du principal ; pour 9-4-1-11, c'est 9-11-15-14.
+
+| 9-4-1-11 | Principal | Vérification |
+|---|---|---|
+| R1 | Cauda Draconis, front A | Amissio, front B : le front prédateur de A |
+| R7 | Fortuna Major, front D | Aquisitio, front C : le front proie de D |
+| Forces des fronts A · B · C · D | 4 · 2 · 4 · 3 | 2 · 3 · 4 · 4 |
+| Camps du principal : R1 (A + C) · R7 (D + B) | 8/8 · 5/8 | 6/8 · 7/8 |
+| Verdict du moteur | 2 (juste) | 1 |
+
+L'observation est juste pour 9-4-1-11. Sur les matchs joués, on situe, pour chaque pôle, son front dans la vérification par rapport à son front dans le principal (R1 gagne / nul / R7 gagne) :
+
+| Front du pôle dans la vérification | R1 (282 matchs) | R7 (282 matchs) |
+|---|---|---|
+| même front | 66 / 36 / 35 | 49 / 28 / 36 |
+| front prédateur | 23 / 16 / 20 | 28 / 10 / 22 |
+| front protecteur | 13 / 6 / 8 | 17 / 5 / 11 |
+| front proie | 24 / 12 / 23 | 32 / 27 / 17 |
+
+- **R1 dans son front prédateur :** 59 matchs, R1 gagne 23, nul 16, R7 gagne 20. Ailleurs, R1 gagne 103 fois et R7 66 : R1 gagne un peu moins souvent, sans que ce soit établi (p = 0,39). Dans les 152 duels de boucles différentes : 11 / 11 / 12 (p = 0,82).
+- **Les camps du principal relus dans la vérification** (duels de boucles différentes, 112 matchs) : le camp le plus complet gagne 46 fois, fait 29 nuls et perd 37 fois (p = 0,38).
+- **Deux pistes relevées après coup** (sur les 16 cases regardées), à confirmer sur les prochains matchs joués :
+  - R1 qui reste dans son camp (même front ou front protecteur) gagne 79 fois et perd 43 ; R1 qui passe dans l'autre camp gagne 47 fois et perd 43 (p = 0,09). Rien dans les duels de boucles différentes (p = 0,85).
+  - **Le nul :** quand R7 passe dans son front proie, il y a 27 nuls sur 76 matchs (36 %), contre 43 sur 206 ailleurs (21 %), p = 0,013. Dans les duels de boucles différentes : 20 nuls sur 46 (43 %) contre 21 sur 106 (20 %), p = 0,005. 9-4-1-11 est dans ce cas et finit pourtant 1-2.
+- Rien n'est changé dans le moteur.
+
+## 7. Les 88 matchs de l'expérience
 
 Camp complet contre camp incomplet. « Pour lui » est le résultat du camp complet.
 

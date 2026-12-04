@@ -115,3 +115,27 @@ if (process.argv.includes('--liste')) {
   camps.filter(x => (x.R1 === 8) !== (x.R7 === 8)).forEach(x => { const w = x.R1 === 8 ? 'R1' : 'R7';
     console.log('     ' + x.d.m.join('-') + ' · ' + x.d.nom + ' · ' + x.d.sc.join('-') + ' · camps R1 ' + x.R1 + '/8, R7 ' + x.R7 + '/8 · camp complet ' + w + ' : ' +
       (x.o === 'N' ? 'nul' : (w === 'R1') === (x.o === '1') ? 'gagne' : 'perd') + ' · attaquant ' + x.BD.attaquant + ' · verdict du moteur ' + x.v + ' · lot ' + x.d.lot); }); }
+
+// 5. Le pôle dans la vérification (propriétaire, 2026-12-04, sur 9-4-1-11 : « si on y regarde bien, le front du pôle de R1 dans la vérification est le front
+// prédateur de R1 dans le thème principal »). Thème de vérification : mères = M1, M4, M7, M10 du principal (themeVerification du moteur). Pour chaque pôle, son
+// front dans la vérification est situé par rapport à son front dans le principal : même front, front prédateur (celui qui l'attaque), front protecteur (son front
+// binôme), front proie (celui qu'il attaque). Tous les matchs joués, puis les duels de boucles différentes.
+const REL = ['même front', 'front prédateur', 'front protecteur', 'front proie'];
+const verif = ms.map((d, i) => { const L = M0.lire(d.m), LV = M0.lire(M0.themeVerification(L).meres), z = (LL, p) => (LL[p].figure - 1) % 4;
+  return { d, o: ref[i].o, dom: ref[i].BD.domaine, R1: ((z(LV, 'R1') - z(L, 'R1')) % 4 + 4) % 4, R7: ((z(LV, 'R7') - z(L, 'R7')) % 4 + 4) % 4 }; });
+{ const x = verif.find(v => v.d.m.join('-') === '9-4-1-11');
+  console.log('\n5. Le pôle dans la vérification · 9-4-1-11 (Celta Vigo – Villarreal, 1-2) : R1 passe dans son ' + REL[x.R1] + ', R7 dans son ' + REL[x.R7]);
+  const tri = l => { const a = { 1: 0, N: 0, 2: 0 }; l.forEach(v => a[v.o]++); return a; }, f3 = a => a[1] + ' / ' + a.N + ' / ' + a[2];
+  for (const [titre, l] of [['tous les matchs joués', verif], ['duels de boucles différentes', verif.filter(v => v.dom)]]) {
+    console.log('   ' + titre + ' (' + l.length + ') : R1 gagne / nul / R7 gagne ' + f3(tri(l)));
+    for (const p of ['R1', 'R7']) console.log('     ' + p + ' dans la vérification : ' + REL.map((n, k) => n + ' ' + f3(tri(l.filter(v => v[p] === k)))).join(' · '));
+    const a = tri(l.filter(v => v.R1 === 1)), b = tri(l.filter(v => v.R1 !== 1));
+    console.log('     R1 dans son front prédateur : R1 gagne ' + a[1] + ', R7 gagne ' + a[2] + ' · ailleurs ' + b[1] + ' / ' + b[2] + ' · p = ' + fisher(a[1], a[2], b[1], b[2]).toFixed(2));
+    const c = tri(l.filter(v => v.R1 === 0 || v.R1 === 2)), e = tri(l.filter(v => v.R1 === 1 || v.R1 === 3));
+    console.log('     piste (relevée après coup) : R1 reste dans son camp (même front ou protecteur) : R1 gagne ' + c[1] + ', R7 gagne ' + c[2] + ' · passe dans l\'autre camp : ' + e[1] + ' / ' + e[2] + ' · p = ' + fisher(c[1], c[2], e[1], e[2]).toFixed(2));
+    const n1 = l.filter(v => v.R7 === 3), n2 = l.filter(v => v.R7 !== 3), nu = q => q.filter(v => v.o === 'N').length;
+    console.log('     piste (relevée après coup) : R7 dans son front proie : ' + nu(n1) + ' nuls sur ' + n1.length + ' · ailleurs ' + nu(n2) + ' sur ' + n2.length + ' · p = ' + fisher(nu(n1), n1.length - nu(n1), nu(n2), n2.length - nu(n2)).toFixed(3)); } }
+{ // les camps du principal (fronts de R1 et de R7 dans le principal), relus dans la vérification
+  const VC = new Map(); camps.forEach(x => { const L = M0.lire(x.d.m), FV = forces(M0.lire(M0.themeVerification(L).meres)), z = p => (L[p].figure - 1) % 4;
+    VC.set(x, { R1: FV[z('R1')] + FV[(z('R1') + 2) % 4], R7: FV[z('R7')] + FV[(z('R7') + 2) % 4] }); });
+  compte('camps du principal relus dans la vérification : le plus complet', x => { const v = VC.get(x); return v.R1 > v.R7 ? 'R1' : v.R7 > v.R1 ? 'R7' : null; }); }
