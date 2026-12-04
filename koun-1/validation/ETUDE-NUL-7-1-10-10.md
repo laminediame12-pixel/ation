@@ -110,7 +110,7 @@ Pour relancer : `node outils/etude_nul_verification.js`.
 ### La règle sur des matchs nouveaux
 
 Les thèmes du 29/11 au 3/12 étaient déjà dans les lots, mais sans score. Dans 7 de ces matchs, la règle pose l'égalité. Leurs scores ont été cherchés le
-2026-12-04, chacun avec au moins deux sources concordantes (validation/resultats-verification-29-11-au-03-12.json).
+2026-12-04, chacun avec au moins deux sources concordantes (validation/resultats-lot-29-11-au-03-12.json, avec les 61 autres matchs du lot).
 
 Avec les 4 matchs du 28/11 déjà dans le corpus et le nul du propriétaire, cela fait 12 égalités posées après le réglage :
 
@@ -158,20 +158,75 @@ Voici le taux de nul selon le nombre de signes « pour » réunis, sur les 213 m
 
 - **3 signes ou plus : 5 nuls sur 8.**
 - **7-1-10-10 en réunit 6 sur 6,** du jamais vu : le plus haut des 213 matchs était 4. C'est la convergence la plus forte jamais observée vers le nul.
-- **Ce palier n'est pas encore testé.** Ces chiffres sont mesurés sur les matchs mêmes où un des signes (le point fixe) a été réglé. Les 7 matchs nouveaux
-  n'ont que 0 à 2 signes.
+- **Ces chiffres sont mesurés sur les matchs du réglage.** Un des signes, le point fixe, a été réglé sur ces mêmes matchs. Sur des matchs nouveaux, le
+  palier ne tient pas : voir la section suivante.
 - **Dans la règle, avec « aucun appel par forces opposées » : 3 nuls sur 3.** Ce sont Schalke – Stuttgart 0-0, Tottenham – Fulham 1-1 et 7-1-10-10.
   C'est une piste, trop mince pour une règle.
+
+### Sur les 68 matchs nouveaux du lot (hors échantillon)
+
+Les scores des 61 autres matchs du lot joués du 28/11 au 3/12 ont été cherchés le 2026-12-04, chacun avec au moins deux sources concordantes. Avec les 7 de
+la règle, cela fait 68 matchs nouveaux, qui n'ont servi à régler aucune règle (validation/resultats-lot-29-11-au-03-12.json). Ils ne sont pas ajoutés aux
+213 matchs joués des autres outils.
+
+- 20 nuls sur 68 (29 %), contre 23 % dans les 213.
+- La règle de vérification pose l'égalité dans 7 de ces matchs, les mêmes que plus haut. Son bilan après le réglage ne change pas : 4 sur 12.
+- Notés à part dans le fichier :
+  - Ceuta – Granada : le lot met Ceuta en premier, mais Granada recevait. Le score est noté dans le sens du lot (1-3).
+  - Saint-Trond – Genk : 3-3, et non 2-3 comme le donnait une première liste de buteurs (but contre son camp à la 90+4e).
+  - Plusieurs dates du lot sont corrigées, jamais les thèmes : matchs du samedi 28/11 en Liga 2, MLS du 28/11 au soir, Brésil du 2/12 au soir.
+
+**Le palier des signes réunis ne tient pas.**
+
+| Signes réunis | 213 matchs du réglage | 68 matchs nouveaux |
+|---|---|---|
+| 0 | 15 % | 9 sur 24 (38 %) |
+| 1 | 24 % | 7 sur 31 (23 %) |
+| 2 | 28 % | 4 sur 11 (36 %) |
+| 3 ou plus | 5 sur 8 | 0 sur 2 |
+
+- Les deux matchs à 3 signes sont des victoires : Eibar – Burgos 3-0 et Union Saint-Gilloise – La Gantoise 3-1.
+- Avec 2 signes ou plus : 4 nuls sur 13 (31 %), à peine plus que les 29 % de nuls de ces matchs.
+- Les matchs sans aucun signe font le plus de nuls (38 %).
+- Seul, aucun signe ne sépare les nuls des autres matchs (p toujours au-dessus de 0,2). « Populus en maison angulaire », le plus net sur les 213 (39 %
+  contre 20 %), donne ici 31 % contre 29 %.
+
+**Le verdict du moteur sur les mêmes matchs.** Ces 68 matchs sont aussi le premier test du moteur entier sur des matchs nouveaux. Ses règles ont changé pour
+la dernière fois le 29/11, avant que ces scores soient connus.
+
+| | 213 matchs du réglage | 68 matchs nouveaux |
+|---|---|---|
+| Verdicts justes (1, N ou 2) | 141 (66 %) | 27 (40 %) |
+| Toujours « victoire du domicile » | 97 (46 %) | 28 (41 %) |
+| Égalités posées : justes | 28 sur 47 | 3 sur 15 |
+| Victoires posées : justes | 113 sur 166 | 24 sur 53 |
+
+- L'écart entre 66 % et 40 % n'est pas dû au hasard (p = 0,0002).
+- Sur ces 68 matchs, le moteur ne fait pas mieux que de toujours donner la victoire au domicile.
+- Les étapes qui décident le plus souvent baissent toutes :
+  - boucles différentes : 62 % → 7 sur 17 ;
+  - victoire confirmée par la vérification : 84 % → 4 sur 12 ;
+  - vérification → égalité : 71 % → 2 sur 7 ;
+  - marquage : 65 % → 2 sur 6.
+- Seul le domicile par défaut, qui n'a pas été réglé, tient : 6 sur 9.
+- Sans Ceuta – Granada, le bilan reste à 40 % (27 sur 67).
 
 ### Ce qu'il faut en retenir
 
 - Le moteur a trouvé le nul de 7-1-10-10 par le point fixe. Mais, seule, la règle est faible depuis son réglage : 4 nuls sur 12.
 - 7-1-10-10 est un cas à part : tous les signes d'équilibre y sont réunis en même temps.
-- Piste à suivre, sans changer le moteur : le nombre de signes réunis. Chaque nouveau match joué avec 3 signes ou plus dira si le palier tient.
+- Le palier des signes réunis, testé sur 68 matchs nouveaux, ne tient pas : 0 nul sur 2 à 3 signes, 4 sur 13 à 2 signes ou plus.
+- Le moteur entier passe de 66 % de verdicts justes sur les matchs du réglage à 40 % sur les matchs nouveaux : le niveau de « toujours le domicile ».
+  - Les règles retiennent les matchs sur lesquels elles ont été réglées, plutôt qu'un mécanisme qui se répète.
+  - Les chiffres affichés par le moteur, comme « 12 nuls sur 17 », viennent tous des matchs du réglage.
+- 68 matchs, c'est encore peu, mais l'écart est net.
 
 ## À faire
 
 - Ajouter le match 7-1-10-10 aux matchs joués : équipes, date et score.
-- Chercher les scores des 61 autres matchs du lot joués du 29/11 au 3/12, pour mesurer le palier des signes réunis sur des matchs nouveaux.
-- Décider s'il faut afficher le bilan de la règle après son réglage (4 sur 12) à côté de « 12 nuls sur 17 ». C'est un choix du propriétaire, et le moteur
-  n'a pas été changé.
+- Décider s'il faut ajouter les 68 matchs nouveaux aux matchs joués. C'est un choix du propriétaire :
+  - tous les chiffres des autres outils changeraient ;
+  - une fois ajoutés, ces matchs ne pourront plus servir de test : il faudra d'autres matchs nouveaux.
+- Décider s'il faut afficher, à côté des chiffres du moteur, son bilan sur les matchs nouveaux : 4 sur 12 pour la règle de vérification, 27 sur 68 pour le
+  verdict. C'est un choix du propriétaire, et le moteur n'a pas été changé.
+- Continuer la mesure sur les matchs du lot joués après le 3/12, sans régler le moteur entre-temps.
