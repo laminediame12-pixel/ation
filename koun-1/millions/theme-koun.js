@@ -10,6 +10,8 @@
    · Thèmes dérivés (KOUN4.themesDerives) : chacun prend pour mères les figures de M1, M4, M7, M10 du précédent, jusqu'au retour sur un thème
      déjà vu. Chacun s'affiche seul avec la même représentation, ou tous superposés dans les maisons du principal, avec le tableau de la chaîne.
    · En bas : les figures absentes du thème affiché (ni en base ni en résultante), à la place des cases R1, R7, VALIDATION et THÈME PRINCIPAL.
+   · Chaque thème dérivé porte son verdict (moteur Koun) dans une petite fenêtre à droite de la pyramide : nul, ou victoire de l'équipe 1
+     (domicile, R1) ou de l'équipe 2 (extérieur, R7), avec les noms saisis dans la page ; la vue superposée liste les verdicts de tous les dérivés.
    Recopié dans 1.html par outils/millions_theme.py. */
 (function (root) {
   'use strict';
@@ -24,8 +26,35 @@
 
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function noms(m) { return m.map(function (n) { return K.nom(n); }).join(', '); }
-  function verdictTexte(r) { return r === '1' ? '1 (R1)' : r === '2' ? '2 (R7)' : 'N (égalité)'; }
   function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+
+  // Équipes saisies dans la page : l'équipe 1 (domicile) est R1, l'équipe 2 (extérieur) est R7. Sans nom saisi : « équipe 1 », « équipe 2 ».
+  function equipes() {
+    var d = root.document, v = function (id) { var e = d.getElementById(id); return e && e.value ? e.value.trim() : ''; };
+    return { '1': v('infoHome'), '2': v('infoAway') };
+  }
+  function nomEquipe(E, c) { return E[c] || 'équipe ' + c; }
+  // Blason ou drapeau de l'équipe, dessiné par la page (logoEquipeV7) ; rien sans nom saisi.
+  function blason(nom, px) { try { return nom && typeof root.logoEquipeV7 === 'function' ? root.logoEquipeV7(nom, px) : ''; } catch (e) { return ''; } }
+  function verdictTexte(r, E) { return r === 'N' ? 'N · nul' : r + ' · victoire de ' + nomEquipe(E, r); }
+  function classeVerdict(r) { return r === '1' ? 'k-v1' : r === '2' ? 'k-v2' : 'k-vn'; }
+  // Demande du propriétaire (2026-12-04) : « chaque thème dérivé doit s'accompagner du verdict du thème de dérivation : à droite, une petite fenêtre
+  // pour indiquer nul ou victoire de l'équipe 1 ou 2, avec les noms des équipes saisies ». La fenêtre occupe la place libre de la pyramide, à droite
+  // de M15 et M16. Le verdict est celui du moteur Koun (KOUN4.verdict) appliqué au thème dérivé.
+  var PLACE_VERDICT = 'grid-column:12 / span 4;grid-row:4 / span 2';
+  function fenetreVerdict(id, Lx, E) {
+    var r = M.verdict(Lx).decision.resultat, c;
+    if (r === 'N') c = '<div class="k-vd-l"><b>N</b><span>MATCH NUL</span></div><div class="k-vd-e">' + esc(nomEquipe(E, '1')) + ' – ' + esc(nomEquipe(E, '2')) + '</div>';
+    else c = '<div class="k-vd-l"><b>' + r + '</b><span>VICTOIRE</span></div><div class="k-vd-e">' + blason(E[r], 22) + '<span>' + esc(nomEquipe(E, r)) + '</span></div>' +
+      '<div class="k-vd-s">équipe ' + r + ' · ' + (r === '1' ? 'domicile · R1' : 'extérieur · R7') + '</div>';
+    return '<div class="k-vd ' + classeVerdict(r) + '" data-r="' + r + '" style="' + PLACE_VERDICT + '"><div class="k-vd-t">VERDICT · ' + id + '</div>' + c + '</div>';
+  }
+  function fenetreVerdicts(D, E) {
+    return '<div class="k-vd k-vd-liste" style="' + PLACE_VERDICT + '"><div class="k-vd-t">VERDICTS DES DÉRIVÉS</div>' + D.map(function (x) {
+      var r = M.verdict(x.L).decision.resultat;
+      return '<div class="k-vd-li ' + classeVerdict(r) + '" data-r="' + r + '"><b>' + x.id + '</b><i>' + r + '</i><span>' + (r === 'N' ? 'nul' : blason(E[r], 16) + esc(nomEquipe(E, r))) + '</span></div>';
+    }).join('') + '</div>';
+  }
 
   // Niveaux activés d'une maison : niveaux à 1 point dans la base et à 2 points dans la résultante (indices 0 à 3 : Feu, Air, Eau, Terre).
   function actives(b, r) { var vb = K.niveaux(b), vr = K.niveaux(r), a = []; for (var i = 0; i < 4; i++) if (vb[i] === 1 && vr[i] === 2) a.push(i); return a; }
@@ -60,8 +89,8 @@
       '<div class="k-part k-base">' + points(b) + sup('b') + '</div>' +
       '<div class="k-part k-res">' + points(r, act, classeActivation(b, L)) + sup('r') + '</div></div>';
   }
-  function pyramide(L, D) {
-    return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D); }).join('') + '</div>'; }).join('');
+  function pyramide(L, D, fenetre) {
+    return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D); }).join('') + '</div>'; }).join('') + (fenetre || '');
   }
 
   function legende() {
@@ -82,14 +111,14 @@
   }
 
   // Tableau de la chaîne des dérivés (le même que dans koun.html) ; une ligne cliquée affiche ce thème.
-  function chaine(L0, TD) {
+  function chaine(L0, TD, E) {
     var b0 = L0.theme.bases, nD = TD.derives.length, lignes = [['Principal', L0.theme.meres, 0]].concat(TD.derives.map(function (m, i) { return ['D' + (i + 1), m, i + 1]; }));
     var h = '<div class="k-chaine"><div class="k-chaine-t">CHAÎNE DES THÈMES DÉRIVÉS<small>chaque dérivé prend pour mères les figures de M1, M4, M7 et M10 du précédent</small></div><table><tr><th>Thème</th><th>Mères</th><th>Place</th><th>R1 · R7</th><th>Verdict du moteur</th><th>Même figure de base que le principal</th></tr>';
     lignes.forEach(function (x, i) {
       var Lx = i ? M.lire(x[1]) : L0, d = M.verdict(Lx).decision.resultat, eq = [], k, v = i ? String(i) : 'P';
       for (k = 1; k <= 16; k++) if (i && Lx.theme.bases[k] === b0[k]) eq.push('M' + k);
       h += '<tr class="k-lien' + (etat.vue === v ? ' on' : '') + '" onclick="kounThemeVue(\'' + v + '\')"><td><b>' + x[0] + '</b></td><td title="' + esc(noms(x[1])) + '">' + x[1].join('-') + '</td><td>' + (x[2] >= TD.retour ? 'boucle' : 'avant la boucle') +
-        '</td><td>' + esc(K.nom(Lx.R1.figure)) + ' · ' + esc(K.nom(Lx.R7.figure)) + '</td><td>' + verdictTexte(d) + '</td><td>' + (i ? (eq.join(' ') || 'aucune') : '—') + '</td></tr>';
+        '</td><td>' + esc(K.nom(Lx.R1.figure)) + ' · ' + esc(K.nom(Lx.R7.figure)) + '</td><td class="' + classeVerdict(d) + '">' + esc(verdictTexte(d, E)) + '</td><td>' + (i ? (eq.join(' ') || 'aucune') : '—') + '</td></tr>';
     });
     h += '<tr><td><b>Après D' + nD + '</b></td><td colspan="5">la chaîne revient sur ' + (TD.retour ? 'D' + TD.retour : 'le principal') + ' : boucle de ' + TD.longueur + '</td></tr>';
     h += '<tr><td><b>Boucle superposée</b></td><td>' + TD.superposition.join('-') + '</td><td colspan="4">' + (TD.annulee ? 'Populus dans les 16 maisons : les ' + TD.longueur + ' thèmes de la boucle s’annulent' :
@@ -127,16 +156,17 @@
       else {
         var mk = TD.derives[k - 1];
         cap = '<b>D' + k + '</b>' + (k === 1 ? ' (thème de vérification)' : '') + ' · mères ' + mk.join('-') + ' : ' + esc(noms(mk)) + ' = figures de M1, M4, M7, M10 ' + (k === 1 ? 'du principal' : 'de D' + (k - 1)) +
-          ' · ' + (k >= TD.retour ? 'dans la boucle' : 'avant la boucle') + ' · verdict du moteur : ' + verdictTexte(M.verdict(L).decision.resultat);
+          ' · ' + (k >= TD.retour ? 'dans la boucle' : 'avant la boucle') + ' · son verdict est dans la fenêtre à droite de la pyramide';
       }
       bar.className = 'k-bar';
       bar.innerHTML = '<div class="k-tabs">' + onglets.map(function (o) {
         return '<button type="button" class="btn k-tab' + (o[0] === vue ? ' on' : '') + '" aria-pressed="' + (o[0] === vue) + '" title="' + esc(o[2]) + '" onclick="kounThemeVue(\'' + o[0] + '\')">' + o[1] + '</button>';
       }).join('') + '</div><div class="k-cap">' + cap + '</div>' +
         (ecart.length ? '<div class="k-cap k-warn">⚠ Maisons de la page différentes du moteur Koun : ' + ecart.join(' ') + ' (la fenêtre montre le calcul du moteur)</div>' : '');
-      out.innerHTML = pyramide(L, D);
+      var E = equipes();
+      out.innerHTML = pyramide(L, D, k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : '');
       note.className = 'k-note';
-      note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD) : '');
+      note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD, E) : '');
       if (info) { info.className = 'theme-window-info k-info'; info.innerHTML = absentes(vue === 'S' ? L0 : L, k ? 'D' + k : 'THÈME PRINCIPAL'); }
     } catch (e) {
       out.innerHTML = '<div class="k-err">Moteur Koun : ' + esc((e && e.message) || e) + '</div>'; bar.innerHTML = ''; note.innerHTML = ''; if (info) info.innerHTML = '';
