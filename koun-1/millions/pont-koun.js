@@ -64,23 +64,24 @@
   }
 
   // Panneau « MOTEUR KOUN — VERDICT 1N2 » : ce que le moteur a calculé, sans rien y ajouter.
+  // Les attributs data-l marquent les lignes que le surveillant lit pour sa consigne S10 (affichage = moteur ; millions/surveillant-koun.js).
   root.kounPanelUI = function (theme, e1, e4, integrityOk) {
     var host = root.document && root.document.getElementById('kounVerdictPanel'); if (!host) return;
     if (!e4 || e4.source !== 'KOUN') { host.innerHTML = '<div class="tree">En attente du thème.</div>'; return; }
     var k = e4.koun, tm = e4.tribunal || {}, h = [];
     if (!k) { host.innerHTML = '<div class="koun-verdict koun-err"><b>!</b><span>MOTEUR KOUN INDISPONIBLE</span></div><div class="tree">' + esc(e4.kounError) + '</div>'; return; }
-    h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b>' + k.resultat + '</b><span>' + esc(libelle(k)) + '</span></div>');
+    h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b data-l="k1n2">' + k.resultat + '</b><span data-l="libelle">' + esc(libelle(k)) + '</span></div>');
     if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par Koun (FI-5) : le verdict est montré pour l’audit, il n’est pas publié.</div>');
-    h.push('<div class="tree">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
-    h.push('<div class="tree"><b>Étape qui décide :</b> ' + esc(k.regle) + '</div>');
-    h.push('<div class="tree"><b>Explication du moteur :</b> ' + esc(k.raison) + '</div>');
-    if (k.confirmee) h.push('<div class="tree koun-ok">✓ ' + esc(k.confirmee) + '</div>');
-    h.push('<div class="tree"><b>Trace du moteur</b> (chaque règle qui a posé une décision, dans l’ordre)<ol class="koun-etapes">' + k.etapes.map(function (e) {
+    h.push('<div class="tree" data-l="poles">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
+    h.push('<div class="tree"><b>Étape qui décide :</b> <span data-l="etape">' + esc(k.regle) + '</span></div>');
+    h.push('<div class="tree"><b>Explication du moteur :</b> <span data-l="raison">' + esc(k.raison) + '</span></div>');
+    if (k.confirmee) h.push('<div class="tree koun-ok" data-l="conf">✓ ' + esc(k.confirmee) + '</div>');
+    h.push('<div class="tree"><b>Trace du moteur</b> (chaque règle qui a posé une décision, dans l’ordre)<ol class="koun-etapes" data-l="trace">' + k.etapes.map(function (e) {
       return '<li' + (e.qualificatif ? ' class="q"' : '') + '>' + esc(e.nom) + ' → <b>' + e.resultat + '</b>' + (e.avant && e.avant !== e.resultat ? ' <small>(avant : ' + e.avant + ')</small>' : '') + '</li>';
     }).join('') + '</ol></div>');
     var fi = k.fiabilite;
-    h.push('<div class="tree"><b>Validation Koun (FI-5) :</b> ' + fi.niveau + '/' + fi.total + ' critères' + (k.jour ? ' (figure du jour : ' + k.jour + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') +
-      ' → <b class="' + (fi.valide ? 'green' : 'warn') + '">' + (fi.valide ? 'valide' : 'non valide') + '</b></div>');
+    h.push('<div class="tree"><b>Validation Koun (FI-5) :</b> <span data-l="fi5">' + fi.niveau + '/' + fi.total + ' critères' + (k.jour ? ' (figure du jour : ' + k.jour + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') +
+      ' → <b class="' + (fi.valide ? 'green' : 'warn') + '">' + (fi.valide ? 'valide' : 'non valide') + '</b></span></div>');
     var tw = tm.winner === 'R1' ? '1' : tm.winner === 'R7' ? '2' : tm.winner === 'N' ? 'N' : '—';
     h.push('<div class="tree"><b>Tribunal MILLIONS (audit, non publié) :</b> ' + tw + ' · ' + esc(tm.criterion || '—') + ' · ' +
       (tw === k.resultat ? '<span class="green">même verdict</span>' : '<span class="warn">verdict différent</span>') + '</div>');

@@ -92,7 +92,7 @@
 - aucune consigne pour l'instant
 
 ## Étape 9 — Affichage : la page montre ce que le moteur calcule
-- — **S10** « le verdict qui s'affiche doit suivre le calcul du moteur » — chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule · contrôlée dans la page à chaque calcul (et par outils/verifier_affichage.js)
+- — **S10** « le verdict qui s'affiche doit suivre le calcul du moteur » — chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule ; dans la page MILLIONS (fichier 1) : le verdict final 1N2 et le panneau du moteur Koun (verdict, pôles, étape qui décide, explication, confirmation, trace, validation FI-5) · contrôlée dans la page à chaque calcul (et par outils/verifier_affichage.js)
 
 ## Étape 10 — Matchs joués : score réel ; on juge sur le passé et le présent seulement
 - ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 168 matchs respectés, 113 en erreur

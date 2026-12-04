@@ -9,7 +9,9 @@
    - La validation de la page est celle de Koun (FI-5, millions/validation-koun.js) : chaque thème de l'archive, tiré avec FI-5 pour le jour de son
      match, est validé avec la date du match. Une ligne n'est marquée que si la page refuse le thème (« ✗ THÈME NON VALIDÉ ») ; la ligne du compte
      donne le nombre de thèmes validés par la page.
-   - Un score peut être saisi. Il est gardé dans le navigateur (clé koun_archive_scores, la même que koun.html) et s'exporte dans le même fichier JSON. */
+   - Un score peut être saisi. Il est gardé dans le navigateur (clé koun_archive_scores, la même que koun.html) et s'exporte dans le même fichier JSON.
+   - Le surveillant de la page (millions/surveillant-koun.js) lit le score réel du match calculé (window.KOUN_ARC, window.KOUN_SAI, comme dans koun.html) ;
+     il est recalculé quand un score est saisi ou effacé. */
 (function () {
   'use strict';
   var d = document, ARC = window.KOUN_ARC || [], panneau = d.getElementById('archivePanel'), locale = d.getElementById('archiveList');
@@ -19,6 +21,7 @@
   try { SAI = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { SAI = {}; }
   try { if (localStorage.getItem(CLE_ONGLET) === 'local') onglet = 'local'; } catch (e) { /* stockage indisponible : onglet par défaut */ }
   ARC.forEach(function (l) { l.m.forEach(function (x) { var k = cle(x); if (!PAR_CLE[k]) PAR_CLE[k] = x; }); });
+  window.KOUN_SAI = function () { return SAI; };
 
   function $(id) { return d.getElementById(id); }
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -28,7 +31,12 @@
   function meres(x) { return x[4].split('-').map(function (n) { return window.KOUN_NOYAU.nom(+n); }); }
   function saisi(k) { var s = SAI[k]; return s && !s.edit && s.score ? s : null; }
   function logo(n) { try { return typeof logoEquipeV7 === 'function' ? logoEquipeV7(n, 16) : ''; } catch (e) { return ''; } }
-  function garder() { try { localStorage.setItem(CLE, JSON.stringify(SAI)); return true; } catch (e) { return false; } }
+  function garder() {
+    var ok = true;
+    try { localStorage.setItem(CLE, JSON.stringify(SAI)); } catch (e) { ok = false; }
+    if (window.kounSurveillant) window.kounSurveillant.maj();
+    return ok;
+  }
   // validation de la page (validation Koun, avec la date du match : figure du jour comprise) : true, false, ou null si elle n'a pas pu être lue
   function validePage(x) {
     var k = x[4] + '|' + x[0];

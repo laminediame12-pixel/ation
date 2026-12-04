@@ -1132,7 +1132,9 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
    règle ou la partie du moteur en cause (derapages, premier).
    États : ✔ respectée · ✖ erreur (le système contredit la consigne) · ⚠ à trancher (le moteur s'écarte de la consigne par un choix que le propriétaire
    n'a pas validé) · — sans objet (la consigne ne porte pas sur ce cas, ou se contrôle ailleurs).
-   Il tourne dans la page à chaque calcul (panneau « Surveillant » du verdict) et, par l'outil node outils/surveillant.js, sur les 65 536 thèmes et sur l'archive. */
+   Il tourne dans la page à chaque calcul (panneau « Surveillant » du verdict) et, par l'outil node outils/surveillant.js, sur les 65 536 thèmes et sur l'archive.
+   Il tourne aussi dans la page MILLIONS (millions/1.html, le fichier 1 ; propriétaire, 2026-12-04), recopié par outils/millions_surveillant.py avec son
+   panneau (millions/surveillant-koun.js) : mêmes consignes, l'affichage contrôlé étant celui de MILLIONS (attenduMillions). */
 (function (root) {
   'use strict';
   var NODE = typeof require !== 'undefined' && typeof module !== 'undefined';
@@ -1189,6 +1191,32 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     };
   }
   var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »' };
+
+  // Lignes que la page MILLIONS (millions/1.html, le fichier 1) doit afficher, recalculées depuis le moteur (consigne S10 ; propriétaire, 2026-12-04 :
+  // « ajoute le surveillant fichier 1 ») : le verdict final 1N2 du verdict global et le panneau « MOTEUR KOUN — VERDICT 1N2 » (millions/pont-koun.js).
+  // La page ne publie le verdict que pour un thème validé par Koun (FI-5, figure du jour comprise quand la date est saisie ; jour lu en GMT).
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
+  var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
+  function jourDe(date) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''); if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
+  }
+  function attenduMillions(L, e1, e2, date) {
+    var V = M.verdict(L), d = V.decision, r = d.resultat, j = jourDe(date), F = M.fiabilite(L, j === null ? undefined : j), p = r === '1' ? 'R1' : 'R7', nom = r === '1' ? e1 : e2;
+    return {
+      v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
+      pred: F.valide ? (r === 'N' ? 'Égalité' : r === '1' ? 'Victoire domicile (1)' : 'Victoire extérieur (2)') : 'Thème non validé · audit ' + r,
+      k1n2: r,
+      libelle: r === 'N' ? 'égalité' + (TYPES_N[d.type] ? ' · ' + TYPES_N[d.type] : '') : 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (d.force === 'nette' ? ' · nette' : ''),
+      poles: 'R1 = M' + L.R1.maison + ' · ' + N(L.R1.figure) + ' · R7 = M' + L.R7.maison + ' · ' + N(L.R7.figure) + ' · ' + (MODES[L.mode] || L.mode),
+      etape: REGLES[d.etape] || d.etape, raison: d.raison || '', conf: d.confirmee ? '✓ ' + d.confirmee.texte : '',
+      trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
+      fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide')
+    };
+  }
+  var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
+    etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.
@@ -1292,9 +1320,10 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
         if (d.resultat === 'N' && (d.force === 'nette' || d.confirmee)) e.push(X('une égalité qualifiée de « ' + (d.confirmee ? 'confirmée' : 'nette') + ' »', 'étape 5 — qualificatifs : « nette » ou « confirmée » posé sur une égalité', 5));
         return { erreurs: e }; } },
     { id: 'S10', etape: 9, ou: 'page', source: 'propriétaire, 2026-11-28', mots: '« le verdict qui s\'affiche doit suivre le calcul du moteur »',
-      regle: 'chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule',
-      controle: function (c) { if (!c.page || !c.page.affiche) return null; var A = c.page.affiche, T = attendu(c.L, c.page.e1, c.page.e2, c.page.somme, c.meres), e = [];
-        for (var k in LIGNES) if (A[k] !== undefined && A[k] !== T[k]) e.push(X(LIGNES[k] + ' : la page affiche « ' + String(A[k]).slice(0, 80) + ' », le moteur calcule « ' + String(T[k]).slice(0, 80) + ' »', 'étape 9 — affichage : la page ne montre pas la ligne « ' + LIGNES[k] + ' » du moteur', 9));
+      regle: 'chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule ; dans la page MILLIONS (fichier 1) : le verdict final 1N2 et le panneau du moteur Koun (verdict, pôles, étape qui décide, explication, confirmation, trace, validation FI-5)',
+      controle: function (c) { if (!c.page || !c.page.affiche) return null; var A = c.page.affiche, mi = c.page.vue === 'millions', e = [];
+        var T = mi ? attenduMillions(c.L, c.page.e1, c.page.e2, c.page.date) : attendu(c.L, c.page.e1, c.page.e2, c.page.somme, c.meres), LG = mi ? LIGNES_MILLIONS : LIGNES;
+        for (var k in LG) if (A[k] !== undefined && A[k] !== T[k]) e.push(X(LG[k] + ' : la page affiche « ' + String(A[k]).slice(0, 80) + ' », le moteur calcule « ' + String(T[k]).slice(0, 80) + ' »', 'étape 9 — affichage : la page ne montre pas la ligne « ' + LG[k] + ' » du moteur', 9));
         return { erreurs: e }; } },
     { id: 'S11', etape: 10, ou: 'match', source: 'propriétaire, 2026-11-28', mots: '« il attribue des mauvaises victoires aux deux camps par rapport au score réel »',
       regle: 'quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé',
@@ -1311,6 +1340,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   ];
 
   // ── Contrôle d'un thème. opts : { page: { affiche, e1, e2, somme }, match: { date, score }, aujourdhui: 'AAAA-MM-JJ', archive: { erreurs, aTrancher }, seulement: ['theme', …] }
+  //    Page MILLIONS : page: { vue: 'millions', affiche, e1, e2, date } (équipes et date du calcul ; affiche suit les clés de LIGNES_MILLIONS).
   function controler(meres, opts) {
     opts = opts || {}; var L = M.lire(meres), V = M.verdict(L), H = M.hierarchie(L), c = { meres: meres.slice(), L: L, V: V, H: H, page: opts.page || null, match: opts.match || null, aujourdhui: opts.aujourdhui || null, archive: opts.archive || null };
     var R = CONSIGNES.filter(function (s) { return !opts.seulement || opts.seulement.indexOf(s.ou) >= 0; }).map(function (s) {
@@ -1328,7 +1358,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.2.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu };
+  var API = { version: '1.3.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

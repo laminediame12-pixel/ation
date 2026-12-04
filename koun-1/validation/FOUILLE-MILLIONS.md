@@ -244,6 +244,8 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/verifier_millions_barre.js` | Contrôle la barre de 320 à 1920 px : boutons dans son fond, haut de la page et titre et FERMER des quatre fenêtres dessous et libres, vrai clic sur FERMER, marges d'ordinateur inchangées ; sur un iPhone 13 émulé, chaque fenêtre s'ouvre et se ferme au doigt. |
 | `node outils/archive_koun.js` | Archive des matchs (lots, thèmes valides pour Koun, scores réels) dans koun.html (bouton 📁) et dans la page MILLIONS : onglet « ARCHIVE KOUN » du panneau ▤ ARCHIVES (`millions/archive-koun.js`, voir § 6). À relancer après chaque nouveau résultat ou nouveau lot, puis refaire l'APK. |
 | `node outils/verifier_millions_archive.js` | Contrôle l'archive de la page : mêmes données que koun.html ; les 527 lignes chargées une à une (mères, équipes, date, championnat, verdict Koun et FI-5 = moteur, case VERDICT FINAL, validation de la page = FI-5 du moteur, panneau de validation et statut du haut, étiquette seulement si la page refuse le thème, ligne du compte) ; filtres ; saisie, export et effacement d'un score ; onglet des sauvegardes ; de 320 à 1920 px, le panneau sous la barre, sans débordement. |
+| `python3 outils/millions_surveillant.py` | Recopie le surveillant (`moteur4/surveillant.js`, le même que koun.html) et son panneau (`millions/surveillant-koun.js`) dans la page, place le panneau « 🛡 SURVEILLANT » sous le panneau du moteur Koun et le lance à la fin de chaque calcul (§ 8). À relancer après `millions_verdict.py` et après chaque mise à jour du surveillant. |
+| `node outils/verifier_millions_surveillant.js` | Contrôle le surveillant de la page sur 1 108 thèmes (527 matchs de l'archive avec équipes et date, 281 matchs joués, 300 thèmes au hasard) : chaque consigne, chaque point de dérapage, le duel et la trace égaux au surveillant calculé hors de la page ; S10 respectée (chaque ligne affichée = moteur) ; S11 et S13 sur les scores de l'archive ; un affichage faussé exprès est signalé ; un score saisi pour un match à venir est signalé par S13 ; le panneau tient à 390 et 1 400 px ; aucune erreur de page. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -285,3 +287,26 @@ Propriétaire : « La validation du thème prend celle de koun pour le fichier 1
 - **Résultat :** la figure somme, sa présence dans le thème (maisons en base et en résultante), son équivalence (couche base), son caractère et son rythme, et la lecture de la combinaison avec son implication.
 - **Changement de vue ou de thème :** les maisons choisies restent.
 - **Contrôle :** `node outils/verifier_millions_theme.js` compare 11 220 résultats à koun.html, avec 0 écart.
+
+## 8. Le surveillant dans la page (2026-12-04)
+
+Propriétaire : « Tu violes la règle du surveillant. On travaille sur le présent et le passé, pas le futur ; en plus, ajoute le surveillant au fichier 1. »
+
+**Le même surveillant que koun.html** (`moteur4/surveillant.js`, version 1.3.0). Il est séparé du moteur : il ne calcule aucun verdict et ne corrige rien. Il vérifie les consignes du propriétaire, étape par étape, sur le thème que la page vient de calculer.
+
+| Étapes | Ce que le surveillant contrôle dans MILLIONS |
+|---|---|
+| 1 à 8 | thème, pôles, blocages, verdict, lignes du verdict : les mêmes contrôles que dans koun.html |
+| 9 (S10) | ce que la page affiche est ce que le moteur calcule : le verdict final 1N2 (les deux cases), et dans le panneau du moteur Koun le verdict, son libellé, les pôles, l'étape qui décide, l'explication, la confirmation, la trace et la validation FI-5 |
+| 10 (S11, S13) | le score réel du match, s'il est dans l'archive (même thème, mêmes équipes, même date). On juge sur le passé et le présent seulement : un match à venir n'a pas de score et ne compte pas ; un score inscrit pour un match à venir est une erreur |
+
+- **Le panneau « 🛡 SURVEILLANT »** est sous le panneau du moteur Koun. Il montre :
+  - un badge : ✔ aucune erreur, ✖ erreurs, ⚠ à trancher ;
+  - le point où le moteur dérape, ou le nombre de consignes respectées et l'étape qui a posé le verdict ;
+  - le thème, les équipes et la date contrôlés ;
+  - le détail : dérapages, duel de R1 et R7, étapes du verdict, consignes étape par étape.
+- **Quand il tourne :** à la fin de chaque calcul de la page, et quand un score est saisi ou effacé dans l'archive.
+- **Équipes et date :** ce sont celles du calcul, celles avec lesquelles le verdict affiché a été calculé.
+- **Lignes lues :** les lignes du panneau Koun portent un repère `data-l` (`millions/pont-koun.js`). Le surveillant recalcule chaque ligne depuis le moteur (`attenduMillions`) et la compare au texte affiché.
+- **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 108 thèmes : 0 écart, et S10 respectée pour les 1 108. Sur les 243 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 101 démentis par le score ; aucun score n'est inscrit pour un match à venir.
+- **koun.html** reçoit la même version du surveillant (`outils/colle_moteur.py`). Son affichage et ses contrôles sont inchangés (`node outils/verifier_affichage.js` : 0 différence).
