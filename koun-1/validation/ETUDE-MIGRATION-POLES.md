@@ -69,6 +69,7 @@ Le moteur manque 39 nuls : il en annonce 29 comme victoires de R1 et 10 comme vi
   - la relation entre R1 et R7 dans chaque thème.
 - **Méthode :** chaque règle est choisie sur le lot dev et contrôlée sur jv et nouveau.
 - **Aucune ne gagne 2 verdicts sur dev.** La meilleure sur les 282 en gagne 1, sur 5 matchs.
+- **Le motif croisé avec les signaux du moteur** (verdict de la vérification, cycle des vérifications, score de victoire, type de duel, migration de R1, somme symétrique), sur les 57 matchs où il est présent et où le moteur annonce une victoire (13 nuls, 30 verdicts justes) : aucun croisement ne gagne de verdict dans les trois lots (outil, section 7).
 - **Refuser les égalités que la migration n'appuie pas** (rendre le verdict d'avant aux 43 égalités sans R7 dans son front proie) fait perdre 3 verdicts : dev −3, jv −5, nouveau +5.
 
 ## 5. Un signal de victoire nette assurée ?

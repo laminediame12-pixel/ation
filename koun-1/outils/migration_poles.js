@@ -82,3 +82,15 @@ const nul = l => l.filter(x => x.o === 'N').length;
   const pp = rows.filter(r => r.r1 === 1 && r.r7 === 1);
   console.log('   R1 et R7 tous deux dans leur front prédateur : ' + f3(tri(pp)) + ' (' + pp.length + ' matchs : ' + LOTS.map(x => x + ' ' + pp.filter(r => r.d.lot === x).length).join(', ') + ') · le moteur en a ' + pp.filter(r => r.o === r.v).length + ' justes');
   pp.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot)); }
+
+// 7. Le motif du nul (R7 dans son front proie) croisé avec les signaux du moteur, là où le moteur annonce une victoire : un croisement décode-t-il des nuls ?
+{ const l = rows.filter(r => r.r7 === 3 && r.v !== 'N').map(r => { const L = M.lire(r.d.m), LV = M.lire(M.themeVerification(L).meres), vV = M.verdict(LV, true).decision.resultat;
+    return Object.assign({}, r, { vV, cyc: M.themesDerives(L).longueur, sc: Math.abs(M.victoireConvergence(L).score) <= 1 ? '|score| ≤ 1' : '|score| ≥ 2', t: M.duel(L).type,
+      ss: (M.sommeSymetrique(L) || {}).cote || 'aucune', acc: vV === r.v ? 'confirme' : vV === 'N' ? 'égalité' : 'contredit' }); });
+  const F = { 'verdict de la vérification': r => r.vV, 'vérification contre le verdict': r => r.acc, 'cycle des vérifications': r => r.cyc, 'score de victoire': r => r.sc, 'type de duel': r => r.t,
+    'migration de R1': r => REL[r.r1], 'somme symétrique': r => r.ss }, g = q => nul(q) - q.filter(r => r.o === r.v).length;
+  let bon = 0; const lignes = [];
+  for (const [n, f] of Object.entries(F)) for (const k of [...new Set(l.map(f))]) { const q = l.filter(r => f(r) === k), gl = LOTS.map(x => g(q.filter(r => r.d.lot === x)));
+    if (gl.every(x => x >= 0) && gl.some(x => x > 0)) bon++; lignes.push(n + ' = ' + k + ' : ' + q.length + ' matchs, ' + nul(q) + ' nuls, ' + q.filter(r => r.o === r.v).length + ' justes, gain si → nul ' + gl.join(' / ')); }
+  console.log('\n7. Motif du nul et victoire annoncée : ' + l.length + ' matchs, ' + nul(l) + ' nuls, ' + l.filter(r => r.o === r.v).length + ' verdicts justes · croisements qui gagnent dans les trois lots : ' + bon);
+  lignes.forEach(x => console.log('   ' + x)); }
