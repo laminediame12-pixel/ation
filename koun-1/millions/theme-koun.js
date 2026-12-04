@@ -1,0 +1,147 @@
+/* koun — fenêtre « THÈME » de la page MILLIONS (millions/1.html).
+   Demande du propriétaire (2026-12-04) : « Dans la partie thème on fait la représentation des figures résultantes dans les maisons, ainsi que
+   les niveaux d'activation par la base du point 1. Les dérivations aussi. En bas, enlève les fenêtres de R1 et R7, aussi validation et thème
+   principal, pour mettre les figures absentes. »
+   Tout ce qui est montré est calculé par le moteur Koun (KOUN4) à partir des quatre mères de la page ; ce module ne contient aucune règle.
+   · Chaque maison : la base en haut, la résultante sous le trait (figure de la maison + figure de repos de la maison ; en M16, la base).
+   · Niveau activé : niveau à 2 points dans la résultante, né d'un niveau à 1 point de la base. Couleur (règle du propriétaire, la même que
+     dans koun.html) : bleu si la figure de base est du front de R1, rouge si elle est du front de R7, moitié bleu moitié rouge si R1 et R7
+     sont du même front, jaune sinon.
+   · Thèmes dérivés (KOUN4.themesDerives) : chacun prend pour mères les figures de M1, M4, M7, M10 du précédent, jusqu'au retour sur un thème
+     déjà vu. Chacun s'affiche seul avec la même représentation, ou tous superposés dans les maisons du principal, avec le tableau de la chaîne.
+   · En bas : les figures absentes du thème affiché (ni en base ni en résultante), à la place des cases R1, R7, VALIDATION et THÈME PRINCIPAL.
+   Recopié dans 1.html par outils/millions_theme.py. */
+(function (root) {
+  'use strict';
+  var K = root.KOUN_NOYAU, M = root.KOUN4;
+  // Disposition de la pyramide de la page : M8 → M1 en haut, M12 → M9, M14 et M13, M15, puis M16 décalé à droite de M15.
+  var POS = { 8: [1, 1], 7: [3, 1], 6: [5, 1], 5: [7, 1], 4: [9, 1], 3: [11, 1], 2: [13, 1], 1: [15, 1], 12: [2, 2], 11: [6, 2], 10: [10, 2], 9: [14, 2], 14: [4, 3], 13: [12, 3], 15: [8, 4], 16: [10, 5] };
+  var RANGS = [[8, 7, 6, 5, 4, 3, 2, 1], [12, 11, 10, 9], [14, 13], [15], [16]];
+  var NIVEAUX = ['Feu', 'Air', 'Eau', 'Terre'];
+  var COULEUR_FRONT = ['#ef4444', '#eab308', '#3b82f6', '#94a3b8'];
+  // Vue affichée : 'P' thème principal, '1' … 'n' thème dérivé Dn, 'S' dérivés superposés. Retour au principal quand les mères changent.
+  var etat = { vue: 'P', cle: null };
+
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function noms(m) { return m.map(function (n) { return K.nom(n); }).join(', '); }
+  function verdictTexte(r) { return r === '1' ? '1 (R1)' : r === '2' ? '2 (R7)' : 'N (égalité)'; }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+
+  // Niveaux activés d'une maison : niveaux à 1 point dans la base et à 2 points dans la résultante (indices 0 à 3 : Feu, Air, Eau, Terre).
+  function actives(b, r) { var vb = K.niveaux(b), vr = K.niveaux(r), a = []; for (var i = 0; i < 4; i++) if (vb[i] === 1 && vr[i] === 2) a.push(i); return a; }
+  // Couleur d'un niveau activé : front de la figure de base comparé aux fronts des figures de R1 et de R7 (front = (numéro − 1) mod 4).
+  function classeActivation(b, L) {
+    var z = (b - 1) % 4, z1 = (L.R1.figure - 1) % 4, z7 = (L.R7.figure - 1) % 4;
+    return z === z1 && z === z7 ? 'k-a17' : z === z1 ? 'k-a1' : z === z7 ? 'k-a7' : 'k-aj';
+  }
+  // Une figure en points, avec le dessin de la page (losanges, 1 point centré ou 2 points par niveau) ; « act » : niveaux activés, colorés par « cl ».
+  function points(n, act, cl, petit) {
+    return '<div class="mini-dots k-pts' + (petit ? ' k-petit' : '') + '">' + K.niveaux(n).map(function (x, i) {
+      if (x === 1) return '<div class="dot-row one"><span class="dot"></span></div>';
+      var c = act && act.indexOf(i) >= 0 ? ' k-act ' + cl : '';
+      return '<div class="dot-row two"><span class="dot' + c + '"></span><span class="dot' + c + '"></span></div>';
+    }).join('') + '</div>';
+  }
+
+  // Une maison : base, trait, résultante ; en vue superposée, les figures des dérivés (D1 … Dn) à côté de celles du principal.
+  function cellule(L, h, D) {
+    var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r);
+    var tip = 'M' + h + ' · base : ' + K.nom(b) + ' · résultante : ' + K.nom(r) + (h === 16 ? ' (en M16, la base)' : '') +
+      (act.length ? ' · ' + (act.length > 1 ? 'niveaux activés : ' : 'niveau activé : ') + act.map(function (i) { return NIVEAUX[i]; }).join(', ') : '');
+    function sup(k) {
+      if (!D) return '';
+      return '<div class="k-sup">' + D.map(function (x) {
+        var n = k === 'b' ? x.L.base(h) : x.L.resu(h), eq = n === (k === 'b' ? b : r);
+        return '<span class="k-sup-f' + (eq ? ' k-eq' : '') + '" title="' + x.id + ' : ' + esc(K.nom(n)) + (eq ? ' (comme le principal)' : '') + '">' + points(n, null, '', true) + '</span>';
+      }).join('') + '</div>';
+    }
+    return '<div class="pyr-cell k-cell' + (p1 ? ' r1' : p7 ? ' r7' : '') + (D ? ' k-cell-sup' : '') + '" data-h="' + h + '" style="grid-column:' + pos[0] + ';grid-row:' + pos[1] + '" title="' + esc(tip) + '">' +
+      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' +
+      '<div class="k-part k-base">' + points(b) + sup('b') + '</div>' +
+      '<div class="k-part k-res">' + points(r, act, classeActivation(b, L)) + sup('r') + '</div></div>';
+  }
+  function pyramide(L, D) {
+    return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D); }).join('') + '</div>'; }).join('');
+  }
+
+  function legende() {
+    var sw = function (c) { return '<i class="k-sw ' + c + '"></i>'; };
+    return '<div class="k-leg">Haut de chaque case : <b>base</b> · sous le trait : <b>résultante</b> (en M16, la base) · <b>niveau activé</b> : 2 points dans la résultante nés d’un niveau à 1 point de la base, coloré selon le front de la figure de base — ' +
+      sw('k-a1') + ' front de R1 · ' + sw('k-a7') + ' front de R7 · ' + sw('k-a17') + ' R1 et R7 du même front · ' + sw('k-aj') + ' autre front · cadre <span class="k-t1">jaune</span> : R1 · cadre <span class="k-t7">violet</span> : R7</div>';
+  }
+
+  // Figures absentes : ni en base ni en résultante dans les 16 maisons du thème affiché.
+  function absentes(L, titre) {
+    var pres = {}, ab = [], h, n;
+    for (h = 1; h <= 16; h++) { pres[L.base(h)] = 1; pres[L.resu(h)] = 1; }
+    for (n = 1; n <= 16; n++) if (!pres[n]) ab.push(n);
+    return '<div class="k-abs"><div class="k-abs-t">FIGURES ABSENTES · ' + esc(titre) + '<small>ni en base ni en résultante · ' + pluriel(ab.length, 'figure') + '</small></div><div class="k-abs-g">' +
+      (ab.length ? ab.map(function (n) {
+        return '<div class="k-abs-c" style="border-left-color:' + COULEUR_FRONT[(n - 1) % 4] + '">' + points(n) + '<div><b>' + n + ' · ' + esc(K.nom(n)) + '</b><small>front ' + K.front(n) + ' · repos M' + n + '</small></div></div>';
+      }).join('') : '<div class="k-abs-vide">Les 16 figures sont présentes.</div>') + '</div></div>';
+  }
+
+  // Tableau de la chaîne des dérivés (le même que dans koun.html) ; une ligne cliquée affiche ce thème.
+  function chaine(L0, TD) {
+    var b0 = L0.theme.bases, nD = TD.derives.length, lignes = [['Principal', L0.theme.meres, 0]].concat(TD.derives.map(function (m, i) { return ['D' + (i + 1), m, i + 1]; }));
+    var h = '<div class="k-chaine"><div class="k-chaine-t">CHAÎNE DES THÈMES DÉRIVÉS<small>chaque dérivé prend pour mères les figures de M1, M4, M7 et M10 du précédent</small></div><table><tr><th>Thème</th><th>Mères</th><th>Place</th><th>R1 · R7</th><th>Verdict du moteur</th><th>Même figure de base que le principal</th></tr>';
+    lignes.forEach(function (x, i) {
+      var Lx = i ? M.lire(x[1]) : L0, d = M.verdict(Lx).decision.resultat, eq = [], k, v = i ? String(i) : 'P';
+      for (k = 1; k <= 16; k++) if (i && Lx.theme.bases[k] === b0[k]) eq.push('M' + k);
+      h += '<tr class="k-lien' + (etat.vue === v ? ' on' : '') + '" onclick="kounThemeVue(\'' + v + '\')"><td><b>' + x[0] + '</b></td><td title="' + esc(noms(x[1])) + '">' + x[1].join('-') + '</td><td>' + (x[2] >= TD.retour ? 'boucle' : 'avant la boucle') +
+        '</td><td>' + esc(K.nom(Lx.R1.figure)) + ' · ' + esc(K.nom(Lx.R7.figure)) + '</td><td>' + verdictTexte(d) + '</td><td>' + (i ? (eq.join(' ') || 'aucune') : '—') + '</td></tr>';
+    });
+    h += '<tr><td><b>Après D' + nD + '</b></td><td colspan="5">la chaîne revient sur ' + (TD.retour ? 'D' + TD.retour : 'le principal') + ' : boucle de ' + TD.longueur + '</td></tr>';
+    h += '<tr><td><b>Boucle superposée</b></td><td>' + TD.superposition.join('-') + '</td><td colspan="4">' + (TD.annulee ? 'Populus dans les 16 maisons : les ' + TD.longueur + ' thèmes de la boucle s’annulent' :
+      TD.longueur === 2 ? 'mères Populus, z, Populus, z (vrai pour toutes les boucles de 2)' : 'le thème de la boucle lui-même (il est sa propre vérification)') + '</td></tr></table></div>';
+    return h;
+  }
+
+  // Zone placée avant (barre) ou après (notes) la pyramide ; créée si la page ne l'a pas.
+  function zone(id, out, avant) {
+    var d = root.document, z = d.getElementById(id);
+    if (!z) { z = d.createElement('div'); z.id = id; out.parentNode.insertBefore(z, avant ? out : out.nextSibling); }
+    return z;
+  }
+
+  root.kounThemeWindowUI = function (theme, out, info) {
+    var bar = zone('kounThemeBar', out, true), note = zone('kounThemeNote', out, false);
+    try {
+      if (!K || !M) throw new Error('moteur Koun absent de la page');
+      var m = [1, 2, 3, 4].map(function (h) { return K.numero(theme && theme[h]); });
+      if (m.some(function (x) { return !x; })) throw new Error('mères inconnues du moteur Koun : ' + [1, 2, 3, 4].map(function (h) { return theme && theme[h]; }).join(', '));
+      if (m.join('-') !== etat.cle) { etat.cle = m.join('-'); etat.vue = 'P'; }
+      var L0 = M.lire(m), TD = M.themesDerives(L0), nD = TD.derives.length, h, ecart = [];
+      if (etat.vue === 'S' ? !nD : etat.vue !== 'P' && !(+etat.vue >= 1 && +etat.vue <= nD)) etat.vue = 'P';
+      for (h = 1; h <= 16; h++) if (K.numero(theme[h]) !== L0.base(h)) ecart.push('M' + h);
+      var vue = etat.vue, k = +vue || 0, L = k ? M.lire(TD.derives[k - 1]) : L0,
+        D = vue === 'S' ? TD.derives.map(function (x, i) { return { L: M.lire(x), id: 'D' + (i + 1) }; }) : null;
+
+      var onglets = [['P', 'THÈME PRINCIPAL', 'le thème de la page']];
+      TD.derives.forEach(function (x, i) { onglets.push([String(i + 1), 'D' + (i + 1), (i ? 'dérivé de D' + i : 'thème de vérification, dérivé du principal') + ' · mères ' + x.join('-')]); });
+      if (nD) onglets.push(['S', 'DÉRIVÉS SUPERPOSÉS', 'D1 à D' + nD + ' dans les maisons du principal']);
+      var cap;
+      if (vue === 'P') cap = '<b>Thème principal</b> · mères ' + m.join('-') + ' : ' + esc(noms(m)) + ' · ' + (nD ? pluriel(nD, 'thème') + ' dérivé' + (nD > 1 ? 's' : '') + ' (D1' + (nD > 1 ? ' à D' + nD : '') +
+        '), puis la chaîne revient sur ' + (TD.retour ? 'D' + TD.retour : 'le principal') + ' : boucle de ' + TD.longueur : 'aucun thème dérivé : le thème de vérification (figures de M1, M4, M7, M10) est le thème lui-même');
+      else if (vue === 'S') cap = '<b>Dérivés superposés</b> · dans chaque maison, à côté de la figure du principal : D1' + (nD > 1 ? ' à D' + nD : '') + ' dans l’ordre, deux par ligne · <span class="k-vert">en vert</span> : même figure que le principal';
+      else {
+        var mk = TD.derives[k - 1];
+        cap = '<b>D' + k + '</b>' + (k === 1 ? ' (thème de vérification)' : '') + ' · mères ' + mk.join('-') + ' : ' + esc(noms(mk)) + ' = figures de M1, M4, M7, M10 ' + (k === 1 ? 'du principal' : 'de D' + (k - 1)) +
+          ' · ' + (k >= TD.retour ? 'dans la boucle' : 'avant la boucle') + ' · verdict du moteur : ' + verdictTexte(M.verdict(L).decision.resultat);
+      }
+      bar.className = 'k-bar';
+      bar.innerHTML = '<div class="k-tabs">' + onglets.map(function (o) {
+        return '<button type="button" class="btn k-tab' + (o[0] === vue ? ' on' : '') + '" aria-pressed="' + (o[0] === vue) + '" title="' + esc(o[2]) + '" onclick="kounThemeVue(\'' + o[0] + '\')">' + o[1] + '</button>';
+      }).join('') + '</div><div class="k-cap">' + cap + '</div>' +
+        (ecart.length ? '<div class="k-cap k-warn">⚠ Maisons de la page différentes du moteur Koun : ' + ecart.join(' ') + ' (la fenêtre montre le calcul du moteur)</div>' : '');
+      out.innerHTML = pyramide(L, D);
+      note.className = 'k-note';
+      note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD) : '');
+      if (info) { info.className = 'theme-window-info k-info'; info.innerHTML = absentes(vue === 'S' ? L0 : L, k ? 'D' + k : 'THÈME PRINCIPAL'); }
+    } catch (e) {
+      out.innerHTML = '<div class="k-err">Moteur Koun : ' + esc((e && e.message) || e) + '</div>'; bar.innerHTML = ''; note.innerHTML = ''; if (info) info.innerHTML = '';
+      if (root.console) root.console.error('KOUN thème', e);
+    }
+  };
+  root.kounThemeVue = function (v) { etat.vue = String(v); if (typeof root.renderThemeWindow === 'function') root.renderThemeWindow(); };
+})(typeof window !== 'undefined' ? window : globalThis);

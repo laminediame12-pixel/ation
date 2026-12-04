@@ -1,0 +1,159 @@
+// Contrôle de la fenêtre THÈME de la page MILLIONS (millions/1.html) après outils/millions_theme.py.
+// Pour les 213 thèmes joués et 300 thèmes tirés au hasard, la page est lancée sur le thème (run), la fenêtre est ouverte, puis on lit
+// ce qu'elle affiche et on le compare au moteur Koun calculé ici, hors de la page (moteur3/noyau.js, moteur4/moteur.js) :
+//   · dans chaque maison, la base et la résultante dessinées (points), les niveaux activés et leur couleur, le cadre R1/R7 ;
+//   · les onglets (principal, D1 … Dn, dérivés superposés), chaque thème dérivé affiché seul, et la superposition des dérivés ;
+//   · le tableau de la chaîne (mères, place, verdict de chaque thème) et les figures absentes du thème affiché.
+// Puis la mise en page : aucun débordement horizontal, sur ordinateur (1400 px) et sur téléphone (390 px).
+// Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_theme.js
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
+const R = path.join(__dirname, '..'), N = require('../moteur3/noyau.js'), M = require('../moteur4/moteur.js');
+const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
+const tous = new Map(), aj = t => { const k = t.join('-'); if (!tous.has(k)) tous.set(k, t); };
+lire('validation/scores-reels.json').forEach(x => aj(x.themes)); lire('validation/themes-18.json').forEach(x => aj(x.themes));
+aj(lire('validation/lot-2.json')[0].themes[0]);
+['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28']
+  .forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(x.theme)));
+const joues = [...tous.values()];
+const hasard = Array.from({ length: 300 }, () => [0, 0, 0, 0].map(() => 1 + crypto.randomInt(16)));
+const FIG = N.FIGURES.map(f => f[0]);
+const NIV = n => N.niveaux(n).join('');
+const PARNIV = {}; for (let n = 1; n <= 16; n++) PARNIV[NIV(n)] = n;
+const sansDerive = [], retourPrincipal = [];
+for (let a = 1; a <= 16 && (sansDerive.length < 3 || retourPrincipal.length < 3); a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) {
+  const T = M.themesDerives(M.lire([a, b, c, d]));
+  if (!T.derives.length && sansDerive.length < 3) sansDerive.push([a, b, c, d]);
+  else if (T.derives.length && !T.retour && retourPrincipal.length < 3) retourPrincipal.push([a, b, c, d]);
+}
+// Cas particuliers : thèmes sans dérivé (point fixe), chaînes qui reviennent sur le principal, chaîne la plus longue (6 dérivés)
+const speciaux = [...sansDerive, ...retourPrincipal, [1, 1, 3, 1]];
+
+// Ce que la page affiche, lu dans le DOM (une vue : principal, Dk ou superposition)
+function lireVue() {
+  const lirePts = el => el ? [...el.children].map(r => r.classList.contains('two') ? '2' : '1').join('') : null;
+  const actives = el => el ? [...el.children].map((r, i) => { const d = r.querySelector('.dot.k-act'); return d ? i + ':' + ['k-a1', 'k-a7', 'k-aj', 'k-a17'].find(c => d.classList.contains(c)) : null; }).filter(Boolean) : [];
+  const cases = {};
+  document.querySelectorAll('#themePyramid .k-cell').forEach(c => {
+    const h = +c.dataset.h, b = c.querySelector('.k-base > .k-pts'), r = c.querySelector('.k-res > .k-pts');
+    cases[h] = { base: lirePts(b), resu: lirePts(r), act: actives(r), r1: c.classList.contains('r1'), r7: c.classList.contains('r7'),
+      supB: [...c.querySelectorAll('.k-base .k-sup .k-sup-f')].map(s => lirePts(s.querySelector('.k-pts')) + (s.classList.contains('k-eq') ? '=' : '')),
+      supR: [...c.querySelectorAll('.k-res .k-sup .k-sup-f')].map(s => lirePts(s.querySelector('.k-pts')) + (s.classList.contains('k-eq') ? '=' : '')) };
+  });
+  return {
+    cases, onglets: [...document.querySelectorAll('#kounThemeBar .k-tab')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')),
+    absentes: [...document.querySelectorAll('#themeWindowInfo .k-abs-c b')].map(b => +b.textContent.split(' · ')[0]),
+    absTitre: (document.querySelector('#themeWindowInfo .k-abs-t') || {}).textContent || '',
+    anciennesCases: document.querySelectorAll('#themeWindowInfo .theme-info-box').length,
+    chaine: [...document.querySelectorAll('#kounThemeNote .k-chaine tr.k-lien')].map(tr => [...tr.cells].map(td => td.textContent)),
+    avert: !!document.querySelector('#kounThemeBar .k-warn'), err: !!document.querySelector('#themePyramid .k-err')
+  };
+}
+
+// Comparaison d'une vue au moteur
+function controler(nom, q, Ls, D, ecarts) {
+  const fz = n => (n - 1) % 4, z1 = fz(Ls.R1.figure), z7 = fz(Ls.R7.figure);
+  for (let h = 1; h <= 16; h++) {
+    const c = q.cases[h], b = Ls.base(h), r = Ls.resu(h);
+    if (!c) { ecarts.push(nom + ' : M' + h + ' absente de la pyramide'); continue; }
+    if (c.base !== NIV(b)) ecarts.push(nom + ' : M' + h + ' base dessinée ' + c.base + ', moteur ' + NIV(b) + ' (' + N.nom(b) + ')');
+    if (c.resu !== NIV(r)) ecarts.push(nom + ' : M' + h + ' résultante dessinée ' + c.resu + ', moteur ' + NIV(r) + ' (' + N.nom(r) + ')');
+    const z = fz(b), cl = z === z1 && z === z7 ? 'k-a17' : z === z1 ? 'k-a1' : z === z7 ? 'k-a7' : 'k-aj';
+    const att = N.niveaux(b).map((x, i) => x === 1 && N.niveaux(r)[i] === 2 ? i + ':' + cl : null).filter(Boolean);
+    if (c.act.join(' ') !== att.join(' ')) ecarts.push(nom + ' : M' + h + ' niveaux activés ' + c.act.join(' ') + ', attendus ' + att.join(' '));
+    if (c.r1 !== (Ls.R1.maison === h) || c.r7 !== (Ls.R7.maison === h && Ls.R1.maison !== h)) ecarts.push(nom + ' : M' + h + ' cadre R1/R7');
+    const sb = D ? D.map(x => NIV(x.base(h)) + (x.base(h) === b ? '=' : '')) : [], sr = D ? D.map(x => NIV(x.resu(h)) + (x.resu(h) === r ? '=' : '')) : [];
+    if (c.supB.join(' ') !== sb.join(' ') || c.supR.join(' ') !== sr.join(' ')) ecarts.push(nom + ' : M' + h + ' superposition ' + c.supB.join(',') + ' / ' + c.supR.join(',') + ', attendue ' + sb.join(',') + ' / ' + sr.join(','));
+  }
+  const pres = new Set(); for (let h = 1; h <= 16; h++) { pres.add(Ls.base(h)); pres.add(Ls.resu(h)); }
+  const ab = []; for (let n = 1; n <= 16; n++) if (!pres.has(n)) ab.push(n);
+  if (q.absentes.join(',') !== ab.join(',')) ecarts.push(nom + ' : figures absentes ' + q.absentes.join(',') + ', moteur ' + ab.join(','));
+  if (q.anciennesCases) ecarts.push(nom + ' : les anciennes cases R1/R7/VALIDATION/THÈME PRINCIPAL sont encore là');
+  if (q.avert) ecarts.push(nom + ' : avertissement « maisons différentes du moteur »');
+  if (q.err) ecarts.push(nom + ' : erreur du moteur dans la fenêtre');
+}
+
+(async () => {
+  const b = await chromium.launch(), erreurs = [], ecarts = [];
+  const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  p.on('pageerror', e => erreurs.push('pageerror : ' + e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(m.text())) erreurs.push('console : ' + m.text()); });
+  await p.goto('file://' + path.join(R, 'millions/1.html'), { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof run === 'function' && typeof kounThemeWindowUI === 'function' && window.KOUN4, null, { timeout: 30000 });
+  let vues = 0;
+  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0 };
+  for (const [lot, liste] of [['spéciaux', speciaux], ['joués', joues], ['hasard', hasard]]) {
+    const pages = await p.evaluate(({ L, FIG, src }) => {
+      const lireVue = eval('(' + src + ')');
+      return L.map(m => {
+        run({ mothersOverride: m.map(n => FIG[n - 1]) }); openThemeWindow();
+        const r = { P: lireVue() }, nD = r.P.onglets.filter(o => /^D\d/.test(o)).length;
+        for (let k = 1; k <= nD; k++) { kounThemeVue(String(k)); r['D' + k] = lireVue(); }
+        if (nD) { kounThemeVue('S'); r.S = lireVue(); }
+        kounThemeVue('P'); r.retour = lireVue().onglets.find(o => o.endsWith('*'));
+        return r;
+      });
+    }, { L: liste, FIG, src: lireVue.toString() });
+    pages.forEach((r, i) => {
+      const m = liste[i], L0 = M.lire(m), TD = M.themesDerives(L0), nD = TD.derives.length, nom = lot + ' ' + m.join('-');
+      stats.themes++; stats.derives[nD] = (stats.derives[nD] || 0) + 1;
+      const att = ['THÈME PRINCIPAL*'].concat(TD.derives.map((x, k) => 'D' + (k + 1))).concat(nD ? ['DÉRIVÉS SUPERPOSÉS'] : []);
+      if (r.P.onglets.join('|') !== att.join('|')) ecarts.push(nom + ' : onglets ' + r.P.onglets.join('|') + ', attendus ' + att.join('|'));
+      controler(nom + ' principal', r.P, L0, null, ecarts); vues++;
+      if (!/THÈME PRINCIPAL/.test(r.P.absTitre)) ecarts.push(nom + ' : titre des figures absentes « ' + r.P.absTitre + ' »');
+      const pres = new Set(); for (let h = 1; h <= 16; h++) { pres.add(L0.base(h)); pres.add(L0.resu(h)); } stats.absentes[16 - pres.size] = (stats.absentes[16 - pres.size] || 0) + 1;
+      for (let h = 1; h < 16; h++) stats.actives += N.niveaux(L0.base(h)).filter((x, j) => x === 1 && N.niveaux(L0.resu(h))[j] === 2).length;
+      const LD = TD.derives.map(x => M.lire(x));
+      LD.forEach((Lk, k) => {
+        const q = r['D' + (k + 1)];
+        if (!q) { ecarts.push(nom + ' : vue D' + (k + 1) + ' non affichée'); return; }
+        controler(nom + ' D' + (k + 1), q, Lk, null, ecarts); vues++;
+        if (!q.onglets.includes('D' + (k + 1) + '*')) ecarts.push(nom + ' : onglet D' + (k + 1) + ' non marqué');
+        if (!q.absTitre.includes('D' + (k + 1))) ecarts.push(nom + ' : titre des figures absentes de D' + (k + 1) + ' « ' + q.absTitre + ' »');
+      });
+      if (nD) {
+        controler(nom + ' superposition', r.S, L0, LD, ecarts); vues++;
+        const lignes = [L0].concat(LD), meres = [m].concat(TD.derives);
+        if (r.S.chaine.length !== lignes.length) ecarts.push(nom + ' : tableau de la chaîne, ' + r.S.chaine.length + ' lignes');
+        r.S.chaine.forEach((c, k) => {
+          const v = M.verdict(lignes[k]).decision.resultat, place = k >= TD.retour ? 'boucle' : 'avant la boucle';
+          if (c[1] !== meres[k].join('-') || c[2] !== place || c[4][0] !== v) ecarts.push(nom + ' : ligne ' + c[0] + ' du tableau ' + c.join(' | ') + ', moteur ' + meres[k].join('-') + ' ' + place + ' ' + v);
+        });
+      }
+      if (r.retour !== 'THÈME PRINCIPAL*') ecarts.push(nom + ' : retour au principal');
+    });
+  }
+  // Changement de thème : la vue revient au principal
+  const remise = await p.evaluate(FIG => { run({ mothersOverride: [4, 6, 2, 2].map(n => FIG[n - 1]) }); openThemeWindow(); kounThemeVue('2'); run({ mothersOverride: [12, 3, 7, 9].map(n => FIG[n - 1]) }); return document.querySelector('#kounThemeBar .k-tab.on').textContent; }, FIG);
+  if (remise !== 'THÈME PRINCIPAL') ecarts.push('changement de thème : la vue reste sur « ' + remise + ' »');
+
+  // Mise en page, ordinateur et téléphone : aucun débordement, dans chaque vue
+  const mesures = [];
+  for (const [nomE, vp] of [['ordinateur', { width: 1400, height: 1000 }], ['téléphone', { width: 390, height: 844 }]]) {
+    await p.setViewportSize(vp);
+    for (const m of [[1, 1, 3, 1], [4, 6, 2, 2], [12, 3, 7, 9]]) {
+      const r = await p.evaluate(({ m, FIG }) => {
+        run({ mothersOverride: m.map(n => FIG[n - 1]) }); openThemeWindow();
+        const out = [], vues = ['P'].concat([...document.querySelectorAll('#kounThemeBar .k-tab')].slice(1).map((b, i, a) => i === a.length - 1 && /SUPER/.test(b.textContent) ? 'S' : String(i + 1)));
+        for (const v of vues) {
+          kounThemeVue(v);
+          const w = document.getElementById('themeWindow'), cells = [...document.querySelectorAll('#themePyramid .k-cell')];
+          const deb = cells.filter(c => c.scrollWidth > c.clientWidth + 1 || [...c.querySelectorAll('.k-pts')].some(x => { const a = x.getBoundingClientRect(), z = c.getBoundingClientRect(); return a.left < z.left - 1 || a.right > z.right + 1; })).map(c => 'M' + c.dataset.h);
+          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, haut: Math.round(document.getElementById('themePyramid').getBoundingClientRect().height) });
+        }
+        closeThemeWindow(); return out;
+      }, { m, FIG });
+      r.forEach(x => {
+        mesures.push(nomE + ' ' + m.join('-') + ' ' + x.v + ' : pyramide ' + x.haut + ' px');
+        if (x.fenetre > 0) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre déborde de ' + x.fenetre + ' px');
+        if (x.deb.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : figures qui sortent de leur case ' + x.deb.join(' '));
+      });
+    }
+  }
+  await b.close();
+  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur');
+  console.log('  thèmes dérivés par thème : ' + JSON.stringify(stats.derives) + ' · figures absentes par thème : ' + JSON.stringify(stats.absentes) + ' · niveaux activés (M1 à M15, thèmes principaux) : ' + stats.actives);
+  mesures.forEach(x => console.log('  ' + x));
+  console.log('Écarts : ' + ecarts.length); ecarts.slice(0, 30).forEach(e => console.log('  ' + e));
+  console.log('Erreurs de page : ' + erreurs.length); [...new Set(erreurs)].slice(0, 20).forEach(e => console.log('  ' + e));
+  process.exit(ecarts.length || erreurs.length ? 1 : 0);
+})();

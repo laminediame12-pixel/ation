@@ -231,3 +231,5 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `python3 outils/millions_verdict.py` | Recopie le moteur et le pont dans la page. À relancer après chaque mise à jour du moteur. |
 | `node outils/verifier_millions.js` | Contrôle la page : affichage = moteur, aucune erreur. |
 | `node outils/fouille_millions.js` | Refait toutes les mesures ci-dessus. |
+| `python3 outils/millions_theme.py` | Recopie la fenêtre THÈME (`millions/theme-koun.js`) dans la page : base et résultante dans chaque maison, niveaux activés, thèmes dérivés, figures absentes. À relancer après `millions_verdict.py`. |
+| `node outils/verifier_millions_theme.js` | Contrôle la fenêtre THÈME sur 520 thèmes : chaque maison de chaque vue (principal, D1 à Dn, dérivés superposés), le tableau de la chaîne et les figures absentes sont comparés au moteur ; aucun débordement sur ordinateur ni sur téléphone. |

@@ -39,7 +39,14 @@ def retouche(avant, apres, nom):
     s = s.replace(avant, apres)
 
 # Style du panneau Koun (couleurs de la page)
-retouche('</head>', '<style id="koun-style">#kounPanel{margin-top:8px;border-color:#20f39c}.koun-verdict{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:6px 10px;border:2px solid #21f39c;border-radius:9px;color:#4bffb0}.koun-verdict b{font-size:24px;font-weight:1000;min-width:22px;text-align:center}.koun-verdict span{font-size:11px;font-weight:800;color:#dff7ec}.koun-verdict.koun-n{border-color:#ffd52b;color:#ffe16a}.koun-verdict.koun-err{border-color:#ff315e;color:#ff5e78}.koun-etapes{margin:4px 0 0;padding-left:18px}.koun-etapes li{margin:1px 0}.koun-etapes li.q{color:#8ea8bb}.koun-warn{color:#ffd52b}.koun-ok{color:#20f39c}</style>\n</head>', 'style')
+STYLE = '<style id="koun-style">#kounPanel{margin-top:8px;border-color:#20f39c}.koun-verdict{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:6px 10px;border:2px solid #21f39c;border-radius:9px;color:#4bffb0}.koun-verdict b{font-size:24px;font-weight:1000;min-width:22px;text-align:center}.koun-verdict span{font-size:11px;font-weight:800;color:#dff7ec}.koun-verdict.koun-n{border-color:#ffd52b;color:#ffe16a}.koun-verdict.koun-err{border-color:#ff315e;color:#ff5e78}.koun-etapes{margin:4px 0 0;padding-left:18px}.koun-etapes li{margin:1px 0}.koun-etapes li.q{color:#8ea8bb}.koun-warn{color:#ffd52b}.koun-ok{color:#20f39c}</style>\n'
+# Style remplacé en entier à chaque passage : le style de la fenêtre THÈME (outils/millions_theme.py) se place lui aussi avant </head>.
+m = re.search(r'<style id="koun-style">.*?</style>\n', s, re.S)
+if m:
+    s = s[:m.start()] + STYLE + s[m.end():]
+else:
+    assert s.count('</head>') == 1
+    s = s.replace('</head>', STYLE + '</head>')
 
 # Textes fixes du verdict global, et panneau Koun sous le verdict global
 retouche('<div class="vsub">TRIBUNAL 1N2 · MOTEUR SOUVERAIN</div>', '<div class="vsub">MOTEUR KOUN · VERDICT</div>', 'sous-titre du verdict')
