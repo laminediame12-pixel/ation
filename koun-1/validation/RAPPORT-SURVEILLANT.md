@@ -1,6 +1,6 @@
 # Rapport du surveillant (2026-12-04)
 
-65 536 thèmes, 281 matchs joués, 175 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
+65 536 thèmes, 281 matchs joués, 243 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
 
 ## Ce que le moteur ne respecte pas, et où il dérape
 - ⚠ **S15** « M16 bloque toujours, car elle n'a pas de résultante : elle se reflète elle-même » — la consigne : l'antagoniste d'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours
@@ -99,7 +99,7 @@
   - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité
   - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1
   - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7
-- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 173 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
+- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 241 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
   - archive : Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json)
 - ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 219 matchs respectés, 62 sans objet
 

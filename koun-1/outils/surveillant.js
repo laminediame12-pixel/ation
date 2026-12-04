@@ -34,7 +34,8 @@ const ARC = JSON.parse(page.slice(i0, k + 1)), norm = s => String(s).normalize('
 // sources des scores : les fichiers de résultats et les scores réels ; équipes lues dans le nom du match (« A – B »), sans accents ni ponctuation
 const equipes = n => String(n || '').split(/\s*[–—]\s*/).map(norm), sources = [];
 lire('validation/scores-reels.json').forEach(x => sources.push({ f: 'scores-reels.json', eq: equipes(x.match), brut: x.match, t: x.themes.join('-'), sc: x.score.join('-'), date: x.date || null }));
-fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => sources.push({ f, eq: equipes(x.match), brut: x.match, t: x.theme.join('-'), sc: x.score.join('-'), date: x.date || null })));
+// date du thème : les matchs du lot joués du 28/11 au 3/12 un autre jour que celui du lot portent date_lot, et l'archive les range à cette date (outils/archive_koun.js)
+fichiers.forEach(f => lire('validation/' + f).matchs.forEach(x => sources.push({ f, eq: equipes(x.match), brut: x.match, t: x.theme.join('-'), sc: x.score.join('-'), date: x.date_lot || x.date || null })));
 const arcE = [], arcT = []; let arcScores = 0;
 ARC.forEach(l => l.m.forEach(x => { const [date, , e1, e2, t, sc] = x; if (!sc) return; arcScores++; const n1 = norm(e1), n2 = norm(e2), nom = e1 + ' – ' + e2 + ' (' + date + ')';
   if (date > AUJ) arcE.push(S.X(nom + ' : match à venir, mais un score est inscrit (' + sc + ')', 'étape 10 — données : un score est inscrit pour un match pas encore joué', 10));

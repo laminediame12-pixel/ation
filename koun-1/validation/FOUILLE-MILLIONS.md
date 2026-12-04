@@ -239,4 +239,20 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/verifier_millions_resultante.js` | Contrôle la fenêtre RÉSULTANTE sur 519 thèmes : cercle et cartographie (4 fronts, sommes de deux fronts, thème réel) identiques à koun.html pour les mêmes mères, maisons du cercle et figures de la feuille de choix comparées au moteur, gestes (maison touchée, figure choisie, rétablie) refaits dans les deux pages, fenêtres qui se ferment l'une l'autre, aucun débordement sur ordinateur ni sur téléphone. |
 | `python3 outils/millions_barre.py` | Barre de navigation sur téléphone : sous 800 px, la barre prend la hauteur de ses trois rangées, et les fenêtres (titre, FERMER) et le haut de la page commencent sous elle (la page mesure son bas). Sur ordinateur, rien ne bouge. Ajoute aussi `kounRetour()`, appelée par le bouton Retour d'Android dans l'application MILLIONS : elle ferme la feuille de choix, les archives ou la fenêtre ouverte. À relancer après `millions_resultante.py`. |
 | `node outils/verifier_millions_barre.js` | Contrôle la barre de 320 à 1920 px : boutons dans son fond, haut de la page et titre et FERMER des quatre fenêtres dessous et libres, vrai clic sur FERMER, marges d'ordinateur inchangées ; sur un iPhone 13 émulé, chaque fenêtre s'ouvre et se ferme au doigt. |
+| `node outils/archive_koun.js` | Archive des matchs (lots, thèmes valides pour Koun, scores réels) dans koun.html (bouton 📁) et dans la page MILLIONS : onglet « ARCHIVE KOUN » du panneau ▤ ARCHIVES (`millions/archive-koun.js`, voir § 6). À relancer après chaque nouveau résultat ou nouveau lot, puis refaire l'APK. |
+| `node outils/verifier_millions_archive.js` | Contrôle l'archive de la page : mêmes données que koun.html ; les 527 lignes chargées une à une (mères, équipes, date, championnat, verdict Koun et FI-5 = moteur, case VERDICT FINAL, étiquette de validation MILLIONS) ; filtres ; saisie, export et effacement d'un score ; onglet des sauvegardes ; de 320 à 1920 px, le panneau sous la barre, sans débordement. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
+
+## 6. Archive des matchs dans la page (2026-12-04)
+
+Propriétaire : « Ajoute l'archive dans le fichier 1 ». Le panneau ▤ ARCHIVES a maintenant deux onglets :
+
+- **ARCHIVE KOUN** : la même archive que koun.html, avec les trois lots (20 au 25 novembre, 24 au 30 novembre, 1er au 14 décembre), soit 527 matchs dont 243 avec leur score réel.
+  - **Filtres :** lot, date, championnat, équipe.
+  - **Ce que montre chaque ligne :** le thème en numéros Koun et en figures, le score réel avec penalty et rouge, et « date à confirmer » quand les sources ne sont pas d'accord sur le jour.
+  - **« ▶ CHARGER » :** met les quatre mères, les équipes (R1 = domicile), la date et le championnat dans la page, puis relance le calcul. Le verdict Koun lit la date (figure du jour).
+  - **Saisie d'un score :** elle est gardée dans le navigateur (même clé que koun.html) et s'exporte dans le même fichier JSON.
+- **SAUVEGARDÉS** : les thèmes sauvegardés avec 💾 SAUVEGARDE, comme avant.
+
+Les thèmes de l'archive sont valides pour Koun, mais la validation de MILLIONS n'en accepte que 254 sur 527. Pour les 273 autres, chaque ligne porte « ✗ non validé par MILLIONS ». Une fois chargés, la page affiche « thème non validé » et montre le verdict Koun pour l'audit, sans le publier, comme pour un thème saisi à la main.
+
