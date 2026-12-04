@@ -9,7 +9,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), AUJ = '2026-11-28', GENERE = new Date().toISOString().slice(0, 10), SORTIE = path.join(R, 'validation/verdicts-archive.html');
 // résultats connus (thème et date) : un match connu n'est plus « restant »
 const connus = new Set(); lire('validation/scores-reels.json').forEach(x => connus.add(x.themes.join('-') + '|' + x.date));
-['validation/resultats-2026-11-25.json', 'validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => connus.add(x.theme.join('-') + '|' + x.date)));
+['validation/resultats-2026-11-25.json', 'validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => connus.add(x.theme.join('-') + '|' + x.date)));
 const reste = lire('validation/themes-25-30-novembre.json').filter(x => x.date >= AUJ && !connus.has(x.theme + '|' + x.date));
 // taux observés des actions inévitables, moteur actuel, recalculés le 2026-11-29 sur les 213 matchs joués (les 52 du 28 novembre compris) ; une action n'est en vert
 // que si elle tient au moins 9 fois sur 10 (la 1re mi-temps est tombée à 30 sur 38 avec les matchs du 28 : elle n'est plus inévitable)

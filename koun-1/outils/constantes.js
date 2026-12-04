@@ -1,38 +1,118 @@
-// Vérifie que les chiffres écrits dans le moteur (fréquences du marquage, témoin M5+M7, bilans de H-REPOS et H-COORD-VICTOIRE) correspondent au corpus actuel.
-// Usage : node outils/constantes.js   (sortie 1 si un chiffre est périmé)
-const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), A = K.additionner;
-const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), src = fs.readFileSync(path.join(R, 'moteur4/moteur.js'), 'utf8');
-const tous = new Map(), aj = (t, s) => { const k = t.join('-'); if (!tous.has(k)) tous.set(k, { m: t, sc: s }); };
-lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score)); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number)));
-const l2 = lire('validation/lot-2.json')[0]; aj(l2.themes[0], l2.score.split('-').map(Number));
-const D = [...tous.values()]; let nbErr = 0;
-const O = []; D.forEach(d => { const q = M.marquage(M.lire(d.m)); O.push({ n: q.R1.n, g: d.sc[0] }, { n: q.R7.n, g: d.sc[1] }); });
-if (!src.includes(O.length + ' pôles-matchs')) err('nombre de pôles-matchs : données ' + O.length);
-const t = { ouverte: [0, 0], binomePlace: [0, 0], m410ouverte: [0, 0], m410saturee: [0, 0] }; D.forEach(d => { const q = M.marquage(M.lire(d.m)).temoin, k = !q.terreSaturee ? 'ouverte' : q.binomePlace ? 'binomePlace' : q.terre2Saturee ? 'm410saturee' : 'm410ouverte'; t[k][1]++; if (d.sc[0] > 0 && d.sc[1] > 0) t[k][0]++; });
-const attendu = Object.keys(t).map(k => k + ': { oui: ' + t[k][0] + ', sur: ' + t[k][1] + ' }').join(', ');
-if (!src.includes(attendu)) err('témoins M5+M7 et M4+M10 : données ' + attendu);
-const VS = {}; D.forEach(d => { const L = M.lire(d.m), q = M.marquage(L), C = M.coordonnees(L), R = M.repos(L), t = Math.sign(M.diagonales(L).ecart), c = Math.sign(C.ecart), rp = R.gagnant === 'R1' ? 1 : R.gagnant === 'R7' ? -1 : 0, r = d.sc[0] > d.sc[1] ? 1 : d.sc[0] < d.sc[1] ? -1 : 0; let k, v; if (t && t === c) { k = 'accord'; v = t; } else if (rp) { k = 'repos'; v = rp; } else if (t && !c) { k = 'terre'; v = t; } else if (c && !t) { k = 'coord'; v = c; } else if (t && c) { k = 'oppose'; v = 0; } else { k = 'rien'; v = 0; } const o = VS[k] = VS[k] || { ok: 0, ko: 0, n: 0 }; o.n++; if (v) { if (!r) o.nul++; else if (v === r) o.ok++; else o.ko++; } });
-const vs = ['accord', 'repos', 'terre', 'coord'].map(k => k + ': { ok: ' + (VS[k] || {}).ok + ', ko: ' + (VS[k] || {}).ko + ', n: ' + (VS[k] || {}).n + ' }').join(', ') + ', oppose: { n: ' + ((VS.oppose || {}).n || 0) + ' }, rien: { n: ' + ((VS.rien || {}).n || 0) + ' }';
-if (!src.includes('VERDICT_STATS = { ' + vs + ' }')) err('VERDICT_STATS : données { ' + vs + ' }');
-const NV = { fort: [0, 0, 0, 0], 'freiné': [0, 0, 0, 0], faible: [0, 0, 0, 0], 'bloqué': [0, 0, 0, 0] }; D.forEach(d => { const L = M.lire(d.m), R = M.repos(L), q = M.marquage(L); [['R1', 0], ['R7', 1]].forEach(([p, i]) => { const k = q[p].n >= 2 ? (R[p].total ? 'fort' : 'freiné') : (R[p].total ? 'faible' : 'bloqué'), g = d.sc[i]; NV[k][0]++; if (g >= 1) NV[k][1]++; if (g >= 2) NV[k][2]++; NV[k][3] += g; }); });
-const nv = Object.entries(NV).map(([k, v]) => (k === 'fort' || k === 'faible' ? k : "'" + k + "'") + ': { sur: ' + v[0] + ', un: ' + v[1] + ', deux: ' + v[2] + ', moy: ' + (v[3] / v[0]).toFixed(2).replace(/0$/, '').replace(/\.$/, '') + ' }').join(', ');
-if (!src.includes(nv)) err('NIVEAUX_MARQUAGE : données ' + nv);
-// 2e mi-temps (2026-11-29) : tous les matchs joués à mi-temps connue (scores réels et fichiers de résultats), un même match compté une fois (thème + score)
-const MT = new Map(); lire('validation/scores-reels.json').forEach(x => { const k = x.themes.join('-') + '|' + x.score.join('-'); if (Array.isArray(x.mi_temps) && !MT.has(k)) MT.set(k, { t: x.themes, sc: x.score, mt: x.mi_temps }); });
-fs.readdirSync(path.join(R, 'validation')).filter(f => /^resultats-.*\.json$/.test(f)).forEach(f => lire('validation/' + f).matchs.forEach(x => { const k = x.theme.join('-') + '|' + x.score.join('-'); if (Array.isArray(x.mi_temps) && !MT.has(k)) MT.set(k, { t: x.theme, sc: x.score, mt: x.mi_temps }); }));
-let d2 = { o: 0, n: 0 }, a2 = { o: 0, n: 0 }; for (const x of MT.values()) { const S = M.secondeMiTemps(M.lire(x.t)); ['R1', 'R7'].forEach((p, i) => { const o = S.marqueurs.includes(p) ? d2 : a2; o.n++; if (x.sc[i] - x.mt[i] > 0) o.o++; }); }
-if (!src.includes('designees: { oui: ' + d2.o + ', sur: ' + d2.n + ' }, autres: { oui: ' + a2.o + ', sur: ' + a2.n + ' }')) err('2e mi-temps : désignées ' + d2.o + '/' + d2.n + ', autres ' + a2.o + '/' + a2.n);
-const pa = { e: [0, 0], a: [0, 0] }; D.forEach(d => { const q = M.marquage(M.lire(d.m)); [['R1', 0], ['R7', 1]].forEach(([p, i]) => { const o = q[p].parite.equilibre ? pa.e : pa.a; o[1]++; if (d.sc[i] > 0) o[0]++; }); });
-if (!src.includes('PARITE_OBS = { equilibre: { oui: ' + pa.e[0] + ', sur: ' + pa.e[1] + ' }, autre: { oui: ' + pa.a[0] + ', sur: ' + pa.a[1] + ' } }')) err('parité EB : équilibre ' + pa.e + ' autre ' + pa.a);
-const ip = { s: [0, 0], a: [0, 0] }, vuI = new Set(); lire('validation/scores-reels.json').forEach(x => { const k = x.themes.join('-'); if (vuI.has(k) || !('penalty' in x)) return; vuI.add(k); const o = M.pariteIncident(M.lire(x.themes)).pole ? ip.s : ip.a, y = v => v === 'R1' || v === 'R7'; o[1]++; if (y(x.penalty) || y(x.rouge)) o[0]++; });
-if (!src.includes('INCIDENT_PARITE_OBS = { seul: { incident: ' + ip.s[0] + ', sur: ' + ip.s[1] + ' }, autres: { incident: ' + ip.a[0] + ', sur: ' + ip.a[1] + ' } }')) err('parité de l\'incident : seul ' + ip.s + ' autres ' + ip.a);
-const mz = { ok: 0, ko: 0, n: 0 }; D.forEach(d => { const L = M.lire(d.m), V = M.verdict(L); if (V.regle !== 'H-M1-M10') return; mz.n++; const r = Math.sign(d.sc[0] - d.sc[1]); if (r > 0) mz.ok++; else if (r < 0) mz.ko++; });
-if (!src.includes('M1M10_STATS = { ok: ' + mz.ok + ', ko: ' + mz.ko + ', n: ' + mz.n + ' }')) err('relais M1–M10 : ' + JSON.stringify(mz));
-const df = {}; D.forEach(d => { const L = M.lire(d.m), F = M.defense(L); [['R1', 1], ['R7', 0]].forEach(([p, i]) => { const e = F[p].etat; df[e] = df[e] || { sur: 0, encaisses: 0 }; df[e].sur++; df[e].encaisses += d.sc[i]; }); });
-const dfs = "DEFENSE_OBS = { 'percée': { sur: " + df['percée'].sur + ", encaisses: " + df['percée'].encaisses + " }, 'attaque bloquée': { sur: " + df['attaque bloquée'].sur + ", encaisses: " + df['attaque bloquée'].encaisses + " }, 'protégée': { sur: " + df['protégée'].sur + ", encaisses: " + df['protégée'].encaisses + " }, calme: { sur: " + df.calme.sur + ", encaisses: " + df.calme.encaisses + " } }";
-if (!src.includes(dfs)) err('défense : ' + dfs);
-const ar = { avec: [0, 0, 0, 0], sans: [0, 0, 0, 0] }; D.forEach(d => { const o = M.arrets(M.lire(d.m)).nombre ? ar.avec : ar.sans, g = d.sc[0] + d.sc[1]; o[0]++; o[1] += g; if (g > 2.5) o[2]++; if (g > 3.5) o[3]++; });
-const ars = 'ARRETS_OBS = { avec: { sur: ' + ar.avec.join(', ').replace(/^(\d+), (\d+), (\d+), (\d+)$/, '$1, buts: $2, plus25: $3, plus35: $4') + ' }, sans: { sur: ' + ar.sans.join(', ').replace(/^(\d+), (\d+), (\d+), (\d+)$/, '$1, buts: $2, plus25: $3, plus35: $4') + ' } }';
-if (!src.includes(ars)) err('arrêts : ' + ars);
-function err(m) { nbErr++; console.log('PÉRIMÉ :', m); }
-console.log(D.length + ' matchs, ' + O.length + ' pôles-matchs ; chiffres périmés : ' + nbErr); process.exit(nbErr ? 1 : 0);
+// CHIFFRES OBSERVÉS ÉCRITS DANS LE MOTEUR (moteur4/moteur.js) : recalculés sur les matchs joués (S13 ; outils/corpus.js) et comparés au texte du moteur.
+// Usage : node outils/constantes.js            → contrôle sur tous les matchs joués (sortie 1 si un chiffre est périmé)
+//         node outils/constantes.js --ecrire   → remplace les chiffres périmés dans moteur4/moteur.js (puis : python3 outils/colle_moteur.py pour koun.html)
+//         node outils/constantes.js --base=80|117|126|213 → refait chaque calcul sur son ancienne base : sur le moteur d'avant le 2026-12-04, il retrouvait
+//           exactement les chiffres écrits (contrôle du calcul lui-même).
+// Depuis le 2026-12-04, tous ces chiffres portent sur les mêmes matchs joués (avant : 80, 117, 126 ou 213 selon la date de la règle). Restent sur leurs
+// propres données : la 2e mi-temps (tous les matchs à mi-temps connue), la parité de l'incident (scores réels où penalty et rouge sont connus) et INCIDENT_OBS
+// (124 matchs à incidents connus, non contrôlé ici ; les 68 matchs du lot n'ont pas d'incidents cherchés).
+// NOUVEAUX_OBS : le verdict sur les matchs nouveaux, joués après le dernier changement des règles du verdict (2026-11-29), affiché avec chaque verdict.
+// Si une règle du verdict change, ces matchs ne sont plus nouveaux pour elle : vider la liste NOUVEAUX d'outils/corpus.js jusqu'aux prochains matchs joués.
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), C = require('./corpus.js');
+const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), FM = path.join(R, 'moteur4/moteur.js');
+let src = fs.readFileSync(FM, 'utf8');
+const ECRIRE = process.argv.includes('--ecrire'), base = (process.argv.find(a => a.startsWith('--base=')) || '--base=tous').slice(7);
+const ancien80 = () => { const T = new Map(), aj = (t, s) => { const k = t.join('-'); if (!T.has(k)) T.set(k, { m: t, sc: s }); };
+  lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score)); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number)));
+  const l2 = lire('validation/lot-2.json')[0]; aj(l2.themes[0], l2.score.split('-').map(Number)); return T; };
+const BASES = {
+  80: () => [...ancien80().values()],
+  117: () => { const T = ancien80(); ['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => { const k = x.theme.join('-'); if (!T.has(k)) T.set(k, { m: x.theme, sc: x.score }); })); return [...T.values()]; },
+  126: () => C.matchs({ nouveaux: false }).filter(d => d.lot === 'dev'),
+  213: () => C.matchs({ nouveaux: false }),
+  tous: () => C.matchs() };
+if (!BASES[base]) { console.log('base inconnue : ' + base); process.exit(2); }
+const D = BASES[base](), N = D.length, res = d => d.sc[0] > d.sc[1] ? '1' : d.sc[0] < d.sc[1] ? '2' : 'N';
+const cle = k => /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : "'" + k + "'", fmt = o => typeof o === 'object' ? '{ ' + Object.entries(o).map(([k, v]) => cle(k) + ': ' + fmt(v)).join(', ') + ' }' : String(o);
+const OBJ = n => new RegExp('\\b' + n + ' = \\{(?:[^{}]|\\{(?:[^{}]|\\{[^{}]*\\})*\\})*\\}', 'g'), cst = (n, o) => n + ' = ' + fmt(o), r2 = x => Number(x.toFixed(2));
+const CH = []; // { nom, avant (ancienne base), re (où le chiffre est écrit), val (ce qu'il doit dire) }
+const ch = (nom, avant, re, val) => { if (base === 'tous' ? true : String(avant) === base) CH.push({ nom, re, val }); };
+const LL = D.map(d => { const L = M.lire(d.m); return { d, L, V: M.verdict(L), r: res(d) }; });
+
+// — chiffres d'origine sur 80 matchs (scores réels, thèmes 18, lot 2)
+{ const O = []; LL.forEach(({ d, L }) => { const q = M.marquage(L); O.push(q.R1.n, q.R7.n); }); ch('nombre de pôles-matchs', 80, /\d+ pôles-matchs/g, O.length + ' pôles-matchs'); }
+{ const t = { ouverte: { oui: 0, sur: 0 }, binomePlace: { oui: 0, sur: 0 }, m410ouverte: { oui: 0, sur: 0 }, m410saturee: { oui: 0, sur: 0 } };
+  LL.forEach(({ d, L }) => { const q = M.marquage(L).temoin, k = !q.terreSaturee ? 'ouverte' : q.binomePlace ? 'binomePlace' : q.terre2Saturee ? 'm410saturee' : 'm410ouverte'; t[k].sur++; if (d.sc[0] > 0 && d.sc[1] > 0) t[k].oui++; });
+  ch('témoins M5+M7 et M4+M10', 80, OBJ('OBS_TEMOIN'), cst('OBS_TEMOIN', t)); }
+{ const VS = {}; ['accord', 'repos', 'terre', 'coord'].forEach(k => VS[k] = { ok: 0, ko: 0, n: 0 }); VS.oppose = { n: 0 }; VS.rien = { n: 0 };
+  LL.forEach(({ d, L }) => { const C2 = M.coordonnees(L), Rp = M.repos(L), t = Math.sign(M.diagonales(L).ecart), c = Math.sign(C2.ecart), rp = Rp.gagnant === 'R1' ? 1 : Rp.gagnant === 'R7' ? -1 : 0, r = Math.sign(d.sc[0] - d.sc[1]);
+    let k, v; if (t && t === c) { k = 'accord'; v = t; } else if (rp) { k = 'repos'; v = rp; } else if (t && !c) { k = 'terre'; v = t; } else if (c && !t) { k = 'coord'; v = c; } else if (t && c) { k = 'oppose'; v = 0; } else { k = 'rien'; v = 0; }
+    VS[k].n++; if (v && r) { if (v === r) VS[k].ok++; else VS[k].ko++; } });
+  ch('VERDICT_STATS', 80, OBJ('VERDICT_STATS'), cst('VERDICT_STATS', VS)); }
+{ const NV = {}; ['fort', 'freiné', 'faible', 'bloqué'].forEach(k => NV[k] = { sur: 0, un: 0, deux: 0, moy: 0 });
+  LL.forEach(({ d, L }) => { const Rp = M.repos(L), q = M.marquage(L); [['R1', 0], ['R7', 1]].forEach(([p, i]) => { const k = q[p].n >= 2 ? (Rp[p].total ? 'fort' : 'freiné') : (Rp[p].total ? 'faible' : 'bloqué'), g = d.sc[i]; NV[k].sur++; if (g >= 1) NV[k].un++; if (g >= 2) NV[k].deux++; NV[k].moy += g; }); });
+  Object.values(NV).forEach(o => { o.moy = r2(o.moy / o.sur); }); ch('NIVEAUX_MARQUAGE', 80, OBJ('NIVEAUX_MARQUAGE'), cst('NIVEAUX_MARQUAGE', NV)); }
+{ const pa = { equilibre: { oui: 0, sur: 0 }, autre: { oui: 0, sur: 0 } }; LL.forEach(({ d, L }) => { const q = M.marquage(L); [['R1', 0], ['R7', 1]].forEach(([p, i]) => { const o = q[p].parite.equilibre ? pa.equilibre : pa.autre; o.sur++; if (d.sc[i] > 0) o.oui++; }); });
+  ch('PARITE_OBS', 80, OBJ('PARITE_OBS'), cst('PARITE_OBS', pa)); }
+{ const mz = { ok: 0, ko: 0, n: 0 }; LL.forEach(({ d, V }) => { if (V.regle !== 'H-M1-M10') return; mz.n++; const r = Math.sign(d.sc[0] - d.sc[1]); if (r > 0) mz.ok++; else if (r < 0) mz.ko++; });
+  ch('M1M10_STATS', 80, OBJ('M1M10_STATS'), cst('M1M10_STATS', mz)); }
+{ const df = {}; ['percée', 'attaque bloquée', 'protégée', 'calme'].forEach(k => df[k] = { sur: 0, encaisses: 0 }); LL.forEach(({ d, L }) => { const F = M.defense(L); [['R1', 1], ['R7', 0]].forEach(([p, i]) => { const o = df[F[p].etat]; o.sur++; o.encaisses += d.sc[i]; }); });
+  ch('DEFENSE_OBS', 80, OBJ('DEFENSE_OBS'), cst('DEFENSE_OBS', df)); }
+{ const ar = { avec: { sur: 0, buts: 0, plus25: 0, plus35: 0 }, sans: { sur: 0, buts: 0, plus25: 0, plus35: 0 } }; LL.forEach(({ d, L }) => { const o = M.arrets(L).nombre ? ar.avec : ar.sans, g = d.sc[0] + d.sc[1]; o.sur++; o.buts += g; if (g > 2.5) o.plus25++; if (g > 3.5) o.plus35++; });
+  ch('ARRETS_OBS', 80, OBJ('ARRETS_OBS'), cst('ARRETS_OBS', ar)); }
+// — 117 matchs (80 + aveugles du 23 et du 25/11) et 126 matchs (premiers matchs de développement)
+{ const c = { oui: { oui: 0, sur: 0 }, non: { oui: 0, sur: 0 } }; LL.forEach(({ d, L }) => { const o = M.canauxTerre(L).deuxMarquent ? c.oui : c.non; o.sur++; if (d.sc[0] > 0 && d.sc[1] > 0) o.oui++; });
+  ch('CANAUX_OBS', 117, OBJ('CANAUX_OBS'), cst('CANAUX_OBS', c)); }
+{ const e = { cas: 0, nuls: 0 }; LL.forEach(({ d, L, r }) => { if (M.egalite(L).oui) { e.cas++; if (r === 'N') e.nuls++; } }); ch('EGALITE_OBS', 126, OBJ('EGALITE_OBS'), cst('EGALITE_OBS', e)); }
+// — 213 matchs (jusqu'au 28/11)
+{ const p = [0, 0], m = [0, 0]; LL.forEach(({ V, r }) => { const s = V.victoireConvergence.score; if (s >= 2) { p[1]++; if (r === '1') p[0]++; } if (s <= -2) { m[1]++; if (r === '2') m[0]++; } });
+  ch('indice de victoire +2', 213, /R1 a gagné \d+ fois sur \d+ à \+2 ou plus/g, 'R1 a gagné ' + p[0] + ' fois sur ' + p[1] + ' à +2 ou plus');
+  ch('indice de victoire −2', 213, /R7 a gagné \d+ fois sur \d+ à −2 ou moins/g, 'R7 a gagné ' + m[0] + ' fois sur ' + m[1] + ' à −2 ou moins');
+  ch('indice de victoire, matchs', 213, /\(\d+ matchs, en observation\)/g, '(' + N + ' matchs, en observation)'); }
+{ const fr = { oui: 0, sur: 0 }, mp = {}; ['assure', 'marque', 'possible', 'non'].forEach(k => mp[k] = { oui: 0, sur: 0 });
+  LL.forEach(({ d, L }) => ['R1', 'R7'].forEach((p, i) => { const q = M.marquePole(L, p), g = d.sc[i] > 0 ? 1 : 0; if (q.fragile) { fr.sur++; fr.oui += g; } mp[q.niveau].sur++; mp[q.niveau].oui += g; }));
+  ch('MARQUE_FRAGILE_OBS', 213, OBJ('MARQUE_FRAGILE_OBS'), cst('MARQUE_FRAGILE_OBS', fr)); ch('MARQUE_POLE_OBS', 213, OBJ('MARQUE_POLE_OBS'), cst('MARQUE_POLE_OBS', mp)); }
+{ const bu = {}, pc = {}; ['AE', 'A', 'E', 'rien'].forEach(k => bu[k] = { sur: 0, buts: 0, plus25: 0, plus35: 0 }); ['P0', 'P1', 'P2', 'S'].forEach(k => pc[k] = { s: 0, n: 0 });
+  const cas = LL.map(({ d, L }) => { const B = M.butsEstimes(L), g = d.sc[0] + d.sc[1], o = bu[B.cas]; o.sur++; o.buts += g; if (g > 2.5) o.plus25++; if (g > 3.5) o.plus35++; return [B.cas, B.casPopulus, g]; });
+  cas.forEach(([k, kp, g]) => { pc[kp].s += g - bu[k].buts / bu[k].sur; pc[kp].n++; }); const P = {}; Object.keys(pc).forEach(k => P[k] = { ecart: r2(pc[k].s / pc[k].n), sur: pc[k].n });
+  ch('BUTS_OBS', 213, OBJ('BUTS_OBS'), cst('BUTS_OBS', bu)); ch('POP_CHEZ_OBS', 213, OBJ('POP_CHEZ_OBS'), cst('POP_CHEZ_OBS', P)); }
+{ const ib = { autre: 0, nul: 0, boucles: 0 }, ct = { gagne: 0, sur: 0, nul: 0, nePerdPas: 0, autres: { gagne: 0, sur: 0 } }, vf = { gagne: 0, sur: 0, nePerdPas: 0 }, ve = { nuls: 0, sur: 0 };
+  const ss = { base: { nuls: 0, sur: 0 }, egalite: { nuls: 0, sur: 0 }, r7: { nuls: 0, sur: 0, r7: 0 }, r1: { justes: 0, sur: 0, nuls: 0 }, resultante: { nuls: 0, sur: 0 }, victoires: { justes: 0, sur: 0 } };
+  const m11 = { perdu: 0, sur: 0 }, s7 = { gagne: 0, sur: 0, nul: 0 }, bo = {}, dfr = { tranche: 0, juste: 0 }; ['filles', 'arme', 'deux', 'defense', 'personne'].forEach(k => bo[k] = { juste: 0, nul: 0, faux: 0 });
+  LL.forEach(({ L, V, r }) => { const dec = V.decision;
+    if (dec.etape === 'contre-boucles') { if (r === dec.resultat) ib.autre++; else if (r === 'N') ib.nul++; else ib.boucles++; }
+    if (dec.contredite) { ct.sur++; if (r === dec.resultat) ct.gagne++; if (r === 'N') ct.nul++; } else if (dec.resultat !== 'N') { ct.autres.sur++; if (r === dec.resultat) ct.autres.gagne++; }
+    if (dec.confirmee) { vf.sur++; if (r === dec.resultat) vf.gagne++; if (r === dec.resultat || r === 'N') vf.nePerdPas++; }
+    if (dec.etape === 'verification') { ve.sur++; if (r === 'N') ve.nuls++; }
+    const SS = V.sommeSymetrique, eS = V.etapes.find(e => e.etape === 'somme-symetrique'), av = eS ? eS.avant : dec.resultat;
+    if (SS && SS.cote === 'base') { ss.base.sur++; if (r === 'N') ss.base.nuls++;
+      if (eS) { ss.r7.sur++; if (r === 'N') ss.r7.nuls++; if (r === '2') ss.r7.r7++; } else if (av === 'N') { ss.egalite.sur++; if (r === 'N') ss.egalite.nuls++; } else if (av === '1') { ss.r1.sur++; if (r === '1') ss.r1.justes++; if (r === 'N') ss.r1.nuls++; } }
+    if (SS && SS.cote === 'resultante') { ss.resultante.sur++; if (r === 'N') ss.resultante.nuls++; if (dec.resultat !== 'N') { ss.victoires.sur++; if (r === dec.resultat) ss.victoires.justes++; } }
+    const BD = V.boucles, Q1 = M.marquePole(L, 'R1'), Q7 = M.marquePole(L, 'R7');
+    if (!BD.domaine && Q1.marque && !Q7.marque && Q1.positions.m11) { m11.sur++; if (r === '2') m11.perdu++; }
+    if (!BD.domaine && !Q1.marque && Q7.marque) { s7.sur++; if (r === '1') s7.gagne++; if (r === 'N') s7.nul++; }
+    if (BD.domaine) { const o = bo[BD.cas], w = BD.gagnant === 'R1' ? '1' : '2'; if (r === w) o.juste++; else if (r === 'N') o.nul++; else o.faux++; }
+    if (V.departageFront && V.departageFront.gagnant) { dfr.tranche++; if (r === V.departageFront.gagnant) dfr.juste++; } });
+  ct.nePerdPas = ct.gagne + ct.nul; bo.total = Object.values(bo).reduce((t, o) => t + o.juste + o.nul + o.faux, 0);
+  ch('INDICE_CONTRE_BOUCLES_OBS', 213, OBJ('INDICE_CONTRE_BOUCLES_OBS'), cst('INDICE_CONTRE_BOUCLES_OBS', ib));
+  ch('CONTREDITE_OBS', 213, OBJ('CONTREDITE_OBS'), cst('CONTREDITE_OBS', ct)); ch('VERIF_CONFIRME_OBS', 213, OBJ('VERIF_CONFIRME_OBS'), cst('VERIF_CONFIRME_OBS', vf));
+  ch('SOMME_SYM_OBS', 213, OBJ('SOMME_SYM_OBS'), cst('SOMME_SYM_OBS', ss)); ch('BOUCLES_OBS', 213, OBJ('BOUCLES_OBS'), cst('BOUCLES_OBS', bo));
+  ch('DEPARTAGE_FRONT_OBS', 213, OBJ('DEPARTAGE_FRONT_OBS'), cst('DEPARTAGE_FRONT_OBS', dfr));
+  ch('vérification → égalité', 213, /\d+ nuls sur \d+ dans ces cas, \d+ matchs\)/g, ve.nuls + ' nuls sur ' + ve.sur + ' dans ces cas, ' + N + ' matchs)');
+  ch('seul marqueur par M11', 213, /le seul marqueur par M11 a perdu \d+ fois sur \d+ ; \d+ matchs\)/g, 'le seul marqueur par M11 a perdu ' + m11.perdu + ' fois sur ' + m11.sur + ' ; ' + N + ' matchs)');
+  ch('seul R7 marque', 213, /R1 a gagné \d+ fois sur \d+ dans ce cas, \d+ nuls? ; \d+ matchs\)/g, 'R1 a gagné ' + s7.gagne + ' fois sur ' + s7.sur + ' dans ce cas, ' + s7.nul + ' nul' + (s7.nul > 1 ? 's' : '') + ' ; ' + N + ' matchs)');
+  // pôles identiques : le thème de vérification tranche ; sur les matchs joués où R1 et R7 sont la même figure, son verdict comparé au score
+  const pi = { juste: 0, sur: 0 }; LL.forEach(({ L, r }) => { if (L.R1.figure !== L.R7.figure) return; pi.sur++; if (M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat === r) pi.juste++; });
+  ch('pôles identiques', 213, /la vérification a eu raison \d+ fois sur \d+\)/g, 'la vérification a eu raison ' + pi.juste + ' fois sur ' + pi.sur + ')'); }
+// — sur leurs propres données (seulement au contrôle courant)
+if (base === 'tous') {
+  // 2e mi-temps (2026-11-29) : tous les matchs joués à mi-temps connue (scores réels et fichiers de résultats), un même match compté une fois (thème + score)
+  const MT = new Map(); lire('validation/scores-reels.json').forEach(x => { const k = x.themes.join('-') + '|' + x.score.join('-'); if (Array.isArray(x.mi_temps) && !MT.has(k)) MT.set(k, { t: x.themes, sc: x.score, mt: x.mi_temps }); });
+  fs.readdirSync(path.join(R, 'validation')).filter(f => /^resultats-.*\.json$/.test(f)).forEach(f => lire('validation/' + f).matchs.forEach(x => { const k = x.theme.join('-') + '|' + x.score.join('-'); if (Array.isArray(x.mi_temps) && !MT.has(k)) MT.set(k, { t: x.theme, sc: x.score, mt: x.mi_temps }); }));
+  const d2 = { oui: 0, sur: 0 }, a2 = { oui: 0, sur: 0 }; for (const x of MT.values()) { const S = M.secondeMiTemps(M.lire(x.t)); ['R1', 'R7'].forEach((p, i) => { const o = S.marqueurs.includes(p) ? d2 : a2; o.sur++; if (x.sc[i] - x.mt[i] > 0) o.oui++; }); }
+  ch('2e mi-temps', 'propre', /designees: \{ oui: \d+, sur: \d+ \}, autres: \{ oui: \d+, sur: \d+ \}/g, 'designees: ' + fmt(d2) + ', autres: ' + fmt(a2));
+  const ip = { seul: { incident: 0, sur: 0 }, autres: { incident: 0, sur: 0 } }, vuI = new Set(); lire('validation/scores-reels.json').forEach(x => { const k = x.themes.join('-'); if (vuI.has(k) || !('penalty' in x)) return; vuI.add(k);
+    const o = M.pariteIncident(M.lire(x.themes)).pole ? ip.seul : ip.autres, y = v => v === 'R1' || v === 'R7'; o.sur++; if (y(x.penalty) || y(x.rouge)) o.incident++; });
+  ch('INCIDENT_PARITE_OBS', 'propre', OBJ('INCIDENT_PARITE_OBS'), cst('INCIDENT_PARITE_OBS', ip));
+  // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, NOUVEAUX) ; bilan du moteur et de l'étape qui décide
+  const NV = LL.filter(x => x.d.lot === 'nouveau'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
+  NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
+    const o = et[dec.etape] = et[dec.etape] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; });
+  Object.keys(et).sort((a, b) => et[b].sur - et[a].sur || (a < b ? -1 : 1)).forEach(k => { nv.etapes[k] = et[k]; });
+  ch('NOUVEAUX_OBS', 'propre', OBJ('NOUVEAUX_OBS'), cst('NOUVEAUX_OBS', nv)); }
+
+let nbErr = 0; CH.forEach(c => { const t = src.match(c.re) || [];
+  if (!t.length) { nbErr++; console.log('ABSENT : ' + c.nom + ' (rien ne correspond dans le moteur)'); return; }
+  if (t.some(x => x !== c.val)) { nbErr++; console.log('PÉRIMÉ : ' + c.nom + ' : ' + [...new Set(t)].join(' | ') + '\n        → ' + c.val); if (ECRIRE) src = src.replace(c.re, () => c.val); } });
+if (ECRIRE && nbErr) { fs.writeFileSync(FM, src); console.log('moteur4/moteur.js réécrit : lancer python3 outils/colle_moteur.py pour koun.html'); }
+console.log(N + ' matchs joués (base ' + base + '), ' + CH.length + ' chiffres contrôlés ; périmés : ' + nbErr); process.exit(nbErr && !ECRIRE ? 1 : 0);

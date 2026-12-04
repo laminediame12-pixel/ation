@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..')
 const SORTIE = path.join(R, 'validation/predictions-somme-blocage-28-30-novembre.json');
 if (fs.existsSync(SORTIE)) { console.log('déjà figé : ' + path.relative(R, SORTIE) + ' (jamais réécrit)'); process.exit(0); }
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), connus = new Set();
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => connus.add(x.theme.join('-') + '|' + x.date)));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => connus.add(x.theme.join('-') + '|' + x.date)));
 const T = lire('validation/themes-25-30-novembre.json').filter(x => x.date >= '2026-11-28' && !connus.has(x.theme + '|' + x.date));
 const matchs = T.map(x => { const L = M.lire(x.theme.split('-').map(Number)), S = M.lire(M.themeSomme(L).meres), v = M.verdict(L).decision.resultat;
   if (v === 'N') return null; const w = v === '1' ? 'R1' : 'R7', l = w === 'R1' ? 'R7' : 'R1', bW = M.bloqueurs(S, L[w].figure), bL = M.bloqueurs(S, L[l].figure);

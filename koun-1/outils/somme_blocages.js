@@ -8,7 +8,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jamais vus')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jamais vus')));
 const D = [...tous.values()].map(d => { const L = M.lire(d.m), S = M.lire(M.themeSomme(L).meres), bl = p => M.bloqueurs(S, S[p].figure, S[p].maison);
   const b1 = bl('R1'), b7 = bl('R7'), r = d.sc[0] > d.sc[1] ? 'R1' : d.sc[0] < d.sc[1] ? 'R7' : 'nul';
   // le pôle qui bloque l'autre : sa figure est l'antagoniste de la figure de l'autre, et c'est elle qui bloque (posée intacte, en M16, ou reproduite)

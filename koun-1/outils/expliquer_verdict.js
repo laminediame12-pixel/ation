@@ -56,7 +56,7 @@ const tous = new Map(), aj = (t, s, nom, lot, dt) => { const c = t.join('-'); if
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev', x.date)); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev', x.date)));
-['resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv', x.date)));
+['resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28', 'resultats-lot-29-11-au-03-12'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv', x.date)));
 const D = [...tous.values()]; D.forEach(z => { z.r = z.sc[0] > z.sc[1] ? '1' : z.sc[0] < z.sc[1] ? '2' : 'N'; z.V = M.verdict(M.lire(z.m));
   let y = z.m.slice(); const w = {}; let q = 0; while (!w[y.join('-')]) { w[y.join('-')] = q + 1; const b = K.construire(y).bases; y = [b[1], b[4], b[7], b[10]]; q++; }
   z.cycle = q - (w[y.join('-')] - 1); z.pf = z.cycle === 1 ? y : null; z.pfRetenu = !!z.pf && y[1] !== 8 && K.construire(z.m).bases[16] !== 16; });

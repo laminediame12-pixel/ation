@@ -9,7 +9,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
 const T4 = x => { const b = K.construire(x).bases; return [b[1], b[4], b[7], b[10]]; };
 function chaine(m) { const vu = {}, seq = []; let y = m; while (!vu[y.join('-')]) { vu[y.join('-')] = seq.length + 1; seq.push(y); y = T4(y); }
   const s = vu[y.join('-')] - 1; return { queue: s, lg: seq.length - s, cycle: seq.slice(s) }; }

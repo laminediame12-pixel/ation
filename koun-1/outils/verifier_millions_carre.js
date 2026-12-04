@@ -12,7 +12,7 @@ const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
 const tous = new Map(), aj = t => { const k = t.join('-'); if (!tous.has(k)) tous.set(k, t); };
 lire('validation/scores-reels.json').forEach(x => aj(x.themes)); lire('validation/themes-18.json').forEach(x => aj(x.themes));
 aj(lire('validation/lot-2.json')[0].themes[0]);
-['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28']
+['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28', 'resultats-lot-29-11-au-03-12']
   .forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(x.theme)));
 const joues = [...tous.values()];
 const hasard = Array.from({ length: 300 }, () => [0, 0, 0, 0].map(() => 1 + crypto.randomInt(16)));

@@ -8,7 +8,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
 function controle(L, p, avec) { const f = L[p].figure, b = L.theme.bases, cibles = [mod(f + 4), mod(f + 8)].concat(avec.f12 ? [mod(f + 12)] : []), hs = [];
   for (let h = 1; h <= 16; h++) if (cibles.includes(b[h]) || (avec.figure && b[h] === f && h !== L[p].maison)) hs.push(h); return hs; }
 const V0 = { f12: false, figure: false }, VARS = [['front direct et miroir (lecture du propriétaire)', V0], ['… et la figure du pôle posée ailleurs', { f12: false, figure: true }], ['… et f + 12 (tout le front)', { f12: true, figure: true }]];

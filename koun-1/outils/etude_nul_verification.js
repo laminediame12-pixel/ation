@@ -6,6 +6,7 @@
 //   D. Convergence (méthode du propriétaire : « le nul n'est jamais dit par un seul signe ») : taux de nul selon le nombre de signes réunis.
 //   E. Hors échantillon : les 68 matchs nouveaux du lot, joués du 28/11 au 3/12 (validation/resultats-lot-29-11-au-03-12.json). Les signes un par un, le
 //      palier des signes réunis et le verdict du moteur, mesurés sur des matchs qui n'ont servi à aucun réglage.
+// Depuis le 2026-12-04, les matchs joués sont 281 (outils/corpus.js) : cette étude garde les 213 du réglage et les 68 nouveaux séparés.
 // Le match 7-1-10-10 est un nul selon le propriétaire (équipes, date et score exact pas encore donnés). Usage : node outils/etude_nul_verification.js
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js');
@@ -41,8 +42,8 @@ const fisher = (a, b, c, d) => { const n = a + b + c + d, r1 = a + b, c1 = a + c
   const obs = p0(a); let p = 0; for (let x = Math.max(0, c1 - (n - r1)); x <= Math.min(r1, c1); x++) { const q = p0(x); if (q <= obs * (1 + 1e-9)) p += q; } return Math.min(1, p); };
 const pc = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—', nul = A => A.filter(d => d.r === 'N').length, sc = d => d.sc ? d.sc.join('-') : 'nul';
 
-console.log('Matchs joués : ' + D.length + ', ' + nul(D) + ' nuls (' + pc(nul(D), D.length) + ')');
-console.log('\nA. Chaque signe de 7-1-10-10, sur les 213 matchs joués : nuls quand il est là | quand il manque');
+console.log('Matchs du réglage (joués jusqu\'au 28/11) : ' + D.length + ', ' + nul(D) + ' nuls (' + pc(nul(D), D.length) + ')');
+console.log('\nA. Chaque signe de 7-1-10-10, sur les 213 matchs du réglage : nuls quand il est là | quand il manque');
 CLES.forEach(k => { const A = D.filter(d => d.s[k]), B = D.filter(d => !d.s[k]);
   console.log('  ' + k.padEnd(38) + (nul(A) + '/' + A.length + ' (' + pc(nul(A), A.length) + ')').padEnd(15) + '| ' + (nul(B) + '/' + B.length + ' (' + pc(nul(B), B.length) + ')').padEnd(16)
     + 'p = ' + fisher(nul(A), A.length - nul(A), nul(B), B.length - nul(B)).toFixed(3) + (PROP.s[k] ? '' : '   (absent de 7-1-10-10)')); });
@@ -59,7 +60,7 @@ console.log('\nC. Dans la règle : nuls avec | sans chaque signe (réglage ; apr
 CLES.forEach(k => { const f = (A, v) => A.filter(d => d.s[k] === v), t = A => nul(A) + '/' + A.length;
   console.log('  ' + k.padEnd(38) + 'réglage ' + t(f(AV, true)).padEnd(5) + ' | ' + t(f(AV, false)).padEnd(6) + ' ; après ' + t(f(AP, true)).padEnd(5) + ' | ' + t(f(AP, false))); });
 
-console.log('\nD. Convergence : nombre de signes « pour » le nul réunis (' + POUR.length + ' possibles), 213 matchs joués');
+console.log('\nD. Convergence : nombre de signes « pour » le nul réunis (' + POUR.length + ' possibles), 213 matchs du réglage');
 for (let c = 0; c <= POUR.length; c++) { const A = D.filter(d => d.nb === c); if (A.length) console.log('  ' + c + ' signe(s) : ' + String(A.length).padStart(3) + ' matchs, ' + nul(A) + ' nuls (' + pc(nul(A), A.length) + ')' + (A.length <= 6 ? ' — ' + A.map(d => d.nom + ' ' + sc(d)).join(' ; ') : '')); }
 const h3 = D.filter(d => d.nb >= 3); console.log('  3 signes ou plus : ' + nul(h3) + '/' + h3.length + ' ; 7-1-10-10 : ' + PROP.nb + ' signes (le plus haut des 213 : ' + Math.max(...D.map(d => d.nb)) + ')');
 console.log('  (mesuré sur les matchs mêmes du réglage : voir E pour les matchs nouveaux)');

@@ -12,7 +12,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
 const fr = g => (g - 1) % 4, res = (L, h) => h === 16 ? L.theme.bases[16] : L.theme.resultantes[h];
 function lecture(L, p) { const P = L[p].figure, A = mod(P - 3), Pr = mod(P - 6), RR = []; for (let h = 1; h <= 16; h++) RR.push(res(L, h));
   const x = res(L, L[p].maison), cat = x === P ? 'sa propre figure' : fr(x) === fr(P) ? 'un allié (son front)' : fr(x) === fr(A) ? 'le front qui l\'attaque' : x === 16 ? 'Populus' : 'autre';

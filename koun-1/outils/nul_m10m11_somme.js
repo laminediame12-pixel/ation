@@ -17,7 +17,7 @@ const fisher = (a, b, c, d) => { const p0 = hyp(a, b, c, d), r1 = a + b, c1 = a 
 const J = new Map(), aj = (t, sc, nom, lot) => { const k = t.join('-') + '|' + sc.join('-'), v = J.get(k); if (!v) J.set(k, { t, sc, nom, lot }); else { if (lot === 'jv') v.lot = 'jv'; if (/[a-zA-Z]{3}/.test(nom || '') && !/[a-zA-Z]{3}/.test(v.nom || '')) v.nom = nom; } };
 lire('scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match, 'dev'));
 aj(lire('lot-2.json')[0].themes[0], lire('lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
-fs.readdirSync(V).filter(f => /^resultats-.*\.json$/.test(f)).forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, /2026-11-(2[6-9]|30)/.test(f) ? 'jv' : 'dev')));
+fs.readdirSync(V).filter(f => /^resultats-.*\.json$/.test(f)).forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, /2026-11-(2[6-9]|30)|lot-29-11/.test(f) ? 'jv' : 'dev')));
 const D = [...J.values()].filter(d => Array.isArray(d.sc) && d.sc.length === 2).map(d => { const L = M.lire(d.t), S = K.construire(M.themeSomme(L).meres).bases, r = M.verdict(L).decision.resultat;
   return { ...d, S, nul: d.sc[0] === d.sc[1] ? 1 : 0, moteur: r, juste: (r === '1' && d.sc[0] > d.sc[1]) || (r === '2' && d.sc[1] > d.sc[0]) }; });
 const Dd = D.filter(d => d.lot === 'dev'), Dj = D.filter(d => d.lot === 'jv'), nn = a => a.filter(d => d.nul).length, frac = a => nn(a) + '/' + a.length;

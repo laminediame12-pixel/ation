@@ -166,8 +166,8 @@ Voici le taux de nul selon le nombre de signes « pour » réunis, sur les 213 m
 ### Sur les 68 matchs nouveaux du lot (hors échantillon)
 
 Les scores des 61 autres matchs du lot joués du 28/11 au 3/12 ont été cherchés le 2026-12-04, chacun avec au moins deux sources concordantes. Avec les 7 de
-la règle, cela fait 68 matchs nouveaux, qui n'ont servi à régler aucune règle (validation/resultats-lot-29-11-au-03-12.json). Ils ne sont pas ajoutés aux
-213 matchs joués des autres outils.
+la règle, cela fait 68 matchs nouveaux, qui n'ont servi à régler aucune règle (validation/resultats-lot-29-11-au-03-12.json). Les chiffres de cette section
+les comparent aux 213 matchs du réglage ; ils ont ensuite été ajoutés aux matchs joués (voir « Ajout aux matchs joués »).
 
 - 20 nuls sur 68 (29 %), contre 23 % dans les 213.
 - La règle de vérification pose l'égalité dans 7 de ces matchs, les mêmes que plus haut. Son bilan après le réglage ne change pas : 4 sur 12.
@@ -221,12 +221,34 @@ la dernière fois le 29/11, avant que ces scores soient connus.
   - Les chiffres affichés par le moteur, comme « 12 nuls sur 17 », viennent tous des matchs du réglage.
 - 68 matchs, c'est encore peu, mais l'écart est net.
 
+## Ajout aux matchs joués (2026-12-04)
+
+Le propriétaire a répondu « Maintenant » au choix proposé. L'option recommandée a été appliquée : ajouter les 68 matchs et afficher le bilan hors
+échantillon.
+
+- **Les matchs joués sont maintenant 281** (outils/corpus.js). Les outils qui lisaient les 213 lisent aussi les 68.
+- **Tous les chiffres « observé » du moteur portent sur ces 281 matchs.** Avant, ils portaient sur 80, 117, 126 ou 213 matchs selon la date de la règle.
+  - outils/constantes.js les recalcule ; sur les anciennes bases, il retrouve exactement les anciens chiffres.
+  - Restent sur leurs propres données : la 2e mi-temps, les incidents et les relevés d'étude des combinaisons.
+- **Exemples de chiffres affichés qui changent :**
+
+| Chiffre affiché | 213 matchs | 281 matchs |
+|---|---|---|
+| Vérification → égalité | 12 nuls sur 17 | 14 nuls sur 24 |
+| Victoire confirmée par la vérification | 32 sur 38 | 36 sur 50 |
+| Victoire contredite par la vérification | 46 sur 71 | 60 sur 94 |
+| Indice de victoire à +2 ou plus | R1 43 fois sur 62 | 51 fois sur 78 |
+| 2e mi-temps : pôle désigné / autres | 32 sur 49 / 30 sur 73 | 43 sur 88 / 49 sur 114 |
+
+- **Chaque verdict affiche aussi son bilan sur les matchs nouveaux** (NOUVEAUX_OBS) : celui de l'étape qui décide, puis celui du moteur entier (27 justes
+  sur 68), à côté de « toujours le domicile » (28). Exemple pour 7-1-10-10 : « cette étape 2 justes sur 7 ».
+- **Aucun verdict ne change :** mêmes résultats et mêmes étapes sur les 556 thèmes contrôlés. La page affiche exactement ce que calcule le moteur (351
+  thèmes, deux vues, aucune erreur de page).
+- Les 68 matchs restent « nouveaux » tant qu'aucune règle du verdict ne change. Si une règle change, ils ne pourront plus servir de test : il faudra
+  d'autres matchs nouveaux.
+
 ## À faire
 
 - Ajouter le match 7-1-10-10 aux matchs joués : équipes, date et score.
-- Décider s'il faut ajouter les 68 matchs nouveaux aux matchs joués. C'est un choix du propriétaire :
-  - tous les chiffres des autres outils changeraient ;
-  - une fois ajoutés, ces matchs ne pourront plus servir de test : il faudra d'autres matchs nouveaux.
-- Décider s'il faut afficher, à côté des chiffres du moteur, son bilan sur les matchs nouveaux : 4 sur 12 pour la règle de vérification, 27 sur 68 pour le
-  verdict. C'est un choix du propriétaire, et le moteur n'a pas été changé.
-- Continuer la mesure sur les matchs du lot joués après le 3/12, sans régler le moteur entre-temps.
+- Continuer la mesure sur les matchs du lot joués après le 3/12, sans régler le moteur entre-temps : ils s'ajouteront aux matchs nouveaux.
+- Les prédictions figées avant les matchs du 28 au 30/11 (outils/figer_*.js) peuvent maintenant être jugées avec les scores des 68 matchs.

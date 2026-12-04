@@ -494,7 +494,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // cette figure ou son protecteur (f−6) est désignée pour marquer en deuxième mi-temps : 14 équipes désignées sur 19 l'ont fait, contre 12 sur 39 non désignées.
   function secondeMiTemps(L) { var T = L.theme, f = [4, 5, 13, 15].map(function (h) { return T.bases[h]; }).reduce(K.additionner), pro = mod(f - 6),
       marqueurs = ['R1', 'R7'].filter(function (p) { var z = (L[p].figure - 1) % 4; return [0, 1, 2, 3].some(function (i) { var h = z + 4 * i + 1; return T.bases[h] === f || T.bases[h] === pro; }); });
-    return { figure: f, protecteur: pro, marqueurs: marqueurs, obs: { designees: { oui: 32, sur: 49 }, autres: { oui: 30, sur: 73 } } }; } // 213 matchs joués, mi-temps connue (2026-11-29)
+    return { figure: f, protecteur: pro, marqueurs: marqueurs, obs: { designees: { oui: 43, sur: 88 }, autres: { oui: 49, sur: 114 } } }; } // matchs joués à mi-temps connue (outils/constantes.js)
   // COMBINAISONS ET IMPLICATIONS (2026-11-28, liste demandée par le propriétaire : validation/COMBINAISONS-IMPLICATIONS.md, outils/combinaisons_inevitables.js).
   // Une combinaison se lit comme celle de la première mi-temps : but attendu (figure-somme rapide ou attaquée, binôme lié : même règle que rythme) et pôles désignés
   // (le front de leur figure porte en base la figure-somme ou son protecteur : même règle que secondeMiTemps). Les combinaisons de la liste donnent une implication.
@@ -566,7 +566,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // VERDICT DE VICTOIRE (2026-11-22) : Terre des nœuds diagonaux du front de chaque pôle, lue avec les nœuds de coordination, puis H-REPOS.
   // Catégories (lecture) : 1) Terre et coordonnées désignent le même pôle ; 2) H-REPOS ; 3) Terre seule ; 4) coordonnées seules. Depuis le 24/11, seule la catégorie 1 (et M1-M10) appelle la victoire ; 2 à 4 sont des indices.
   // 5) Terre et coordonnées opposées : pas d'appel ; 6) rien : pas d'appel. Résultats observés dans VERDICT_STATS (justes, faux, appels).
-  var VERDICT_STATS = { accord: { ok: 15, ko: 1, n: 20 }, repos: { ok: 7, ko: 3, n: 13 }, terre: { ok: 7, ko: 3, n: 11 }, coord: { ok: 6, ko: 2, n: 8 }, oppose: { n: 11 }, rien: { n: 17 } };
+  var VERDICT_STATS = { accord: { ok: 34, ko: 16, n: 74 }, repos: { ok: 11, ko: 9, n: 32 }, terre: { ok: 17, ko: 4, n: 26 }, coord: { ok: 21, ko: 15, n: 45 }, oppose: { n: 37 }, rien: { n: 67 } };
   function categorieVerdict(L) { var Q = marquage(L), C = coordonnees(L), R = repos(L), G = diagonales(L), t = Math.sign(G.ecart), c = Math.sign(C.ecart), rp = R.gagnant === 'R1' ? 1 : R.gagnant === 'R7' ? -1 : 0;
     if (t && t === c) return { cat: 'accord', v: t, Q: Q, C: C, G: G };
     if (rp) return { cat: 'repos', v: rp, Q: Q, C: C, G: G };
@@ -577,7 +577,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // RELAIS M1–M10 (2026-11-22, H-M1-M10, intégré à la demande du propriétaire, en observation) : M1 (Puer) et M10 (Carcer) sont les seuls nœuds diagonaux
   // dont la maison inverse la Terre ; la résultante de M1 + Puer donne la maison de R1 (exact). Quand le verdict n'a pas d'appel et que les deux liaisons Terre
   // M1–M5 et M10–M14 (parité : 2+2 et 1+1 liées, 1+2 arrêt) sont en arrêt, R1 prend l'avantage. Il ne s'ajoute jamais à un appel existant.
-  var M1M10_STATS = { ok: 9, ko: 3, n: 15 };
+  var M1M10_STATS = { ok: 30, ko: 9, n: 53 };
   function m1m10(L) { var T = L.theme, lien = function (x, y) { return K.niveaux(K.additionner(T.resultantes[x], T.resultantes[y]))[3] === 2; }, a = lien(1, 5), b = lien(10, 14);
     return { m1m5: a, m10m14: b, deuxArrets: !a && !b, stats: M1M10_STATS }; }
   // NOYAU TERRE (règle du propriétaire, Koun-35, 2026-11-25 ; affichage seulement, ne décide pas) : noyau Albus, Tristitia, Fortuna Major, Populus ; mobile Amissio, Carcer, Puella.
@@ -621,12 +621,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     sig.push({ n: 'protecteur posé', v: sg(pose(mod(a1 - 6)) ? 1 : 0, pose(mod(a7 - 6)) ? 1 : 0) });
     sig.push({ n: 'fronts de la figure du pôle', v: sg(fronts(a1), fronts(a7)) });
     var s = sig.reduce(function (t, x) { return t + x.v; }, 0), act = sig.filter(function (x) { return x.v; });
-    return { score: s, signes: sig, texte: 'score de victoire ' + (s > 0 ? '+' : '') + s + (act.length ? ' (' + act.map(function (x) { return x.n + ' ' + (x.v > 0 ? 'R1' : 'R7'); }).join(', ') + ')' : '') + ' ; ' + (Math.abs(s) >= 2 ? (s > 0 ? 'R1 a gagné 43 fois sur 62 à +2 ou plus' : 'R7 a gagné 17 fois sur 34 à −2 ou moins') : 'signes faibles') + ' (213 matchs, en observation)' }; }
+    return { score: s, signes: sig, texte: 'score de victoire ' + (s > 0 ? '+' : '') + s + (act.length ? ' (' + act.map(function (x) { return x.n + ' ' + (x.v > 0 ? 'R1' : 'R7'); }).join(', ') + ')' : '') + ' ; ' + (Math.abs(s) >= 2 ? (s > 0 ? 'R1 a gagné 51 fois sur 78 à +2 ou plus' : 'R7 a gagné 22 fois sur 47 à −2 ou moins') : 'signes faibles') + ' (281 matchs, en observation)' }; }
   // CANAUX TERRE ET MARQUAGE (règle du propriétaire, 2026-11-26 ; outils/marquage_canaux_terre.js) : les maisons du canal Terre vertical (M13, M14, M15)
   // et horizontal (M4, M8, M12) marquent quand un niveau à 1 point de la base y devient 2 points dans la résultante (point rouge), même si la Terre de la
   // résultante n'est pas saturée. Au moins une telle maison (rouge, Terre de la résultante ouverte) → les deux équipes marquent.
-  // 117 matchs : oui → les deux marquent 56 fois sur 86 ; non → 10 fois sur 31. À l'aveugle (37) : 26 justes, contre 18 pour la lecture du témoin M5 + M7 qu'elle remplace.
-  var CANAUX_OBS = { oui: { oui: 56, sur: 86 }, non: { oui: 10, sur: 31 } };
+  // Mesure d'origine, 117 matchs : oui → les deux marquent 56 fois sur 86 ; non → 10 fois sur 31 (chiffres à jour : CANAUX_OBS, outils/constantes.js). À l'aveugle (37) : 26 justes, contre 18 pour la lecture du témoin M5 + M7 qu'elle remplace.
+  var CANAUX_OBS = { oui: { oui: 125, sur: 219 }, non: { oui: 31, sur: 62 } };
   function canauxTerre(L) { var b = L.theme.bases, imp = function (f) { return K.niveaux(f).map(function (v) { return v === 1 ? 1 : 0; }); };
     var m = [13, 14, 15, 4, 8, 12].filter(function (h) { var rb = imp(b[h]), rh = imp(h); return [0, 1, 2, 3].some(function (l) { return rb[l] && rh[l]; }) && K.niveaux(L.theme.resultantes[h])[3] !== 2; });
     return { maisons: m, deuxMarquent: m.length > 0, obs: m.length ? CANAUX_OBS.oui : CANAUX_OBS.non }; }
@@ -636,8 +636,8 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // totale ; correction du 2026-11-26 : Juventus–Venezia, R1 Populus en M8) — avec la Terre de la résultante ouverte. Sans figure marquante, il ne marque pas.
   // Troisième voie (2026-11-27) : le pôle ou son front direct logé en M11 (Eau × Eau) plein.
   // Observé (126 matchs, mesure du 2026-11-27 après le blocage figure par figure) : dans MARQUE_POLE_OBS (outils/mesure_marquage.js).
-  var MARQUE_FRAGILE_OBS = { oui: 9, sur: 18 }; // figure du pôle bloquée par un Populus, 213 matchs joués (2026-11-29)
-  var MARQUE_POLE_OBS = { assure: { oui: 41, sur: 57 }, marque: { oui: 186, sur: 244 }, possible: { oui: 36, sur: 46 }, non: { oui: 52, sur: 79 } }; // 213 matchs joués (2026-11-29) : les niveaux ne séparent presque plus (« non » : 66 % ont marqué)
+  var MARQUE_FRAGILE_OBS = { oui: 11, sur: 22 }; // figure du pôle bloquée par un Populus, matchs joués (outils/constantes.js)
+  var MARQUE_POLE_OBS = { assure: { oui: 52, sur: 75 }, marque: { oui: 242, sur: 317 }, possible: { oui: 48, sur: 60 }, non: { oui: 78, sur: 110 } }; // matchs joués (outils/constantes.js) ; au 2026-11-29 (213 matchs), les niveaux ne séparaient presque plus (« non » : 66 % ont marqué)
   // PUISSANCE DE MARQUAGE (2026-11-27, règles du propriétaire). Bonne position d'une figure (le pôle, son front direct f + 4, son miroir f + 8) :
   //   dans un canal Terre (M4, M8, M12, M13, M14, M15 : la boucle Terre de chaque front y passe) : la figure réagit — au moins un 1 de la figure rencontre
   //   un 1 de la maison (1 + 1 = 2), sur n'importe lequel de ses 4 niveaux ; la Terre de la résultante n'est pas exigée ;
@@ -683,12 +683,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       fragile: popB.length ? { texte: 'marquage fragile : la figure du pôle est bloquée par Populus en M' + popB.map(function (x) { return x.maison; }).join(', M') + ' (blocage total) — ' + oF.oui + ' pôles sur ' + oF.sur + ' ont marqué dans ce cas' } : null }; }
   // ESTIMATION DES BUTS (2026-11-27, à la demande du propriétaire) : arrêts × nœud double M11 (Eau × Eau). M11 est plein quand la résultante de M11 a l'Eau
   // saturée (⇔ Eau active en base de M11). 126 matchs (arrêts sur les 16 maisons depuis le 2026-11-27) : arrêt et M11 plein 4,28 buts (43 matchs) ; arrêt, M11 vide 3,39 (36) ;
-  // sans arrêt, M11 plein 3,07 (28) ; ni l'un ni l'autre 2,21 (19). Mis à jour sur 213 matchs joués (2026-11-29) : 3,57 (76) ; 3,03 (67) ; 2,90 (40) ; 2,80 (30) — l'écart se resserre. Erreur moyenne, chaque match jugé sans lui-même : 1,514 (1,526 avec les arrêts M1–M15).
-  var BUTS_OBS = { AE: { sur: 76, buts: 271, plus25: 51, plus35: 40 }, A: { sur: 67, buts: 203, plus25: 39, plus35: 30 }, E: { sur: 40, buts: 116, plus25: 20, plus35: 13 }, rien: { sur: 30, buts: 84, plus25: 15, plus35: 8 } };
+  // sans arrêt, M11 plein 3,07 (28) ; ni l'un ni l'autre 2,21 (19). Mis à jour sur 213 matchs joués (2026-11-29) : 3,57 (76) ; 3,03 (67) ; 2,90 (40) ; 2,80 (30) — l'écart se resserre. Erreur moyenne, chaque match jugé sans lui-même : 1,514 (1,526 avec les arrêts M1–M15). Chiffres à jour : BUTS_OBS (outils/constantes.js).
+  var BUTS_OBS = { AE: { sur: 100, buts: 343, plus25: 67, plus35: 51 }, A: { sur: 84, buts: 260, plus25: 51, plus35: 38 }, E: { sur: 54, buts: 151, plus25: 25, plus35: 15 }, rien: { sur: 43, buts: 122, plus25: 23, plus35: 13 } };
   // POPULUS ET FIGURES CHEZ ELLES (propriétaire, 2026-11-27) : avec Populus en base, les figures posées dans leur maison de repos (M1–M15) font monter les buts ;
   // sans Populus, ils sont déjà nombreux. Écart moyen à la valeur arrêts × M11 sur 126 matchs : avec Populus et 0 chez elle −0,32 (26 matchs), 1 −0,14 (30),
   // 2 et plus +0,65 (13) ; sans Populus +0,07 (57). Erreur moyenne, chaque match jugé sans lui-même : 1,528 (arrêts × M11 seuls : 1,514).
-  var POP_CHEZ_OBS = { P0: { ecart: -0.37, sur: 41 }, P1: { ecart: -0.13, sur: 58 }, P2: { ecart: 0.49, sur: 24 }, S: { ecart: 0.12, sur: 90 } }; // 213 matchs joués (2026-11-29)
+  var POP_CHEZ_OBS = { P0: { ecart: -0.52, sur: 50 }, P1: { ecart: -0.07, sur: 79 }, P2: { ecart: 0.46, sur: 34 }, S: { ecart: 0.13, sur: 118 } }; // matchs joués (outils/constantes.js)
   function butsEstimes(L) { var A = arrets(L), e = K.niveaux(L.theme.resultantes[11])[2] === 2, k = A.nombre ? (e ? 'AE' : 'A') : (e ? 'E' : 'rien'), o = BUTS_OBS[k];
     var b = L.theme.bases, chez = []; for (var h = 1; h <= 15; h++) if (b[h] === h) chez.push(h); var pop = b.slice(1).indexOf(16) >= 0, kp = pop ? 'P' + Math.min(chez.length, 2) : 'S', pc = POP_CHEZ_OBS[kp];
     return { arrets: A, m11Plein: e, cas: k, populus: pop, chezElles: chez, casPopulus: kp, ecartPopulus: pc.ecart, base: Math.round(10 * o.buts / o.sur) / 10, attendus: Math.max(0, Math.round(10 * (o.buts / o.sur + pc.ecart)) / 10), plus25: o.plus25 / o.sur, plus35: o.plus35 / o.sur, obs: o }; }
@@ -716,11 +716,11 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     Y.marqueurs = Y.marqueurs.filter(mq); if (!n) Y.butAttendu = false; S.marqueurs = S.marqueurs.filter(mq);
     return { decision: d, deux: deux, R1: m.R1, R7: m.R7, buts: { valeur: v, propre: B.attendus, ajuste: aj, detail: B }, mt1: Y, mt2: S }; }
   // Indice contre les boucles (2026-11-28) : 161 matchs, cas où l'indice est à −2 ou moins contre le vainqueur des boucles (mis à jour par la mesure ci-dessous).
-  var INDICE_CONTRE_BOUCLES_OBS = { autre: 9, nul: 2, boucles: 1 }; // 213 matchs joués (2026-11-29), verdicts finals après la somme symétrique M10/M11 (2 cas lui passent la main)
+  var INDICE_CONTRE_BOUCLES_OBS = { autre: 11, nul: 3, boucles: 2 }; // matchs joués (outils/constantes.js), verdicts finals après la somme symétrique M10/M11
   // Victoire confirmée par la vérification (2026-11-28, renforcée, puis affinée après Al Ettifaq – Al Hilal) : matchs joués, vainqueur annoncé quand ni le thème de
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
-  var CONTREDITE_OBS = { gagne: 46, sur: 71, nul: 11, nePerdPas: 57, autres: { gagne: 67, sur: 95 } }; // règle B corrigée : 213 matchs joués (2026-11-29)
-  var VERIF_CONFIRME_OBS = { gagne: 32, sur: 38, nePerdPas: 34 }; // 213 matchs joués au 2026-11-29 (les 52 du 28 novembre compris) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
+  var CONTREDITE_OBS = { gagne: 60, sur: 94, nul: 17, nePerdPas: 77, autres: { gagne: 77, sur: 125 } }; // règle B corrigée : matchs joués (outils/constantes.js)
+  var VERIF_CONFIRME_OBS = { gagne: 36, sur: 50, nePerdPas: 42 }; // matchs joués (outils/constantes.js) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
@@ -741,7 +741,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // base de M10 ou sa résultante), les deux maisons symétriques se répondent en base : l'équilibre est fait ; quand c'est la résultante de M11 qui reprend M10, il ne
   // se fait pas. 213 matchs joués (2026-11-29, outils/nul_m10m11_somme.js) : base 18 nuls sur 34, résultante 3 sur 34, ni l'un ni l'autre 29 sur 145 ; la carte des
   // 16 figures de M10+M11 se retrouve d'un lot à l'autre dans les deux sens. M2+M3 et M6+M7 ne donnent rien.
-  var SOMME_SYM_OBS = { base: { nuls: 18, sur: 34 }, egalite: { nuls: 9, sur: 11 }, r7: { nuls: 6, sur: 9, r7: 2 }, r1: { justes: 8, sur: 14, nuls: 3 }, resultante: { nuls: 3, sur: 34 }, victoires: { justes: 25, sur: 30 } };
+  var SOMME_SYM_OBS = { base: { nuls: 20, sur: 43 }, egalite: { nuls: 9, sur: 12 }, r7: { nuls: 6, sur: 11, r7: 4 }, r1: { justes: 10, sur: 20, nuls: 5 }, resultante: { nuls: 6, sur: 43 }, victoires: { justes: 29, sur: 37 } };
   function sommeSymetrique(L) { var T = K.construire(themeSomme(L).meres), b = T.bases, r = T.resultantes,
       rencontre = b[11] === b[10] ? 'la base de M11 reprend la base de M10' : b[11] === r[10] ? 'la base de M11 reprend la résultante de M10' : r[11] === b[10] ? 'la résultante de M11 reprend la base de M10' : r[11] === r[10] ? 'la résultante de M11 reprend la résultante de M10' : null;
     return { meres: T.meres, m10: { base: b[10], resultante: r[10] }, m11: { base: b[11], resultante: r[11] }, cote: b[11] === b[10] || b[11] === r[10] ? 'base' : r[11] === b[10] || r[11] === r[10] ? 'resultante' : null, rencontre: rencontre, obs: SOMME_SYM_OBS }; }
@@ -778,6 +778,10 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       a = un('R1'), c = un('R7'), w = a.points > c.points ? '1' : c.points > a.points ? '2' : null,
       d = function (p, x) { return p + ' (' + K.nom(x.figure) + ') ' + (x.chez ? 'chez lui en M' + x.figure : 'pas chez lui') + ', son front direct ' + K.nom(x.frontDirect) + (x.fdChez ? ' chez lui en M' + x.frontDirect : ' pas chez lui'); };
     return { domaine: true, R1: a, R7: c, gagnant: w, texte: 'R1 et R7 dans le même front (' + L.R1.front + ') : départage par le front direct — ' + d('R1', a) + ' ; ' + d('R7', c) }; }
+  // MATCHS NOUVEAUX (2026-12-04) : bilan du verdict sur les matchs joués après le dernier changement de ses règles (le 2026-11-29), qui n'ont servi à aucun
+  // réglage (outils/corpus.js, NOUVEAUX ; chiffres tenus par outils/constantes.js). Le verdict l'affiche à côté des chiffres du réglage : l'étape qui décide et
+  // le moteur entier, comparé à « toujours le domicile ».
+  var NOUVEAUX_OBS = { matchs: 68, justes: 27, domicile: 28, nuls: { poses: 15, justes: 3 }, etapes: { boucles: { justes: 7, sur: 17 }, confirmee: { justes: 4, sur: 12 }, domicile: { justes: 6, sur: 9 }, verification: { justes: 2, sur: 7 }, marquage: { justes: 2, sur: 6 }, 'contre-boucles': { justes: 2, sur: 4 }, 'n-n': { justes: 1, sur: 4 }, m1m10: { justes: 2, sur: 3 }, appel: { justes: 1, sur: 2 }, 'somme-symetrique': { justes: 0, sur: 2 }, bloques: { justes: 0, sur: 1 }, 'poles-identiques': { justes: 0, sur: 1 } } };
   function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z; V.duel = duel(L);
     if (V.v === null && Z.deuxArrets) { var sz = M1M10_STATS; V.v = '1'; V.force = 'avantage'; V.regle = 'H-M1-M10'; V.statut = sz.ok + ' justes, ' + sz.ko + ' faux sur ' + (sz.ok + sz.ko) + ' appels tranchés'; V.raison = 'liaisons Terre M1–M5 et M10–M14 en arrêt : avantage R1'; }
     // DÉCISION FINALE (priorité aux appels de règles ; égalités possibles via pôles bloqués ou n-n, en cours d'étude depuis 2026-11-27) :
@@ -804,7 +808,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     // ont marqué) ; seul R7 marque → R1 garde l'avantage du domicile (R1 a gagné 10 fois sur 15, 2 nuls). 31 cas : 21 justes, 5 nuls, 5 faux. Bons verdicts : 126 matchs
     // 70 → 75, 26/11 9 → 12, 27/11 6 → 8 (deux lots jamais vus).
     else if (Q1 !== Q7) { var parM11 = Q1 && marquePole(L, 'R1').positions.m11, w = Q1 && !parM11 ? '1' : Q1 ? '2' : '1';
-      V.decision = { resultat: w, raison: (Q1 ? (parM11 ? 'seul R1 marque, par M11 plein : R7 gagne (le seul marqueur par M11 a perdu 3 fois sur 4 ; 213 matchs)' : 'seul R1 marque selon la règle de marquage : R1 gagne') : 'seul R7 marque, mais R1 garde l\'avantage du domicile (R1 a gagné 8 fois sur 12 dans ce cas, 1 nul ; 213 matchs)') + (w !== (V.v || '1') ? ' (l\'appel « ' + (V.regle || 'avantage du domicile') + ' » désignait ' + ((V.v || '1') === '1' ? 'R1' : 'R7') + ')' : '') + ' · indice : ' + VC.texte }; }
+      V.decision = { resultat: w, raison: (Q1 ? (parM11 ? 'seul R1 marque, par M11 plein : R7 gagne (le seul marqueur par M11 a perdu 3 fois sur 4 ; 281 matchs)' : 'seul R1 marque selon la règle de marquage : R1 gagne') : 'seul R7 marque, mais R1 garde l\'avantage du domicile (R1 a gagné 10 fois sur 15 dans ce cas, 2 nuls ; 281 matchs)') + (w !== (V.v || '1') ? ' (l\'appel « ' + (V.regle || 'avantage du domicile') + ' » désignait ' + ((V.v || '1') === '1' ? 'R1' : 'R7') + ')' : '') + ' · indice : ' + VC.texte }; }
     else if (!Q1 && !Q7) {
       // LES DEUX PÔLES BLOQUÉS (2026-11-27, en cours d'étude ; suite du blocage unique) : hors boucles différentes le marquage commande ; quand aucun pôle ne marque
       // et que les deux figures des pôles sont bloquées, aucun ne prend le dessus : égalité (thème de repos Populus : les deux pôles bloqués par Cauda reproduite en M13).
@@ -840,7 +844,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       V.verification = { meres: TV.meres, decision: dV, communes: communes, avant: V.decision.resultat, cycle: cycle, pointFixe: cycle === 1 ? x.slice() : null, pointFixeRetenu: pf, cycle2: c2, verdictsCycle: dC };
       if (pf || mm) V.decision = { resultat: 'N', type: 'verification', raison: (pf ? 'la chaîne des vérifications s\'arrête sur un thème qui est sa propre vérification (point fixe ' + x.join('-') + ') : plus rien ne bouge'
           : 'la chaîne des vérifications oscille entre deux thèmes, et aucun des deux ne désigne ' + (V.decision.resultat === '1' ? 'R1' : 'R7') + ' (ils donnent ' + c2.map(function (v) { return v === 'N' ? 'égalité' : v === '1' ? 'R1' : 'R7'; }).join(' et ') + ') ; la figure de M' + communes.join(' et de M') + ' est la même dans le thème et sa vérification')
-          + ' : égalité (en cours d\'étude ; 12 nuls sur 17 dans ces cas, 213 matchs) · indice : ' + VC.texte }; }
+          + ' : égalité (en cours d\'étude ; 14 nuls sur 24 dans ces cas, 281 matchs) · indice : ' + VC.texte }; }
     etape('verification');
     // INDICE CONTRE LES BOUCLES (2026-11-28, après Real Salt Lake – Vancouver 0-1, où la règle des boucles donnait R1) : quand la victoire des boucles est restée en place
     // et que l'indice de victoire (score de convergence) est à −2 ou moins contre elle, c'est l'autre pôle qui gagne. Appliqué en dernier, sur le verdict principal :
@@ -861,7 +865,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     // Matchs du 28 novembre (jamais vus) : 3 cas de plus — West Ham – Stoke 1-0 et Angers – Lens 2-5, où la vérification se trompe ; Houston – San Jose 3-2, où
     // elle donne Houston mais le moteur garde l'égalité n-n (consigne S6 à trancher). En tout : la vérification juste 4 fois sur 6, le moteur 3.
     if (!sansVerification && !profondeur && L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2')) { var Vi = verdict(lire(themeVerification(L).meres), false, 1).decision, avI = V.decision.resultat;
-      V.decision = { resultat: Vi.resultat, type: Vi.resultat === 'N' ? 'verification' : undefined, polesIdentiques: true, avant: avI, raison: 'R1 et R7 sont la même figure (' + K.nom(L.R1.figure) + ') : le thème de vérification tranche — ' + (Vi.resultat === 'N' ? 'égalité' : 'victoire de ' + (Vi.resultat === '1' ? 'R1' : 'R7')) + ' (en cours d\'étude : matchs joués, la vérification a eu raison 4 fois sur 6) · vérification : ' + Vi.raison }; }
+      V.decision = { resultat: Vi.resultat, type: Vi.resultat === 'N' ? 'verification' : undefined, polesIdentiques: true, avant: avI, raison: 'R1 et R7 sont la même figure (' + K.nom(L.R1.figure) + ') : le thème de vérification tranche — ' + (Vi.resultat === 'N' ? 'égalité' : 'victoire de ' + (Vi.resultat === '1' ? 'R1' : 'R7')) + ' (en cours d\'étude : matchs joués, la vérification a eu raison 4 fois sur 7) · vérification : ' + Vi.raison }; }
     etape('poles-identiques');
     // SOMME SYMÉTRIQUE M10/M11 DU THÈME DOUBLE (voir sommeSymetrique ; intégrée le 2026-11-29, en observation) : quand la base de M11 reprend M10 dans le thème somme,
     // une victoire annoncée de R7 devient une égalité (matchs joués : 6 nuls sur 9, R7 n'a gagné que 2 fois) et une égalité annoncée est confirmée (9 nuls sur 11) ;
@@ -904,6 +908,11 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: !V.decision.verrouille });
     if (V.decision.contredite) ET.push({ etape: 'contredite', resultat: V.decision.resultat, qualificatif: true });
     V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
+    // Matchs nouveaux (voir NOUVEAUX_OBS) : thème principal seulement ; la décision ne change pas.
+    if (!sansVerification && !profondeur && NOUVEAUX_OBS.matchs) { var oN = NOUVEAUX_OBS, eN = oN.etapes[V.decision.etape];
+      V.decision.nouveaux = { etape: eN || null, justes: oN.justes, matchs: oN.matchs, domicile: oN.domicile };
+      V.decision.raison += ' · matchs nouveaux, joués après le dernier réglage : ' + (eN ? 'cette étape ' + eN.justes + ' juste' + (eN.justes > 1 ? 's' : '') + ' sur ' + eN.sur : 'cette étape pas encore vue')
+        + ' ; le moteur ' + oN.justes + ' justes sur ' + oN.matchs + ' (toujours le domicile : ' + oN.domicile + ')'; }
     return V; }
   // BLOCAGE — une seule définition pour tout le moteur (2026-11-27, chaîne du propriétaire : la figure k attaque k + 3, « M(h+1) attaque M(h+4) », sur les 16 maisons).
   // La figure g est bloquée par son antagoniste A = g − 3 quand A est présent intact :
@@ -935,13 +944,13 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   function zoneBlocage(L, h) { var r = K.niveaux(L.resu(h)), z = []; for (var l = 0; l < 3; l++) if (r[l] === 1) z = z.concat(PORTE[h][l]); return z; }
   function zoneDe(L, bl) { var z = []; bl.forEach(function (x) { zoneBlocage(L, x.maison).forEach(function (n) { if (z.indexOf(n) < 0) z.push(n); }); }); return z.sort(function (a, c) { return a - c; }); }
   function blocages(L, p) { return bloqueurs(L, L[p].figure, L[p].maison).map(function (x) { return x.maison; }); }
-  var EGALITE_OBS = { cas: 11, nuls: 5 };
+  var EGALITE_OBS = { cas: 23, nuls: 9 };
   function egalite(L) { var b = L.theme.bases, P1 = marquePole(L, 'R1'), P7 = marquePole(L, 'R7'), B1 = blocages(L, 'R1'), B7 = blocages(L, 'R7');
     var boucle = function (f) { var z = (f - 1) % 4; return [z + 1, z + 5, z + 9, z + 13].filter(function (h) { return b[h] === 16; }); }, pb = { R1: boucle(L.R1.figure), R7: boucle(L.R7.figure) };
     var ident = P1.niveau === P7.niveau && !P1.bloque === !P7.bloque, libre = !B1.length && !B7.length, pop = pb.R1.length > 0 || pb.R7.length > 0, oui = ident && libre && pop;
     return { oui: oui, identiques: ident, blocages: { R1: B1, R7: B7 }, populusBoucle: pb, obs: EGALITE_OBS,
       raison: 'pôles au même niveau de marquage (' + P1.niveau + ')' + (libre ? ', aucun pôle bloqué' : ', pôle bloqué par son antagoniste en M' + B1.concat(B7).join(', M')) + (pop ? ', Populus dans la boucle de ' + (pb.R1.length ? 'R1 (M' + pb.R1.join(', M') + ')' : '') + (pb.R1.length && pb.R7.length ? ' et ' : '') + (pb.R7.length ? 'R7 (M' + pb.R7.join(', M') + ')' : '') : ', pas de Populus dans les boucles des pôles') }; }
-  var BOUCLES_OBS = { filles: { juste: 15, nul: 3, faux: 3 }, arme: { juste: 15, nul: 7, faux: 17 }, deux: { juste: 15, nul: 11, faux: 9 }, defense: { juste: 5, nul: 3, faux: 0 }, personne: { juste: 7, nul: 5, faux: 1 }, total: 116 }; // 213 matchs joués (2026-11-29) : le cas « arme » a plus de faux que de justes
+  var BOUCLES_OBS = { filles: { juste: 17, nul: 6, faux: 7 }, arme: { juste: 17, nul: 10, faux: 19 }, deux: { juste: 18, nul: 15, faux: 10 }, defense: { juste: 9, nul: 5, faux: 1 }, personne: { juste: 9, nul: 5, faux: 3 }, total: 151 }; // matchs joués (outils/constantes.js) ; au 2026-11-29 (213 matchs), le cas « arme » avait plus de faux que de justes
   function boucles(L) { var b = L.theme.bases, f1 = (L.R1.figure - 1) % 4, f7 = (L.R7.figure - 1) % 4, AT = { 0: 3, 1: 0, 3: 2, 2: 1 }, att = AT[f1] === f7 ? 'R1' : AT[f7] === f1 ? 'R7' : null;
     if (!att) return { domaine: false };
     var vic = att === 'R1' ? 'R7' : 'R1', pos = function (g) { var l = []; for (var h = 1; h <= 16; h++) if (b[h] === g) l.push(h); return l; };
@@ -978,8 +987,8 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
         protecteurEstSomme: s1 === p }; }
     return { R1: un(L.R1), R7: un(L.R7) }; }
   // MARQUAGE (signal découvert le 2026-11-20, à confirmer sur des matchs futurs ; ce n'est PAS une règle de verdict). Le front direct d'un pôle (les 4 maisons f, f+4, f+8, f+12) marque
-  // par le niveau Terre : on compte, sur ces 4 maisons, celles dont la résultante (maison 16 : la base) a la Terre saturée. n va de 0 à 4. Observé sur 160 pôles-matchs :
-  var NIVEAUX_MARQUAGE = { fort: { sur: 76, un: 61, deux: 41, moy: 2.14 }, 'freiné': { sur: 43, un: 31, deux: 18, moy: 1.65 }, faible: { sur: 23, un: 20, deux: 7, moy: 1.52 }, 'bloqué': { sur: 18, un: 13, deux: 4, moy: 1.06 } };
+  // par le niveau Terre : on compte, sur ces 4 maisons, celles dont la résultante (maison 16 : la base) a la Terre saturée. n va de 0 à 4. Observé sur 562 pôles-matchs :
+  var NIVEAUX_MARQUAGE = { fort: { sur: 255, un: 191, deux: 114, moy: 1.64 }, 'freiné': { sur: 161, un: 122, deux: 76, moy: 1.62 }, faible: { sur: 82, un: 61, deux: 33, moy: 1.55 }, 'bloqué': { sur: 64, un: 46, deux: 17, moy: 1.11 } };
   function marquage(L) { var T = L.theme;
     function un(c) { var z = (c.figure - 1) % 4, hs = [0, 1, 2, 3].map(function (i) { return z + 4 * i + 1; }), n = 0;
       hs.forEach(function (h) { var r = h < 16 ? T.resultantes[h] : T.bases[16]; if (K.niveaux(r)[3] === 2) n++; });
@@ -989,14 +998,14 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       return { front: K.front(z + 1), maisons: hs, n: n, canauxTerre: ct, marqueSur: ct === 2 }; }
     var a = un(L.R1), b = un(L.R7), RP = repos(L);
     // NIVEAU DE MARQUAGE d'une équipe (2026-11-21) : la Terre de son front direct (n) et son blocage (figures au repos sans antagoniste dans ses deux fronts, H-REPOS) lus ensemble.
-    // Fréquences observées (160 pôles-matchs) : fort (n >= 2, au moins une figure au repos), freiné (n >= 2, aucune), faible (n <= 1, au moins une), bloqué (n <= 1, aucune).
+    // Fréquences observées (562 pôles-matchs) : fort (n >= 2, au moins une figure au repos), freiné (n >= 2, aucune), faible (n <= 1, au moins une), bloqué (n <= 1, aucune).
     [[a, 'R1'], [b, 'R7']].forEach(function (x) { var q = x[0], r = RP[x[1]].total, k = q.n >= 2 ? (r ? 'fort' : 'freiné') : (r ? 'faible' : 'bloqué'), o = NIVEAUX_MARQUAGE[k];
       q.repos = r; q.niveau = k; q.p2n = o.deux / o.sur; q.p1n = o.un / o.sur; q.moyN = o.moy; q.obsN = o.sur; });
     // PARITÉ (paradigme du propriétaire, 2026-11-22, H-PARITE-EB, en observation) : on lit les points impairs (1) et pairs (2), somme = 1+2=1, 1+1=2, 2+2=2.
     // La figure f du pôle, posée dans sa maison, expulse son énergie dans les 15 autres nœuds : E = M16 + f (exact : la somme des 16 bases vaut M16).
     // Pour atteindre son binôme, elle traverse la boucle du front binôme : EB = E + somme des 4 maisons du front de binôme(f). EB à parité équilibrée
     // (exactement 2 niveaux impairs sur 4) : l'énergie passe, le pôle marque. Indépendant de la saturation (vrai dans chaque niveau fort, freiné, faible, bloqué).
-    var PARITE_OBS = { equilibre: { oui: 52, sur: 55 }, autre: { oui: 73, sur: 105 } };
+    var PARITE_OBS = { equilibre: { oui: 159, sur: 201 }, autre: { oui: 261, sur: 361 } };
     [[a, L.R1], [b, L.R7]].forEach(function (x) { var q = x[0], f = x[1].figure, bf = K.binome(f), z = (bf - 1) % 4, E = K.additionner(T.bases[16], f),
       Fb = [0, 1, 2, 3].map(function (i) { return T.bases[z + 1 + 4 * i]; }).reduce(K.additionner), eb = K.additionner(E, Fb), imp = K.niveaux(eb).filter(function (v) { return v === 1; }).length;
       q.parite = { energie: E, boucleBinome: Fb, figure: eb, impairs: imp, equilibre: imp === 2, obs: imp === 2 ? PARITE_OBS.equilibre : PARITE_OBS.autre }; });
@@ -1008,12 +1017,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       // Binôme de la figure M5+M7 (2026-11-21, propriétaire) : placé chez lui (sa maison de repos) ou chez son antagoniste, il confirme l'état de la figure ;
       // Terre saturée et binôme placé : les deux n'ont jamais marqué (0 sur 5).
       bt = K.binome(tf), hbt = mod(bt - 3), btPlace = T.bases[bt] === bt || (bt < 16 && T.resultantes[bt] === bt) || T.bases[hbt] === bt || (hbt < 16 && T.resultantes[hbt] === bt),
-      OBS_TEMOIN = { ouverte: { oui: 31, sur: 40 }, binomePlace: { oui: 2, sur: 12 }, m410ouverte: { oui: 7, sur: 13 }, m410saturee: { oui: 7, sur: 15 } };
+      OBS_TEMOIN = { ouverte: { oui: 90, sur: 150 }, binomePlace: { oui: 17, sur: 39 }, m410ouverte: { oui: 29, sur: 49 }, m410saturee: { oui: 20, sur: 43 } };
     return { R1: a, R7: b, temoin: { figure: tf, terreSaturee: terre, figure2: t2, terre2Saturee: terre2, binome: bt, binomePlace: btPlace, deuxMarquent: !terre, obsPas: !terre ? OBS_TEMOIN.ouverte : btPlace ? OBS_TEMOIN.binomePlace : terre2 ? OBS_TEMOIN.m410saturee : OBS_TEMOIN.m410ouverte }, butsAttendus: butsEstimes(L).attendus, buts: butsEstimes(L), arrets: arrets(L) }; }
   // DÉFENSE (2026-11-22, demande du propriétaire : l'attaque ne sert à rien si la défense est mauvaise) : l'antagoniste du pôle (f−3) posé en base sans son protecteur
   // (f−6) = défense percée ; protecteur posé = défense tenue (attaque bloquée, ou protégée sans attaque) ; ni l'un ni l'autre = calme. Buts encaissés observés (DEFENSE_OBS).
   // Information sur les buts encaissés ; elle n'entre ni dans le verdict ni dans le calcul des buts (qui reste meilleur : 1,30 d'erreur contre 1,34).
-  var DEFENSE_OBS = { 'percée': { sur: 47, encaisses: 99 }, 'attaque bloquée': { sur: 51, encaisses: 97 }, 'protégée': { sur: 45, encaisses: 67 }, calme: { sur: 17, encaisses: 25 } };
+  var DEFENSE_OBS = { 'percée': { sur: 140, encaisses: 233 }, 'attaque bloquée': { sur: 199, encaisses: 309 }, 'protégée': { sur: 150, encaisses: 220 }, calme: { sur: 73, encaisses: 114 } };
   function defense(L) { var b = L.theme.bases, pose = function (f) { var o = []; for (var h = 1; h <= 16; h++) if (b[h] === f) o.push(h); return o; };
     function un(c) { var a = mod(c.figure - 3), p = mod(c.figure - 6), A = pose(a), P = pose(p), etat = !A.length ? (P.length ? 'protégée' : 'calme') : (P.length ? 'attaque bloquée' : 'percée'), o = DEFENSE_OBS[etat];
       return { antagoniste: a, protecteur: p, maisonsAntagoniste: A, maisonsProtecteur: P, etat: etat, tenue: etat !== 'percée', encaisseMoyen: Math.round(10 * o.encaisses / o.sur) / 10, obs: o }; }
@@ -1021,7 +1030,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // ARRÊTS ET BUTS (2026-11-22, H-ARRETS-BUTS, intégré à la demande du propriétaire, en observation) : un arrêt = l'antagoniste d'une maison (h − 3) posé en base
   // dans cette maison (M1 à M16). Avec au moins un arrêt, le flux stoppé ressort en buts. Remplace l'ancien total (somme des buts moyens des deux niveaux de marquage) :
   // estimation du total, un match laissé de côté : 1,65 d'erreur contre 1,85.
-  var ARRETS_OBS = { avec: { sur: 49, buts: 204, plus25: 37, plus35: 30 }, sans: { sur: 31, buts: 84, plus25: 14, plus35: 9 } };
+  var ARRETS_OBS = { avec: { sur: 184, buts: 603, plus25: 118, plus35: 89 }, sans: { sur: 97, buts: 273, plus25: 48, plus35: 28 } };
   // M16 comprise (2026-11-27, chaîne du propriétaire « M13 attaque M16 » ; la matrice marque déjà Cauda en M16) : Cauda posée en M16 est un arrêt.
   function arrets(L) { var b = L.theme.bases, l = []; for (var h = 1; h <= 16; h++) if (b[h] === mod(h - 3)) l.push(h);
     var o = l.length ? ARRETS_OBS.avec : ARRETS_OBS.sans;

@@ -49,3 +49,9 @@ Verdict de victoire : H-REPOS seul. Fenêtre du verdict : n et probabilité de m
 
 ## Nettoyage du 2026-11-21
 Retiré parce que plus rien ne le lisait ou parce que ses règles sont réfutées : les fréquences de marquage par n seul (remplacées par les niveaux), le produit « deux marquent » (remplacé par les témoins), et, dans la page, les lectures d'activation, de connexions, de multiplicité, de paralysie, d'interactions, de témoins M15/M16 et de faits. Les lignes Over/Under et Corners, sans règle, sont masquées. L'analyse des pôles montre maintenant ce que lit le verdict (front direct, Terre, figures au repos, niveau, nœuds de coordination), puis les nœuds et la chaîne du protecteur. Les fonctions de structure exacte restent dans le moteur et sont contrôlées.
+
+## Chiffres observés et matchs nouveaux (2026-12-04)
+- Les chiffres « observé » écrits dans le moteur portent tous sur les mêmes matchs joués : 281 (`outils/corpus.js`), dont les 68 du lot joués du 28/11 au 3/12. Avant, ils portaient sur 80, 117, 126 ou 213 matchs selon la date de la règle.
+- `node outils/constantes.js` les recalcule et signale ceux qui sont périmés ; `--ecrire` les remplace, puis `python3 outils/colle_moteur.py` recopie le moteur dans koun.html (et `python3 outils/millions_verdict.py` dans millions/1.html). Avec `--base=80`, `117`, `126` ou `213`, l'outil retrouve exactement les anciens chiffres : le calcul est le même.
+- Restent sur leurs propres données : la 2e mi-temps (matchs à mi-temps connue), les incidents (matchs où penalty et rouge sont connus) et les relevés d'étude des combinaisons (`COMBI_LISTE`).
+- `NOUVEAUX_OBS` : bilan du verdict sur les matchs joués après le dernier changement de ses règles (29/11), qui n'ont servi à aucun réglage. Chaque verdict l'affiche : l'étape qui décide et le moteur entier, à côté de « toujours le domicile ». Si une règle du verdict change, vider la liste `NOUVEAUX` d'`outils/corpus.js`.

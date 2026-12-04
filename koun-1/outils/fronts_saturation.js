@@ -9,7 +9,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
 const sat = g => K.niveaux(g).filter(v => v === 2).length, res = (X, h) => h === 16 ? X.theme.bases[16] : X.theme.resultantes[h];
 const front = (X, p) => { const z = (X[p].figure - 1) % 4; return [0, 1, 2, 3].map(i => z + 4 * i + 1); };
 function pole(X, p) { const H = front(X, p), b = X.theme.bases;

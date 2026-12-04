@@ -8,7 +8,7 @@ const E = [], aj = (f, match, date, theme, score) => E.push({ f, match: match ||
 lire('validation/scores-reels.json').forEach(x => aj('scores-reels', x.match, x.date, x.themes, x.score));
 lire('validation/themes-18.json').forEach(x => aj('themes-18', x.match, x.date, x.themes, x.score));
 lire('validation/lot-2.json').forEach(x => aj('lot-2', x.match, x.date, x.themes[0], x.score));
-['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(f, x.match, x.date, x.theme, x.score)));
+['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25', 'resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28', 'resultats-lot-29-11-au-03-12'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => aj(f, x.match, x.date, x.theme, x.score)));
 console.log(E.length + ' enregistrements de score, ' + new Set(E.map(e => e.theme)).size + ' thèmes distincts');
 // 1. un même thème pour des matchs différents
 const parTheme = {}; E.forEach(e => (parTheme[e.theme] = parTheme[e.theme] || []).push(e));
@@ -28,7 +28,7 @@ ecartes.forEach(([e, g]) => console.log('  ' + e.match + ' ' + e.score + ' (' + 
 const SC = new Map(), SD = new Map(), ajS = (t, d, sc, m) => { const v = { sc, m }; if (d) SC.set(t + '|' + d, v); else (SD.get(t) || SD.set(t, []).get(t)).push(v); };
 lire('validation/scores-reels.json').forEach(x => ajS(x.themes.join('-'), x.date, x.score.join('-'), x.match));
 ['resultats-aveugles-2026-11-23', 'resultats-aveugles-2026-11-25'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => ajS(x.theme.join('-'), null, x.score.join('-'), x.match)));
-['resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score.join('-'), x.match)));
+['resultats-2026-11-25', 'resultats-2026-11-26', 'resultats-2026-11-27', 'resultats-2026-11-28', 'resultats-lot-29-11-au-03-12'].forEach(f => lire('validation/' + f + '.json').matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score.join('-'), x.match)));
 const faux = [], justes = []; for (const lot of ['themes-25-30-novembre', 'themes-20-25-novembre']) lire('validation/' + lot + '.json').forEach(x => { const v = SC.get(x.theme + '|' + x.date) || (SD.get(x.theme) || []).find(w => [x.equipe1, x.equipe2].some(e => norm(w.m).includes(norm(e).slice(0, 5)))); if (!v) return;
   const ok = norm(v.m).includes(norm(x.equipe1).slice(0, 5)) || norm(v.m).includes(norm(x.equipe2).slice(0, 5)); (ok ? justes : faux).push({ lot, x, v }); });
 console.log('\n4. Archive de la page : scores affichés ' + (faux.length + justes.length) + ', dont pris sur un autre match : ' + faux.length);

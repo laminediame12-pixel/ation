@@ -8,7 +8,7 @@ const tous = new Map(), aj = (t, s, nom, lot) => { const k = t.join('-'); if (!t
 lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev')); lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match || '?', 'dev'));
 aj(lire('validation/lot-2.json')[0].themes[0], lire('validation/lot-2.json')[0].score.split('-').map(Number), 'lot 2', 'dev');
 ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'dev')));
-['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
+['validation/resultats-2026-11-26.json', 'validation/resultats-2026-11-27.json', 'validation/resultats-2026-11-28.json', 'validation/resultats-lot-29-11-au-03-12.json'].forEach(f => lire(f).matchs.forEach(x => aj(x.theme, x.score, x.match, 'jv')));
 const NV = ['Feu', 'Air', 'Eau', 'Terre'], res = (X, h) => h === 16 ? X.theme.bases[16] : X.theme.resultantes[h], sat = g => K.niveaux(g).map((v, i) => v === 2 ? NV[i] : null).filter(Boolean);
 const D = [...tous.values()].map(d => { const L = M.lire(d.m), V = M.lire(M.themeVerification(L).meres), S = M.lire(M.themeSomme(L).meres), T = { principal: L, verification: V, somme: S }, out = {};
   for (const k in T) { const X = T[k]; out[k] = { v: M.verdict(X).decision.resultat, terre: { R1: K.niveaux(res(X, X.R1.maison))[3] === 2, R7: K.niveaux(res(X, X.R7.maison))[3] === 2 } }; }
