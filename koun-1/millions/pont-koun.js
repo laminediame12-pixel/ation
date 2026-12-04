@@ -1,0 +1,91 @@
+/* koun — pont vers la page MILLIONS (millions/1.html).
+   Le verdict 1N2 de la page vient du moteur Koun (KOUN4.verdict). Le Tribunal MILLIONS (engine4) reste calculé et affiché pour l'audit ;
+   les satellites (BTTS, 2,5 buts, score exact, incidents) gardent leurs propres entrées. Le pont ne contient aucune règle de verdict :
+   il lit le thème de la page, appelle le moteur et affiche ce que le moteur a calculé.
+   Recopié dans 1.html par outils/millions_verdict.py, juste après moteur3/noyau.js et moteur4/moteur.js. */
+(function (root) {
+  'use strict';
+  var K = root.KOUN_NOYAU, M = root.KOUN4;
+  // Noms des étapes du moteur (les mêmes que moteur4/surveillant.js)
+  var REGLES = {
+    appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
+    boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
+    'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche',
+    'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)',
+    confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)'
+  };
+  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
+  var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
+  var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+
+  function cote(r) { return r === '1' ? 'R1' : r === '2' ? 'R7' : 'N'; }
+  // Jour de la semaine d'une date « AAAA-MM-JJ » (champ DATE de la page), lu en GMT comme pour les lots ; null sans date.
+  function jourDe(date) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''); if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
+  }
+  // Les noms et les points des 16 figures sont les mêmes dans les deux systèmes : le numéro Koun d'une figure MILLIONS est son numéro de repos.
+  function meres(t) { return [1, 2, 3, 4].map(function (h) { return K.numero(t && t[h]); }); }
+
+  function lire(t, info) {
+    if (!K || !M) throw new Error('moteur Koun absent de la page');
+    var m = meres(t);
+    if (m.some(function (x) { return !x; })) throw new Error('mères inconnues du moteur Koun : ' + [1, 2, 3, 4].map(function (h) { return t && t[h]; }).join(', '));
+    var L = M.lire(m), V = M.verdict(L), d = V.decision, j = jourDe(info && info.date);
+    return {
+      meres: m, version: M.version, mode: L.mode,
+      R1: { maison: L.R1.maison, figure: K.nom(L.R1.figure) }, R7: { maison: L.R7.maison, figure: K.nom(L.R7.figure) },
+      resultat: d.resultat, winner: cote(d.resultat), type: d.type || null, etape: d.etape, regle: REGLES[d.etape] || d.etape, raison: d.raison || '',
+      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite,
+      etapes: (V.etapes || []).map(function (e) { return { etape: e.etape, nom: REGLES[e.etape] || e.etape, resultat: e.resultat, avant: e.avant || null, qualificatif: !!e.qualificatif }; }),
+      fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
+      equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' }
+    };
+  }
+
+  // Remplace la direction du Tribunal par celle du moteur Koun. L'objet du Tribunal reste entier dans e4.tribunal (audit) ;
+  // duelForce et duelDirection restent ceux du Tribunal, seule entrée du score exact R1/R7 qui en dépend.
+  root.kounTribunal = function (e4m, t, info) {
+    var k = null, err = null, e4 = {}, p;
+    try { k = lire(t, info); } catch (e) { err = (e && e.message) || String(e); if (root.console) root.console.error('KOUN verdict', e); }
+    for (p in (e4m || {})) if (Object.prototype.hasOwnProperty.call(e4m, p)) e4[p] = e4m[p];
+    e4.source = 'KOUN'; e4.tribunal = e4m || null; e4.koun = k; e4.kounError = err;
+    e4.winner = k ? k.winner : null;
+    e4.criterion = k ? 'Moteur Koun · ' + k.regle : 'moteur Koun indisponible : ' + err;
+    return e4;
+  };
+
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function libelle(k) {
+    if (k.resultat === 'N') return 'égalité' + (TYPES_N[k.type] ? ' · ' + TYPES_N[k.type] : '');
+    var p = k.resultat === '1' ? 'R1' : 'R7', nom = k.equipes[p];
+    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '');
+  }
+
+  // Panneau « MOTEUR KOUN — VERDICT 1N2 » : ce que le moteur a calculé, sans rien y ajouter.
+  root.kounPanelUI = function (theme, e1, e4, integrityOk) {
+    var host = root.document && root.document.getElementById('kounVerdictPanel'); if (!host) return;
+    if (!e4 || e4.source !== 'KOUN') { host.innerHTML = '<div class="tree">En attente du thème.</div>'; return; }
+    var k = e4.koun, tm = e4.tribunal || {}, h = [];
+    if (!k) { host.innerHTML = '<div class="koun-verdict koun-err"><b>!</b><span>MOTEUR KOUN INDISPONIBLE</span></div><div class="tree">' + esc(e4.kounError) + '</div>'; return; }
+    h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b>' + k.resultat + '</b><span>' + esc(libelle(k)) + '</span></div>');
+    if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par MILLIONS : le verdict est montré pour l’audit, il n’est pas publié.</div>');
+    h.push('<div class="tree">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
+    h.push('<div class="tree"><b>Étape qui décide :</b> ' + esc(k.regle) + '</div>');
+    h.push('<div class="tree"><b>Explication du moteur :</b> ' + esc(k.raison) + '</div>');
+    if (k.confirmee) h.push('<div class="tree koun-ok">✓ ' + esc(k.confirmee) + '</div>');
+    h.push('<div class="tree"><b>Trace du moteur</b> (chaque règle qui a posé une décision, dans l’ordre)<ol class="koun-etapes">' + k.etapes.map(function (e) {
+      return '<li' + (e.qualificatif ? ' class="q"' : '') + '>' + esc(e.nom) + ' → <b>' + e.resultat + '</b>' + (e.avant && e.avant !== e.resultat ? ' <small>(avant : ' + e.avant + ')</small>' : '') + '</li>';
+    }).join('') + '</ol></div>');
+    var fi = k.fiabilite;
+    h.push('<div class="tree"><b>Validation Koun (FI-5) :</b> ' + fi.niveau + '/' + fi.total + ' critères' + (k.jour ? ' (figure du jour : ' + k.jour + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') +
+      ' → <b class="' + (fi.valide ? 'green' : 'warn') + '">' + (fi.valide ? 'valide' : 'non valide') + '</b></div>');
+    var tw = tm.winner === 'R1' ? '1' : tm.winner === 'R7' ? '2' : tm.winner === 'N' ? 'N' : '—';
+    h.push('<div class="tree"><b>Tribunal MILLIONS (audit, non publié) :</b> ' + tw + ' · ' + esc(tm.criterion || '—') + ' · ' +
+      (tw === k.resultat ? '<span class="green">même verdict</span>' : '<span class="warn">verdict différent</span>') + '</div>');
+    var a1 = !!(e1 && e1.position && e1.position.R1 && e1.position.R1.angular), a7 = !!(e1 && e1.position && e1.position.R7 && e1.position.R7.angular);
+    if (k.resultat === 'N' && a1 && a7) h.push('<div class="tree koun-warn">R1 et R7 sont tous deux angulaires : la règle MILLIONS « nul interdit » n’est pas appliquée au verdict Koun.</div>');
+    host.innerHTML = h.join('');
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

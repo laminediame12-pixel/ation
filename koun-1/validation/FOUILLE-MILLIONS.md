@@ -1,0 +1,233 @@
+# Page MILLIONS (1.html) : verdict Koun branché, fouille des outils
+
+Demande du propriétaire (2026-12-04) : « On va migrer notre moteur koun ici dans ce fichier 1.html. On attaque juste pour le moment le moteur du verdict, fouilles pour en tirer les outils. »
+
+- La page reçue est gardée telle quelle dans l'historique (commit « MILLIONS : page 1.html du propriétaire, telle que reçue »).
+- La page migrée est `millions/1.html`.
+- Toutes les mesures portent sur les **213 matchs joués** (S13) :
+  - « dev » : les 126 premiers ;
+  - « jv » : les 87 jamais vus, joués du 26 au 28 novembre.
+- Chaque thème est lancé dans la page elle-même : on lit ce que chaque outil MILLIONS a calculé, puis on le compare au score réel.
+
+## 1. Le verdict de la page vient du moteur Koun
+
+`outils/millions_verdict.py` recopie trois fichiers dans la page, avant son script principal :
+
+- `moteur3/noyau.js` ;
+- `moteur4/moteur.js` (version 4.2.0-revise) ;
+- `millions/pont-koun.js`.
+
+Le pont lit les quatre mères de la page et appelle `KOUN4.verdict`. Il remplace la direction du Tribunal par celle du moteur Koun. Il ne contient aucune règle de verdict.
+
+Ce que la page affiche :
+
+- **Case « VERDICT FINAL · 1N2 », ligne « SOURCE » et sous-ligne :** le verdict Koun (1, N ou 2), avec l'étape qui décide et l'explication du moteur.
+- **Nouveau panneau « MOTEUR KOUN — VERDICT 1N2 » :**
+  - R1 et R7 ;
+  - l'étape qui décide et l'explication complète ;
+  - la trace du moteur (chaque règle qui a posé une décision, dans l'ordre) ;
+  - la validation FI-5, avec la figure du jour quand la date du match est saisie ;
+  - le verdict du Tribunal MILLIONS, pour l'audit.
+- **Tribunal MILLIONS :** toujours calculé et affiché, sous le titre « TRIBUNAL (AUDIT) ».
+- **Moteur nul :** il diagnostique le Tribunal, pas le verdict Koun.
+- **Règle « nul interdit si R1 et R7 angulaires » :** elle ne s'applique pas au verdict Koun. Le panneau le signale quand le cas se présente.
+
+Ce qui ne change pas :
+
+- **La validation du thème** reste celle de MILLIONS. Un thème qu'elle rejette affiche « THÈME NON VALIDÉ » dans la case du verdict. Le verdict Koun reste lisible dans son panneau, marqué « montré pour l'audit ».
+- **Les satellites** (deux équipes marquent, 2,5 buts, score exact, incidents) reçoivent les mêmes entrées qu'avant. Sur les 213 thèmes joués, la page d'origine et la page migrée donnent les mêmes sorties : 0 différence en dehors du verdict.
+
+Contrôle : `node outils/verifier_millions.js` lance 513 thèmes dans la page (les 213 joués et 300 tirés au hasard). Il compare la case du verdict, le panneau, les 16 maisons, R1, R7 et FI-5 au moteur Koun calculé hors de la page. Résultat : **0 écart, 0 erreur de page**.
+
+## 2. Ce qui est commun et ce qui diffère
+
+**Commun aux deux systèmes :**
+
+- les 16 figures (mêmes noms, mêmes points, même ordre) ;
+- l'addition ;
+- les filles ;
+- la filiation de M9 à M16 ;
+- la résultante locale ;
+- R1 et R7 : R1 est la maison qui porte le numéro de la figure de M1, et R7 est six maisons plus loin.
+
+**Différent :**
+
+| | MILLIONS | Koun |
+|---|---|---|
+| Binôme | f + 2 en boucle (Caput → Via) | paires 1↔3, 2↔4, 5↔7… (Caput ↔ Puer) |
+| Figure du jour | une planète par jour. Mercredi : Albus. Vendredi : Puella. | table FI-5. Mercredi : Conjunctio. Vendredi : Amissio ou Caput. Les autres jours, Koun accepte une seconde figure. |
+| Maisons angulaires | 1, 4, 7, 10, 13, 16 | 1, 4, 7, 10 |
+| Présence d'une figure (validation) | en base seulement | en base ou en résultante |
+| Validation du thème | somme 1-4-7-10, plus somme 2-6-8-12 ou 3-5-9-11, plus binôme de M1 présent. Figure du jour seulement en mode 4D. | FI-5 : binôme de M1 dans une maison angulaire, somme 1-4-7-10 présente, somme 3-5-11-15 présente, figure du jour |
+
+## 3. Résultats sur les 213 matchs joués
+
+Résultats réels :
+
+| | tous | dev | jv |
+|---|---|---|---|
+| R1 gagne / nul / R7 gagne | 97 / 50 / 66 | 59 / 27 / 40 | 38 / 23 / 26 |
+| R1 gagne, parmi les matchs décidés | 60 % | 60 % | 59 % |
+
+### 1N2
+
+Verdicts justes, nul compris :
+
+| | tous | dev | jv |
+|---|---|---|---|
+| Moteur Koun | **141/213 (66 %)** | 90/126 (71 %) | 51/87 (59 %) |
+| Tribunal MILLIONS | 78/213 (37 %) | 50/126 (40 %) | 28/87 (32 %) |
+| Toujours R1 (référence) | 97/213 (46 %) | 59/126 (47 %) | 38/87 (44 %) |
+
+- **Désaccords :** le Tribunal et Koun ne donnent pas le même verdict sur 121 matchs. Koun a raison 83 fois, le Tribunal 20 fois, aucun des deux 18 fois.
+- **Critère qui décide :** c'est presque toujours le critère 2, « orbite de Front en Base » (161 matchs sur 213). Le Tribunal a alors raison 61 fois.
+- **Nuls du Tribunal :** il annonce N 6 fois, et il y a eu 1 nul.
+
+### Les signaux de direction MILLIONS, un par un
+
+On a pris 44 sorties :
+
+- les 12 critères du Tribunal ;
+- les 23 couches de la chaîne d'audit ;
+- la confrontation R1/R7 ;
+- la supériorité de la matrice des relations ;
+- le sens du score exact ;
+- les 6 lignes de la guerre de meute.
+
+Ces 44 sorties se ramènent à **25 signaux distincts**, car plusieurs sorties sont identiques sur tous les matchs. Par exemple, la couche « Relations » et la ligne « résistance » de la guerre de meute donnent la même chose. **11 sorties ne désignent jamais de camp** sur ces matchs :
+
+- critères 1, 8 et 10 ;
+- couches 4, 8, 9, 16, 17, 18 et 22 ;
+- la ligne « portée » de la guerre de meute.
+
+Pour chaque signal, on compte les justes parmi les matchs décidés. On compare au « hasard » : le même mélange d'appels R1 et R7, sans lien avec le résultat.
+
+**Aucun signal ne bat le hasard nettement sur les deux lots à la fois.** Les plus hauts et les plus bas :
+
+| Signal | tous | hasard | dev | jv |
+|---|---|---|---|---|
+| Réactivation (critère 11) | 59 % | 50 % | 63 % | 52 % |
+| Présence en Base = Axes | 58 % | 50 % | 63 % | 50 % |
+| Filiation (critère 9) | 54 % | 50 % | 54 % | 56 % |
+| Convergence (couche 20) | 44 % | 50 % | 40 % | 49 % |
+| Guerre de meute : front | 42 % | 49 % | 45 % | 38 % |
+| Supériorité (matrice des relations) | 46 % | 50 % | 43 % | 51 % |
+
+### Piste : quatre critères qui jouent à l'envers du verdict Koun
+
+Quatre sorties du Tribunal se lisent à l'envers à côté d'une victoire annoncée par Koun :
+
+- critère 3, « protecteur en Base » ;
+- critère 6, « flux paritaire » ;
+- critère 7, « pression antagoniste » ;
+- couche 20, « convergence ».
+
+Quand elles désignent le camp de Koun, sa victoire est moins souvent juste. L'écart se voit aussi bien quand Koun annonce R1 que quand il annonce R7, ce n'est donc pas un effet du mélange R1/R7.
+
+| Les quatre, à côté d'une victoire Koun | Koun juste / nul / autre camp | tous | dev | jv |
+|---|---|---|---|---|
+| au moins 2 de plus pour Koun | 33 / 13 / 14 sur 60 | **55 %** | 59 % | 48 % |
+| un de plus pour Koun | 13 / 2 / 1 sur 16 | 81 % | 80 % | 83 % |
+| autant pour que contre | 26 / 4 / 6 sur 36 | 72 % | 89 % | 53 % |
+| plus contre Koun | 41 / 3 / 10 sur 54 | 76 % | 76 % | 75 % |
+
+Par camp annoncé, Koun est juste dans ces proportions :
+
+| Koun annonce | au moins 2 de plus pour Koun | sinon |
+|---|---|---|
+| R1 | 22/42 | 58/82 |
+| R7 | 11/18 | 22/24 |
+
+**Ce n'est qu'une piste.** Les quatre critères ont été choisis en regardant ces mêmes 213 matchs. Ils seront revus quand les matchs de décembre auront été joués. Aucune prédiction n'est figée.
+
+### Nul
+
+- **« Nul interdit si R1 et R7 angulaires » (gate MILLIONS) :** la règle est contredite par 9 nuls sur les 54 matchs où les deux pôles sont angulaires (17 %, contre 26 % ailleurs). Le taux est instable : dev 4/36, jv 5/18.
+- **Moteur nul de MILLIONS :**
+  - « nul par identité » (R1 = R7) sur 5 matchs : 1 nul ;
+  - « nul interdit » sur 1 match : pas de nul.
+- **Critère 5, « orbite Front / protecteur en Résultante » :** quand il ne désigne aucun camp, il n'y a presque pas de nuls. On compte 4 nuls sur 48 (dev 3/27, jv 1/21), contre 46 sur 165 quand il désigne un camp. C'est une piste pour le nul, à revoir de la même façon.
+- **Réactivation :** quand elle désigne un camp, il y a moins de nuls, 16/96 (17 %) contre 34/117 (29 %). Le résultat est le même sur les deux lots.
+
+### Validation du thème
+
+MILLIONS valide 106 thèmes sur 213.
+
+Les 107 rejets ont ces causes (un thème peut en cumuler plusieurs) :
+
+| Cause du rejet | Thèmes |
+|---|---|
+| Binôme de M1 (f + 2) absent | 69 |
+| Somme 1-4-7-10 absente (en base) | 43 |
+| Somme 2-6-8-12 absente | 50 |
+| Somme 3-5-9-11 absente | 38 |
+
+Comparaison avec FI-5 Koun (avec la figure du jour quand la date du match est connue) :
+
+| FI-5 Koun | MILLIONS | Koun juste |
+|---|---|---|
+| valide | valide | 56/94 (60 %) |
+| valide | **rejeté** | **69/94 (73 %)** |
+| non valide | valide | 8/12 |
+| non valide | rejeté | 8/13 |
+
+- **MILLIONS rejette la moitié des thèmes valides FI-5.** C'est sur ces thèmes rejetés que le verdict Koun est le plus souvent juste (dev 78 %, jv 67 %).
+- **Garder la validation MILLIONS** masquerait donc le verdict Koun là où il marche le mieux.
+
+### Deux équipes marquent, volume, score exact, incidents
+
+**Deux équipes marquent.** C'est arrivé dans 114 matchs sur 213 (54 %). Le satellite ne départage pas :
+
+| Annonce du satellite | Les deux ont marqué |
+|---|---|
+| OUI | 67/127 (53 %) |
+| NON | 47/86 (55 %) |
+
+Équipe par équipe, il n'y a pas non plus de signal :
+
+| | a marqué, annonce oui | a marqué, annonce non |
+|---|---|---|
+| Équipe 1 | 80 % | 84 % |
+| Équipe 2 | 66 % | 72 % |
+
+**2,5 buts.** Le satellite annonce « OVER 4.5 / 5.5 » pour 177 matchs sur 213. Sur ces matchs, il y a eu en réalité 3,25 buts en moyenne, et plus de 4,5 buts dans 23 % des cas seulement.
+
+**Score exact.** L'échelle sature :
+
+- « 7-7 » pour 147 matchs ;
+- 13,4 buts annoncés en moyenne, contre 3,2 réels ;
+- 0 score exact juste sur 213 ;
+- le sens du score n'est juste qu'au niveau du hasard (50 %, hasard 52 %).
+
+**Incidents** (108 matchs étiquetés) :
+
+- Le niveau « Très élevé » est annoncé pour 105 matchs. Il y a eu un penalty dans 36 % des matchs, un rouge dans 20 %.
+- La nature « ROUGE » est annoncée 17 fois, pour 3 rouges réels (18 %, comme l'ensemble).
+- Le camp indicatif ne départage pas : 11/30 pour le penalty, 10/19 pour le rouge.
+
+## 4. Ce qu'on en tire
+
+**1. Le verdict reste celui de Koun.** Le Tribunal MILLIONS (37 %) fait moins bien que « toujours R1 » (46 %). Il ne s'ajoute pas au verdict Koun.
+
+**2. Deux pistes à revoir sur les matchs joués plus tard :**
+
+- la lecture inverse des critères 3, 6, 7 et de la couche 20 à côté d'une victoire Koun ;
+- le critère 5 neutre, avec presque pas de nuls.
+
+**3. La validation est la prochaine étape logique.** La validation MILLIONS rejette la moitié des thèmes FI-5, et ce sont ceux où Koun est le plus souvent juste. La migrer vers FI-5 rendrait le verdict publiable sur tous les thèmes du lot.
+
+**4. Les satellites ne sont pas utilisables en l'état :**
+
+- deux équipes marquent : sans écart ;
+- 2,5 buts et score exact : l'échelle sature ;
+- incidents : le niveau est presque toujours « Très élevé ».
+
+Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape suivante.
+
+## 5. Refaire les mesures
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `python3 outils/millions_verdict.py` | Recopie le moteur et le pont dans la page. À relancer après chaque mise à jour du moteur. |
+| `node outils/verifier_millions.js` | Contrôle la page : affichage = moteur, aucune erreur. |
+| `node outils/fouille_millions.js` | Refait toutes les mesures ci-dessus. |

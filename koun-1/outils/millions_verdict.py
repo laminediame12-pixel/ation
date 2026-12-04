@@ -1,0 +1,102 @@
+# Migration du verdict Koun dans la page MILLIONS (millions/1.html).
+# 1) Recopie le noyau (moteur3/noyau.js), le moteur 4 (moteur4/moteur.js) et le pont (millions/pont-koun.js) dans un bloc de script
+#    placé avant le script principal de la page. Relancer l'outil après une mise à jour du moteur remplace le bloc.
+# 2) Branche le verdict : run() et le panneau central passent le Tribunal par kounTribunal() ; le gate publie le verdict Koun ;
+#    renderVerdicts affiche la source « MOTEUR KOUN » et remplit le panneau Koun. Le Tribunal reste calculé et affiché pour l'audit.
+# Chaque retouche cherche un texte exact de la page : déjà faite → ignorée ; sinon le texte d'origine doit être présent une seule fois.
+import re, sys
+D = '/home/user/ation/koun-1/'
+P = D + 'millions/1.html'
+s = open(P, encoding='utf-8').read()
+
+noyau = open(D + 'moteur3/noyau.js', encoding='utf-8').read()
+moteur = open(D + 'moteur4/moteur.js', encoding='utf-8').read()
+REQ = "(typeof require !== 'undefined' && typeof module !== 'undefined') ? require('../moteur3/noyau.js') : root.KOUN_NOYAU"
+assert moteur.count(REQ) == 1, 'appel du noyau introuvable dans moteur4/moteur.js'
+moteur = moteur.replace(REQ, 'root.KOUN_NOYAU')
+pont = open(D + 'millions/pont-koun.js', encoding='utf-8').read()
+for nom, src in (('noyau', noyau), ('moteur', moteur), ('pont', pont)):
+    assert '</script' not in src.lower() and '<!--' not in src, nom + ' ne peut pas être recopié tel quel dans un script'
+
+DEBUT, FIN = '<!--KOUN-MOTEUR-->', '<!--/KOUN-MOTEUR-->'
+bloc = (DEBUT + '\n<script id="koun-moteur">\n/* Moteur Koun recopié par outils/millions_verdict.py : moteur3/noyau.js, moteur4/moteur.js, millions/pont-koun.js. Ne pas modifier ici. */\n'
+        + noyau.rstrip() + '\n' + moteur.rstrip() + '\n' + pont.rstrip() + '\n</script>\n' + FIN + '\n')
+if DEBUT in s:
+    a = s.index(DEBUT); b = s.index(FIN, a) + len(FIN) + 1
+    s = s[:a] + bloc + s[b:]
+else:
+    ANCRE = '<datalist id="teamNamesDatalist"></datalist>\n'
+    assert s.count(ANCRE) == 1
+    i = s.index(ANCRE) + len(ANCRE)
+    s = s[:i] + bloc + s[i:]
+
+def retouche(avant, apres, nom):
+    global s
+    if apres in s:
+        return
+    n = s.count(avant)
+    assert n == 1, '%s : %d occurrence(s) du texte d\'origine' % (nom, n)
+    s = s.replace(avant, apres)
+
+# Style du panneau Koun (couleurs de la page)
+retouche('</head>', '<style id="koun-style">#kounPanel{margin-top:8px;border-color:#20f39c}.koun-verdict{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:6px 10px;border:2px solid #21f39c;border-radius:9px;color:#4bffb0}.koun-verdict b{font-size:24px;font-weight:1000;min-width:22px;text-align:center}.koun-verdict span{font-size:11px;font-weight:800;color:#dff7ec}.koun-verdict.koun-n{border-color:#ffd52b;color:#ffe16a}.koun-verdict.koun-err{border-color:#ff315e;color:#ff5e78}.koun-etapes{margin:4px 0 0;padding-left:18px}.koun-etapes li{margin:1px 0}.koun-etapes li.q{color:#8ea8bb}.koun-warn{color:#ffd52b}.koun-ok{color:#20f39c}</style>\n</head>', 'style')
+
+# Textes fixes du verdict global, et panneau Koun sous le verdict global
+retouche('<div class="vsub">TRIBUNAL 1N2 · MOTEUR SOUVERAIN</div>', '<div class="vsub">MOTEUR KOUN · VERDICT</div>', 'sous-titre du verdict')
+retouche('SOURCE : TRIBUNAL 1N2 · CRITÈRE DÉCISIF : EN ATTENTE', 'SOURCE : MOTEUR KOUN · EXPLICATION : EN ATTENTE', 'source initiale')
+retouche('<span style="font-size:9px;color:#9bcbb7">Tribunal 1N2<br>', '<span style="font-size:9px;color:#9bcbb7">Moteur Koun<br>', 'sous-ligne du verdict final')
+retouche('</div></div></section>\n<section class="detail-grid">',
+         '</div></div></section>\n<section class="card" id="kounPanel"><div class="card-title cyan">✦ MOTEUR KOUN — VERDICT 1N2</div><div class="body" id="kounVerdictPanel"><div class="tree">En attente du thème.</div></div></section>\n<section class="detail-grid">',
+         'panneau Koun')
+retouche('<div class="card-title">MOTEUR 4 — TRIBUNAL</div>', '<div class="card-title">MOTEUR 4 — TRIBUNAL (AUDIT)</div>', 'titre du Tribunal')
+retouche('LES 4 MOTEURS — PREUVES POUR LE TRIBUNAL', 'LES 4 MOTEURS MILLIONS — AUDIT · LE VERDICT 1N2 VIENT DU MOTEUR KOUN', 'titre des 4 moteurs')
+retouche("'Le verdict provient exclusivement du Moteur 4.'", "'Le verdict 1N2 provient du moteur Koun (KOUN4.verdict) ; le Tribunal du Moteur 4 reste calculé pour l’audit.'", 'loi du verdict')
+
+# Gate : le verdict Koun est publié tel quel (la règle MILLIONS du double angulaire ne s'applique pas à lui)
+retouche("  if(!e1||!e4) return {status:'INDETERMINE',label:'—',publishable:false,raw:e4?.winner||null};\n  const raw=e4.winner||'N';",
+         "  if(!e1||!e4) return {status:'INDETERMINE',label:'—',publishable:false,raw:e4?.winner||null};\n"
+         "  if(e4.source==='KOUN'){\n"
+         "    const k=e4.koun;\n"
+         "    if(!k) return {status:'KOUN_INDISPONIBLE',label:'MOTEUR KOUN INDISPONIBLE',publishable:false,raw:null,explanation:'Le moteur Koun n’a pas pu lire ce thème : '+(e4.kounError||'erreur inconnue')+'.'};\n"
+         "    const aR1=!!e1.position?.R1?.angular, aR7=!!e1.position?.R7?.angular;\n"
+         "    return {status:k.winner==='N'?'EGALITE_KOUN':'DIRECTION_KOUN',label:k.resultat,publishable:true,raw:k.winner,angularR1:aR1,angularR7:aR7,doubleAngular:aR1&&aR7,\n"
+         "      explanation:'Verdict du moteur Koun ('+k.regle+').'+(k.winner==='N'&&aR1&&aR7?' La règle MILLIONS « nul interdit si R1 et R7 sont angulaires » n’est pas appliquée au verdict Koun.':'')};\n"
+         "  }\n"
+         "  const raw=e4.winner||'N';", 'gate')
+
+# renderVerdicts : source affichée, explication du moteur, panneau Koun
+retouche("  const gate=engineVerdictGate(e1,e4);\n  const winner=gate.raw||'N';",
+         "  const gate=engineVerdictGate(e1,e4);\n  const KX=e4?.source==='KOUN', SRC=KX?'MOTEUR KOUN':'TRIBUNAL 1N2';\n  const winner=gate.raw||'N';", 'source du verdict')
+retouche("(label==='N' ? 'NUL structurel' :", "(label==='N' ? (KX?'Égalité':'NUL structurel') :", 'libellé du nul')
+retouche("      ? ('SOURCE : TRIBUNAL 1N2 (audit) · brut '", "      ? ('SOURCE : '+SRC+' (audit) · brut '", 'source (audit)')
+retouche("          ? ('SOURCE : TRIBUNAL 1N2 · VERDICT FINAL : '+label+' · CRITÈRE DÉCISIF : '+(e4?.criterion||'non renseigné'))",
+         "          ? ('SOURCE : '+SRC+' · VERDICT FINAL : '+label+' · '+(KX?'EXPLICATION : '+(e4.koun?.raison||''):'CRITÈRE DÉCISIF : '+(e4?.criterion||'non renseigné')))", 'source (publié)')
+retouche("          : ('SOURCE : TRIBUNAL 1N2 · '+(gate.explanation||'VERDICT NON PUBLIABLE'))));",
+         "          : ('SOURCE : '+SRC+' · '+(gate.explanation||'VERDICT NON PUBLIABLE'))));", 'source (non publiable)')
+retouche("(e4?.criterion ? ('Critère décisif · ' + e4.criterion) : 'Lecture structurelle Moteur 4'));",
+         "(KX ? e4.criterion : e4?.criterion ? ('Critère décisif · ' + e4.criterion) : 'Lecture structurelle Moteur 4'));", 'sous-ligne (critère)')
+retouche("· M4 ${label==='N'?'NUL':label} · Incident satellite",
+         "· ${KX?'Koun':'M4'} ${label==='N'?'NUL':label}${KX?' · Tribunal (audit) '+({R1:'1',R7:'2',N:'N'}[e4.tribunal?.winner]||'—'):''} · Incident satellite", 'synthèse')
+retouche("  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n}",
+         "  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n"
+         "  try{ if(typeof kounPanelUI==='function') kounPanelUI(theme,e1,e4,integrityOk); }catch(err){ console.warn('KOUN panneau',err); }\n}", 'panneau Koun (appel)')
+
+# run() : le Tribunal passe par le moteur Koun ; les panneaux d'audit gardent le Tribunal MILLIONS
+retouche("   const e4Raw=engine4(t,e1,e2,e3,correctionContext);", "   const e4Raw=kounTribunal(engine4(t,e1,e2,e3,correctionContext),t,information4D);", 'run : verdict')
+retouche("   const e4=effectiveIntegrity.ok ? e4Raw : {...e4Raw, blocked:true, publishable:false, criterion:(e4Raw.criterion||'')+' · (thème non validé — audit seulement)'};\n",
+         "   const e4=effectiveIntegrity.ok ? e4Raw : {...e4Raw, blocked:true, publishable:false, criterion:(e4Raw.criterion||'')+' · (thème non validé — audit seulement)'};\n"
+         "   const e4Audit=e4.tribunal?{...e4.tribunal,...(e4.blocked?{blocked:true,publishable:false}:{})}:e4;\n", 'run : Tribunal pour l\'audit')
+retouche("     ()=>nulStructurelUI(t,e1,e2,e3,e4,portee),", "     ()=>nulStructurelUI(t,e1,e2,e3,e4Audit,portee),", 'run : moteur nul (audit)')
+retouche("     ()=>motorUI(t,e1,e2,e3,e4,meute,portee,nm,orbit)", "     ()=>motorUI(t,e1,e2,e3,e4Audit,meute,portee,nm,orbit)", 'run : 4 moteurs (audit)')
+retouche("gate.publishable?'Verdict issu du Tribunal 1N2.':", "gate.publishable?(e4.source==='KOUN'?'Verdict issu du moteur Koun.':'Verdict issu du Tribunal 1N2.'):", 'run : phrase de secours')
+retouche("<b>VERDICT :</b> ${e4.blocked?", "<b>VERDICT DU TRIBUNAL (audit) :</b> ${e4.blocked?", 'verdict du Tribunal (audit)')
+
+# Panneau central : même source
+retouche("    if(typeof engine4==='function') e4=engine4(theme,e1,e2,e3,numericContext);",
+         "    if(typeof engine4==='function') e4=kounTribunal(engine4(theme,e1,e2,e3,numericContext),theme,context);", 'panneau central : verdict')
+retouche("['11','TRIBUNAL']", "['11','VERDICT KOUN']", 'panneau central : étape')
+retouche("rule:'Les moteurs produisent des preuves ; le Tribunal reste la source souveraine du 1N2.'",
+         "rule:'Les moteurs MILLIONS produisent des preuves ; le verdict 1N2 vient du moteur Koun, le Tribunal reste calculé pour l’audit.'", 'panneau central : règle')
+
+open(P, 'w', encoding='utf-8').write(s)
+print('millions/1.html :', len(s.encode('utf-8')), 'octets ; moteur', re.search(r"version: '([^']+)'", moteur).group(1))
