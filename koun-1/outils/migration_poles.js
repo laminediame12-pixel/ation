@@ -111,4 +111,6 @@ const nul = l => l.filter(x => x.o === 'N').length;
   const g = (q, w) => q.filter(r => r.o === w).length - q.filter(r => r.o === r.v).length;
   console.log('   règle « le pôle immobile ne perd pas » : victoire de R7 annoncée avec R1 immobile → nul ' + g(I.filter(r => r.v === '2' && r.s1), 'N') + ', → R1 ' + g(I.filter(r => r.v === '2' && r.s1), '1') +
     ' · victoire de R1 annoncée avec R7 immobile → nul ' + g(I.filter(r => r.v === '1' && r.s7), 'N') + ', → R7 ' + g(I.filter(r => r.v === '1' && r.s7), '2') + ' · les deux immobiles, victoire annoncée → nul ' + g(I.filter(r => r.v !== 'N' && r.s1 && r.s7), 'N'));
+  console.log('   Puer en M1, selon la migration de R7 : ' + REL.map((n, k) => n + ' ' + f3(tri(puer.filter(r => r.r7 === k)))).join(' · ') + ' · le moteur : ' + puer.filter(r => r.o === r.v).length + ' justes sur ' + puer.length +
+    ' (lot nouveau : ' + puer.filter(r => r.d.lot === 'nouveau' && r.o === r.v).length + ' sur ' + puer.filter(r => r.d.lot === 'nouveau').length + ')');
   puer.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot)); }
