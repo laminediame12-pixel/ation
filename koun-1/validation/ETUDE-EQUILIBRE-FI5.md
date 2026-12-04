@@ -18,8 +18,9 @@ Feu, Air, Eau puis Terre.
 
 - Le calcul des écarts est exact sur les 65 536 thèmes.
 - L'écart total n'est nul que dans 20 480 thèmes (31,3 %). « Rompu » est donc le cas courant (45 056 thèmes, 68,8 %) et non une anomalie.
-  - L'infobulle de koun.html dit le contraire : « invariant d'équilibre violé (ne devrait jamais arriver) ».
-  - « Équation vérifiée », dans moteur4/moteur.js et MOTEUR4.md, signifie seulement que le calcul des écarts est vérifié, et non que leur somme est nulle.
+  - L'infobulle de koun.html disait le contraire : « invariant d'équilibre violé (ne devrait jamais arriver) ». Elle est corrigée (voir la dernière section).
+  - « Équation vérifiée », dans moteur4/moteur.js et MOTEUR4.md, voulait seulement dire que le calcul des écarts est vérifié, et non que leur somme est nulle.
+    Les deux textes le disent maintenant.
 - Aucune règle du verdict et aucune consigne du surveillant ne lit l'équilibre. Seule la ligne de validation de la page l'affiche.
 - Les pôles bougent : R1 et R7 se trouvent en M8/M14, M9/M15, M5/M11, M7/M13, etc. Les côtés P1 et P2 ne sont donc pas les camps de R1 et de R7.
 - Le sens de l'écart ne dit pas non plus qui gagne. Sur les 213 matchs, R1 remporte un match décidé :
@@ -72,6 +73,24 @@ Faut-il y voir un lien entre l'équilibre et la règle « domicile » ?
 
 C'est une piste à suivre sur les prochains matchs joués, pas une règle.
 
-## Vue « thème somme »
+## Correction de la ligne de validation (2026-12-04, accord du propriétaire)
 
-Dans cette vue, la ligne de validation mêle deux thèmes : FI-5 vient du thème principal, l'équilibre du thème somme.
+- koun.html : le ⚠ est retiré. La ligne affiche « FI-5 n/4 · Équilibre OK » ou « FI-5 n/4 · Équilibre rompu ».
+- L'infobulle donne :
+  - les deux côtés comparés ;
+  - l'écart base + résultante ;
+  - la part des thèmes dans ce cas (20 480 ou 45 056 sur 65 536) ;
+  - la mention qu'il est indicatif : il n'entre ni dans le verdict ni dans le surveillant.
+- FI-5 et l'équilibre viennent tous deux du thème principal, dans les deux vues.
+  - Avant la correction, la vue « thème somme » mêlait FI-5 du principal et équilibre du thème somme.
+  - Dans cette vue, l'infobulle précise « FI-5 et équilibre du thème principal ».
+- moteur4/moteur.js et MOTEUR4.md disent ce qui est vérifié. Le moteur est recopié dans koun.html par outils/colle_moteur.py et dans millions/1.html par
+  outils/millions_verdict.py. Seuls des commentaires changent.
+- outils/tester_moteur4.js fixe le sens des écarts (côté P1 moins côté P2) et compte les 20 480 thèmes en équilibre.
+- Contrôles :
+  - la ligne a été lue dans la page sur 293 thèmes, dans les deux vues, soit 586 lignes : 0 écart, 0 erreur de page ;
+  - outils/verifier_affichage.js : 352 thèmes identiques dans chaque vue ;
+  - outils/tester_moteur4.js : 0 écart ;
+  - outils/surveiller.js : copies embarquées identiques, et ses résultats ne changent pas.
+- Vue « thème somme » : sur les 143 matchs en FI-5 4/4, avec l'équilibre du principal, l'écart reste nul entre OK et rompu. Le verdict du thème somme rate
+  74 % des matchs avec Équilibre OK et 69 % avec Équilibre rompu (p = 0,69). Le surveillant signale ✖ ou ⚠ dans 33 % et 38 % des cas (p = 0,70).

@@ -2,7 +2,7 @@
 const N = require('../moteur3/noyau.js'), K4 = require('../moteur4/moteur.js');
 const bad = {}, add = k => bad[k] = (bad[k] || 0) + 1, pt = n => N.niveaux(n);
 const P1 = [1, 2, 3, 4, 9, 10, 13, 15], P2 = [5, 6, 7, 8, 11, 12, 14, 16];
-let t = 0;
+let t = 0, nEq = 0;
 for (let q = 0; q < 65536; q++) {
   const m = [q & 15, (q >> 4) & 15, (q >> 8) & 15, (q >> 12) & 15].map(x => x + 1); t++;
   const L = K4.lire(m), T = N.construire(m), P = N.poles(T);
@@ -13,12 +13,17 @@ for (let q = 0; q < 65536; q++) {
   const somme = (part, f) => part.reduce((s, h, i) => s + (pt(f(h))[i % 4] === 2 ? 1 : 0), 0), e = K4.equilibre(L);
   if (e.ecartBase !== somme(P2, L.base) - somme(P1, L.base) && e.ecartBase !== somme(P1, L.base) - somme(P2, L.base)) add('écart base');
   if (Math.abs(e.ecartRes) !== Math.abs(somme(P1, L.resu) - somme(P2, L.resu))) add('écart résultante');
+  // sens fixé (côté P1 moins côté P2) et part des thèmes en équilibre (affichée par koun.html) : l'écart total nul n'est pas un invariant
+  if (e.ecartBase !== somme(P1, L.base) - somme(P2, L.base) || e.ecartRes !== somme(P1, L.resu) - somme(P2, L.resu)) add('sens des écarts');
+  if (e.equilibre !== (e.ecartBase + e.ecartRes === 0)) add('équilibre'); if (e.equilibre) nEq++;
   // FI-5 : même validation que l'invariant I18 (sans jour)
   const ANG = [1, 4, 7, 10], pres = hs => { const s = new Set(); hs.forEach(h => { s.add(L.base(h)); s.add(L.resu(h)); }); return s; }, tous = pres([...Array(16).keys()].map(i => i + 1)), ang = pres(ANG);
   const b = (m[0] - 1) % 4 < 2 ? m[0] + 2 : m[0] - 2, som = hs => hs.map(h => T.bases[h]).reduce(N.additionner);
   const v = ang.has(b) && tous.has(som(ANG)) && tous.has(som([3, 5, 11, 15]));
   if (K4.fiabilite(L).valide !== v) add('FI-5');
 }
+if (nEq !== 20480) add('équilibre : ' + nEq + ' thèmes au lieu de 20 480');
+console.log('équilibre des deux parties : ' + nEq + ' thèmes sur ' + t);
 // Analyse des pôles : recalcul indépendant des cinq indicateurs sur les 65 536 thèmes
 let mal = 0, netR1 = 0, netR7 = 0;
 const m16 = n => ((n - 1) % 16 + 16) % 16 + 1, sg = x => x > 0 ? 1 : x < 0 ? -1 : 0;

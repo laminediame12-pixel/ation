@@ -5,7 +5,8 @@
 // Mesures :
 //   1. ce que compte M.equilibre, sur les 65 536 thèmes (sens des deux écarts, part des thèmes en équilibre) ;
 //   2. FI-5 4/4, Équilibre OK contre rompu : verdict raté (S11), nuls réels, consignes du surveillant en erreur ✖ ou à trancher ⚠ (structure du thème) ;
-//      la même chose sur tous les matchs joués, et en vue « thème somme » (la page y prend l'équilibre du thème somme) ;
+//      la même chose sur tous les matchs joués, et en vue « thème somme » (verdict et surveillant du thème somme ; depuis la correction du 2026-12-04,
+//      la ligne de validation donne FI-5 et l'équilibre du thème principal dans les deux vues) ;
 //   3. règle par règle : verdicts justes selon l'équilibre ;
 //   4. le sens du déséquilibre (côté M1-M4… contre côté M5-M8…) et le résultat réel.
 // p = test exact de Fisher bilatéral (OK contre rompu). Usage : node outils/mesure_equilibre.js
@@ -42,7 +43,7 @@ D.forEach(d => {
   d.r = d.sc[0] > d.sc[1] ? '1' : d.sc[0] < d.sc[1] ? '2' : 'N';
   const L = M.lire(d.m), e = M.equilibre(L); d.fi = M.fiabilite(L, d.jour); d.eq = e.equilibre; d.ecart = e.ecartBase + e.ecartRes;
   d.v = M.verdict(L).decision; d.juste = d.v.resultat === d.r;
-  const ms = M.themeSomme(L).meres, Ls = M.lire(ms); d.eqS = M.equilibre(Ls).equilibre; d.vS = M.verdict(Ls).decision.resultat; d.justeS = d.vS === d.r;
+  const ms = M.themeSomme(L).meres, Ls = M.lire(ms); d.vS = M.verdict(Ls).decision.resultat; d.justeS = d.vS === d.r;
   const surv = m => S.controler(m, { match: { date: d.date, score: d.sc.join('-') }, aujourdhui: AUJ }).resultats.filter(x => x.ou === 'theme');
   const s0 = surv(d.m), s1 = surv(ms);
   d.err = s0.filter(x => x.etat === 'erreur').map(x => x.id); d.tr = s0.filter(x => x.etat === 'atrancher').map(x => x.id);
@@ -55,7 +56,7 @@ const pc = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—';
 const cmp = (titre, A, B, f) => { const a = A.filter(f).length, b = B.filter(f).length;
   console.log('  ' + titre.padEnd(46) + 'OK ' + (a + '/' + A.length + ' (' + pc(a, A.length) + ')').padEnd(15) + 'rompu ' + (b + '/' + B.length + ' (' + pc(b, B.length) + ')').padEnd(16) + 'p = ' + fisher(a, A.length - a, b, B.length - b).toFixed(2)); };
 const bloc = (titre, E, somme) => {
-  const eq = d => somme ? d.eqS : d.eq, juste = d => somme ? d.justeS : d.juste, err = d => somme ? d.errS : d.err, tr = d => somme ? d.trS : d.tr, v = d => somme ? d.vS : d.v.resultat;
+  const eq = d => d.eq, juste = d => somme ? d.justeS : d.juste, err = d => somme ? d.errS : d.err, tr = d => somme ? d.trS : d.tr, v = d => somme ? d.vS : d.v.resultat;
   const A = E.filter(eq), B = E.filter(d => !eq(d));
   console.log('\n' + titre + ' : ' + E.length + ' matchs (Équilibre OK ' + A.length + ', rompu ' + B.length + ')');
   cmp('moteur rate (verdict ≠ résultat réel, S11)', A, B, d => !juste(d));
@@ -73,7 +74,7 @@ console.log('\n2. Matchs joués : ' + D.length + ' ; avec date (FI-5 sur 4 crit�
 bloc('FI-5 4/4, thème principal (ce que la page montre par défaut)', q4, false);
 ['dev', 'jv'].forEach(l => bloc('  lot ' + l + ' (FI-5 4/4)', q4.filter(d => d.lot === l), false));
 bloc('Tous les matchs joués, thème principal', D, false);
-bloc('FI-5 4/4, vue « thème somme » (FI-5 du principal, équilibre, verdict et surveillant du thème somme)', q4, true);
+bloc('FI-5 4/4, vue « thème somme » (FI-5 et équilibre du principal, verdict et surveillant du thème somme)', q4, true);
 const det = (E, f) => { const o = {}; E.forEach(d => f(d).forEach(id => { o[id] = (o[id] || 0) + 1; })); return Object.entries(o).map(([k, v]) => k + ' ×' + v).join(', ') || 'aucune'; };
 console.log('\n  consignes en erreur, FI-5 4/4 : OK ' + det(q4.filter(d => d.eq), d => d.err) + ' | rompu ' + det(q4.filter(d => !d.eq), d => d.err));
 console.log('  consignes à trancher, FI-5 4/4 : OK ' + det(q4.filter(d => d.eq), d => d.tr) + ' | rompu ' + det(q4.filter(d => !d.eq), d => d.tr));

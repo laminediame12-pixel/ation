@@ -4,7 +4,7 @@ Nouveau moteur, seul moteur du dépôt : `moteur4/moteur.js` sur `moteur3/noyau.
 
 ## Ce qu'il contient (exact ou vérifié)
 - Thème, bases, résultantes, pôles R1/R7, mode (même front / même boucle / boucles différentes), lien R1+R7 : fonctions exactes des 4 mères.
-- Équilibre des deux parties : équation vérifiée sur les 65 536 thèmes.
+- Équilibre des deux parties : calcul des écarts vérifié sur les 65 536 thèmes ; l'écart total n'est nul que dans 20 480 thèmes (31 %), ce n'est pas un invariant (validation/ETUDE-EQUILIBRE-FI5.md).
 - FI-5 : validation du thème posée par le propriétaire ; elle ne dit rien du résultat. Binôme de M1 en maison angulaire, somme de l'axe angulaire présente (emplacement ignoré), somme 3-5-11-15 présente, figure du jour présente.
 - Contrôle : `node outils/tester_moteur4.js` (65 536 thèmes, 0 écart).
 
