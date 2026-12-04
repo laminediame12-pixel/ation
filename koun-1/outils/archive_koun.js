@@ -20,6 +20,8 @@ JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-27.json'),
 JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-2026-11-28.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date, x.score, x.penalty, x.rouge, x.match));
 // 68 matchs du lot joués du 28/11 au 3/12 (2026-12-04) : rangés à la date du lot, celle du thème (date_lot quand le match a eu lieu un autre jour)
 JSON.parse(fs.readFileSync(path.join(R, 'validation/resultats-lot-29-11-au-03-12.json'), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date_lot || x.date, x.score, x.penalty, x.rouge, x.match));
+// scores donnés par le propriétaire (2026-12-04 et après : validation/resultats-2026-12-*.json), rangés à la date du match
+fs.readdirSync(path.join(R, 'validation')).filter(f => /^resultats-2026-12-\d\d\.json$/.test(f)).sort().forEach(f => JSON.parse(fs.readFileSync(path.join(R, 'validation', f), 'utf8')).matchs.forEach(x => ajS(x.theme.join('-'), x.date_lot || x.date, x.score, x.penalty, x.rouge, x.match)));
 // incidents cherchés sur le web le 2026-11-27 (validation/incidents-2026-11.json) : complètent penalty et rouge des matchs joués
 { const nrm = t => t.toLowerCase().replace(/[^a-zà-ÿ0-9]/g, ''), TH = new Map(); JSON.parse(fs.readFileSync(path.join(R, 'validation/scores-reels.json'), 'utf8')).forEach(x => TH.set(nrm(x.match), x.themes.join('-')));
   ['validation/resultats-aveugles-2026-11-23.json', 'validation/resultats-aveugles-2026-11-25.json', 'validation/resultats-2026-11-25.json'].forEach(f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')).matchs.forEach(x => TH.set(nrm(x.match), x.theme.join('-'))));

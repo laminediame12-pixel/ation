@@ -21,6 +21,13 @@ La règle de marquage (partie 3) s'applique telle quelle à tous les thèmes, av
 
 Le surveillant contrôle que chaque verdict vient de l'approche de son duel (S18) et, dans le même front hors pôles identiques, signale quand la vérification ne confirme pas le verdict (S17). Matchs joués : la vérification ne confirme pas 11 fois ; le verdict y est juste 9 fois. La vérification seule y serait juste 6 fois sur 18 : elle signale, elle ne décide pas. 65 536 thèmes : verdicts inchangés par la réorganisation.
 
+Depuis le 2026-12-04 (propriétaire, sur 9-4-4-8, Galatasaray – Rizespor, 3-2 pour R1 alors que le verdict donnait R7 : « oui, ajoute-les »), le surveillant signale aussi deux cas. Il ne change aucun verdict.
+
+| Consigne | Ce qu'elle signale | 65 536 thèmes | Matchs joués où elle se déclenche |
+|---|---|---|---|
+| **S20** (✖, miroir de S14) | victoire donnée à un pôle qui ne marque pas selon sa règle de marquage, alors que l'autre marque, quelle que soit la règle qui décide | 4 733 | 27 : verdict juste 18 fois, nul 3, faux 6 |
+| **S21** (⚠, à trancher) | duel de boucles différentes : la vérification annonce l'autre pôle que la victoire donnée | 10 159 | 54 : verdict juste 34 fois, nul 10, faux 10 |
+
 Les anciennes règles du nul ont été supprimées le 2026-11-27 ; seules l'égalité n-n (d), l'égalité des pôles bloqués (c'') et l'égalité par le thème de vérification (e) peuvent donner un nul.
 **a. Victoire appelée** (une seule des deux voies) :
 - **Accord** : dans le front de chaque pôle, ses deux nœuds diagonaux (A : M13, M1 · B : M10, M6 · C : M7, M11 · D : M4, M16) ; on compte ceux dont la résultante a la Terre saturée.

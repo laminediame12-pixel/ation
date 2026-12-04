@@ -52,9 +52,10 @@ else:
 retouche('<div class="vsub">TRIBUNAL 1N2 · MOTEUR SOUVERAIN</div>', '<div class="vsub">MOTEUR KOUN · VERDICT</div>', 'sous-titre du verdict')
 retouche('SOURCE : TRIBUNAL 1N2 · CRITÈRE DÉCISIF : EN ATTENTE', 'SOURCE : MOTEUR KOUN · EXPLICATION : EN ATTENTE', 'source initiale')
 retouche('<span style="font-size:9px;color:#9bcbb7">Tribunal 1N2<br>', '<span style="font-size:9px;color:#9bcbb7">Moteur Koun<br>', 'sous-ligne du verdict final')
-retouche('</div></div></section>\n<section class="detail-grid">',
-         '</div></div></section>\n<section class="card" id="kounPanel"><div class="card-title cyan">✦ MOTEUR KOUN — VERDICT 1N2</div><div class="body" id="kounVerdictPanel"><div class="tree">En attente du thème.</div></div></section>\n<section class="detail-grid">',
-         'panneau Koun')
+PANNEAU_KOUN = '<section class="card" id="kounPanel"><div class="card-title cyan">✦ MOTEUR KOUN — VERDICT 1N2</div><div class="body" id="kounVerdictPanel"><div class="tree">En attente du thème.</div></div></section>\n'
+# Panneau déjà en place : outils/millions_surveillant.py place le panneau du surveillant juste après lui, entre lui et la grille de détail.
+if PANNEAU_KOUN not in s:
+    retouche('</div></div></section>\n<section class="detail-grid">', '</div></div></section>\n' + PANNEAU_KOUN + '<section class="detail-grid">', 'panneau Koun')
 retouche('<div class="card-title">MOTEUR 4 — TRIBUNAL</div>', '<div class="card-title">MOTEUR 4 — TRIBUNAL (AUDIT)</div>', 'titre du Tribunal')
 retouche('LES 4 MOTEURS — PREUVES POUR LE TRIBUNAL', 'LES 4 MOTEURS MILLIONS — AUDIT · LE VERDICT 1N2 VIENT DU MOTEUR KOUN', 'titre des 4 moteurs')
 retouche("'Le verdict provient exclusivement du Moteur 4.'", "'Le verdict 1N2 provient du moteur Koun (KOUN4.verdict) ; le Tribunal du Moteur 4 reste calculé pour l’audit.'", 'loi du verdict')
@@ -84,9 +85,11 @@ retouche("(e4?.criterion ? ('Critère décisif · ' + e4.criterion) : 'Lecture s
          "(KX ? e4.criterion : e4?.criterion ? ('Critère décisif · ' + e4.criterion) : 'Lecture structurelle Moteur 4'));", 'sous-ligne (critère)')
 retouche("· M4 ${label==='N'?'NUL':label} · Incident satellite",
          "· ${KX?'Koun':'M4'} ${label==='N'?'NUL':label}${KX?' · Tribunal (audit) '+({R1:'1',R7:'2',N:'N'}[e4.tribunal?.winner]||'—'):''} · Incident satellite", 'synthèse')
-retouche("  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n}",
-         "  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n"
-         "  try{ if(typeof kounPanelUI==='function') kounPanelUI(theme,e1,e4,integrityOk); }catch(err){ console.warn('KOUN panneau',err); }\n}", 'panneau Koun (appel)')
+APPEL_KOUN = "  try{ if(typeof kounPanelUI==='function') kounPanelUI(theme,e1,e4,integrityOk); }catch(err){ console.warn('KOUN panneau',err); }\n"
+# Appel déjà en place : outils/millions_surveillant.py ajoute l'appel du surveillant juste après lui, avant la fin de renderVerdicts.
+if "  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n" + APPEL_KOUN not in s:
+    retouche("  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n}",
+             "  setUIHTML('laws',LOIS.laws.map(x=>`<div class=\"law\">${x}</div>`).join(''));\n" + APPEL_KOUN + "}", 'panneau Koun (appel)')
 
 # run() : le Tribunal passe par le moteur Koun ; les panneaux d'audit gardent le Tribunal MILLIONS
 retouche("   const e4Raw=engine4(t,e1,e2,e3,correctionContext);", "   const e4Raw=kounTribunal(engine4(t,e1,e2,e3,correctionContext),t,information4D);", 'run : verdict')

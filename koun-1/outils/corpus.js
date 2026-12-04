@@ -1,11 +1,12 @@
 // MATCHS JOUÉS (S13 : seuls les matchs joués, avec leur score, comptent) — une seule définition pour les outils qui la lisent.
 // 213 matchs du réglage (lus jusqu'au 28/11 : scores réels, thèmes 18, lot 2, résultats du 23/11 au 28/11) + 68 matchs du lot joués du 28/11 au 3/12
-// (validation/resultats-lot-29-11-au-03-12.json, scores cherchés le 2026-12-04) = 281. Un même thème n'est compté qu'une fois (le premier lu).
+// (validation/resultats-lot-29-11-au-03-12.json, scores cherchés le 2026-12-04) = 281, + Galatasaray – Rizespor 3-2 du 4/12 (score donné par le propriétaire,
+// validation/resultats-2026-12-04.json) = 282. Un même thème n'est compté qu'une fois (le premier lu).
 // lot : 'dev' (126 premiers), 'jv' (jamais vus, 26/11 au 28/11), 'nouveau' (joués après le dernier changement des règles du verdict, le 2026-11-29).
-// Usage : const C = require('./corpus.js'); C.matchs() → 281 ; C.matchs({ nouveaux: false }) → les 213 du réglage.
+// Usage : const C = require('./corpus.js'); C.matchs() → 282 ; C.matchs({ nouveaux: false }) → les 213 du réglage.
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
-const NOUVEAUX = ['resultats-lot-29-11-au-03-12'];
+const NOUVEAUX = ['resultats-lot-29-11-au-03-12', 'resultats-2026-12-04'];
 function matchs(o) { o = o || {}; const T = new Map(), aj = (t, s, nom, lot, date, mt) => { const k = t.join('-'); if (!T.has(k)) T.set(k, { m: t, sc: s, nom: nom || '?', lot: lot, date: date || null, mt: Array.isArray(mt) ? mt : null }); };
   lire('validation/scores-reels.json').forEach(x => aj(x.themes, x.score, x.match, 'dev', x.date, x.mi_temps));
   lire('validation/themes-18.json').forEach(x => aj(x.themes, x.score.split('-').map(Number), x.match, 'dev'));

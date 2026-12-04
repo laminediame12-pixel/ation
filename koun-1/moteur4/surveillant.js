@@ -177,6 +177,20 @@
         var gd = d.frontDirect || d.polesIdentiques || (c.V.departageFront && c.V.departageFront.gagnant === '2');
         return gd ? { erreurs: [], aTrancher: [X('la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par ' + (d.polesIdentiques ? 'les pôles identiques' : 'le départage du même front'), 'étape 5 — règle « ' + REGLES['somme-symetrique'] + ' » : deux règles du propriétaire se contredisent', 5, 'somme-symetrique')] }
           : { erreurs: [X('la base de M11 reprend M10 dans le thème somme, et le verdict reste la victoire de R7', 'étape 5 — règle « ' + REGLES['somme-symetrique'] + ' » : l\'égalité n\'est pas posée', 5, 'somme-symetrique')] }; } },
+    // S20 et S21 (propriétaire, 2026-12-04, sur 9-4-4-8, Galatasaray – Rizespor : victoire de R7 annoncée, 3-2 pour R1) : « pourquoi dans ce thème il y a cette
+    // contradiction […] sans que le surveillant signale quoi que ce soit », puis « oui, ajoute-les ».
+    { id: 'S20', etape: 5, ou: 'theme', source: 'propriétaire, 2026-12-04', mots: '« sans que le surveillant signale quoi que ce soit » — « oui, ajoute-les » (miroir de S14)',
+      regle: 'miroir de S14, pour les deux pôles et quelle que soit la règle qui décide : la victoire n\'est pas donnée à un pôle qui ne marque pas selon sa règle de marquage quand l\'autre pôle marque (le but que la victoire impose n\'est pas une lecture du thème)',
+      controle: function (c) { var d = c.V.decision; if (d.resultat === 'N') return null; var w = d.resultat === '1' ? 'R1' : 'R7', o = w === 'R1' ? 'R7' : 'R1';
+        if (d.etape === 'marquage' && w === 'R1') return null; // ce cas est déjà surveillé par S14
+        if (M.marquePole(c.L, w).marque || !M.marquePole(c.L, o).marque) return { erreurs: [] };
+        return { erreurs: [X('victoire de ' + w + ', qui ne marque pas selon sa règle de marquage, alors que ' + o + ' marque' + (c.H[w].impose ? ' ; la ligne « ' + w + ' marque » est imposée par la victoire' : ''),
+          'étape 5 — règle « ' + REGLES[d.etape] + ' » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l\'autre marque', 5, d.etape)] }; } },
+    { id: 'S21', etape: 5, ou: 'theme', source: 'propriétaire, 2026-12-04', mots: '« pourquoi dans ce thème il y a cette contradiction, dérivation et vérification » — « oui, ajoute-les »',
+      regle: 'duel de boucles différentes : une victoire que la vérification contredit (son thème annonce l\'autre pôle) est à trancher ; la règle B corrigée la signale sans la changer',
+      controle: function (c) { var d = c.V.decision; if (!c.V.duel || c.V.duel.type !== 3 || (d.resultat !== '1' && d.resultat !== '2')) return null; if (!d.contredite) return { erreurs: [] };
+        return { erreurs: [], aTrancher: [X('duel de boucles différentes (' + c.V.duel.sous + ') : le verdict donne ' + res(d.resultat) + ', le thème de vérification (mères ' + c.V.verification.meres.join('-') + ') annonce ' + res(d.resultat === '1' ? '2' : '1'),
+          'étape 5 — règle « ' + REGLES[d.etape] + ' » : sa victoire est contredite par la vérification (duel de boucles différentes)', 5, d.etape)] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';
@@ -233,7 +247,7 @@
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.3.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.4.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

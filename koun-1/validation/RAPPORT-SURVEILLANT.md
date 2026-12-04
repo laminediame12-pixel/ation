@@ -1,6 +1,6 @@
 # Rapport du surveillant (2026-12-04)
 
-65 536 thèmes, 281 matchs joués, 243 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
+65 536 thèmes, 282 matchs joués, 244 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
 
 ## Ce que le moteur ne respecte pas, et où il dérape
 - ⚠ **S15** « M16 bloque toujours, car elle n'a pas de résultante : elle se reflète elle-même » — la consigne : l'antagoniste d'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours
@@ -18,12 +18,22 @@
   - ⚠ il dérape : **étape 5 — duel de même front (R1 front direct de R7) : la vérification ne confirme pas le verdict** — 1366 thèmes (ex. 2-3-2-8 — duel de même front (R1 front direct de R7) : le verdict donne victoire de R1, la vérification égalité)
 - ⚠ **S19** « je t'ai dit de trouver le nul, je t'ai donné une piste » — la somme symétrique M2,3 · M6,7 · M10,11 du thème double, base et résultante — la consigne : dans le thème somme (principal + vérification), quand la base de M11 reprend M10 (sa base ou sa résultante), le moteur n'annonce pas la victoire de R7 ; si le départage du même front ou les pôles identiques la gardent, c'est à trancher
   - ⚠ il dérape : **étape 5 — règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 » : deux règles du propriétaire se contredisent** — 201 thèmes (ex. 2-3-10-13 — la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par le départage du même front)
+- ✖ **S20** « sans que le surveillant signale quoi que ce soit » — « oui, ajoute-les » (miroir de S14) — la consigne : miroir de S14, pour les deux pôles et quelle que soit la règle qui décide : la victoire n'est pas donnée à un pôle qui ne marque pas selon sa règle de marquage quand l'autre pôle marque (le but que la victoire impose n'est pas une lecture du thème)
+  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 2101 thèmes (ex. 1-1-3-6 — victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire)
+  - ✖ il dérape : **étape 5 — règle « victoire confirmée et verrouillée par la vérification (règle A) » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 1429 thèmes (ex. 1-5-1-11 — victoire de R1, qui ne marque pas selon sa règle de marquage, alors que R7 marque ; la ligne « R1 marque » est imposée par la victoire)
+  - ✖ il dérape : **étape 5 — règle « indice contre les boucles » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 663 thèmes (ex. 1-8-8-6 — victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire)
+  - ✖ il dérape : **étape 5 — règle « même boucle : le marquage commande » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 360 thèmes (ex. 3-5-10-15 — victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire)
+  - ✖ il dérape : **étape 5 — règle « pôles identiques : la vérification tranche » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 120 thèmes (ex. 2-4-3-7 — victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire)
+  - ✖ il dérape : **étape 5 — règle « même front : départage par le front direct » : elle donne la victoire au pôle que la règle de marquage ne fait pas marquer, alors que l'autre marque** — 60 thèmes (ex. 3-13-14-4 — victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire)
+- ⚠ **S21** « pourquoi dans ce thème il y a cette contradiction, dérivation et vérification » — « oui, ajoute-les » — la consigne : duel de boucles différentes : une victoire que la vérification contredit (son thème annonce l'autre pôle) est à trancher ; la règle B corrigée la signale sans la changer
+  - ⚠ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : sa victoire est contredite par la vérification (duel de boucles différentes)** — 7903 thèmes (ex. 1-1-1-9 — duel de boucles différentes (R1 attaque R7) : le verdict donne victoire de R1, le thème de vérification (mères 1-9-16-8) annonce victoire de R7)
+  - ⚠ il dérape : **étape 5 — règle « indice contre les boucles » : sa victoire est contredite par la vérification (duel de boucles différentes)** — 2256 thèmes (ex. 1-2-1-9 — duel de boucles différentes (R1 attaque R7) : le verdict donne victoire de R1, le thème de vérification (mères 1-9-16-8) annonce victoire de R7)
 - ✖ **S8** le verdict ne se contredit pas — la consigne : une égalité : les deux pôles marquent, ou aucun (une égalité où un seul marque est impossible)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité »** — 3196 thèmes (ex. 1-1-1-1 — égalité posée par la règle « vérification : point fixe ou cycle de 2 → égalité », mais R1 marque et R7 ne marque pas)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 »** — 551 thèmes (ex. 1-2-14-14 — égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 », mais R1 marque et R7 ne marque pas)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « pôles identiques : la vérification tranche »** — 92 thèmes (ex. 2-4-10-11 — égalité posée par la règle « pôles identiques : la vérification tranche », mais R1 marque et R7 ne marque pas)
 - ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — la consigne : quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé (verdicts démentis par le score : ce ne sont pas des pannes, chacun dit quelle règle a décidé)
-  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 32 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
+  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 33 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
   - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : c'est elle qui a posé le verdict démenti par le score** — 15 matchs joués (ex. thème 13-12-8-15 0-3 — score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « victoire confirmée et verrouillée par la vérification (règle A) » : c'est elle qui a posé le verdict démenti par le score** — 14 matchs joués (ex. Lincoln–Wrexham 0-1 — score réel 0-1 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « égalité n-n » : c'est elle qui a posé le verdict démenti par le score** — 13 matchs joués (ex. thème 9-13-2-13 2-0 — score réel 2-0 (victoire de R1) : le verdict annonçait égalité)
@@ -76,6 +86,14 @@
   - 2-3-10-13 : la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par le départage du même front
   - 2-3-15-4 : la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par le départage du même front
   - 2-4-5-7 : la base de M11 reprend M10 dans le thème somme, mais R7 garde la victoire par les pôles identiques
+- ✖ **S20** « sans que le surveillant signale quoi que ce soit » — « oui, ajoute-les » (miroir de S14) — miroir de S14, pour les deux pôles et quelle que soit la règle qui décide : la victoire n'est pas donnée à un pôle qui ne marque pas selon sa règle de marquage quand l'autre pôle marque (le but que la victoire impose n'est pas une lecture du thème) · 39434 thèmes respectés, 4733 en erreur, 21369 sans objet
+  - 1-1-3-6 : victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire
+  - 1-2-1-5 : victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire
+  - 1-2-5-5 : victoire de R7, qui ne marque pas selon sa règle de marquage, alors que R1 marque ; la ligne « R7 marque » est imposée par la victoire
+- ⚠ **S21** « pourquoi dans ce thème il y a cette contradiction, dérivation et vérification » — « oui, ajoute-les » — duel de boucles différentes : une victoire que la vérification contredit (son thème annonce l'autre pôle) est à trancher ; la règle B corrigée la signale sans la changer · 13337 thèmes respectés, 10159 à trancher, 42040 sans objet
+  - 1-1-1-9 : duel de boucles différentes (R1 attaque R7) : le verdict donne victoire de R1, le thème de vérification (mères 1-9-16-8) annonce victoire de R7
+  - 1-1-2-10 : duel de boucles différentes (R1 attaque R7) : le verdict donne victoire de R1, le thème de vérification (mères 1-10-16-8) annonce victoire de R7
+  - 1-1-3-3 : duel de boucles différentes (R1 attaque R7) : le verdict donne victoire de R1, le thème de vérification (mères 1-3-12-16) annonce victoire de R7
 
 ## Étape 6 — Lignes du verdict : deux marquent, buts, mi-temps : elles suivent le verdict sans le contredire
 - ✔ **S7** le verdict ne se contredit pas — le vainqueur annoncé marque · 48612 thèmes respectés, 16924 sans objet
@@ -95,19 +113,19 @@
 - — **S10** « le verdict qui s'affiche doit suivre le calcul du moteur » — chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule ; dans la page MILLIONS (fichier 1) : le verdict final 1N2 et le panneau du moteur Koun (verdict, pôles, étape qui décide, explication, confirmation, trace, validation FI-5) · contrôlée dans la page à chaque calcul (et par outils/verifier_affichage.js)
 
 ## Étape 10 — Matchs joués : score réel ; on juge sur le passé et le présent seulement
-- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 168 matchs respectés, 113 en erreur
+- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 168 matchs respectés, 114 en erreur
   - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité
   - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1
   - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7
-- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 241 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
+- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 242 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
   - archive : Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json)
-- ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 219 matchs respectés, 62 sans objet
+- ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 220 matchs respectés, 62 sans objet
 
 ## Le verdict sur les matchs joués, par étape qui a décidé
 - appel Terre + coordination : 7 matchs, 3 justes (43 %), 2 faux camp, 2 nuls manqués
 - liaisons M1–M5 et M10–M14 en arrêt : 13 matchs, 11 justes (85 %), 2 nuls manqués
 - aucun appel : avantage du domicile (R1) : 31 matchs, 16 justes (52 %), 10 faux camp, 5 nuls manqués
-- boucles différentes (arme et défense) : 75 matchs, 43 justes (57 %), 16 faux camp, 16 nuls manqués
+- boucles différentes (arme et défense) : 76 matchs, 43 justes (57 %), 17 faux camp, 16 nuls manqués
 - même boucle : le marquage commande : 23 matchs, 13 justes (57 %), 5 faux camp, 5 nuls manqués
 - les deux pôles bloqués → égalité : 3 matchs, 2 justes (67 %), 1 égalités annoncées sans nul
 - égalité n-n : 22 matchs, 9 justes (41 %), 13 égalités annoncées sans nul
@@ -125,7 +143,7 @@
   - R7 front direct de R1 : 14 matchs, 6 justes · la vérification juste 5 fois ; elle ne confirme pas le verdict dans 9 cas (le verdict y est juste 4 fois)
   - miroir : 11 matchs, 7 justes · la vérification juste 2 fois ; elle ne confirme pas le verdict dans 7 cas (le verdict y est juste 6 fois)
   - identiques : 7 matchs, 3 justes
-- **duel 3** — boucles différentes : R1 attaque R7 ou R7 attaque R1 : 151 matchs, 90 justes (60 %)
+- **duel 3** — boucles différentes : R1 attaque R7 ou R7 attaque R1 : 152 matchs, 90 justes (59 %)
   - R1 attaque R7 : 88 matchs, 53 justes
-  - R7 attaque R1 : 63 matchs, 37 justes
-- en tout : 168 justes sur 281
+  - R7 attaque R1 : 64 matchs, 37 justes
+- en tout : 168 justes sur 282

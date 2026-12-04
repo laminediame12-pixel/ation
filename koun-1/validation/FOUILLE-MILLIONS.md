@@ -292,7 +292,7 @@ Propriétaire : « La validation du thème prend celle de koun pour le fichier 1
 
 Propriétaire : « Tu violes la règle du surveillant. On travaille sur le présent et le passé, pas le futur ; en plus, ajoute le surveillant au fichier 1. »
 
-**Le même surveillant que koun.html** (`moteur4/surveillant.js`, version 1.3.0). Il est séparé du moteur : il ne calcule aucun verdict et ne corrige rien. Il vérifie les consignes du propriétaire, étape par étape, sur le thème que la page vient de calculer.
+**Le même surveillant que koun.html** (`moteur4/surveillant.js`, version 1.4.0). Il est séparé du moteur : il ne calcule aucun verdict et ne corrige rien. Il vérifie les consignes du propriétaire, étape par étape, sur le thème que la page vient de calculer.
 
 | Étapes | Ce que le surveillant contrôle dans MILLIONS |
 |---|---|
@@ -306,7 +306,12 @@ Propriétaire : « Tu violes la règle du surveillant. On travaille sur le prés
   - le thème, les équipes et la date contrôlés ;
   - le détail : dérapages, duel de R1 et R7, étapes du verdict, consignes étape par étape.
 - **Quand il tourne :** à la fin de chaque calcul de la page, et quand un score est saisi ou effacé dans l'archive.
+- **Version 1.4.0 (2026-12-04) :** deux consignes de l'étape 5 ont été ajoutées après 9-4-4-8 (Galatasaray – Rizespor). Le verdict y donnait R7, sans que le surveillant signale rien, et le score a été 3-2 pour R1.
+  - **S20** (✖), miroir de S14 : la victoire est donnée à un pôle qui ne marque pas selon sa règle de marquage, alors que l'autre pôle marque.
+  - **S21** (⚠, à trancher) : dans un duel de boucles différentes, la vérification annonce l'autre pôle que la victoire donnée.
+  - Ces deux consignes signalent, elles ne changent aucun verdict (détail : `validation/CONDITIONS-DU-VERDICT.md`).
+  - Sur 9-4-4-8, le panneau montre maintenant S20 ✖, S21 ⚠, et S11 ✖ avec le score 3-2.
 - **Équipes et date :** ce sont celles du calcul, celles avec lesquelles le verdict affiché a été calculé.
 - **Lignes lues :** les lignes du panneau Koun portent un repère `data-l` (`millions/pont-koun.js`). Le surveillant recalcule chaque ligne depuis le moteur (`attenduMillions`) et la compare au texte affiché.
-- **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 108 thèmes : 0 écart, et S10 respectée pour les 1 108. Sur les 243 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 101 démentis par le score ; aucun score n'est inscrit pour un match à venir.
+- **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 109 thèmes : 0 écart, et S10 respectée pour les 1 109. Sur les 244 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 102 démentis par le score (dont 9-4-4-8, 3-2) ; aucun score n'est inscrit pour un match à venir.
 - **koun.html** reçoit la même version du surveillant (`outils/colle_moteur.py`). Son affichage et ses contrôles sont inchangés (`node outils/verifier_affichage.js` : 0 différence).
