@@ -2,7 +2,7 @@
 
 Propriétaire : « Dans ce thème, R1 a gagné 6-0 ; le moteur avait indiqué une victoire nette. Peux-tu vérifier, dans l'analyse des duels R1 et R7, pour renforcer la décision du verdict, si dans la circulation des boucles paire et impaire dans les 16 maisons, les résultantes prennent part pour les boucles selon les maisons paires et impaires ? Autrement dit, la boucle paire en maison impaire donne une figure résultante impaire, celle impaire en maison impaire donne paire. Vérifie les effets de cette parité. »
 
-Outil : `node outils/parite_boucles.js` (étude), `--theme=a-b-c-d` (lecture d'un thème), `--juger` (juge le gel, § 4). Le thème du 6-0 n'est pas dans les données (aucun match 6-0 enregistré) : il reste à le lire avec `--theme` quand ses quatre mères sont connues.
+Outil : `node outils/parite_boucles.js` (étude sur les matchs joués), `--theme=a-b-c-d` (lecture d'un thème). Le thème du 6-0 n'est pas dans les données (aucun match 6-0 enregistré) : il reste à le lire avec `--theme` quand ses quatre mères sont connues.
 
 ## 1. La loi est exacte
 
@@ -58,8 +58,7 @@ Ces cinq comptes ont été fixés avant la mesure ; aucun seuil n'est réglé su
 ## 4. Ce qui est fait
 
 - **Le verdict ne change pas :** aucune règle n'est ajoutée au moteur.
-- **Gel :** pour les 284 matchs de l'archive sans score connu au 2026-12-04 à 12 h 31 UTC, le fichier `validation/parite-boucles-figee-2026-12-04.json` garde le verdict du moteur, sa force et la parité des maisons des pôles :
-  - maisons paires : 141 matchs, dont 27 victoires nettes ;
-  - maisons impaires : 143 matchs, dont 33 victoires nettes.
-- **Pour le juger :** quand des scores arrivent, relancer `node outils/archive_koun.js` puis `node outils/parite_boucles.js --juger`.
-- **Si l'écart tient sur ces matchs-là** (verdict et surtout victoire nette plus sûrs quand les résultantes des pôles gardent leur boucle), il pourra être affiché avec le verdict comme lecture de confirmation, avec ses chiffres.
+- **Passé et présent seulement** (règle du surveillant, S13, étape 10) : l'étude ne lit que les matchs joués, avec leur score. Rien n'est gelé ni annoncé pour un match à venir.
+- **Erreur corrigée :** la première version de cette note gelait le verdict de 284 matchs de l'archive encore sans score, pour les juger plus tard. Ce gel portait sur le futur et violait la règle. Il est retiré : le fichier du gel est supprimé, et les options `--figer` et `--juger` sont enlevées de l'outil.
+- **Pour suivre la tendance :** quand de nouveaux matchs joués, avec leur score, entrent dans le corpus (`outils/corpus.js`), relancer `node outils/parite_boucles.js`. L'étude se refait alors sur l'ensemble des matchs joués connus.
+- **Si l'écart tient sur les matchs joués** (verdict et surtout victoire nette plus sûrs quand les résultantes des pôles gardent leur boucle), il pourra être affiché avec le verdict comme lecture de confirmation, avec ses chiffres.

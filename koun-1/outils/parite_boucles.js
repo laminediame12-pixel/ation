@@ -4,18 +4,15 @@
 // 1. La loi, sur les 65 536 thèmes et les 16 maisons.
 // 2. Les résultantes de chaque boucle désignent-elles le vainqueur ? Cinq comptes fixés avant la mesure, sur les matchs joués (S13, outils/corpus.js).
 // 3. Les maisons des pôles : R1 est dans la maison du numéro de M1, R7 six maisons plus loin ; les deux résultantes gardent leur boucle (maisons paires)
-//    ou passent dans l'autre (maisons impaires). Fiabilité du verdict dans chaque cas, lot par lot, puis comparaison avec 51 découpages quelconques des
+//    ou passent dans l'autre (maisons impaires). Fiabilité du verdict dans chaque cas, lot par lot, puis comparaison avec 50 découpages quelconques des
 //    mêmes matchs (ce que le hasard donne).
 // Boucle d'une figure = sa parité (impaire : fronts A et C ; paire : B et D). Maisons de la boucle impaire : M1, M3, …, M15 ; de la boucle paire : M2, …, M16.
 // Usage : node outils/parite_boucles.js            → l'étude
 //         node outils/parite_boucles.js --theme=a-b-c-d → lecture d'un thème
-//         node outils/parite_boucles.js --figer   → gèle, pour les matchs de l'archive sans score, le verdict et la parité des maisons des pôles
-//                                                    (validation/parite-boucles-figee-2026-12-04.json ; ne remplace pas un gel existant)
-//         node outils/parite_boucles.js --juger   → juge le gel avec les scores connus de l'archive (koun.html, relancer outils/archive_koun.js avant)
-const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
+// Règle du surveillant (S13, étape 10) : on juge sur le passé et le présent seulement. L'étude ne lit que les matchs joués, avec leur score ;
+// rien n'est gelé ni annoncé pour un match à venir. Quand de nouveaux scores entrent dans le corpus, relancer l'étude.
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
 const par = f => f % 2, NB = q => q ? 'impaire' : 'paire', pc = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—', N = K.nom;
-const GEL = path.join(R, 'validation/parite-boucles-figee-2026-12-04.json');
 // Fisher exact bilatéral (tableau 2 × 2)
 const lf = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
 function fisher(a, b, c, d) {
@@ -51,12 +48,6 @@ const INDICES = {
   poleGarde: { nom: 'le pôle dont la résultante garde sa boucle', f: o => o.R1.garde === o.R7.garde ? null : o.R1.garde ? 'R1' : 'R7' }
 };
 
-// l'archive de koun.html (bloc ARCHIVE, var ARC=…) : matchs, thèmes et scores connus
-function archive() {
-  const s = fs.readFileSync(path.join(R, 'koun.html'), 'utf8'), i = s.indexOf('var ARC=', s.indexOf('<!--ARCHIVE-->')) + 8;
-  let j = i; for (let p = 0; j < s.length; j++) { const c = s[j]; if (c === '[' || c === '{') p++; else if (c === ']' || c === '}') { p--; if (!p) { j++; break; } } }
-  return JSON.parse(s.slice(i, j));
-}
 const resultat = sc => sc[0] > sc[1] ? '1' : sc[0] < sc[1] ? '2' : 'N';
 
 const arg = n => (process.argv.find(a => a.startsWith('--' + n + '=')) || '').slice(n.length + 3);
@@ -68,31 +59,6 @@ if (arg('theme')) {
   console.log('Échanges des maisons impaires : vers la boucle impaire ' + (o.echanges.versImpaire.length ? 'M' + o.echanges.versImpaire.join(', M') : 'aucun') + ' · vers la paire ' + (o.echanges.versPaire.length ? 'M' + o.echanges.versPaire.join(', M') : 'aucun'));
   console.log('Résultantes M1–M15 : impaires ' + o.resultantes.impaire + ', paires ' + o.resultantes.paire + ' · dans les maisons de leur boucle : impaire ' + o.chezElle.impaire + '/8, paire ' + o.chezElle.paire + '/8');
   Object.keys(INDICES).forEach(k => console.log('  ' + INDICES[k].nom + ' : ' + (INDICES[k].f(o, d) || 'personne')));
-  process.exit(0);
-}
-if (process.argv.includes('--figer')) {
-  if (fs.existsSync(GEL)) { console.log('gel déjà fait : ' + path.relative(R, GEL) + ' (il ne se remplace pas)'); process.exit(1); }
-  const liste = [];
-  archive().forEach(l => l.m.forEach(x => { if (x[5]) return; const t = x[4].split('-').map(Number), L = M.lire(t), V = M.verdict(L), o = lecture(L);
-    liste.push({ date: x[0], championnat: x[1], equipe1: x[2], equipe2: x[3], theme: x[4], maisonsPoles: o.maisonsPoles, R1: 'M' + o.R1.maison, R7: 'M' + o.R7.maison,
-      verdict: V.decision.resultat, force: V.decision.force || null, duel: V.duel.nom }); }));
-  fs.writeFileSync(GEL, JSON.stringify({ fige_le: new Date().toISOString(), moteur: M.version,
-    hypothese: 'Pôles en maisons paires (M1 paire : les résultantes de R1 et de R7 gardent leur boucle) : verdict plus souvent juste, surtout la victoire nette, ' +
-      'qu’en maisons impaires (M1 impaire : les deux résultantes passent dans l’autre boucle). Matchs joués au 2026-12-04 : 84/128 (66 %) contre 84/153 (55 %) ; ' +
-      'victoires nettes 18/19 contre 28/41. Non établi : 5 des 51 découpages quelconques des mêmes matchs font un écart aussi grand.',
-    matchs: liste }, null, 1) + '\n');
-  console.log(liste.length + ' matchs sans score gelés dans ' + path.relative(R, GEL));
-  process.exit(0);
-}
-if (process.argv.includes('--juger')) {
-  const G = JSON.parse(fs.readFileSync(GEL, 'utf8')), sc = {};
-  archive().forEach(l => l.m.forEach(x => { if (x[5]) sc[x.slice(0, 5).join('|')] = x[5].split('-').map(Number); }));
-  const g = { paires: { n: 0, j: 0, net: 0, netj: 0 }, impaires: { n: 0, j: 0, net: 0, netj: 0 } };
-  G.matchs.forEach(x => { const s = sc[[x.date, x.championnat, x.equipe1, x.equipe2, x.theme].join('|')]; if (!s) return; const c = g[x.maisonsPoles], ok = resultat(s) === x.verdict;
-    c.n++; if (ok) c.j++; if (x.force === 'nette') { c.net++; if (ok) c.netj++; } });
-  console.log('Gel du ' + G.fige_le.slice(0, 16).replace('T', ' ') + ' UTC : ' + G.matchs.length + ' matchs, ' + (g.paires.n + g.impaires.n) + ' joués à ce jour');
-  ['paires', 'impaires'].forEach(k => console.log('  pôles en maisons ' + k + ' : verdict juste ' + g[k].j + '/' + g[k].n + ' (' + pc(g[k].j, g[k].n) + ') · victoires nettes ' + g[k].netj + '/' + g[k].net));
-  if (g.paires.n && g.impaires.n) console.log('  écart : p = ' + fisher(g.paires.j, g.paires.n - g.paires.j, g.impaires.j, g.impaires.n - g.impaires.j).toFixed(3));
   process.exit(0);
 }
 
@@ -154,7 +120,7 @@ console.log('\n3. Les maisons des pôles (R1 en maison du numéro de M1, R7 = R1
   ' · duels ' + [1, 2, 3].map(t => t + ' : ' + (g.type[t] || { j: 0 }).j + '/' + (g.type[t] || { n: 0 }).n).join(', ') + '\n' +
   '    victoires nettes justes ' + g.netj + '/' + g.net + ' (fausses : ' + g.netNul + ' nuls, ' + g.netInv + ' victoires de l\'autre) · domicile gagne ' + pc(g.dom, g.n) + ' · nuls ' + pc(g.nul, g.n)));
 console.log('  écart du verdict : p = ' + pv.toFixed(3) + ' · écart des victoires nettes : p = ' + pn.toFixed(3));
-// Ce que donne le hasard : 51 découpages quelconques des mêmes matchs (parité de chaque base et de chaque résultante, chaque niveau des mères, parité des figures
+// Ce que donne le hasard : 50 découpages quelconques des mêmes matchs (parité de chaque base et de chaque résultante, chaque niveau des mères, parité des figures
 // de R1 et R7, R1 dans les maisons 1 à 8). La parité des maisons des pôles est l'un d'eux sous quatre noms (parité de M1, de sa résultante, son niveau Air).
 const S = {};
 for (let h = 1; h <= 16; h++) S['base M' + h + ' impaire'] = x => par(x.L.theme.bases[h]) === 1;
