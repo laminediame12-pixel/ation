@@ -5,7 +5,8 @@
 // le front de sa figure dans la vérification, situé par rapport à son front dans le principal : même front, front prédateur (celui qui l'attaque), front
 // protecteur (son front binôme), front proie (celui qu'il attaque). Matchs joués seulement (S13 : outils/corpus.js).
 // Sections : 1) la migration et les résultats ; 2) le nul ; 3) les verdicts du moteur selon la migration ; 4) recherche d'une règle « → nul », choisie sur le
-// lot dev et contrôlée sur jv et nouveau ; 5) refuser les nuls que la migration n'appuie pas.
+// lot dev et contrôlée sur jv et nouveau ; 5) refuser les nuls que la migration n'appuie pas ; 6) signal de victoire nette ; 7) le motif croisé avec les signaux
+// du moteur ; 8) chaque pôle dans le front protecteur de l'autre ; 9) le pôle immobile (Puer ou Conjunctio en M1) et la lecture par maison.
 // Usage : node outils/migration_poles.js
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
 const res = sc => sc[0] > sc[1] ? '1' : sc[0] < sc[1] ? '2' : 'N', fr = f => (f - 1) % 4, LOTS = ['dev', 'jv', 'nouveau'];
@@ -113,4 +114,21 @@ const nul = l => l.filter(x => x.o === 'N').length;
     ' · victoire de R1 annoncée avec R7 immobile → nul ' + g(I.filter(r => r.v === '1' && r.s7), 'N') + ', → R7 ' + g(I.filter(r => r.v === '1' && r.s7), '2') + ' · les deux immobiles, victoire annoncée → nul ' + g(I.filter(r => r.v !== 'N' && r.s1 && r.s7), 'N'));
   console.log('   Puer en M1, selon la migration de R7 : ' + REL.map((n, k) => n + ' ' + f3(tri(puer.filter(r => r.r7 === k)))).join(' · ') + ' · le moteur : ' + puer.filter(r => r.o === r.v).length + ' justes sur ' + puer.length +
     ' (lot nouveau : ' + puer.filter(r => r.d.lot === 'nouveau' && r.o === r.v).length + ' sur ' + puer.filter(r => r.d.lot === 'nouveau').length + ')');
-  puer.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot)); }
+  puer.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot));
+  // Le cas symétrique : la maison de R1 est le numéro de la figure de M1, celle de R7 six maisons plus loin. Conjunctio (11) en M1 met R7 en M1 : R7 ne bouge jamais.
+  const conj = I.filter(r => r.d.m[0] === 11), lot3 = l => LOTS.map(x => x + ' ' + f3(tri(l.filter(r => r.d.lot === x)))).join(', '), juste = l => l.filter(r => r.o === r.v).length + ' sur ' + l.length;
+  console.log('   Conjunctio en M1 (R7 en M1, ne bouge jamais) : ' + conj.length + ' matchs · R1 gagne / nul / R7 gagne ' + f3(tri(conj)) + ' · par lot ' + lot3(conj) + ' · le moteur : ' + juste(conj) + ' justes');
+  const fg = tri(puer)[1] + tri(conj)[2], fn = tri(puer).N + tri(conj).N, fp = tri(puer)[2] + tri(conj)[1];
+  console.log('   le pôle fixé en M1, les deux cas : gagne ' + fg + ' · nul ' + fn + ' · perd ' + fp + ' (sur ' + (fg + fn + fp) + ') · ne perd pas ' + (fg + fn) + ' fois sur ' + (fg + fn + fp) +
+    ' · ailleurs, R1 ne perd pas ' + rows.filter(r => r.o !== '2').length + ' fois sur 282 et R7 ' + rows.filter(r => r.o !== '1').length + ' fois sur 282');
+  const pv = puer.filter(r => r.v === '1');
+  console.log('   Puer en M1, victoire de R1 annoncée (' + pv.length + ' matchs : ' + f3(tri(pv)) + ') → nul : ' + LOTS.map(x => { const q = pv.filter(r => r.d.lot === x); return x + ' ' + (q.filter(r => r.o === 'N').length - q.filter(r => r.o === '1').length); }).join(', ') +
+    ' · le pôle fixé ne perd pas (défaite annoncée → nul) : Puer ' + g(puer.filter(r => r.v === '2'), 'N') + ', Conjunctio ' + g(conj.filter(r => r.v === '1'), 'N'));
+  // Lecture par maison : où la figure du pôle dans le principal se retrouve-t-elle dans la vérification ?
+  const O = I.map(r => { const L = M.lire(r.d.m), B = M.lire(M.themeVerification(L).meres).theme.bases, ou = f => [...Array(16).keys()].map(i => i + 1).filter(h => B[h] === f);
+    return Object.assign({}, r, { o1: ou(L.R1.figure), o7: ou(L.R7.figure), h7: L.R7.maison }); });
+  const parMaison = [['R1 reste dans sa maison', r => r.o1.includes(r.h1)], ['R1 part dans une autre maison', r => r.o1.length && !r.o1.includes(r.h1)], ['R1 disparaît', r => !r.o1.length],
+    ['R7 reste dans sa maison', r => r.o7.includes(r.h7)], ['R7 part dans une autre maison', r => r.o7.length && !r.o7.includes(r.h7)], ['R7 disparaît', r => !r.o7.length],
+    ['les deux disparaissent', r => !r.o1.length && !r.o7.length], ['échange des maisons', r => r.o1.includes(r.h7) && r.o7.includes(r.h1)]];
+  console.log('   lecture par maison (la figure du pôle dans la vérification) :');
+  parMaison.forEach(([n, f]) => { const l = O.filter(f); console.log('     ' + n + ' : ' + f3(tri(l)) + ' (' + l.length + ', nuls ' + Math.round(100 * nul(l) / l.length) + ' %) · par lot ' + lot3(l)); }); }

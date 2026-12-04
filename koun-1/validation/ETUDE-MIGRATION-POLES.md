@@ -7,7 +7,7 @@ Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2) :
 
 ## Définitions
 
-- **Outil :** `node outils/migration_poles.js`.
+- **Outil :** `node outils/migration_poles.js` (le pôle fixé en M1 : section 9).
 - **Thème de vérification :** ses mères sont les figures de M1, M4, M7 et M10 du principal. La première mère ne change pas, donc la rotation non plus : chaque pôle garde sa maison dans les deux thèmes (vérifié sur les 282 matchs).
 - **Migration d'un pôle :** le front de sa figure dans la vérification, situé par rapport à son front dans le principal. Il y a quatre cas :
   - même front ;
@@ -108,7 +108,38 @@ Le moteur annonce 220 victoires, dont 137 justes (62 %).
 
 **Pas de signal de victoire nette assurée dans la migration ; rien n'est intégré.**
 
-## 6. Ce que l'on en tire
+## 6. Le pôle fixé en M1
+
+Propriétaire : « Puer en M1 gagne le plus souvent, 90 % des cas. Pourquoi ? Parce que R1 (Puer) ne bouge pas de M1 dans les deux thèmes, principal et vérification. »
+
+- **La structure est juste.** La maison de R1 porte le numéro de la figure de M1, celle de R7 est six maisons plus loin, et la vérification garde M1. Donc :
+  - Puer (1) en M1 met R1 en M1 : R1 ne bouge jamais ;
+  - Conjunctio (11) en M1 met R7 en M1 : R7 ne bouge jamais. C'est le cas symétrique.
+
+| Cas | Matchs | Le pôle fixé gagne / nul / perd | Par lot (R1 gagne / nul / R7 gagne) | Verdicts justes du moteur |
+|---|---|---|---|---|
+| Puer en M1 (R1 fixé) | 30 | 13 / 10 / 7 | dev 9/0/4, jv 3/3/2, nouveau 1/7/1 | 15 |
+| Conjunctio en M1 (R7 fixé) | 14 | 6 / 4 / 4 | dev 2/1/4, jv 2/2/1, nouveau 0/1/1 | 10 |
+| Ensemble | 44 | **19 / 14 / 11** | — | 25 |
+
+- **Ce qui tient :** le pôle fixé perd peu. Il ne perd pas 33 fois sur 44 (75 %), un peu plus qu'attendu : environ 29 d'après les taux habituels. Sur tous les matchs, R1 ne perd pas 196 fois sur 282 et R7 156 fois sur 282.
+- **Ce qui ne tient pas :** il ne gagne pas 90 % des cas, mais 19 fois sur 44 (43 %). Un tiers de ses matchs sont des nuls : 14 sur 44, contre 70 sur 282 (25 %) en général.
+- **Avec Puer en M1, le nul change selon le lot :** aucun sur les 13 matchs du lot dev, 7 sur les 9 du lot nouveau.
+  - Le moteur y annonce la victoire de R1 26 fois : 12 justes, 9 nuls, 5 victoires de R7.
+  - Annoncer le nul à la place : dev −8, jv −1, nouveau +6.
+- **R7 ne sépare pas le nul de la victoire.** Avec Puer en M1, selon la migration de R7 : même front 7/3/4, front prédateur 1/3/0, front proie 5/4/3.
+- **Règle « le pôle fixé ne perd pas »** (défaite annoncée → nul) : Puer −2 verdicts, Conjunctio −4.
+- **Tout pôle immobile** (sa maison garde la même figure dans la vérification) :
+  - R1 immobile 26 / 19 / 14 (59 matchs, 32 % de nuls), R1 qui bouge 100 / 51 / 72 ;
+  - R7 immobile 18 / 12 / 15 (45 matchs), R7 qui bouge 108 / 58 / 71 ;
+  - les deux immobiles 3 / 3 / 3 ;
+  - les règles « le pôle immobile ne perd pas » font perdre de 4 à 10 verdicts.
+- **Lecture par maison** (où la figure du pôle se retrouve dans la vérification) :
+  - R1 reste dans sa maison : 32 % de nuls ; part dans une autre maison : 20 % ; disparaît : 29 % ;
+  - les deux pôles disparaissent : 8 nuls sur 21 (38 %), mais pas dans tous les lots (dev 2/3/1, jv 3/4/2, nouveau 0/1/5) ;
+  - échange des maisons : 4 matchs, 2 nuls.
+
+## 7. Ce que l'on en tire
 
 - **La migration ne trouve pas de nuls de plus.** Les nuls qu'elle signale (R7 dans son front proie), le moteur les annonce déjà : 14 des 27.
 - **Elle dit quelles égalités du moteur tiennent :**
@@ -119,4 +150,5 @@ Le moteur annonce 220 victoires, dont 137 justes (62 %).
   - « égalité appuyée par la migration » ;
   - « victoire de R7 fragile ».
 - **Le propriétaire a demandé un signal de victoire nette assurée (§ 5) : il n'y en a pas.** Le moteur n'est pas changé.
+- **Le pôle fixé en M1 (§ 6) perd peu, mais fait un tiers de nuls.** Ce qui départage sa victoire du nul ne se trouve ni dans la migration de l'autre pôle, ni dans la lecture par maison : rien n'est intégré.
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.
