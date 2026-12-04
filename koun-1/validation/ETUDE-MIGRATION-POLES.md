@@ -71,7 +71,43 @@ Le moteur manque 39 nuls : il en annonce 29 comme victoires de R1 et 10 comme vi
 - **Aucune ne gagne 2 verdicts sur dev.** La meilleure sur les 282 en gagne 1, sur 5 matchs.
 - **Refuser les égalités que la migration n'appuie pas** (rendre le verdict d'avant aux 43 égalités sans R7 dans son front proie) fait perdre 3 verdicts : dev −3, jv −5, nouveau +5.
 
-## 5. Ce que l'on en tire
+## 5. Un signal de victoire nette assurée ?
+
+Propriétaire : « S'il y a un signal de victoire nette assurée, intègre-le, en attendant. »
+
+Le moteur annonce 220 victoires, dont 137 justes (62 %).
+
+| Le vainqueur annoncé, dans la vérification | Victoires justes |
+|---|---|
+| reste dans son même front | 69 sur 105 (66 %) |
+| passe dans son front prédateur | 27 sur 41 (66 %) |
+| passe dans son front protecteur | 17 sur 25 (68 %) |
+| passe dans son front proie | 24 sur 49 (49 %) |
+
+- **Vainqueur dans son camp, perdant dans l'autre camp :** 45 justes sur 64 (70 %), contre 92 sur 156. Mais cela ne tient pas dans le lot nouveau : dev 24/27, jv 15/21, nouveau 6/16.
+- **Avec la victoire nette** (46 justes sur 61), la migration n'ajoute rien :
+  - vainqueur hors de son front proie : 36 sur 47 (nouveau 3/7) ;
+  - vainqueur dans son camp et perdant dans l'autre : 12 sur 16.
+- **Avec la victoire confirmée** (36 sur 50), même chose : 28 sur 40 avec le vainqueur hors de son front proie, 12 sur 15 avec les camps.
+- **Cases choisies sur dev** (4 matchs au moins, un pôle qui gagne 80 % du temps), contrôlées sur jv et nouveau : une seule, R1 et R7 dans leur front protecteur → R1 (dev 4/5, contrôle 1/2).
+- **Le seul cas fort :** quand R1 et R7 passent tous deux dans leur front prédateur, R7 gagne 6 fois sur 7. Ce n'est qu'un signal à suivre :
+  - 7 matchs seulement, tous des lots jv et nouveau ;
+  - trouvé après coup ;
+  - le moteur en a 2 justes.
+
+| Thème | Match | Score | Verdict du moteur | Lot |
+|---|---|---|---|---|
+| 16-7-6-14 | Abha – Al Shabab | 0-1 | N | jv |
+| 15-1-5-8 | Birmingham – Bolton | 2-4 | 2 | jv |
+| 3-10-9-13 | Al Hazem – Al Nassr | 0-1 | 1 | jv |
+| 14-4-11-11 | FC Cincinnati – Nashville | 1-0 | 1 | jv |
+| 2-3-9-4 | Fulham – Bournemouth | 1-2 | N | nouveau |
+| 3-6-8-5 | Fortuna Sittard – Heerenveen | 1-2 | N | nouveau |
+| 3-9-9-4 | Remo – Corinthians | 0-3 | 1 | nouveau |
+
+**Pas de signal de victoire nette assurée dans la migration ; rien n'est intégré.**
+
+## 6. Ce que l'on en tire
 
 - **La migration ne trouve pas de nuls de plus.** Les nuls qu'elle signale (R7 dans son front proie), le moteur les annonce déjà : 14 des 27.
 - **Elle dit quelles égalités du moteur tiennent :**
@@ -81,5 +117,5 @@ Le moteur manque 39 nuls : il en annonce 29 comme victoires de R1 et 10 comme vi
 - **Usage possible dans le moteur :** un qualificatif, sans changer la décision 1N2, comme « victoire nette » ou « victoire confirmée » :
   - « égalité appuyée par la migration » ;
   - « victoire de R7 fragile ».
-- **En attente de l'accord du propriétaire ;** le moteur n'est pas changé.
+- **Le propriétaire a demandé un signal de victoire nette assurée (§ 5) : il n'y en a pas.** Le moteur n'est pas changé.
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.

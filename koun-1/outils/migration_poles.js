@@ -65,3 +65,20 @@ const nul = l => l.filter(x => x.o === 'N').length;
 // 5. Refuser les égalités que la migration n'appuie pas (R7 hors de son front proie) : le verdict d'avant l'égalité revient
 { const l = rows.filter(r => r.v === 'N' && r.r7 !== 3), g = q => q.filter(r => r.avant === r.o).length - nul(q);
   console.log('\n5. Égalités sans R7 dans son front proie, rendues au verdict d\'avant : ' + l.length + ' matchs · gain ' + g(l) + ' (' + LOTS.map(x => x + ' ' + g(l.filter(r => r.d.lot === x))).join(', ') + ')'); }
+
+// 6. Un signal de victoire nette assurée ? (propriétaire : « s'il y a un signal de victoire nette assurée, intègre-le, en attendant »)
+{ const W = rows.filter(r => r.v === '1' || r.v === '2').map(r => { const L = M.lire(r.d.m), V = M.verdict(L), w = r.v === '1' ? 'r1' : 'r7', p = r.v === '1' ? 'r7' : 'r1';
+    return Object.assign({}, r, { rW: r[w], rP: r[p], nette: V.decision.force === 'nette', conf: V.etapes.some(e => e.etape === 'confirmee') }); });
+  const j = l => l.filter(r => r.o === r.v).length, s = l => j(l) + '/' + l.length, lot = l => LOTS.map(x => x + ' ' + s(l.filter(r => r.d.lot === x))).join(', ');
+  const camp = r => (r.rW === 0 || r.rW === 2) && (r.rP === 1 || r.rP === 3);
+  console.log('\n6. Victoires annoncées (' + s(W) + ' justes) selon la migration du vainqueur annoncé : ' + REL.map((n, k) => n + ' ' + s(W.filter(r => r.rW === k))).join(' · '));
+  console.log('   vainqueur dans son camp (même front ou protecteur), perdant dans l\'autre : ' + s(W.filter(camp)) + ' (' + lot(W.filter(camp)) + ') · sinon ' + s(W.filter(r => !camp(r))));
+  for (const [n, q] of [['victoire nette', r => r.nette], ['victoire confirmée', r => r.conf]])
+    console.log('   ' + n + ' : ' + s(W.filter(q)) + ' · avec le vainqueur hors de son front proie ' + s(W.filter(r => q(r) && r.rW !== 3)) + ' (' + lot(W.filter(r => q(r) && r.rW !== 3)) + ') · vainqueur dans son camp, perdant dans l\'autre ' + s(W.filter(r => q(r) && camp(r))) + ' (' + lot(W.filter(r => q(r) && camp(r))) + ')');
+  // cases où un pôle gagne nettement : choisies sur dev (4 matchs au moins, 80 % de victoires d'un pôle), contrôlées sur jv + nouveau
+  const ch = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (const w of ['1', '2']) { const l = rows.filter(r => r.r1 === a && r.r7 === b), dv = l.filter(r => r.d.lot === 'dev'), ct = l.filter(r => r.d.lot !== 'dev');
+    if (dv.length >= 4 && dv.filter(r => r.o === w).length / dv.length >= 0.8) ch.push('R1 ' + REL[a] + ', R7 ' + REL[b] + ' → ' + (w === '1' ? 'R1' : 'R7') + ' : dev ' + dv.filter(r => r.o === w).length + '/' + dv.length + ', contrôle ' + ct.filter(r => r.o === w).length + '/' + ct.length); }
+  console.log('   cases choisies sur dev : ' + (ch.join(' ; ') || 'aucune'));
+  const pp = rows.filter(r => r.r1 === 1 && r.r7 === 1);
+  console.log('   R1 et R7 tous deux dans leur front prédateur : ' + f3(tri(pp)) + ' (' + pp.length + ' matchs : ' + LOTS.map(x => x + ' ' + pp.filter(r => r.d.lot === x).length).join(', ') + ') · le moteur en a ' + pp.filter(r => r.o === r.v).length + ' justes');
+  pp.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot)); }
