@@ -246,6 +246,7 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/verifier_millions_archive.js` | Contrôle l'archive de la page : mêmes données que koun.html ; les 527 lignes chargées une à une (mères, équipes, date, championnat, verdict Koun et FI-5 = moteur, case VERDICT FINAL, validation de la page = FI-5 du moteur, panneau de validation et statut du haut, étiquette seulement si la page refuse le thème, ligne du compte) ; filtres ; saisie, export et effacement d'un score ; onglet des sauvegardes ; de 320 à 1920 px, le panneau sous la barre, sans débordement. |
 | `python3 outils/millions_surveillant.py` | Recopie le surveillant (`moteur4/surveillant.js`, le même que koun.html) et son panneau (`millions/surveillant-koun.js`) dans la page, place le panneau « 🛡 SURVEILLANT » sous le panneau du moteur Koun et le lance à la fin de chaque calcul (§ 8). À relancer après `millions_verdict.py` et après chaque mise à jour du surveillant. |
 | `node outils/verifier_millions_surveillant.js` | Contrôle le surveillant de la page sur 1 108 thèmes (527 matchs de l'archive avec équipes et date, 281 matchs joués, 300 thèmes au hasard) : chaque consigne, chaque point de dérapage, le duel et la trace égaux au surveillant calculé hors de la page ; S10 respectée (chaque ligne affichée = moteur) ; S11 et S13 sur les scores de l'archive ; un affichage faussé exprès est signalé ; un score saisi pour un match à venir est signalé par S13 ; le panneau tient à 390 et 1 400 px ; aucune erreur de page. |
+| `python3 outils/millions_accueil.py` | Accueil allégé : retire de la page les quatre fenêtres et les deux écritures de l'en-tête (§ 9), avec le code qui ne servait qu'à elles. À relancer après les autres outils de la page ; déjà fait, rien ne change. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -315,3 +316,20 @@ Propriétaire : « Tu violes la règle du surveillant. On travaille sur le prés
 - **Lignes lues :** les lignes du panneau Koun portent un repère `data-l` (`millions/pont-koun.js`). Le surveillant recalcule chaque ligne depuis le moteur (`attenduMillions`) et la compare au texte affiché.
 - **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 109 thèmes : 0 écart, et S10 respectée pour les 1 109. Sur les 244 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 102 démentis par le score (dont 9-4-4-8, 3-2) ; aucun score n'est inscrit pour un match à venir.
 - **koun.html** reçoit la même version du surveillant (`outils/colle_moteur.py`). Son affichage et ses contrôles sont inchangés (`node outils/verifier_affichage.js` : 0 différence).
+
+## 9. Accueil allégé (2026-12-04)
+
+Propriétaire : « On continue le boostage du système sur le fichier 1. Maintenant, on réorganise l'interface. Dans la page d'accueil, enlève ces fenêtres ; si possible, supprime-les si elles n'ont pas d'utilité : Σ SOMME DE 8 MAISONS, ▣ INDICATEURS & TENDANCES, FIGURES INCIDENTOGÈNES PRÉSENTES, ⌂ MAISONS VULNÉRABLES. Ces écritures, « Analyse complète • 3 couches • 16 figures • 4 relations • 256 combinaisons » et « ⚽ Match R1 / R7 : M9 / M15 », qui sont dans la fenêtre en tête : enlève-les aussi. »
+
+Outil : `python3 outils/millions_accueil.py`. Chaque fenêtre est supprimée de la page avec le code qui ne servait qu'à elle.
+
+| Retiré | Ce que c'était | Ce qui reste |
+|---|---|---|
+| Σ SOMME DE 8 MAISONS (sous le thème du contrôle) | somme des figures de 8 maisons choisies, en mode fixe ou en rotation | les maisons de calcul de la fenêtre THÈME font la somme des figures des maisons choisies ; `combineMany8`, utilisée par les validations, reste |
+| ▣ INDICATEURS & TENDANCES | résidence, réseau, BTTS, activation et verdict, recopiés | verdict global, détail 1N2 et BTTS, moteurs 1 à 3 de l'audit |
+| ♨ FIGURES INCIDENTOGÈNES PRÉSENTES | liste des signaux du moteur incidents | MOTEUR INCIDENTS (verdict, foyers, couches), INDICE FORT, RÉSUMÉ INCIDENTS |
+| ⌂ MAISONS VULNÉRABLES (deux fenêtres : colonne de gauche et colonne des incidents) | texte fixe : M6 · Terre / Air, M12 · Eau / Feu, sans calcul | le moteur incidents garde ses maisons vulnérables (`INCIDENT_VULNERABLE_HOUSES`) |
+| En-tête : « Analyse complète • … • 256 combinaisons » et « ⚽ Match R1 / R7 : M… / M… » | ligne fixe, et maisons de R1 et R7 | MILLIONS à gauche, le statut du thème (THÈME VALIDÉ) à droite ; sur téléphone, le statut passe sous MILLIONS. R1 et R7 restent dans le panneau du moteur Koun et dans le détail 1N2 |
+
+- **Chaîne d'outils :** tous les outils de la page relancés après l'allègement la laissent identique. L'outil de la fenêtre RÉSULTANTE accepte maintenant le bloc de la validation entre ceux du thème et des schémas (son contrôle d'ordre bloquait depuis l'ajout de la validation).
+- **Page :** aucune erreur ni aucun avertissement dans la console, au téléphone comme sur un écran large, et la page ne déborde pas en largeur.

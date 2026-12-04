@@ -6,7 +6,7 @@
 <title>MILLIONS — Système géomantique football</title>
 <style>
 :root{--bg:#020914;--panel:#061322;--panel2:#071a2b;--line:#0b6fb2;--line2:#1a3f60;--text:#eef8ff;--muted:#8ea8bb;--cyan:#00c8ff;--cyan2:#45e4ff;--green:#20f39c;--yellow:#ffd52b;--orange:#ffad18;--red:#ff315e;--purple:#b06cff;--blue:#4ba8ff}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -20%,#123451 0,#03101c 35%,#01050b 78%);color:var(--text);font-family:Inter,Roboto,Arial,sans-serif}body{overflow-x:auto}.app{max-width:1540px;margin:auto;padding:13px}.topbar{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;align-items:center;border:1px solid #168fd0;border-radius:10px;padding:10px 15px;background:linear-gradient(90deg,rgba(4,22,39,.98),rgba(3,15,29,.98));box-shadow:0 0 20px rgba(0,169,255,.15),inset 0 0 20px rgba(0,128,255,.04)}.brand{font-size:31px;font-weight:1000;letter-spacing:2px;color:#f4fbff;text-shadow:0 0 12px rgba(0,195,255,.35)}.subtitle{font-size:11px;color:#a8c5d7;border-left:1px solid #164461;padding-left:18px;line-height:1.5}.status{text-align:right;color:#64dfff;font-size:10px;font-weight:900}.nav{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0}.nav .item{height:38px;border:1px solid #0875bc;border-radius:7px;background:linear-gradient(180deg,#071a2b,#04101d);display:flex;align-items:center;justify-content:center;gap:8px;color:#a8dfff;font-size:10px;font-weight:900}.nav .item.active{border-color:#ff2c63;color:#ff6687;box-shadow:0 0 15px rgba(255,35,92,.18)}.layout{display:grid;grid-template-columns:1.03fr 1.55fr 1.02fr;gap:10px}.col{display:flex;flex-direction:column;gap:9px}.card{background:linear-gradient(145deg,rgba(4,20,34,.98),rgba(2,10,18,.98));border:1px solid #0873b6;border-radius:10px;overflow:hidden;box-shadow:0 0 16px rgba(0,144,255,.06),inset 0 0 24px rgba(0,91,150,.035)}.card-title{padding:8px 12px;border-bottom:1px solid #12425f;font-size:12px;font-weight:1000;letter-spacing:.45px}.card-title.cyan,.cyan{color:#7ceaff}.body{padding:9px}.match-card{padding:10px 12px}.match{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;text-align:center}.team{font-size:16px;font-weight:1000}.team.left{color:#67aaff}.team.right{color:#ff5e6e}.team small{display:block;color:#dfeaf1;font-size:10px;margin-top:3px}.team-badge{font-size:30px}.club-logo{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;border:1px solid #2b8fbd;border-radius:50%;background:radial-gradient(circle at 35% 30%,#174c6b,#06121e);color:#eafaff;font-size:8px;font-weight:1000;letter-spacing:.4px;box-shadow:0 0 9px rgba(0,190,255,.18);vertical-align:middle}.team-flag{font-size:18px;vertical-align:middle;margin-left:4px;filter:drop-shadow(0 0 5px rgba(80,210,255,.35))}.vs{font-size:18px;font-weight:1000;color:#e9f4fa}.meta{display:flex;justify-content:center;gap:14px;color:#7fa0b4;font-size:9px;margin-top:6px}.mothers{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mother{border:1px solid #164b6a;border-radius:6px;padding:6px;background:#06121e;text-align:center}.mother label{display:block;color:#54dfff;font-size:9px;font-weight:1000}.mother select{width:100%;margin-top:4px;background:#07141f;color:#eaf8ff;border:0;font-size:9px;outline:none}.dots{display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;margin:6px auto 0;width:100%}.dot-row{display:flex;justify-content:center;align-items:center;height:8px;width:100%}.dot-row.one{gap:0}.dot-row.two{gap:6px}.dot-row .dot,.dot-row span{display:inline-block;width:6px;height:6px;background:#dbe8ef;transform:rotate(45deg);border-radius:1px;flex-shrink:0}.dot-row .ghost{display:none}.mini-dots{display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;margin:4px auto 0;width:100%}.mini-dots .dot-row{height:6px;width:100%}.mini-dots .dot-row.two{gap:5px}.mini-dots .dot-row .dot,.mini-dots .dot-row span{width:5px;height:5px}.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #174a68}.cell{min-height:74px;padding:5px;border-right:1px solid #17405b;border-bottom:1px solid #17405b;background:linear-gradient(145deg,rgba(4,18,30,.8),rgba(2,11,19,.8));position:relative}.cell:nth-child(4n){border-right:0}.cell:nth-last-child(-n+4){border-bottom:0}.cell-num{display:flex;justify-content:space-between;color:#c5d5df;font-size:9px}.cell-num strong{color:#fff}.fig{text-align:center;font-size:8px;font-weight:1000;text-transform:uppercase;margin:3px 0;min-height:18px}.fig.r1{color:#ffd42a}.fig.r7{color:#a9b4ff}.fig.other{color:#d8e6ee}.mini-dots .dot-row .dot,.mini-dots .dot-row span{background:#dce5ea;transform:rotate(45deg);border-radius:1px}.mini-dots .dot-row .ghost{display:none}.indicators{display:grid;gap:0}.indicator{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:6px 0;border-bottom:1px solid #123148;font-size:9px}.icon{text-align:center}.green{color:var(--green)}.warn{color:var(--orange)}.red{color:var(--red)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -20%,#123451 0,#03101c 35%,#01050b 78%);color:var(--text);font-family:Inter,Roboto,Arial,sans-serif}body{overflow-x:auto}.app{max-width:1540px;margin:auto;padding:13px}.topbar{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;border:1px solid #168fd0;border-radius:10px;padding:10px 15px;background:linear-gradient(90deg,rgba(4,22,39,.98),rgba(3,15,29,.98));box-shadow:0 0 20px rgba(0,169,255,.15),inset 0 0 20px rgba(0,128,255,.04)}.brand{font-size:31px;font-weight:1000;letter-spacing:2px;color:#f4fbff;text-shadow:0 0 12px rgba(0,195,255,.35)}.status{text-align:right;color:#64dfff;font-size:10px;font-weight:900}.nav{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:8px 0}.nav .item{height:38px;border:1px solid #0875bc;border-radius:7px;background:linear-gradient(180deg,#071a2b,#04101d);display:flex;align-items:center;justify-content:center;gap:8px;color:#a8dfff;font-size:10px;font-weight:900}.nav .item.active{border-color:#ff2c63;color:#ff6687;box-shadow:0 0 15px rgba(255,35,92,.18)}.layout{display:grid;grid-template-columns:1.03fr 1.55fr 1.02fr;gap:10px}.col{display:flex;flex-direction:column;gap:9px}.card{background:linear-gradient(145deg,rgba(4,20,34,.98),rgba(2,10,18,.98));border:1px solid #0873b6;border-radius:10px;overflow:hidden;box-shadow:0 0 16px rgba(0,144,255,.06),inset 0 0 24px rgba(0,91,150,.035)}.card-title{padding:8px 12px;border-bottom:1px solid #12425f;font-size:12px;font-weight:1000;letter-spacing:.45px}.card-title.cyan,.cyan{color:#7ceaff}.body{padding:9px}.match-card{padding:10px 12px}.match{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;text-align:center}.team{font-size:16px;font-weight:1000}.team.left{color:#67aaff}.team.right{color:#ff5e6e}.team small{display:block;color:#dfeaf1;font-size:10px;margin-top:3px}.team-badge{font-size:30px}.club-logo{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;border:1px solid #2b8fbd;border-radius:50%;background:radial-gradient(circle at 35% 30%,#174c6b,#06121e);color:#eafaff;font-size:8px;font-weight:1000;letter-spacing:.4px;box-shadow:0 0 9px rgba(0,190,255,.18);vertical-align:middle}.team-flag{font-size:18px;vertical-align:middle;margin-left:4px;filter:drop-shadow(0 0 5px rgba(80,210,255,.35))}.vs{font-size:18px;font-weight:1000;color:#e9f4fa}.meta{display:flex;justify-content:center;gap:14px;color:#7fa0b4;font-size:9px;margin-top:6px}.mothers{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mother{border:1px solid #164b6a;border-radius:6px;padding:6px;background:#06121e;text-align:center}.mother label{display:block;color:#54dfff;font-size:9px;font-weight:1000}.mother select{width:100%;margin-top:4px;background:#07141f;color:#eaf8ff;border:0;font-size:9px;outline:none}.dots{display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;margin:6px auto 0;width:100%}.dot-row{display:flex;justify-content:center;align-items:center;height:8px;width:100%}.dot-row.one{gap:0}.dot-row.two{gap:6px}.dot-row .dot,.dot-row span{display:inline-block;width:6px;height:6px;background:#dbe8ef;transform:rotate(45deg);border-radius:1px;flex-shrink:0}.dot-row .ghost{display:none}.mini-dots{display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;margin:4px auto 0;width:100%}.mini-dots .dot-row{height:6px;width:100%}.mini-dots .dot-row.two{gap:5px}.mini-dots .dot-row .dot,.mini-dots .dot-row span{width:5px;height:5px}.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #174a68}.cell{min-height:74px;padding:5px;border-right:1px solid #17405b;border-bottom:1px solid #17405b;background:linear-gradient(145deg,rgba(4,18,30,.8),rgba(2,11,19,.8));position:relative}.cell:nth-child(4n){border-right:0}.cell:nth-last-child(-n+4){border-bottom:0}.cell-num{display:flex;justify-content:space-between;color:#c5d5df;font-size:9px}.cell-num strong{color:#fff}.fig{text-align:center;font-size:8px;font-weight:1000;text-transform:uppercase;margin:3px 0;min-height:18px}.fig.r1{color:#ffd42a}.fig.r7{color:#a9b4ff}.fig.other{color:#d8e6ee}.mini-dots .dot-row .dot,.mini-dots .dot-row span{background:#dce5ea;transform:rotate(45deg);border-radius:1px}.mini-dots .dot-row .ghost{display:none}.icon{text-align:center}.green{color:var(--green)}.warn{color:var(--orange)}.red{color:var(--red)}
 /* centre verdict */
 .match-hero{border-color:#bd2d9d;box-shadow:0 0 22px rgba(255,0,160,.12),inset 0 0 30px rgba(55,0,100,.12)}.hero-match{padding:12px 18px;display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;text-align:center}.hero-team{font-size:13px;font-weight:1000}.hero-team b{display:block;font-size:15px;margin-top:3px}.hero-team.home{color:#6ab4ff}.hero-team.away{color:#ff6674}.hero-vs{font-size:24px;font-weight:1000}.hero-meta{font-size:9px;color:#57dfff;margin-top:3px}.global-verdict{border-color:#ff8b18;background:radial-gradient(circle at 50% 15%,rgba(255,132,0,.12),rgba(5,12,20,.98) 65%);box-shadow:0 0 25px rgba(255,135,0,.13)}.global-head{padding:12px 18px 7px;font-size:21px;font-weight:1000;color:#ffd4b0;display:flex;align-items:center;gap:10px}.global-head span{font-size:27px}.verdict-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:4px 16px 10px}.vcard{padding:5px 9px;text-align:center;border-right:1px solid #1b5874}.vcard:last-child{border-right:0}.vlabel{font-size:11px;font-weight:1000}.vvalue{margin:7px auto 4px;border:2px solid #21f39c;border-radius:9px;padding:7px 3px;font-size:23px;font-weight:1000;color:#4bffb0;text-shadow:0 0 10px rgba(32,243,156,.35);box-shadow:0 0 14px rgba(32,243,156,.15)}.vvalue.warn{border-color:#ffbd2f;color:#ffe16a;box-shadow:0 0 14px rgba(255,189,47,.16)}.vsub{font-size:9px;color:#92aebf}.global-bottom{display:grid;grid-template-columns:1fr 205px;gap:12px;padding:4px 16px 14px}.main-pred{border:1px solid #29ff9d;border-radius:8px;background:linear-gradient(90deg,rgba(12,82,45,.85),rgba(0,35,27,.8));padding:9px 13px;color:#eafff6;font-size:12px;font-weight:1000}.main-pred b{color:#54ffb2;font-size:17px}.incident-level{border:1px solid #ff315e;border-radius:8px;padding:8px 12px;background:rgba(84,0,25,.35);color:#ff5e7c;font-weight:1000;text-align:center}.incident-level .dots-level{letter-spacing:3px;margin-top:4px}.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.detail-card{border:1px solid #a326c9;border-radius:8px;padding:9px;background:linear-gradient(145deg,#06172a,#030b15)}.detail-title{font-size:10px;font-weight:1000;color:#cceaff}.detail-value{font-size:16px;font-weight:1000;color:#4fffc0;margin:9px 0}.detail-row{display:flex;justify-content:space-between;font-size:8px;color:#93acbc;margin:5px 0}.progress{height:5px;background:#132b3c;border-radius:5px;overflow:hidden}.progress i{display:block;height:100%;background:#2ef2a0;border-radius:5px}.progress.red i{background:#ff526f}.progress.purple i{background:#bd72ff}.bottom-panels{display:grid;grid-template-columns:1.15fr .85fr;gap:8px}.mini-panel{border:1px solid #0873b6;border-radius:8px;padding:10px;background:#04121f}.mini-panel h4{margin:0 0 7px;color:#8deaff;font-size:10px}.mini-panel p{margin:3px 0;font-size:9px;line-height:1.45;color:#b3c7d2}.factor-row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}.factor{border:1px solid #155375;border-radius:6px;padding:6px 3px;text-align:center;font-size:8px;color:#9bd6ee}.factor b{display:block;color:#fff;margin-top:3px}
 /* droite incidents */
@@ -14,7 +14,7 @@
 
 /* VISION FINAL — tableau de bord */
 .brand-wrap{display:flex;align-items:center;gap:12px}.brand-logo{width:54px;height:54px;border:2px solid #38bfff;border-radius:12px;display:grid;place-items:center;font-size:31px;background:radial-gradient(circle,#0b3154,#03101c 70%);box-shadow:0 0 18px rgba(0,196,255,.35),inset 0 0 15px rgba(0,140,255,.12)}
-.top-match{border-left:1px solid #15415e;padding-left:18px;font-size:10px}.top-match b{display:block;color:#42e8ff;font-size:11px;margin-top:2px}.top-valid{justify-self:end;border:1px solid #14c98b;border-radius:8px;padding:8px 11px;color:#4effb4;background:rgba(0,100,70,.16);box-shadow:0 0 14px rgba(0,255,160,.12)}
+.top-valid{justify-self:end;border:1px solid #14c98b;border-radius:8px;padding:8px 11px;color:#4effb4;background:rgba(0,100,70,.16);box-shadow:0 0 14px rgba(0,255,160,.12)}
 .nav .item{font-size:10px;white-space:nowrap}.nav .item:first-child{border-color:#16a8ff;color:#dff7ff;box-shadow:0 0 12px rgba(0,168,255,.18)}
 .theme-grid .cell{min-height:86px}.theme-grid .cell.r1{box-shadow:inset 0 0 16px rgba(0,255,150,.07)}.theme-grid .cell.r7{box-shadow:inset 0 0 16px rgba(165,120,255,.08)}
 .global-verdict{border-width:2px}.vcard .vvalue{min-height:57px;display:flex;align-items:center;justify-content:center;flex-direction:column}.detail-grid{margin-top:2px}.detail-card{min-height:150px}.rightcol .card{box-shadow:0 0 16px rgba(0,140,255,.08),inset 0 0 22px rgba(0,80,140,.035)}.incident-main{border-width:2px!important}.incident-main .card-title{font-size:14px}.incident-box{min-height:58px}.inc-section{background:rgba(2,15,26,.65)}
@@ -31,17 +31,16 @@
 .btts-pole-verdict.valid{color:#32f4a5}.btts-pole-verdict.invalid{color:#ff6683}
 .btts-audit-rule{margin-top:6px;padding:5px;border-top:1px solid #123b55;color:#ffd52b;font-size:8px}
 @media(max-width:900px){.btts-audit-grid{grid-template-columns:1fr}}
-.sum8-panel{margin-top:8px;border:1px solid #164a68;border-radius:7px;background:linear-gradient(145deg,#061827,#03101b);padding:7px}.sum8-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#56ddff;font-size:9px;font-weight:1000;letter-spacing:.06em;margin-bottom:6px}.sum8-mode{background:#07141f;color:#eaf8ff;border:1px solid #164a68;border-radius:4px;padding:4px 5px;font-size:8px}.sum8-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.sum8-field label{display:block;color:#8fb5c9;font-size:7px;margin-bottom:3px}.sum8-field select{width:100%;background:#07141f;color:#eaf8ff;border:1px solid #164a68;border-radius:4px;padding:4px 3px;font-size:8px}.sum8-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sum8-actions .btn{padding:5px 7px;font-size:7px}.sum8-result{margin-top:6px;border-top:1px solid #123b55;padding-top:6px;color:#a8c5d7;font-size:8px;line-height:1.45}.sum8-result .good{color:#32f4a5}.sum8-result .bad{color:#ff6683}.sum8-result .warn{color:#ffd52b}.sum8-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 8px}.sum8-sum{margin-top:5px;padding:5px;border:1px solid #1b5874;border-radius:5px;background:#04121d}.sum8-symbol{text-align:center;font-size:18px;color:#eaf8ff;margin-top:3px}
 .btts-audit-note{display:block;margin-top:3px;color:#7898aa;font-size:8px}
  .control-theme-preview{margin-top:8px;border-top:1px solid #123b55;padding-top:7px}.control-preview-title{font-size:8px;font-weight:1000;color:#56ddff;letter-spacing:.08em;margin-bottom:5px}.control-theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.control-theme-cell{border:1px solid #164a68;border-radius:5px;background:#061827;padding:4px;text-align:center;min-height:34px}.control-theme-cell .mnum{display:block;color:#6f9aae;font-size:7px;font-weight:800}.control-theme-cell .mfig{display:block;color:#eaf8ff;font-size:8px;font-weight:1000;line-height:1.15;margin-top:2px}.control-theme-cell.r1{border-color:#32f4a5;box-shadow:inset 0 0 8px rgba(50,244,165,.08)}.control-theme-cell.r7{border-color:#ffd52b;box-shadow:inset 0 0 8px rgba(255,213,43,.08)}
 .control-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.control-mode-btn{border:1px solid #164a68;border-radius:7px;background:#061827;color:#8fb5c9;padding:8px 6px;font-size:8px;font-weight:1000;letter-spacing:.03em;cursor:pointer}.control-mode-btn.active{border-color:#32f4a5;color:#32f4a5;background:linear-gradient(145deg,#08271f,#061827);box-shadow:inset 0 0 12px rgba(50,244,165,.07)}.control-mode-panel{display:none}.control-mode-panel.active{display:block}.control-mode-note{margin:5px 0 7px;color:#6f94a7;font-size:7px;line-height:1.35}.control-mode-panel.mode4d .control-4d{margin-bottom:0}.control-mode-panel.modeMothers .control-subtitle{margin-top:0}.control-mode-badge{float:right;color:#ffd52b;font-size:7px}.control-4d{border:1px solid #155779;border-radius:8px;padding:8px;margin-bottom:9px;background:linear-gradient(145deg,rgba(4,23,39,.9),rgba(2,11,19,.9));box-shadow:inset 0 0 16px rgba(0,128,190,.035)}.control-4d-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#63e5ff;font-size:10px;font-weight:1000;margin-bottom:7px}.control-4d-head small{color:#789bad;font-size:7px;letter-spacing:.6px}.control-4d-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.control-field{display:flex;flex-direction:column;gap:3px;color:#78cce8;font-size:7px;font-weight:1000;letter-spacing:.35px}.control-field-wide{grid-column:1/-1}.control-field input,.control-field textarea{width:100%;border:1px solid #164967;border-radius:5px;background:#04121e;color:#eaf8ff;padding:7px 8px;font:inherit;font-size:9px;outline:none}.control-field input:focus,.control-field textarea:focus{border-color:#19bce9;box-shadow:0 0 8px rgba(0,190,255,.12)}.control-field textarea{resize:vertical;min-height:38px;line-height:1.35}.control-field input::placeholder,.control-field textarea::placeholder{color:#587283}.control-4d-status{margin-top:6px;color:#6f94a7;font-size:8px}.control-4d-status.ready{color:#4effb4}.control-4d-status.partial{color:#ffd45b}.control-4d-status.error{color:#ff6680}
-@media(max-width:1150px){.layout{grid-template-columns:1fr 1.4fr}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rightcol .incident-main{grid-column:1/-1}}@media(max-width:800px){.app{padding:7px}.topbar{grid-template-columns:1fr}.subtitle{border-left:0;padding-left:0}.status{text-align:left}.nav{grid-template-columns:repeat(4,1fr)}.layout{display:block}.col{display:flex}.card{margin-bottom:8px}.hero-match{grid-template-columns:1fr 55px 1fr}.verdict-grid{grid-template-columns:repeat(2,1fr)}.vcard:nth-child(2){border-right:0}.vcard:nth-child(-n+2){border-bottom:1px solid #1b5874;padding-bottom:9px}.global-bottom{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(2,1fr)}.bottom-panels{grid-template-columns:1fr}.factor-row{grid-template-columns:repeat(3,1fr)}.mothers{grid-template-columns:repeat(2,1fr)}.theme-grid{grid-template-columns:repeat(2,1fr)}.cell:nth-child(4n){border-right:1px solid #17405b}.cell:nth-child(2n){border-right:0}.cell:nth-last-child(-n+4){border-bottom:1px solid #17405b}.cell:nth-last-child(-n+2){border-bottom:0}}
+@media(max-width:1150px){.layout{grid-template-columns:1fr 1.4fr}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.rightcol .incident-main{grid-column:1/-1}}@media(max-width:800px){.app{padding:7px}.topbar{grid-template-columns:1fr}.status{text-align:left}.nav{grid-template-columns:repeat(4,1fr)}.layout{display:block}.col{display:flex}.card{margin-bottom:8px}.hero-match{grid-template-columns:1fr 55px 1fr}.verdict-grid{grid-template-columns:repeat(2,1fr)}.vcard:nth-child(2){border-right:0}.vcard:nth-child(-n+2){border-bottom:1px solid #1b5874;padding-bottom:9px}.global-bottom{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(2,1fr)}.bottom-panels{grid-template-columns:1fr}.factor-row{grid-template-columns:repeat(3,1fr)}.mothers{grid-template-columns:repeat(2,1fr)}.theme-grid{grid-template-columns:repeat(2,1fr)}.cell:nth-child(4n){border-right:1px solid #17405b}.cell:nth-child(2n){border-right:0}.cell:nth-last-child(-n+4){border-bottom:1px solid #17405b}.cell:nth-last-child(-n+2){border-bottom:0}}
 
 /* LAYOUT FLEXIBLE — plus de lock 1536×1024 (débordement / overflow:hidden) */
 @media (min-width:1151px){
  html,body{min-width:0;height:auto;overflow:auto}
  .app{width:100%;max-width:1540px;height:auto;margin:0 auto;padding:64px 15px 20px}
- .topbar{min-height:74px;padding:10px 15px;grid-template-columns:1.35fr 1fr 1fr;gap:16px}
+ .topbar{min-height:74px;padding:10px 15px;grid-template-columns:1fr auto;gap:16px}
  .brand-logo{width:54px;height:54px}
  .nav{height:48px;grid-template-columns:repeat(9,1fr);gap:4px}
  .nav .item{height:48px}
@@ -70,7 +69,7 @@
 .dot-row .ghost{display:none!important;visibility:hidden!important;width:0!important;height:0!important;margin:0!important;padding:0!important}
 .pyr-symbol{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important}
 .pyr-cell{align-items:center!important}
-.control-theme-cell .mini-dots,.sum8-symbol .mini-dots,.sum8-symbol .dots{margin:4px auto!important}
+.control-theme-cell .mini-dots{margin:4px auto!important}
 
 /* BARRE DE TÂCHE — navigation toujours visible pendant le défilement */
 .nav{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:5000;width:min(1506px,calc(100vw - 16px));height:48px;margin:0;padding:4px;background:rgba(2,11,20,.97);border:1px solid #0875bc;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.58),0 0 18px rgba(0,130,220,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -256,8 +255,7 @@
 <div style="display:none" id="engineControls"><div id="motherInputs"></div><button id="demo"></button><button id="run"></button></div>
 <header class="topbar">
   <div class="brand-wrap"><div class="brand-logo">△</div><div><div class="brand">MILLIONS</div><div style="color:#8fb4c8;font-size:10px;font-weight:800">SYSTÈME GÉOMANTIQUE FOOTBALL</div></div></div>
-  <div class="subtitle">Analyse complète &nbsp;•&nbsp; 3 couches &nbsp;•&nbsp; 16 figures &nbsp;•&nbsp; 4 relations &nbsp;•&nbsp; 256 combinaisons</div>
-  <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px"><div class="top-match">⚽ &nbsp; Match<b id="topR1R7Status">R1 / R7 : EN ATTENTE</b></div><div class="top-valid" id="topThemeStatus">⏳ THÈME EN ATTENTE</div></div>
+  <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px"><div class="top-valid" id="topThemeStatus">⏳ THÈME EN ATTENTE</div></div>
 </header>
 <nav class="nav"><div class="item" id="navAccueil" role="button" tabindex="0">⌂ ACCUEIL</div><div class="item" id="navTheme" role="button" tabindex="0">◈ THÈME</div><div class="item" id="navSquare" role="button" tabindex="0">▣ CARRÉ</div><div class="item" id="navBase" role="button" tabindex="0">▱ BASE</div><div class="item" id="navResultante" role="button" tabindex="0">⚙ RÉSULTANTE</div><div class="item">✣ RÉSEAU</div><div class="item active">⚠ INCIDENTS</div><div class="item">◷ STATISTIQUES</div><div class="item" id="archivesNav" role="button" tabindex="0">▤ ARCHIVES</div></nav>
 <!--KOUN-BARRE-->
@@ -378,12 +376,7 @@ window.kounRetour = function () {
 <div class="control-mode-panel modeMothers active" id="modeMothersPanel">
   <div class="control-subtitle">SAISIE DES 4 MÈRES · M1 à M4 <span class="control-mode-badge">MODE 1</span></div>
   <div class="control-mothers" id="visibleMotherInputs"></div><div class="control-actions"><button class="btn blue" id="visibleRun">▶ CALCULER LE THÈME</button><button class="btn" id="visibleSave">💾 SAUVEGARDE</button><button class="btn" id="visibleRandom">⟳ ALÉATOIRE</button></div><div id="controlStatus" class="control-status">Choisissez un mode d’entrée.</div>
-  <div class="control-theme-preview"><div class="control-preview-title">THÈME — 16 MAISONS</div><div id="controlThemeGrid" class="control-theme-grid"></div></div><div class="sum8-panel">
-  <div class="sum8-head"><span>Σ SOMME DE 8 MAISONS</span><select id="sumModeBottom" class="sum8-mode"><option value="fixed">MODE FIXE · M1–M16</option><option value="rotation">MODE ROTATION · R1–R16</option></select></div>
-  <div class="sum8-grid"><label class="sum8-field"><span>MAISON 1</span><select id="sumHouse1Bottom"></select></label><label class="sum8-field"><span>MAISON 2</span><select id="sumHouse2Bottom"></select></label><label class="sum8-field"><span>MAISON 3</span><select id="sumHouse3Bottom"></select></label><label class="sum8-field"><span>MAISON 4</span><select id="sumHouse4Bottom"></select></label><label class="sum8-field"><span>MAISON 5</span><select id="sumHouse5Bottom"></select></label><label class="sum8-field"><span>MAISON 6</span><select id="sumHouse6Bottom"></select></label><label class="sum8-field"><span>MAISON 7</span><select id="sumHouse7Bottom"></select></label><label class="sum8-field"><span>MAISON 8</span><select id="sumHouse8Bottom"></select></label></div>
-  <div class="sum8-actions"><button type="button" class="btn blue" id="sum8Calculate">Σ CALCULER LA SOMME</button><button type="button" class="btn" data-sum8-preset="1D">1D · CARDINAL</button><button type="button" class="btn" data-sum8-preset="2D">2D · SUCCÉDENT</button><button type="button" class="btn" data-sum8-preset="3D">3D · CADENT</button><button type="button" class="btn" data-sum8-preset="4D">4D · OFFENSIVE 1</button><button type="button" class="btn" data-sum8-preset="3B">3B · OFFENSIVE 7</button><button type="button" class="btn" data-sum8-preset="V-1">V-1</button><button type="button" class="btn" data-sum8-preset="V-2">V-2</button></div>
-  <div id="sum-result" class="sum8-result">Sélectionnez les maisons puis calculez la somme.</div>
-</div>
+  <div class="control-theme-preview"><div class="control-preview-title">THÈME — 16 MAISONS</div><div id="controlThemeGrid" class="control-theme-grid"></div></div>
 </div>
 <div class="control-mode-panel mode4d" id="mode4DPanel">
   <div class="control-4d">
@@ -401,14 +394,6 @@ window.kounRetour = function () {
   </div>
 </div>
 </div></section>
-<section class="card"><div class="card-title cyan">▣ INDICATEURS & TENDANCES</div><div class="body indicators">
-<div class="indicator"><span class="icon green">↕</span><span>RÉSIDENCE · <b id="indRes">—</b></span></div>
-<div class="indicator"><span class="icon warn">⚠</span><span>RÉSEAU · <b id="indRel">—</b></span></div>
-<div class="indicator"><span class="icon">⚽</span><span>BTTS · <b id="indBTTS">—</b></span></div>
-<div class="indicator"><span class="icon cyan">⚑</span><span>ACTIVATION · <b id="indAct">—</b></span></div>
-<div class="indicator"><span class="icon">◉</span><span>VERDICT · <b id="indVerdict">—</b></span></div></div></section>
-<section class="card"><div class="card-title cyan">♨ FIGURES INCIDENTOGÈNES PRÉSENTES</div><div class="body" id="incidentListMini">En attente de l’analyse.</div></section>
-<section class="card"><div class="card-title cyan">⌂ MAISONS VULNÉRABLES</div><div class="body" style="font-size:9px;color:#9fb8c6">M6 · Terre / Air &nbsp; · &nbsp; M12 · Eau / Feu</div></section>
 </div>
 <div class="col centercol">
 <section class="card match-hero"><div class="hero-match"><div class="hero-team home"><span id="homeLogo" class="club-logo">OL</span> &nbsp; ÉQUIPE DOMICILE<b><span id="homeFlag" class="team-flag">🇫🇷</span> <span id="homeName">LYONNAIS</span></b></div><div><div class="hero-vs">VS</div><div class="hero-meta">05:19 · 22/04/2025<br>Ligue des Champions</div></div><div class="hero-team away">ÉQUIPE EXTÉRIEURE &nbsp; <span id="awayLogo" class="club-logo">LFC</span><b><span id="awayName">LIVERPOOL</span> <span id="awayFlag" class="team-flag">🏴</span></b></div></div></section>
@@ -444,7 +429,6 @@ window.kounRetour = function () {
 <div class="col rightcol">
 <section class="card incident-main"><div class="card-title incident-title"><span class="ico">⚠</span><div>MOTEUR INCIDENTS<div class="incident-sub">Détection · Analyse · Verdict</div></div></div><div class="body" id="incidentUI"><div class="incident-verdict"><b>VERDICT INCIDENT :</b> EN ATTENTE</div></div></section>
 <section class="card"><div class="card-title cyan">⚡ COMBINAISONS ÉLÉMENTAIRES</div><div class="body"><div class="inc-line"><span>🔥 + 💧 Feu × Eau</span><b style="color:#ff5574">→ CHAOTIQUE</b></div><div class="inc-line"><span>💧 + 🔥 Eau × Feu</span><b style="color:#ff5574">→ CHAOTIQUE</b></div><div class="inc-line"><span>≋ + ⛰ Air × Terre</span><b style="color:#ffd23d">→ BLOCAGE</b></div><div class="inc-line"><span>⛰ + ≋ Terre × Air</span><b style="color:#ffd23d">→ BLOCAGE</b></div></div></section>
-<section class="card"><div class="card-title cyan">⌂ MAISONS VULNÉRABLES</div><div class="body"><div class="inc-line"><span>M6</span><b class="vuln">Terre / Air</b></div><div class="inc-line"><span>M12</span><b class="vuln">Eau / Feu</b></div></div></section>
 <section class="card"><div class="card-title cyan">◉ INDICE FORT</div><div class="body"><div class="strong-index" id="strongIndex">EN ATTENTE</div><div style="font-size:8px;color:#9bb1bf;margin-top:4px" id="strongIndexDesc">Signal incident structurel</div></div></section>
 <section class="card"><div class="card-title cyan">★ SEUIL CAPUT</div><div class="body"><div style="font-size:9px;color:#b9ccd7">Figure incidentogène → Résultante Caput</div></div></section>
 <section class="card"><div class="card-title cyan">⚠ RÉSUMÉ INCIDENTS</div><div class="body" id="incidentSummary"><div class="inc-line"><span>RAS</span><b>—</b></div><div class="inc-line"><span>Faible</span><b>—</b></div><div class="inc-line"><span>Modéré</span><b>—</b></div><div class="inc-line"><span>Élevé</span><b>—</b></div><div class="inc-line"><span>Très élevé</span><b>—</b></div></div></section>
@@ -3688,11 +3672,7 @@ function verifyTheme16Millions(t, dateStr='', options={}){
  return {ok,invalid,complete,axes,validation,validationRules:{verdictAxisMustExist:true,succedentOrCadentMustExist:true,succedentMustExist:false,cadentMustExist:false,binomeM1MustExist:true,binomeM1AngularPreferred:true,figureDuJourMustExist:requireFigureDuJour,verdictAxis:[1,4,7,10]}};
 }
 function updateTopValidationStatus(integrity,e1=null){
-  const r=document.getElementById('topR1R7Status');
   const v=document.getElementById('topThemeStatus');
-  if(r){
-    r.textContent=e1?.rot ? `R1 / R7 : M${e1.rot.r1} / M${e1.rot.r7}` : 'R1 / R7 : EN ATTENTE';
-  }
   if(v){
     const ok=!!integrity?.ok;
     v.textContent=ok?'✓ THÈME VALIDÉ':'✗ THÈME NON VALIDÉ';
@@ -6592,14 +6572,9 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   setUI('detailR7','textContent',`M${r7} · ${e1?.rot?.f7||'—'}`);
   setUIWidth('barR1',!pub?'50%':winner==='R1'?'100%':winner==='N'?'50%':'18%');
   setUIWidth('barR7',!pub?'50%':winner==='R7'?'100%':winner==='N'?'50%':'18%');
-  setUI('indRes','textContent',`R1 M${r1} / R7 M${r7}`);
-  setUI('indRel','textContent',`${e2?.R1?.length||0} / ${e2?.R7?.length||0}`);
-  setUI('indAct','textContent',`${e3?.activation?.R1||0} / ${e3?.activation?.R7||0}`);
-  setUI('indVerdict','textContent', pub?label:(gate.raw||'N/A'));
   // BTTS et 2,5 — satellites isolés
   setUI('vBtts','textContent',btts.available?btts.label:'INDÉTERMINÉ');
   setUI('vGoals','textContent',vol.available?vol.label:'INDÉTERMINÉ');
-  setUI('indBTTS','textContent',btts.available?btts.label:'INDÉTERMINÉ');
   setUI('detailBtts','textContent',btts.available?btts.label:'INDÉTERMINÉ');
   setUI('detailBttsCalc','textContent',btts.available?`E1 ${btts.team1?'✓':'✗'} · E2 ${btts.team2?'✓':'✗'} · Σ1 ${btts.pole1?.sum||'—'} / Binôme ${btts.pole1?.binome||'—'} · Σ2 ${btts.pole2?.sum||'—'} / Binôme ${btts.pole2?.binome||'—'}`:'—');
   setUIWidth('barBtts',btts.available?Math.round(((btts.team1?1:0)+(btts.team2?1:0))/2*100)+'%':'0%');
@@ -6633,9 +6608,6 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   setUI('motorSummary','textContent',`M1 ${e1.name} · M2 ${e2.name} · M3 ${e3.name} · ${KX?'Koun':'M4'} ${label==='N'?'NUL':label}${KX?' · Tribunal (audit) '+({R1:'1',R7:'2',N:'N'}[e4.tribunal?.winner]||'—'):''} · Incident satellite : ${niveau}${nature!=='INDETERMINE'?' · '+nature:''}.`);
 
   const sig=inc?.signals||[];
-  setUIHTML('incidentListMini',sig.length
-    ? sig.slice(0,8).map(x=>`<div class="tree"><b>${x.figure||'Signal'}</b> · M${x.house} · ${x.layer} · ${x.nature}<br><span style="color:#8fa8b8">${x.detail}</span></div>`).join('')
-    : '<div class="tree">Aucun signal incident détecté.</div>');
   setUIHTML('incidentUI',`<div class="incident-verdict"><b>VERDICT INCIDENT :</b> ${incidentLabel} · <b>NIVEAU :</b> ${niveau}</div><div class="tree">Foyers : ${sig.length} · Penalty : ${inc?.penalty||0} · Rouge : ${inc?.rouge||0} · Attaques : ${inc?.attacks||0}</div><div class="tree">Camp indicatif : ${inc?.camp||'—'} · Couches : REPOS ${inc?.layers?.repos||0} / BASE ${inc?.layers?.base||0} / RÉSULTANTE ${inc?.layers?.resultante||0}</div>`);
 
   const strong=sig.find(x=>x.family==='REPERE_PENALTY_M12')||sig.find(x=>x.level==='fort');
@@ -6727,23 +6699,6 @@ function initControlModes(){
 }
 
 
-const SUM8_SLOTS=['sumHouse1','sumHouse2','sumHouse3','sumHouse4','sumHouse5','sumHouse6','sumHouse7','sumHouse8'];
-function populateSum8HouseSelect(id,prefix,theme){
-  const el=document.getElementById(id); if(!el)return;
-  const old=el.value||'';
-  const opts=Array.from({length:16},(_,i)=>{
-    const h=i+1, fig=theme&&theme[h]?theme[h]:'';
-    return `<option value="${h}">${prefix}${h}${fig?' · '+fig:''}</option>`;
-  }).join('');
-  el.innerHTML='<option value="">— Non sélectionné —</option>'+opts;
-  if(old) el.value=old;
-}
-function sum8ReposHouse(fig){
-  const repos=LOIS.repos||{};
-  for(const k of Object.keys(repos)){if(repos[k]===fig)return Number(k);}
-  return 1;
-}
-function sum8RotationOrder(theme){return Array.from({length:16},(_,i)=>((sum8ReposHouse(theme[1])-1+i)%16)+1);}
 function combineMany8(figs){
   const valid=(figs||[]).filter(f=>f&&LOIS.figures[f]);
   if(!valid.length)return null;
@@ -6753,71 +6708,6 @@ function combineMany8(figs){
     acc=acc.split('').map((x,j)=>x===b[j]?'2':'1').join('');
   }
   return FIG_BY_CODE[acc]||null;
-}
-function sum8Exists(fig,theme){return !!fig&&Object.values(theme||{}).includes(fig);}
-function renderSum8Selectors(themeOverride){
-  const mode=document.getElementById('sumModeBottom'); if(!mode)return;
-  const theme=themeOverride||window.MILLIONS?.last?.theme||null;
-  const prefix=mode.value==='rotation'?'R':'M';
-  SUM8_SLOTS.forEach((slot,i)=>{
-    const id=slot+'Bottom';
-    const el=document.getElementById(id);
-    const old=el&&el.value;
-    populateSum8HouseSelect(id,prefix,theme);
-    if(old) el.value=old;
-    else if(el) el.value=String(i+1);
-  });
-}
-function setSum8Preset(key){
-  const presets={
-    '1D':[1,4,7,10], '2D':[2,6,8,12], '3D':[3,5,9,11],
-    '4D':[3,5,9], '3B':[7,3,11], 'V-1':[1,8,9,16], 'V-2':[7,8,12,16]
-  };
-  const vals=presets[key]||[];
-  SUM8_SLOTS.forEach((slot,i)=>{const el=document.getElementById(slot+'Bottom');if(el)el.value=vals[i]!=null?String(vals[i]):'';});
-  calculateHouseSum8(window.MILLIONS?.last?.theme);
-}
-function calculateHouseSum8(themeOverride){
-  const out=document.getElementById('sum-result');
-  const theme=themeOverride||window.MILLIONS?.last?.theme;
-  if(!out)return null;
-  if(!theme){out.innerHTML='<span class="bad">Aucun thème actif : calculez d’abord M1–M16.</span>';return null;}
-  const mode=document.getElementById('sumModeBottom')?.value||'fixed';
-  const selected=SUM8_SLOTS.map(slot=>{const v=document.getElementById(slot+'Bottom')?.value;return v?Number(v):null;}).filter(v=>Number.isInteger(v)&&v>=1&&v<=16);
-  if(!selected.length){out.innerHTML='<span class="warn">Sélectionnez au moins une maison.</span>';return null;}
-  let houses=[],labels=[];
-  if(mode==='fixed'){
-    houses=selected.slice(); labels=houses.map(h=>`M${h}`);
-  }else{
-    const order=sum8RotationOrder(theme);
-    houses=selected.map(r=>order[r-1]); labels=selected.map((r,i)=>`R${r} → M${houses[i]}`);
-  }
-  const figs=houses.map(h=>theme[h]).filter(Boolean);
-  if(figs.length!==houses.length){
-    out.innerHTML='<span class="bad">Le thème actif ne fournit pas toutes les figures des maisons sélectionnées.</span>';return null;
-  }
-  const result=combineMany8(figs);
-  const resultCode=result?LOIS.figures[result]:null;
-  const exists=sum8Exists(result,theme);
-  out.innerHTML=`
-    <div><b>THÈME LIÉ :</b> M1–M16 · ${Object.values(theme).filter(Boolean).length}/16 figures · <b>${mode==='fixed'?'MODE FIXE':'MODE ROTATION'}</b> · ${figs.length}/8 maisons</div>
-    <div class="sum8-lines">${labels.map((l,i)=>`<div><b>${l}</b> : ${figs[i]}</div>`).join('')}</div>
-    <div class="sum8-sum">
-      <div style="text-align:center;font-size:10px;letter-spacing:.08em;color:#56ddff"><b>FIGURE SOMME</b></div>
-      <div style="text-align:center;font-size:22px;font-weight:1000;color:#eaf8ff;margin:3px 0">${result||'—'}</div>
-      <div style="text-align:center"><b>Code :</b> ${resultCode||'—'} · ${result?(exists?'PRÉSENTE DANS LE THÈME':'ABSENTE DU THÈME'):'COMBINAISON IMPOSSIBLE'}</div>
-      <div class="sum8-symbol">${result?dots(result,true):''}</div>
-    </div>`;
-  return {mode,houses,figures:figs,result,resultCode,exists};
-}
-function initSum8(){
-  renderSum8Selectors(window.MILLIONS?.last?.theme);
-  document.getElementById('sumModeBottom')?.addEventListener('change',()=>{renderSum8Selectors(window.MILLIONS?.last?.theme);calculateHouseSum8(window.MILLIONS?.last?.theme);});
-  document.getElementById('sum8Calculate')?.addEventListener('click',()=>calculateHouseSum8(window.MILLIONS?.last?.theme));
-  SUM8_SLOTS.forEach(slot=>{
-    document.getElementById(slot+'Bottom')?.addEventListener('change',()=>calculateHouseSum8(window.MILLIONS?.last?.theme));
-  });
-  document.querySelectorAll('[data-sum8-preset]').forEach(b=>b.addEventListener('click',()=>setSum8Preset(b.dataset.sum8Preset)));
 }
 
 function run(options={}){
@@ -6959,8 +6849,6 @@ function run(options={}){
      setUI('verdictScore','textContent',gate.explanation);
      setUI('verdictSentence','textContent',gate.publishable?(e4.source==='KOUN'?'Verdict issu du moteur Koun.':'Verdict issu du Tribunal 1N2.'):'Tribunal brut conservé pour audit ; aucune direction R1/R7 n’est inventée.');
    }
-   try{ renderSum8Selectors(t); calculateHouseSum8(t); }
-   catch(err){ console.error('MILLIONS somme 8',err); }
    const uiJobs=[
      ()=>renderControlTheme(t,e1),
      ()=>axisUI(t,validationForUI),
@@ -7815,14 +7703,12 @@ const _clearBtn=document.getElementById('clear'); if(_clearBtn)_clearBtn.onclick
  document.getElementById('squareUI').innerHTML='';
  document.getElementById('squareVerdict').textContent='—';
  setUI('v1n2','textContent','—'); setUI('mainPred','textContent','—');
- if(document.getElementById('topR1R7Status'))document.getElementById('topR1R7Status').textContent='R1 / R7 : EN ATTENTE';
  if(document.getElementById('topThemeStatus')){document.getElementById('topThemeStatus').textContent='⏳ THÈME EN ATTENTE';document.getElementById('topThemeStatus').style.color='#ffd52b';document.getElementById('topThemeStatus').style.borderColor='#8f7410';}
  setUI('detail1n2','textContent','—');
  
 };
 initInformation4D();
 initControlModes();
-initSum8();
 // Aucun lancement automatique.
 // Validation Koun (FI-5) : binôme de M1 en maison angulaire, sommes de l'axe angulaire et de 3-5-11-15 présentes, figure du jour quand la date est saisie.
 // Mode Information 4D : CALCULER LE THÈME / LANCER L’ANALYSE délègue au tirage 4D,

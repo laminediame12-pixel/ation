@@ -234,9 +234,10 @@ FENETRE = '''<section class="theme-window result-window" id="resultWindow" aria-
 '''
 bloc('KOUN-RESULTANTE', FENETRE, '<section class="archive-panel" id="archivePanel">')
 bloc('KOUN-SCHEMAS', '<script id="koun-schemas">\n' + module + '</script>\n', '<script>\n')
-# le bloc des schémas doit suivre celui du thème (le noyau Koun est chargé avant) et précéder le script principal de la page
+# le bloc des schémas doit suivre celui du thème (le noyau Koun est chargé avant) et précéder le script principal de la page ;
+# le bloc de la validation (outils/millions_validation.py) peut se placer entre les deux
 i_theme, i_sch = s.find('<!--/KOUN-THEME-->\n'), s.find('<!--KOUN-SCHEMAS-->\n')
-assert i_theme >= 0 and s.find('<!--/KOUN-THEME-->\n<!--KOUN-SCHEMAS-->\n') == i_theme, 'le bloc des schémas doit suivre immédiatement celui du thème'
+assert i_theme >= 0 and i_sch > i_theme, 'le bloc des schémas doit suivre celui du thème'
 assert s.find('<!--KOUN-RESULTANTE-->') < i_sch, 'la fenêtre doit précéder le script des schémas'
 
 retouche('<div class="item">⚙ RÉSULTANTE</div>',
