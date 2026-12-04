@@ -100,3 +100,15 @@ const nul = l => l.filter(x => x.o === 'N').length;
     return fr(LV.R1.figure) === (fr(L.R7.figure) + 2) % 4 && fr(LV.R7.figure) === (fr(L.R1.figure) + 2) % 4; });
   console.log('\n8. Chaque pôle dans le front protecteur de l\'autre : ' + neutre.length + ' matchs · R1 gagne / nul / R7 gagne ' + f3(tri(neutre)) + ' · nuls ' + nul(neutre) + '/' + neutre.length +
     ' (ailleurs ' + (nul(rows) - nul(neutre)) + '/' + (rows.length - neutre.length) + ') · par lot ' + LOTS.map(x => x + ' ' + f3(tri(neutre.filter(r => r.d.lot === x)))).join(', ')); }
+
+// 9. Le pôle immobile (propriétaire, 2026-12-04 : « Puer en M1 gagne le plus souvent, 90 % des cas : R1 (Puer) ne bouge pas de M1 dans les deux thèmes, principal
+// et vérification »). La vérification garde M1 du principal : un pôle en M1 ne bouge jamais ; ailleurs, un pôle est immobile quand sa maison garde la même figure.
+{ const I = rows.map(r => { const L = M.lire(r.d.m), LV = M.lire(M.themeVerification(L).meres);
+    return Object.assign({}, r, { s1: L.R1.figure === LV.R1.figure, s7: L.R7.figure === LV.R7.figure, puer: L.theme.bases[1] === 1, h1: L.R1.maison }); });
+  const puer = I.filter(r => r.puer);
+  console.log('\n9. Puer en M1 : ' + puer.length + ' matchs (R1 y est toujours en M1 : ' + puer.filter(r => r.h1 === 1).length + ') · R1 gagne / nul / R7 gagne ' + f3(tri(puer)) + ' · par lot ' + LOTS.map(x => x + ' ' + f3(tri(puer.filter(r => r.d.lot === x)))).join(', '));
+  for (const [n, f] of [['R1 immobile', r => r.s1], ['R1 bouge', r => !r.s1], ['R7 immobile', r => r.s7], ['R7 bouge', r => !r.s7], ['les deux immobiles', r => r.s1 && r.s7]]) console.log('   ' + n + ' : ' + f3(tri(I.filter(f))) + ' (' + I.filter(f).length + ')');
+  const g = (q, w) => q.filter(r => r.o === w).length - q.filter(r => r.o === r.v).length;
+  console.log('   règle « le pôle immobile ne perd pas » : victoire de R7 annoncée avec R1 immobile → nul ' + g(I.filter(r => r.v === '2' && r.s1), 'N') + ', → R1 ' + g(I.filter(r => r.v === '2' && r.s1), '1') +
+    ' · victoire de R1 annoncée avec R7 immobile → nul ' + g(I.filter(r => r.v === '1' && r.s7), 'N') + ', → R7 ' + g(I.filter(r => r.v === '1' && r.s7), '2') + ' · les deux immobiles, victoire annoncée → nul ' + g(I.filter(r => r.v !== 'N' && r.s1 && r.s7), 'N'));
+  puer.forEach(r => console.log('     ' + r.d.m.join('-') + ' · ' + r.d.nom + ' · ' + r.d.sc.join('-') + ' · verdict ' + r.v + ' · ' + r.d.lot)); }
