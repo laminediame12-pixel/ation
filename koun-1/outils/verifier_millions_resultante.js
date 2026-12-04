@@ -8,7 +8,7 @@
 //     et la ligne du thème doit donner les mères lancées ;
 //   · les gestes sont refaits dans les deux pages et comparés : toucher une maison du cercle ; choisir une figure dans une branche de la
 //     cartographie (feuille de choix), rétablir cette figure, rétablir toutes les figures ; les 16 figures de la feuille de choix
-//     (numéro, nom, points de chaque niveau) sont comparées au moteur ;
+//     (numéro, nom, points de chaque niveau) sont comparées au moteur, dans les deux pages ;
 //   · un nouveau calcul du thème met à jour la fenêtre ouverte ; les fenêtres THÈME, CARRÉ, BASE et le bouton ACCUEIL la ferment ;
 //   · aucun débordement, sur ordinateur (1400 px) et sur téléphone (390 px) ; la feuille de choix passe au-dessus de la barre.
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_resultante.js
@@ -145,6 +145,8 @@ const premiereDiff = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]
         const s = $('mode'); s.value = mode; s.dispatchEvent(new Event('change'));
         const q = () => $('g').querySelector('g.pk[data-ck="' + ck + '"][data-k="' + br + '"][data-w="' + w + '"]');
         q().dispatchEvent(new MouseEvent('click', { bubbles: true })); out.titre = $('pkT').textContent;
+        out.figures = [...$('pkG').querySelectorAll('.pkb')].map(x => ({ f: +x.dataset.f, texte: x.textContent.trim(),
+          pts: [...x.querySelectorAll('.pkd > span')].map(r => r.querySelectorAll('i').length).join('') }));
         $('pkG').querySelector('.pkb[data-f="' + f + '"]').click(); out.choisie = $('g').innerHTML;
         q().dispatchEvent(new MouseEvent('click', { bubbles: true })); $('pkRaz').click(); out.retablie = $('g').innerHTML;
         q().dispatchEvent(new MouseEvent('click', { bubbles: true })); $('pkClose').click();
@@ -156,12 +158,15 @@ const premiereDiff = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]
       if (qa.cercle !== ka.cercle) ecarts.push(nom + ' : maison M9 touchée, cercle différent de koun.html');
       if (!qa.feuille || qa.boutons !== 16) ecarts.push(nom + ' : feuille de choix non ouverte ou sans ses 16 figures');
       if (qa.titre !== ka.titre) ecarts.push(nom + ' : titre de la feuille « ' + qa.titre + ' », koun.html « ' + ka.titre + ' »');
-      // chaque figure de la feuille de choix : son numéro, son nom et ses points, niveau par niveau, au moteur
-      (qa.figures || []).forEach(x => {
-        figuresFeuille++;
-        if (x.texte !== x.f + ' · ' + N.nom(x.f)) ecarts.push(nom + ' : feuille de choix, figure ' + x.f + ' écrite « ' + x.texte + ' »');
-        if (x.pts !== N.niveaux(x.f).join('')) ecarts.push(nom + ' : feuille de choix, figure ' + x.f + ' dessinée ' + x.pts + ', moteur ' + N.niveaux(x.f).join(''));
-      });
+      // chaque figure de la feuille de choix, dans les deux pages : son numéro, son nom et ses points, niveau par niveau, au moteur
+      for (const [page, figs] of [['1.html', qa.figures], ['koun.html', ka.figures]]) {
+        if (!figs || figs.length !== 16) ecarts.push(nom + ' : ' + page + ', feuille de choix sans ses 16 figures');
+        (figs || []).forEach(x => {
+          figuresFeuille++;
+          if (x.texte !== x.f + ' · ' + N.nom(x.f)) ecarts.push(nom + ' : ' + page + ', feuille de choix, figure ' + x.f + ' écrite « ' + x.texte + ' »');
+          if (x.pts !== N.niveaux(x.f).join('')) ecarts.push(nom + ' : ' + page + ', feuille de choix, figure ' + x.f + ' dessinée ' + x.pts + ', moteur ' + N.niveaux(x.f).join(''));
+        });
+      }
       if (!qa.feuilleFermee || !qa.fermee) ecarts.push(nom + ' : la feuille de choix ne se ferme pas');
       if (qa.choisie !== ka.choisie) ecarts.push(nom + ' : figure choisie, carte différente de koun.html');
       if (qa.choisie === qa.retablie) ecarts.push(nom + ' : la figure choisie ne change pas la carte');

@@ -60,10 +60,6 @@ carto = renomme(carto, [
     ('class="pkb', 'class="kc-pkb', 1),
     ('<span class="pkd">', '<span class="kc-pkd">', 1),
     ('window.CARTO=', 'window.KOUN_CARTO=', 1),
-    # Seule correction d'affichage : dans la feuille de choix, un niveau à deux points montrait un point suivi du texte « "> »
-    # (le .repeat ne portait que sur la fin de la chaîne) ; les parenthèses font répéter le point entier.
-    ('\'<i style="width:7px;height:7px;border-radius:50%;background:\'+ECP[i]+\'"></i>\'.repeat(p===2?2:1)',
-     '(\'<i style="width:7px;height:7px;border-radius:50%;background:\'+ECP[i]+\'"></i>\').repeat(p===2?2:1)', 1),
 ], 'carto')
 for nom, src in (('cercle', cercle), ('carto', carto)):
     assert '</script' not in src.lower() and '<!--' not in src, nom
@@ -77,8 +73,7 @@ ENTETE = '''/* koun — schémas des fronts de la fenêtre « RÉSULTANTE » de 
    Demande du propriétaire (2026-12-04) : « Le bouton RÉSULTANTE : c'est ici qu'on va mettre les schémas Cercle des fronts, cartographie des fronts. »
    Fichier fabriqué par outils/millions_resultante.py, qui le recopie aussi dans 1.html : ne pas le modifier à la main.
    Les deux schémas sont ceux de koun.html, logique inchangée ; seuls les identifiants et les classes sont préfixés (kc…), et leurs points
-   d'entrée s'appellent KOUN_CERCLE.maj(mères) et KOUN_CARTO.maj(mères). Une correction d'affichage : dans la feuille de choix d'une
-   figure, un niveau à deux points montre bien deux points (koun.html y montre un point suivi de « "> »). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
+   d'entrée s'appellent KOUN_CERCLE.maj(mères) et KOUN_CARTO.maj(mères). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
    donne les quatre mères de son thème principal (kounSchemasMaj, à la fin de ce fichier). */
 '''
 FIN = '''

@@ -1407,7 +1407,7 @@ document.getElementById('mode').onchange=e=>{MODE=e.target.value;if(pret)rendre(
 
 const NOMS=['Feu','Air','Eau','Terre'],ECP=['#ef4444','#eab308','#3b82f6','#94a3b8'],BR_N={top:'haut',right:'droite',bot:'bas',left:'gauche'},RL_N={b:'base (anneau rouge)',h:'maison au repos (anneau jaune)',r:'résultante (anneau vert)'};
 let PK=null;
-function dotsHtml(n){return FIGS[n-1].p.map((p,i)=>'<span style="display:flex;gap:2px;justify-content:center">'+'<i style="width:7px;height:7px;border-radius:50%;background:'+ECP[i]+'"></i>'.repeat(p===2?2:1)+'</span>').join('')}
+function dotsHtml(n){return FIGS[n-1].p.map((p,i)=>'<span style="display:flex;gap:2px;justify-content:center">'+('<i style="width:7px;height:7px;border-radius:50%;background:'+ECP[i]+'"></i>').repeat(p===2?2:1)+'</span>').join('')}
 function ouvrirPk(ck,k,w,n){PK={ck:ck,k:k,w:w,n:n};const key=MODE+'|'+ck;
  document.getElementById('pkT').textContent='Branche '+BR_N[k]+' · '+RL_N[w]+' : '+n+' · '+FIGS[n-1].n;
  document.getElementById('pkG').innerHTML=FIGS.map((f,i)=>'<button type="button" class="pkb'+(i+1===n?' on':'')+'" data-f="'+(i+1)+'"><span class="pkd">'+dotsHtml(i+1)+'</span><span>'+(i+1)+' · '+f.n+'</span></button>').join('');

@@ -2,8 +2,7 @@
    Demande du propriétaire (2026-12-04) : « Le bouton RÉSULTANTE : c'est ici qu'on va mettre les schémas Cercle des fronts, cartographie des fronts. »
    Fichier fabriqué par outils/millions_resultante.py, qui le recopie aussi dans 1.html : ne pas le modifier à la main.
    Les deux schémas sont ceux de koun.html, logique inchangée ; seuls les identifiants et les classes sont préfixés (kc…), et leurs points
-   d'entrée s'appellent KOUN_CERCLE.maj(mères) et KOUN_CARTO.maj(mères). Une correction d'affichage : dans la feuille de choix d'une
-   figure, un niveau à deux points montre bien deux points (koun.html y montre un point suivi de « "> »). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
+   d'entrée s'appellent KOUN_CERCLE.maj(mères) et KOUN_CARTO.maj(mères). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
    donne les quatre mères de son thème principal (kounSchemasMaj, à la fin de ce fichier). */
 
 /* ─── Cercle des fronts (koun.html) ─── */
