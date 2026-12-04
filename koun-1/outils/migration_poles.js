@@ -1,0 +1,67 @@
+// MIGRATION DES PÔLES ENTRE LE THÈME PRINCIPAL ET SA VÉRIFICATION, ET LE NUL (propriétaire, 2026-12-04, sur 9-4-1-11, Celta Vigo – Villarreal 1-2) :
+// « le front du pôle de R1 dans la vérification est le front prédateur de R1 dans le thème principal », puis « ça ne sert à rien de trouver quelque chose qui
+// ne sert à rien au moteur. Centre sur cette piste de la migration des pôles dans les deux thèmes, principal et vérification, et surtout le cas du nul ».
+// Chaque pôle garde sa maison dans la vérification (mères = M1, M4, M7, M10 du principal : la première mère, donc la rotation, ne change pas). Sa migration est
+// le front de sa figure dans la vérification, situé par rapport à son front dans le principal : même front, front prédateur (celui qui l'attaque), front
+// protecteur (son front binôme), front proie (celui qu'il attaque). Matchs joués seulement (S13 : outils/corpus.js).
+// Sections : 1) la migration et les résultats ; 2) le nul ; 3) les verdicts du moteur selon la migration ; 4) recherche d'une règle « → nul », choisie sur le
+// lot dev et contrôlée sur jv et nouveau ; 5) refuser les nuls que la migration n'appuie pas.
+// Usage : node outils/migration_poles.js
+const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
+const res = sc => sc[0] > sc[1] ? '1' : sc[0] < sc[1] ? '2' : 'N', fr = f => (f - 1) % 4, LOTS = ['dev', 'jv', 'nouveau'];
+const REL = ['même front', 'front prédateur', 'front protecteur', 'front proie'];
+const lf = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
+function fisher(a, b, c, d) { const n = a + b + c + d, r1 = a + b, c1 = a + c, lp = x => lf(r1) + lf(n - r1) + lf(c1) + lf(n - c1) - lf(n) - lf(x) - lf(r1 - x) - lf(c1 - x) - lf(n - r1 - c1 + x);
+  const p0 = lp(a); let p = 0; for (let x = Math.max(0, c1 - (n - r1)); x <= Math.min(r1, c1); x++) { const q = lp(x); if (q <= p0 + 1e-9) p += Math.exp(q); } return Math.min(1, p); }
+const pf = p => p.toFixed(3).replace('.', ',');
+
+function migration(L) { const LV = M.lire(M.themeVerification(L).meres), r = p => ((fr(LV[p].figure) - fr(L[p].figure)) % 4 + 4) % 4;
+  return { LV, R1: r('R1'), R7: r('R7'), memesMaisons: LV.R1.maison === L.R1.maison && LV.R7.maison === L.R7.maison }; }
+const rows = C.matchs().map(d => { const L = M.lire(d.m), G = migration(L), V = M.verdict(L); let avant = null;
+  for (let i = V.etapes.length - 1; i >= 0; i--) if (V.etapes[i].resultat !== 'N' && !V.etapes[i].qualificatif) { avant = V.etapes[i].resultat; break; }
+  return { d, o: res(d.sc), v: V.decision.resultat, type: V.decision.type || '', avant, boucles: M.boucles(L).domaine, r1: G.R1, r7: G.R7, x1: fr(K.additionner(L.R1.figure, G.LV.R1.figure)),
+    x7: fr(K.additionner(L.R7.figure, G.LV.R7.figure)), dm: ((fr(L.R7.figure) - fr(L.R1.figure)) % 4 + 4) % 4, dv: ((fr(G.LV.R7.figure) - fr(G.LV.R1.figure)) % 4 + 4) % 4, memes: G.memesMaisons }; });
+const tri = l => { const a = { 1: 0, N: 0, 2: 0 }; l.forEach(x => a[x.o]++); return a; }, f3 = a => a[1] + ' / ' + a.N + ' / ' + a[2];
+const nul = l => l.filter(x => x.o === 'N').length;
+
+// 1. La migration
+{ const x = rows.find(r => r.d.m.join('-') === '9-4-1-11');
+  console.log('1. Migration des pôles (' + rows.length + ' matchs joués ; maisons des pôles identiques dans les deux thèmes : ' + rows.filter(r => r.memes).length + ')');
+  console.log('   9-4-1-11 (Celta Vigo – Villarreal, 1-2) : R1 passe dans son ' + REL[x.r1] + ', R7 dans son ' + REL[x.r7]);
+  console.log('   R1 gagne / nul / R7 gagne :');
+  for (const p of ['r1', 'r7']) console.log('     ' + p.toUpperCase() + ' : ' + REL.map((n, k) => n + ' ' + f3(tri(rows.filter(r => r[p] === k)))).join(' · ')); }
+
+// 2. Le nul
+{ const a = rows.filter(r => r.r7 === 3), b = rows.filter(r => r.r7 !== 3), a3 = a.filter(r => r.boucles), b3 = b.filter(r => r.boucles);
+  console.log('\n2. Le nul : R7 qui passe dans son front proie');
+  console.log('   nuls ' + nul(a) + ' sur ' + a.length + ' · ailleurs ' + nul(b) + ' sur ' + b.length + ' · p = ' + pf(fisher(nul(a), a.length - nul(a), nul(b), b.length - nul(b))) + ' · R7 gagne ' + tri(a)[2] + ' fois sur ' + a.length);
+  console.log('   par lot (R1 gagne / nul / R7 gagne) : ' + LOTS.map(l => l + ' ' + f3(tri(a.filter(r => r.d.lot === l)))).join(' · '));
+  console.log('   duels de boucles différentes : nuls ' + nul(a3) + ' sur ' + a3.length + ' · ailleurs ' + nul(b3) + ' sur ' + b3.length + ' · p = ' + pf(fisher(nul(a3), a3.length - nul(a3), nul(b3), b3.length - nul(b3))));
+  console.log('   les autres migrations, part des nuls : ' + ['r1', 'r7'].map(p => REL.map((n, k) => { const l = rows.filter(r => r[p] === k); return p.toUpperCase() + ' ' + n + ' ' + nul(l) + '/' + l.length; }).join(' · ')).join(' · ')); }
+
+// 3. Les verdicts du moteur selon la migration
+{ const N = rows.filter(r => r.v === 'N'), j = l => l.filter(r => r.o === r.v).length;
+  console.log('\n3. Verdicts du moteur (' + j(rows) + ' justes sur ' + rows.length + ' ; égalités annoncées ' + N.length + ', justes ' + j(N) + ')');
+  for (const p of ['r1', 'r7']) REL.forEach((n, k) => { const a = N.filter(r => r[p] === k), b = N.filter(r => r[p] !== k);
+    console.log('   égalité annoncée, ' + p.toUpperCase() + ' ' + n.padEnd(16) + ' : juste ' + j(a) + ' fois sur ' + a.length + ' · sinon ' + j(b) + ' sur ' + b.length + ' · p = ' + pf(fisher(j(a), a.length - j(a), j(b), b.length - j(b)))); });
+  const a = N.filter(r => r.r7 === 3), b = N.filter(r => r.r7 !== 3);
+  console.log('   R7 dans son front proie, par lot : ' + LOTS.map(l => l + ' ' + j(a.filter(r => r.d.lot === l)) + '/' + a.filter(r => r.d.lot === l).length + ' (sinon ' + j(b.filter(r => r.d.lot === l)) + '/' + b.filter(r => r.d.lot === l).length + ')').join(' · '));
+  console.log('   par règle d\'égalité : ' + [...new Set(N.map(r => r.type))].map(t => t + ' ' + j(a.filter(r => r.type === t)) + '/' + a.filter(r => r.type === t).length + ' (sinon ' + j(b.filter(r => r.type === t)) + '/' + b.filter(r => r.type === t).length + ')').join(' · '));
+  for (const v of ['1', '2']) { const l = rows.filter(r => r.v === v), x = l.filter(r => r.r7 === 3), y = l.filter(r => r.r7 !== 3);
+    console.log('   victoire de ' + (v === '1' ? 'R1' : 'R7') + ' annoncée : R7 dans son front proie, juste ' + j(x) + ' fois sur ' + x.length + ' (réel ' + f3(tri(x)) + ') · sinon ' + j(y) + ' sur ' + y.length); } }
+
+// 4. Recherche d'une règle « → nul » tirée de la migration : choisie sur dev, contrôlée sur jv et nouveau. Gain = nuls trouvés − verdicts justes perdus.
+{ const fam = { 'migration R1 × R7': r => r.r1 + '-' + r.r7, 'migration de R1': r => r.r1, 'migration de R7': r => r.r7, 'changement (thème somme) R1 × R7': r => r.x1 + '-' + r.x7,
+    'changement de R1': r => r.x1, 'changement de R7': r => r.x7, 'relation R1-R7, principal × vérification': r => r.dm + '-' + r.dv, 'relation R1-R7 dans la vérification': r => r.dv };
+  const cibles = { '1 ou 2': v => v === '1' || v === '2', '1': v => v === '1', '2': v => v === '2' }, gain = l => nul(l) - l.filter(r => r.o === r.v).length, out = [];
+  for (const [fn, f] of Object.entries(fam)) for (const c of [...new Set(rows.map(f))]) for (const [tn, t] of Object.entries(cibles)) {
+    const s = rows.filter(r => f(r) === c && t(r.v)); if (s.length < 3) continue;
+    out.push({ fn, c, tn, n: s.length, g: LOTS.map(l => gain(s.filter(r => r.d.lot === l))) }); }
+  const ch = out.filter(r => r.g[0] >= 2), best = out.slice().sort((a, b) => (b.g[0] + b.g[1] + b.g[2]) - (a.g[0] + a.g[1] + a.g[2]))[0];
+  console.log('\n4. Règles « → nul » tirées de la migration : ' + out.length + ' essayées · gain d\'au moins 2 verdicts sur dev : ' + ch.length +
+    ' · la meilleure sur les 282 : ' + best.fn + ' = ' + best.c + ', victoire de ' + best.tn + ' annoncée (' + best.n + ' matchs) : gain ' + (best.g[0] + best.g[1] + best.g[2]) + ' (dev ' + best.g[0] + ', jv ' + best.g[1] + ', nouveau ' + best.g[2] + ')');
+  ch.forEach(r => console.log('   ' + r.fn + ' = ' + r.c + ' · annoncé ' + r.tn + ' · gain dev ' + r.g[0] + ', jv ' + r.g[1] + ', nouveau ' + r.g[2])); }
+
+// 5. Refuser les égalités que la migration n'appuie pas (R7 hors de son front proie) : le verdict d'avant l'égalité revient
+{ const l = rows.filter(r => r.v === 'N' && r.r7 !== 3), g = q => q.filter(r => r.avant === r.o).length - nul(q);
+  console.log('\n5. Égalités sans R7 dans son front proie, rendues au verdict d\'avant : ' + l.length + ' matchs · gain ' + g(l) + ' (' + LOTS.map(x => x + ' ' + g(l.filter(r => r.d.lot === x))).join(', ') + ')'); }
