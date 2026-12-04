@@ -6,6 +6,10 @@
 //   · le tableau de la chaîne (mères, place, verdict de chaque thème) et les figures absentes du thème affiché ;
 //   · la petite fenêtre du verdict de chaque thème dérivé (nul, ou victoire de l'équipe 1 ou 2 avec les noms saisis), et la liste des verdicts
 //     dans la vue superposée : noms saisis pour les thèmes joués, un seul nom pour les thèmes tirés au hasard, aucun pour les cas particuliers.
+//   · les maisons de calcul (somme des figures), sous les figures absentes : pour des thèmes joués, tirés au hasard et particuliers, dans la vue du
+//     principal, de D1 et de la superposition, chaque combinaison proposée et des choix de maisons au hasard, couche base et couche résultante, cliqués
+//     dans la page : même grille et même résultat que l'outil de koun.html cliqué de la même façon sur le même thème ; les maisons choisies restent
+//     quand la vue change.
 // Puis la mise en page : aucun débordement horizontal, et la fenêtre du verdict ne couvre aucune maison, sur ordinateur (1400 px) et sur téléphone (390 px).
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_theme.js
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
@@ -149,6 +153,77 @@ function controler(nom, q, Ls, D, ecarts) {
   const remise = await p.evaluate(FIG => { run({ mothersOverride: [4, 6, 2, 2].map(n => FIG[n - 1]) }); openThemeWindow(); kounThemeVue('2'); run({ mothersOverride: [12, 3, 7, 9].map(n => FIG[n - 1]) }); return document.querySelector('#kounThemeBar .k-tab.on').textContent; }, FIG);
   if (remise !== 'THÈME PRINCIPAL') ecarts.push('changement de thème : la vue reste sur « ' + remise + ' »');
 
+  // Maisons de calcul : la page et koun.html, cliquées de la même façon sur le même thème, donnent la même grille et le même résultat.
+  const kp = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+  kp.on('pageerror', e => erreurs.push('koun.html pageerror : ' + e.message));
+  await kp.goto('file://' + path.join(R, 'koun.html'), { waitUntil: 'domcontentloaded' });
+  await kp.waitForFunction(() => window.CALC && window.KOUN4, null, { timeout: 30000 });
+  const nPre = 11, nImp = M.combinaisonsListe().length, hasardMaisons = n => { const t = new Set(); while (t.size < n) t.add(1 + crypto.randomInt(16)); return [...t]; };
+  const choix = [];
+  for (let i = 0; i < nPre; i++) choix.push({ t: 'p', i }); for (let i = 0; i < nImp; i++) choix.push({ t: 'c', i });
+  [1, 2, 3, 5, 8, 16].forEach(n => choix.push({ h: hasardMaisons(n) })); choix.push({ h: [] });
+  const norm = t => t.replace(/\s+/g, ' ').trim().replace('Sélectionne au moins deux maisons.', 'Sélectionnez au moins deux maisons.');
+  const statsCalc = { themes: 0, resultats: 0 };
+  const lotCalc = speciaux.concat(joues.slice(0, 40), hasard.slice(0, 40));
+  for (const m of lotCalc) {
+    const L0 = M.lire(m), TD = M.themesDerives(L0), nom = 'calcul ' + m.join('-');
+    const vuesC = [['P', m, 'THÈME PRINCIPAL']].concat(TD.derives.length ? [['1', TD.derives[0], 'D1'], ['S', m, 'THÈME PRINCIPAL']] : []);
+    const page = await p.evaluate(({ m, FIG, vuesC, choix }) => {
+      run({ mothersOverride: m.map(n => FIG[n - 1]) }); openThemeWindow();
+      const lire = () => ({ g: document.getElementById('kounCalcGrid').textContent, o: document.getElementById('kounCalcOut').textContent,
+        cl: document.getElementById('kounCalcOut').className, on: [...document.querySelectorAll('#kounCalcGrid .on')].map(x => +x.dataset.h) });
+      const r = {};
+      for (const [v] of vuesC) {
+        kounThemeVue(v);
+        const info = document.getElementById('themeWindowInfo'), enfants = [...info.children].map(x => x.className);
+        const z = { titre: document.querySelector('#kounCalc .k-calc-t').firstChild.textContent, ordre: enfants.join(' '), debut: lire().on, res: [] };
+        for (const couche of ['base', 'res']) {
+          const sel = document.querySelector('#kounCalc select'); sel.value = couche; sel.dispatchEvent(new Event('change'));
+          for (const c of choix) {
+            if (c.t) document.querySelectorAll('#kounCalc .k-calc-pre button')[c.t === 'p' ? c.i : 11 + c.i].click();
+            else { [...document.querySelectorAll('#kounCalc .k-calc-c button')].find(x => x.textContent === 'Effacer').click(); c.h.forEach(h => document.querySelector('#kounCalcGrid button[data-h="' + h + '"]').click()); }
+            z.res.push(lire());
+          }
+        }
+        r[v] = z;
+      }
+      closeThemeWindow(); return r;
+    }, { m, FIG, vuesC, choix });
+    statsCalc.themes++;
+    let dernier = null;
+    for (const [v, mv, titre] of vuesC) {
+      const z = page[v];
+      if (z.titre !== 'MAISONS DE CALCUL : SOMME DES FIGURES · ' + titre) ecarts.push(nom + ' vue ' + v + ' : titre « ' + z.titre + ' »');
+      if (z.ordre !== 'k-abs k-calc') ecarts.push(nom + ' vue ' + v + ' : bas de la fenêtre « ' + z.ordre + ' », attendu les figures absentes puis les maisons de calcul');
+      if (dernier && z.debut.join() !== dernier.join()) ecarts.push(nom + ' vue ' + v + ' : maisons choisies perdues au changement de vue (' + z.debut.join(',') + ' au lieu de ' + dernier.join(',') + ')');
+      const ref = await kp.evaluate(({ mv, choix }) => {
+        CALC.maj(mv);
+        const r = [], lay = document.getElementById('cLay');
+        for (const couche of ['base', 'res']) {
+          lay.value = couche; lay.onchange();
+          for (const c of choix) {
+            if (c.t) document.querySelector(c.t === 'p' ? '#cPre button[data-i="' + c.i + '"]' : '#cPre button[data-c="' + c.i + '"]').click();
+            else { document.getElementById('cClr').click(); c.h.forEach(h => document.querySelector('#cGrid .hp[data-h="' + h + '"]').click()); }
+            const o = document.getElementById('cOut');
+            r.push({ g: document.getElementById('cGrid').textContent, o: o.textContent, cl: o.className, on: [...document.querySelectorAll('#cGrid .hp.on')].map(x => +x.getAttribute('data-h')) });
+          }
+        }
+        return r;
+      }, { mv, choix });
+      ref.forEach((k, i) => {
+        const q = z.res[i], c = choix[i % choix.length], quoi = nom + ' vue ' + v + ' couche ' + (i < choix.length ? 'base' : 'résultante') + ' ' + (c.t ? c.t + c.i : 'maisons ' + c.h.join(','));
+        statsCalc.resultats++;
+        if (norm(q.g) !== norm(k.g)) ecarts.push(quoi + ' : grille « ' + norm(q.g) + ' », koun.html « ' + norm(k.g) + ' »');
+        if (norm(q.o) !== norm(k.o)) ecarts.push(quoi + ' : résultat « ' + norm(q.o) + ' », koun.html « ' + norm(k.o) + ' »');
+        const pr = x => /\bpr\b/.test(x) ? 'présente' : /\bab\b/.test(x) ? 'absente' : 'aucun';
+        if (pr(q.cl) !== pr(k.cl)) ecarts.push(quoi + ' : présence ' + pr(q.cl) + ', koun.html ' + pr(k.cl));
+        if (q.on.join() !== k.on.slice().sort((x, y) => x - y).join()) ecarts.push(quoi + ' : maisons choisies ' + q.on.join(',') + ', koun.html ' + k.on.join(','));
+      });
+      dernier = z.res[z.res.length - 1].on;
+    }
+  }
+  await kp.close();
+
   // Mise en page, ordinateur et téléphone : aucun débordement, dans chaque vue
   const mesures = [];
   for (const [nomE, vp] of [['ordinateur', { width: 1400, height: 1000 }], ['téléphone', { width: 390, height: 844 }]]) {
@@ -164,13 +239,15 @@ function controler(nom, q, Ls, D, ecarts) {
           const fv = document.querySelector('#themePyramid .k-vd'), fr = fv && fv.getBoundingClientRect(), py = document.getElementById('themePyramid').getBoundingClientRect();
           const couvre = fr ? cells.filter(c => { const z = c.getBoundingClientRect(); return fr.left < z.right && fr.right > z.left && fr.top < z.bottom && fr.bottom > z.top; }).map(c => 'M' + c.dataset.h) : [];
           if (fr && (fr.left < py.left - 1 || fr.right > py.right + 1 || fv.scrollWidth > fv.clientWidth + 1)) couvre.push('hors de la pyramide');
-          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height) });
+          const kc = document.getElementById('kounCalc'), calc = kc ? kc.scrollWidth - kc.clientWidth + [...kc.querySelectorAll('.k-calc-m,.k-calc-b')].filter(x => x.scrollWidth > x.clientWidth + 1).length : -1;
+          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height), calc });
         }
         closeThemeWindow(); return out;
       }, { m, FIG });
       r.forEach(x => {
         mesures.push(nomE + ' ' + m.join('-') + ' ' + x.v + ' : pyramide ' + x.haut + ' px');
         if (x.fenetre > 0) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre déborde de ' + x.fenetre + ' px');
+        if (x.calc !== 0) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : maisons de calcul ' + (x.calc < 0 ? 'absentes' : 'qui débordent (' + x.calc + ')'));
         if (x.deb.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : figures qui sortent de leur case ' + x.deb.join(' '));
         if (x.couvre.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre du verdict couvre ' + x.couvre.join(' '));
         if (x.verdict !== (x.v !== 'P')) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : fenêtre du verdict ' + (x.verdict ? 'présente' : 'absente'));
@@ -180,6 +257,7 @@ function controler(nom, q, Ls, D, ecarts) {
   await b.close();
   console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés');
   console.log('  thèmes dérivés par thème : ' + JSON.stringify(stats.derives) + ' · figures absentes par thème : ' + JSON.stringify(stats.absentes) + ' · niveaux activés (M1 à M15, thèmes principaux) : ' + stats.actives);
+  console.log('Maisons de calcul : ' + statsCalc.themes + ' thèmes, ' + statsCalc.resultats + ' résultats comparés à koun.html (combinaisons proposées et maisons au hasard, couches base et résultante)');
   mesures.forEach(x => console.log('  ' + x));
   console.log('Écarts : ' + ecarts.length); ecarts.slice(0, 30).forEach(e => console.log('  ' + e));
   console.log('Erreurs de page : ' + erreurs.length); [...new Set(erreurs)].slice(0, 20).forEach(e => console.log('  ' + e));

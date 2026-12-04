@@ -10,6 +10,9 @@
    · Thèmes dérivés (KOUN4.themesDerives) : chacun prend pour mères les figures de M1, M4, M7, M10 du précédent, jusqu'au retour sur un thème
      déjà vu. Chacun s'affiche seul avec la même représentation, ou tous superposés dans les maisons du principal, avec le tableau de la chaîne.
    · En bas : les figures absentes du thème affiché (ni en base ni en résultante), à la place des cases R1, R7, VALIDATION et THÈME PRINCIPAL.
+   · Dessous (propriétaire, 2026-12-04 : « Aussi niveau thème Maisons de calcul : somme des figures. En bas où on a les figures absentes ») : l'outil
+     « Maisons de calcul : somme des figures » de koun.html, même calcul et mêmes textes, pour le thème affiché : maisons choisies une à une ou par
+     combinaison, couche base ou résultante, figure somme, présence dans le thème, équivalence, caractère et lecture de la combinaison.
    · Chaque thème dérivé porte son verdict (moteur Koun) dans une petite fenêtre à droite de la pyramide : nul, ou victoire de l'équipe 1
      (domicile, R1) ou de l'équipe 2 (extérieur, R7), avec les noms saisis dans la page ; la vue superposée liste les verdicts de tous les dérivés.
    Recopié dans 1.html par outils/millions_theme.py. */
@@ -129,6 +132,82 @@
       }).join('') : '<div class="k-abs-vide">Les 16 figures sont présentes.</div>') + '</div></div>';
   }
 
+  // Maisons de calcul : somme des figures. L'outil de koun.html (même calcul, mêmes textes), placé sous les figures absentes, pour le thème affiché
+  // (principal ou dérivé ; le principal dans la vue superposée). Les maisons choisies et la couche restent quand la vue ou le thème change, comme dans koun.html.
+  var PRE = [['Front A (Feu) : 1-5-9-13', [1, 5, 9, 13]], ['Front B (Air) : 2-6-10-14', [2, 6, 10, 14]], ['Front C (Eau) : 3-7-11-15', [3, 7, 11, 15]], ['Front D (Terre) : 4-8-12-16', [4, 8, 12, 16]],
+    ['Angulaire complète : 1-4-7-10-13-16', [1, 4, 7, 10, 13, 16]], ['Semi-angulaire : 1-4-7-10', [1, 4, 7, 10]], ['Circuit souverain : 1-3-5-11-13', [1, 3, 5, 11, 13]],
+    ['Diagonale 1-6-11-16', [1, 6, 11, 16]], ['Diagonale 4-7-10-13', [4, 7, 10, 13]], ['Moulin : 3-5-14-12', [3, 5, 14, 12]], ['Moulin : 2-9-15-8', [2, 9, 15, 8]]];
+  var IMP = M && M.combinaisonsListe ? M.combinaisonsListe() : [];
+  var calc = { sel: {}, couche: 'base', L: null, titre: '' };
+  function calcSource(h) { return calc.couche === 'res' ? calc.L.resu(h) : calc.L.base(h); }
+  function calcGrille() {
+    var g = '', h, f;
+    for (h = 1; h <= 16; h++) {
+      f = calcSource(h);
+      g += '<button type="button" class="k-calc-m' + (calc.sel[h] ? ' on' : '') + '" data-h="' + h + '" aria-pressed="' + !!calc.sel[h] + '" onclick="kounCalcMaison(' + h + ')"><b>M' + h + '</b>' + f + '·' + esc(K.nom(f).split(' ')[0]) + '</button>';
+    }
+    return g;
+  }
+  // Lecture de la combinaison (couche base) : KOUN4.lectureCombinaison, avec les textes de koun.html.
+  function calcLecture(LL, hs) {
+    var C = M.lectureCombinaison(LL, hs), N = K.nom, mh = function (l) { return 'M' + l.join(', M'); };
+    var at = C.rapide ? 'figure rapide' : C.attaquee ? 'figure attaquée par ' + N(C.antagoniste) + ' (base de ' + mh(C.antagonisteEnBase) + ')' :
+      C.antagonisteEnBase.length ? 'attaque de ' + N(C.antagoniste) + ' bloquée par le protecteur ' + N(C.protecteur) + ' (' + mh(C.protecteurEnBase) + ')' : 'figure ni rapide ni attaquée';
+    var ds = ['R1', 'R7'].filter(function (p) { return C.designes[p].length; }).map(function (p) {
+      return p + ' (' + C.designes[p].map(function (h) { return 'M' + h + ' ' + N(LL.theme.bases[h]); }).join(', ') + ')';
+    }).join(' · ') || 'aucun';
+    var h = '<div class="k-calc-s k-calc-l"><b>Lecture</b> : ' + esc(at) + ' · binôme ' + esc(N(C.binome)) + (C.binomeLie ? ' lié' : ' isolé') + ' → but attendu : <b>' + (C.attendu ? 'oui' : 'non') +
+      '</b> · pôles désignés (front portant ' + esc(N(C.figure)) + ' ou son protecteur ' + esc(N(C.protecteur)) + ') : ' + esc(ds) + '</div>';
+    if (C.liste) h += '<div class="k-calc-i"><div class="k-calc-it">Implication (' + esc(C.liste.nom) + ') : ' + esc(C.implication) + '</div>' +
+      (C.notes.length ? '<div class="k-calc-n">' + esc(C.notes.join(' · ')) + '</div>' : '') + '<div class="k-calc-s">' + esc(C.liste.obs) + ' · ' + esc(C.liste.statut) + '</div></div>';
+    return h;
+  }
+  // Résultat : figure somme des maisons choisies (couche base ou résultante), sa présence dans le thème, son équivalence, son caractère, la lecture.
+  function calcSortie() {
+    var L = calc.L, res = calc.couche === 'res', hs = Object.keys(calc.sel).map(Number).sort(function (a, b) { return a - b; }), h;
+    if (hs.length < 2) return { cl: '', html: 'Sélectionnez au moins deux maisons.' };
+    var f = hs.map(calcSource).reduce(K.additionner), B = [], R = [], loc = [];
+    for (h = 1; h <= 16; h++) { if (L.base(h) === f) B.push(h); if (h !== 16 && L.resu(h) === f) R.push(h); }
+    var pr = B.length + R.length > 0;
+    if (B.length) loc.push('Base : M' + B.join(', M'));
+    if (R.length) loc.push('Résultante : M' + R.join(', M'));
+    var o = '<div class="k-calc-f">' + f + ' — ' + esc(K.nom(f)) + ' ' + points(f) + '</div><div class="k-calc-s">' + (res ? 'Résultantes' : 'Bases') + ' : ' +
+      hs.map(function (x) { return 'M' + x; }).join(' + ') + '</div><div class="k-calc-p">' + (pr ? 'Présente dans le thème (' + loc.join(' · ') + ')' : 'Absente du thème') + '</div>';
+    if (!res) {
+      var E = M.equivalences(hs);
+      o += '<div class="k-calc-s">Équivalente (même figure dans tout thème) à M' + E.forme.join(' + M') + ' (forme sur M1 à M8) · la plus courte : M' + E.minimale.join(' + M') +
+        ' · il n\'existe que ' + E.fonctions + ' combinaisons distinctes (255 non nulles)</div>';
+    }
+    var n = K.niveaux(f), s = n.filter(function (v) { return v === 2; }).length,
+      cl = s === 0 ? 'tout ouverte (Via)' : s === 4 ? 'toute fermée (Populus)' : s === 1 ? 'fermante' : s === 3 ? 'ouvrante' : (n[3] === 2 ? 'mobile (Terre saturée)' : 'fixe (Terre non saturée)'),
+      vi = n[0] === 2 && n[1] === 2 ? 'rapide (Feu et Air saturés, front D)' : n[0] === 1 && n[1] === 1 ? 'lente (Feu et Air ouverts, front A)' : 'intermédiaire (front ' + 'ABCD'.charAt((f - 1) % 4) + ')';
+    o += '<div class="k-calc-s">Figure ' + cl + ' · rythme ' + vi + ' · lecture du propriétaire, à vérifier avec les minutes des buts</div>';
+    o += res ? '<div class="k-calc-s">Lecture et implications : couche Base.</div>' : calcLecture(L, hs);
+    return { cl: pr ? 'pr' : 'ab', html: o };
+  }
+  function calcBloc() {
+    if (!calc.L) return '';
+    var s = calcSortie();
+    return '<div class="k-calc" id="kounCalc"><div class="k-calc-t">MAISONS DE CALCUL : SOMME DES FIGURES · ' + esc(calc.titre) +
+      '<small>choisissez au moins deux maisons, ou une combinaison ; la somme est calculée sur la couche choisie</small></div><div class="k-calc-pre">' +
+      PRE.map(function (p, i) { return '<button type="button" class="btn k-calc-b" onclick="kounCalcChoix(\'p\',' + i + ')">' + p[0] + '</button>'; }).join('') +
+      '<span>Combinaisons de la liste et leur implication :</span>' +
+      IMP.map(function (c, i) { return '<button type="button" class="btn k-calc-b k-calc-imp" onclick="kounCalcChoix(\'c\',' + i + ')">' + esc(c.nom) + ' : ' + c.maisons.join('-') + '</button>'; }).join('') +
+      '</div><div class="k-calc-c">Couche : <select aria-label="couche" onchange="kounCalcCouche(this.value)"><option value="base"' + (calc.couche === 'base' ? ' selected' : '') + '>Base</option><option value="res"' +
+      (calc.couche === 'res' ? ' selected' : '') + '>Résultante</option></select><button type="button" class="btn k-calc-b" onclick="kounCalcEffacer()">Effacer</button></div>' +
+      '<div class="k-calc-g" id="kounCalcGrid">' + calcGrille() + '</div><div class="k-calc-o' + (s.cl ? ' ' + s.cl : '') + '" id="kounCalcOut">' + s.html + '</div></div>';
+  }
+  function calcMaj() {
+    var d = root.document, g = d && d.getElementById('kounCalcGrid'), o = d && d.getElementById('kounCalcOut');
+    if (!g || !o || !calc.L) return;
+    var s = calcSortie();
+    g.innerHTML = calcGrille(); o.className = 'k-calc-o' + (s.cl ? ' ' + s.cl : ''); o.innerHTML = s.html;
+  }
+  root.kounCalcMaison = function (h) { h = +h; if (calc.sel[h]) delete calc.sel[h]; else if (h >= 1 && h <= 16) calc.sel[h] = 1; calcMaj(); };
+  root.kounCalcChoix = function (t, i) { var c = t === 'c' ? IMP[+i] && IMP[+i].maisons : PRE[+i] && PRE[+i][1]; if (!c) return; calc.sel = {}; c.forEach(function (h) { calc.sel[h] = 1; }); calcMaj(); };
+  root.kounCalcCouche = function (v) { calc.couche = v === 'res' ? 'res' : 'base'; calcMaj(); };
+  root.kounCalcEffacer = function () { calc.sel = {}; calcMaj(); };
+
   // Tableau de la chaîne des dérivés (le même que dans koun.html) ; une ligne cliquée affiche ce thème.
   function chaine(L0, TD, E) {
     var b0 = L0.theme.bases, nD = TD.derives.length, lignes = [['Principal', L0.theme.meres, 0]].concat(TD.derives.map(function (m, i) { return ['D' + (i + 1), m, i + 1]; }));
@@ -186,8 +265,10 @@
       out.innerHTML = pyramide(L, D, k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : '');
       note.className = 'k-note';
       note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD, E) : '');
-      if (info) { info.className = 'theme-window-info k-info'; info.innerHTML = absentes(vue === 'S' ? L0 : L, k ? 'D' + k : 'THÈME PRINCIPAL'); }
+      calc.L = vue === 'S' ? L0 : L; calc.titre = k ? 'D' + k : 'THÈME PRINCIPAL';
+      if (info) { info.className = 'theme-window-info k-info'; info.innerHTML = absentes(calc.L, calc.titre) + calcBloc(); }
     } catch (e) {
+      calc.L = null;
       out.innerHTML = '<div class="k-err">Moteur Koun : ' + esc((e && e.message) || e) + '</div>'; bar.innerHTML = ''; note.innerHTML = ''; if (info) info.innerHTML = '';
       if (root.console) root.console.error('KOUN thème', e);
     }

@@ -151,6 +151,8 @@ Par camp annoncé, Koun est juste dans ces proportions :
 
 ### Validation du thème
 
+Depuis le 2026-12-04, la page valide le thème avec FI-5, la validation de Koun (§ 7). Les mesures ci-dessous portent sur l'ancienne validation MILLIONS.
+
 MILLIONS valide 106 thèmes sur 213.
 
 Les 107 rejets ont ces causes (un thème peut en cumuler plusieurs) :
@@ -229,10 +231,11 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | Commande | Ce qu'elle fait |
 |---|---|
 | `python3 outils/millions_verdict.py` | Recopie le moteur et le pont dans la page. À relancer après chaque mise à jour du moteur. |
-| `node outils/verifier_millions.js` | Contrôle la page : affichage = moteur, aucune erreur. |
+| `node outils/verifier_millions.js` | Contrôle la page : affichage = moteur, aucune erreur ; validation de la page = FI-5 du moteur (avec le jour de la date), critères et panneau VALIDATION DU THÈME tels que le moteur les donne. |
+| `python3 outils/millions_validation.py` | Recopie la validation Koun (`millions/validation-koun.js`) dans la page et y branche verifyTheme16, le panneau VALIDATION DU THÈME, le statut d'un thème refusé et le message d'échec du tirage 4D (§ 7). À relancer après `millions_verdict.py`. |
 | `node outils/fouille_millions.js` | Refait toutes les mesures ci-dessus. |
-| `python3 outils/millions_theme.py` | Recopie la fenêtre THÈME (`millions/theme-koun.js`) dans la page : base et résultante dans chaque maison, niveaux activés, thèmes dérivés, figures absentes. À relancer après `millions_verdict.py`. |
-| `node outils/verifier_millions_theme.js` | Contrôle la fenêtre THÈME sur 520 thèmes : chaque maison de chaque vue (principal, D1 à Dn, dérivés superposés), le tableau de la chaîne et les figures absentes sont comparés au moteur ; aucun débordement sur ordinateur ni sur téléphone. |
+| `python3 outils/millions_theme.py` | Recopie la fenêtre THÈME (`millions/theme-koun.js`) dans la page : base et résultante dans chaque maison, niveaux activés, thèmes dérivés, figures absentes. À relancer après `millions_verdict.py`. Dessous, les maisons de calcul : somme des figures (§ 7). |
+| `node outils/verifier_millions_theme.js` | Contrôle la fenêtre THÈME sur 520 thèmes : chaque maison de chaque vue (principal, D1 à Dn, dérivés superposés), le tableau de la chaîne et les figures absentes sont comparés au moteur ; aucun débordement sur ordinateur ni sur téléphone. Maisons de calcul : 87 thèmes, chaque combinaison proposée et des maisons au hasard, couches base et résultante, cliquées dans la page et dans koun.html : même grille, même résultat (11 220 résultats). |
 | `python3 outils/millions_carre.py` | Fenêtre CARRÉ : chaque maison ne garde que son numéro et sa figure (base, résultante, niveaux activés comme dans la fenêtre THÈME) ; noms, directions, codes et étiquettes des côtés retirés. À relancer après `millions_theme.py`. |
 | `node outils/verifier_millions_carre.js` | Contrôle la fenêtre CARRÉ sur 513 thèmes : chaque maison comparée au moteur, rien d'autre que le numéro dans la case, axes et figure somme intacts, aucun débordement sur ordinateur ni sur téléphone. |
 | `python3 outils/millions_resultante.py` | Fenêtre RÉSULTANTE (bouton de la barre) : fabrique `millions/schemas-koun.js` à partir de koun.html (cercle des fronts, cartographie des fronts : même logique, identifiants et classes préfixés `kc`) et le recopie dans la page, liés au thème principal. À relancer après `millions_carre.py`. |
@@ -240,7 +243,7 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `python3 outils/millions_barre.py` | Barre de navigation sur téléphone : sous 800 px, la barre prend la hauteur de ses trois rangées, et les fenêtres (titre, FERMER) et le haut de la page commencent sous elle (la page mesure son bas). Sur ordinateur, rien ne bouge. Ajoute aussi `kounRetour()`, appelée par le bouton Retour d'Android dans l'application MILLIONS : elle ferme la feuille de choix, les archives ou la fenêtre ouverte. À relancer après `millions_resultante.py`. |
 | `node outils/verifier_millions_barre.js` | Contrôle la barre de 320 à 1920 px : boutons dans son fond, haut de la page et titre et FERMER des quatre fenêtres dessous et libres, vrai clic sur FERMER, marges d'ordinateur inchangées ; sur un iPhone 13 émulé, chaque fenêtre s'ouvre et se ferme au doigt. |
 | `node outils/archive_koun.js` | Archive des matchs (lots, thèmes valides pour Koun, scores réels) dans koun.html (bouton 📁) et dans la page MILLIONS : onglet « ARCHIVE KOUN » du panneau ▤ ARCHIVES (`millions/archive-koun.js`, voir § 6). À relancer après chaque nouveau résultat ou nouveau lot, puis refaire l'APK. |
-| `node outils/verifier_millions_archive.js` | Contrôle l'archive de la page : mêmes données que koun.html ; les 527 lignes chargées une à une (mères, équipes, date, championnat, verdict Koun et FI-5 = moteur, case VERDICT FINAL, étiquette de validation MILLIONS) ; filtres ; saisie, export et effacement d'un score ; onglet des sauvegardes ; de 320 à 1920 px, le panneau sous la barre, sans débordement. |
+| `node outils/verifier_millions_archive.js` | Contrôle l'archive de la page : mêmes données que koun.html ; les 527 lignes chargées une à une (mères, équipes, date, championnat, verdict Koun et FI-5 = moteur, case VERDICT FINAL, validation de la page = FI-5 du moteur, panneau de validation et statut du haut, étiquette seulement si la page refuse le thème, ligne du compte) ; filtres ; saisie, export et effacement d'un score ; onglet des sauvegardes ; de 320 à 1920 px, le panneau sous la barre, sans débordement. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -254,5 +257,31 @@ Propriétaire : « Ajoute l'archive dans le fichier 1 ». Le panneau ▤ ARCHIVE
   - **Saisie d'un score :** elle est gardée dans le navigateur (même clé que koun.html) et s'exporte dans le même fichier JSON.
 - **SAUVEGARDÉS** : les thèmes sauvegardés avec 💾 SAUVEGARDE, comme avant.
 
-Les thèmes de l'archive sont valides pour Koun, mais la validation de MILLIONS n'en accepte que 254 sur 527. Pour les 273 autres, chaque ligne porte « ✗ non validé par MILLIONS ». Une fois chargés, la page affiche « thème non validé » et montre le verdict Koun pour l'audit, sans le publier, comme pour un thème saisi à la main.
+Les thèmes de l'archive sont valides pour Koun. L'ancienne validation de MILLIONS n'en acceptait que 254 sur 527 ; depuis que la page valide avec FI-5 (§ 7), les 527 sont validés avec la date de leur match. Une ligne n'est marquée « ✗ THÈME NON VALIDÉ » que si la page refuse le thème ; la ligne du compte donne le nombre de thèmes validés.
 
+## 7. Validation du thème = validation Koun, et maisons de calcul (2026-12-04)
+
+Propriétaire : « La validation du thème prend celle de koun pour le fichier 1 : figure du jour ; binôme de M1 (présence plus adéquate en axe angulaire ou en 3-5-11-15) ; figure somme de l'axe angulaire (présence plus adéquate en axe angulaire ou 3-5-11-15) ; figure somme de 3-5-11-15 (présence plus adéquate dans cet axe-là ou axe angulaire). Aussi niveau thème : maisons de calcul : somme des figures. En bas, où on a les figures absentes. »
+
+**Validation (`millions/validation-koun.js`, recopié par `outils/millions_validation.py`).** verifyTheme16, que lisent le calcul, le tirage 4D, le statut du haut, la publication du verdict et l'archive, renvoie maintenant FI-5 du moteur Koun :
+
+| Critère | Règle de Koun (valide si tous sont remplis) |
+|---|---|
+| Figure du jour | présente (base ou résultante), quand la date est saisie ; sans date, non vérifiée, comme dans koun.html ; le tirage 4D exige la date |
+| Binôme de M1 | en maison angulaire (1, 4, 7, 10) |
+| Somme de l'axe angulaire (M1+M4+M7+M10) | présente dans le thème |
+| Somme de 3-5-11-15 (M3+M5+M11+M15) | présente dans le thème |
+
+- **Panneau VALIDATION DU THÈME :** les quatre critères avec la figure, ses maisons (B base, R résultante), le résultat, puis pour le binôme et les deux sommes la « présence plus adéquate » : maisons de la figure dans l'axe angulaire et dans 3-5-11-15 (3-5-11-15 d'abord pour sa propre somme). Cette place est montrée ; elle ne change pas la validation de Koun.
+- **Statut d'un thème refusé :** les raisons de Koun, par exemple « binôme de M1 (Via) absent » ou « binôme de M1 (…) hors des maisons angulaires (B M3) ».
+- **L'ancienne validation MILLIONS** (axe du verdict ∧ (succédent ∨ cadent) ∧ binôme ∧ figure planétaire du jour) reste dans la page sous le nom verifyTheme16Millions, inutilisée.
+- **Sur les 281 thèmes joués** (avec leur date quand elle est connue) : la page valide 255 thèmes ; l'ancienne validation en validait 139. 128 thèmes sont validés en plus, 12 ne le sont plus.
+- **Sur les 65 536 thèmes, avec chacun des 7 jours :** FI-5 valide 25,5 % des cas (26,4 % sans la figure du jour). Le binôme de M1 est hors des maisons angulaires dans 52,3 % des thèmes. Si le binôme en 3-5-11-15 validait aussi, la part valide passerait à 47,1 %. Ce n'est pas la règle de Koun, et la page ne l'applique pas : la question est posée au propriétaire.
+
+**Maisons de calcul : somme des figures (fenêtre THÈME, sous les figures absentes).** C'est l'outil de koun.html, avec le même calcul et les mêmes textes, appliqué au thème affiché (le principal, un dérivé, ou le principal dans la vue superposée) :
+
+- **Choix des maisons :** une à une, ou par combinaison proposée (fronts A à D, angulaire complète, semi-angulaire, circuit souverain, diagonales, moulins), ou par les combinaisons de la liste et leur implication.
+- **Couche :** base ou résultante.
+- **Résultat :** la figure somme, sa présence dans le thème (maisons en base et en résultante), son équivalence (couche base), son caractère et son rythme, et la lecture de la combinaison avec son implication.
+- **Changement de vue ou de thème :** les maisons choisies restent.
+- **Contrôle :** `node outils/verifier_millions_theme.js` compare 11 220 résultats à koun.html, avec 0 écart.
