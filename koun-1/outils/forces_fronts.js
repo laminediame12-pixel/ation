@@ -45,7 +45,10 @@ const LECTURES = {
   // l'expérience du propriétaire (section 4) : le camp d'un pôle = ses amis (son front) + ses protecteurs (son front binôme) ; attaquant X + W, attaqué Y + Z
   A1: { nom: 'A1 — l\'expérience : camp complet (8/8) contre camp incomplet', f: (L, att, vic) => { const q = fronts(L, att, vic), a = q.X + q.W, v = q.Y + q.Z;
     return a === 8 && v < 8 ? att : v === 8 && a < 8 ? vic : null; } },
-  SB: { nom: 'SB — camp contre camp, figures en base seulement', f: (L, att, vic) => { const q = fronts(L, att, vic, true); return parSigne((q.X + q.W) - (q.Y + q.Z), att, vic); } }
+  SB: { nom: 'SB — camp contre camp, figures en base seulement', f: (L, att, vic) => { const q = fronts(L, att, vic, true); return parSigne((q.X + q.W) - (q.Y + q.Z), att, vic); } },
+  // « ce qui reste » (section 5) : le front d'origine de chaque pôle (son front dans le principal), relu dans le thème de vérification
+  VR: { nom: 'VR — ce qui reste : le front d\'origine le plus complet dans la vérification', f: (L, att, vic) => { const FV = forces(M.lire(M.themeVerification(L).meres));
+    return parSigne(FV[(L[att].figure - 1) % 4] - FV[(L[vic].figure - 1) % 4], att, vic); } }
 };
 
 // 1. Le thème de l'exemple
@@ -139,3 +142,17 @@ const verif = ms.map((d, i) => { const L = M0.lire(d.m), LV = M0.lire(M0.themeVe
   const VC = new Map(); camps.forEach(x => { const L = M0.lire(x.d.m), FV = forces(M0.lire(M0.themeVerification(L).meres)), z = p => (L[p].figure - 1) % 4;
     VC.set(x, { R1: FV[z('R1')] + FV[(z('R1') + 2) % 4], R7: FV[z('R7')] + FV[(z('R7') + 2) % 4] }); });
   compte('camps du principal relus dans la vérification : le plus complet', x => { const v = VC.get(x); return v.R1 > v.R7 ? 'R1' : v.R7 > v.R1 ? 'R7' : null; }); }
+{ // « ce qui reste » (propriétaire : « tu sais bel et bien ce qui reste ») : la configuration de 9-4-1-11 entière, l'attaque renversée, et ce qui reste dans le front
+  // que chaque pôle avait dans le principal, relu dans la vérification (le front A de R1 : 2/4 ; le front D de R7 : 4/4)
+  const tri = l => { const a = { 1: 0, N: 0, 2: 0 }; l.forEach(v => a[v.o]++); return a[1] + ' / ' + a.N + ' / ' + a[2] + ' sur ' + l.length; };
+  console.log('   configuration de 9-4-1-11 (R1 dans son front prédateur, R7 dans son front proie), R1 gagne / nul / R7 gagne : ' + tri(verif.filter(v => v.R1 === 1 && v.R7 === 3)) +
+    ' · miroir (R1 proie, R7 prédateur) : ' + tri(verif.filter(v => v.R1 === 3 && v.R7 === 1)));
+  const ren = verif.filter(v => v.dom).map(v => { const L = M0.lire(v.d.m); return { v, a: M0.duel(L).attaquant, DV: M0.duel(M0.lire(M0.themeVerification(L).meres)) }; }).filter(x => x.DV.type === 3 && x.DV.attaquant !== x.a);
+  const r = { g: 0, n: 0, p: 0 }; ren.forEach(x => { if (x.v.o === 'N') r.n++; else if ((x.DV.attaquant === 'R1') === (x.v.o === '1')) r.g++; else r.p++; });
+  console.log('   attaque renversée dans la vérification (' + ren.length + ' matchs) : le nouvel attaquant gagne ' + r.g + ', nul ' + r.n + ', perd ' + r.p);
+  const orig = verif.map(v => { const L = M0.lire(v.d.m), FV = forces(M0.lire(M0.themeVerification(L).meres)), z = p => (L[p].figure - 1) % 4; return { v, f1: FV[z('R1')], f7: FV[z('R7')] }; });
+  for (const [titre, l] of [['tous les matchs joués', orig], ['duels de boucles différentes', orig.filter(x => x.v.dom)]]) {
+    let g = 0, n = 0, p = 0, a = 0, b = 0, c = 0, e = 0;
+    l.forEach(x => { const w = x.f1 > x.f7 ? 'R1' : x.f7 > x.f1 ? 'R7' : null, o = x.v.o; if (!w) return; if (o === 'N') n++; else if ((w === 'R1') === (o === '1')) g++; else p++;
+      if (o !== 'N') { if (w === 'R1') { if (o === '1') a++; else b++; } else { if (o === '1') c++; else e++; } } });
+    console.log('   ce qui reste, ' + titre + ' : le pôle dont le front d\'origine reste le plus complet dans la vérification gagne ' + g + ', nul ' + n + ', perd ' + p + ' · p = ' + fisher(a, b, c, e).toFixed(2)); } }

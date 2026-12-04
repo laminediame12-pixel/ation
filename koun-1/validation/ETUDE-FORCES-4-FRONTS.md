@@ -74,7 +74,7 @@ On prend les 152 duels de boucles différentes joués et on compare les deux cam
 
 ## 4. Les lectures du système, essayées dans le moteur
 
-Les quatre premières lectures ont été fixées avant la mesure. N2, S et P2 donnent R1 dans la règle des boucles de 9-4-4-8 ; F1 garde R7. A1 et SB viennent de l'expérience (§ 3) : A1 donne R1, SB garde R7. À égalité, la règle actuelle reste.
+Les quatre premières lectures ont été fixées avant la mesure. N2, S et P2 donnent R1 dans la règle des boucles de 9-4-4-8 ; F1 garde R7. A1 et SB viennent de l'expérience (§ 3) : A1 donne R1, SB garde R7. VR vient du thème de vérification (§ 6) : il garde R7. À égalité, la règle actuelle reste.
 
 | Lecture | Règle des boucles juste (152 duels) | Verdict complet juste (282 matchs) | Verdicts changés | Lots dev · jv · nouveau |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ Les quatre premières lectures ont été fixées avant la mesure. N2, S et P2 do
 | F1 : au niveau des figures (arme et défense neutralisées par le protecteur f − 6 de leur cible) | 68 | 162 (−6) | 12 : 3 gagnés, 9 perdus | 88 · 48 · 26 |
 | A1 : l'expérience (camp complet contre camp incomplet) | 60 | 160 (−8) | 27 : 7 gagnés, 15 perdus | 81 · 53 · 26 |
 | SB : camp contre camp, en base seulement | 65 | 158 (−10) | 38 : 10 gagnés, 20 perdus | 81 · 51 · 26 |
+| VR : ce qui reste (le front d'origine le plus complet dans la vérification, § 6) | 71 | 167 (−1) | 27 : 10 gagnés, 11 perdus | 90 · 52 · 25 |
 
 - **N2** est la lecture la plus proche des mots du premier message : chaque pôle vaut sa force, plus celle de son protecteur, moins celle de son prédateur.
 - **Sur 9-4-4-8, le verdict resterait R7 :** avec N2, S, P2 ou A1, la règle des boucles donne bien R1. Mais l'étape suivante, l'indice contre les boucles (score de victoire −3), redonne R7.
@@ -124,6 +125,22 @@ L'observation est juste pour 9-4-1-11. Sur les matchs joués, on situe, pour cha
 - **Deux pistes relevées après coup** (sur les 16 cases regardées), à confirmer sur les prochains matchs joués :
   - R1 qui reste dans son camp (même front ou front protecteur) gagne 79 fois et perd 43 ; R1 qui passe dans l'autre camp gagne 47 fois et perd 43 (p = 0,09). Rien dans les duels de boucles différentes (p = 0,85).
   - **Le nul :** quand R7 passe dans son front proie, il y a 27 nuls sur 76 matchs (36 %), contre 43 sur 206 ailleurs (21 %), p = 0,013. Dans les duels de boucles différentes : 20 nuls sur 46 (43 %) contre 21 sur 106 (20 %), p = 0,005. 9-4-1-11 est dans ce cas et finit pourtant 1-2.
+- **R1 qui passe dans le front de son prédateur n'annonce pas sa défaite.** Dans les 21 matchs joués qui ont exactement la configuration de 9-4-1-11 (R1 dans son front prédateur, R7 dans son front proie), R1 gagne 9 fois, fait 8 nuls et perd 4 fois. Dans la configuration miroir (19 matchs) : 8 / 3 / 8.
+- **L'attaque renversée** (le principal et la vérification en boucles différentes, avec l'attaquant changé : 39 matchs) : le nouvel attaquant gagne 13 fois, fait 10 nuls et perd 16 fois.
+
+### Ce qui reste
+
+Propriétaire : « Tu sais bel et bien ce qui reste. » R1 a quitté son front A pour le front de son prédateur ; dans la vérification, il ne reste dans A que 2 figures sur 4 (Puer et Via absentes). Le front de R7, D, reste complet (4/4). R7 a gagné 1-2.
+
+| Le pôle dont le front d'origine reste le plus complet dans la vérification | Gagne | Nul | Perd | p | Par lot (dev · jv · nouveau) |
+|---|---|---|---|---|---|
+| duels de boucles différentes (77 matchs désignés) | 36 | 22 | 19 | 0,03 | 21/10/11 · 9/7/4 · 6/5/4 |
+| tous les matchs joués (124 désignés) | 53 | 34 | 37 | 0,13 | — |
+
+- **C'est le premier compte du jour qui va nettement dans le sens du propriétaire,** dans les trois lots.
+- **Ce n'est pas encore établi :** c'est l'un des nombreux comptes essayés le même jour, et il a été trouvé en suivant 9-4-1-11.
+- **Dans le moteur (lecture VR, § 4),** il ne fait pas mieux que la règle actuelle : la règle des boucles passe de 70 à 71 justes, mais le verdict complet de 168 à 167 (27 verdicts changés : 10 gagnés, 11 perdus).
+- **À remesurer** à chaque nouveau score entré dans `outils/corpus.js` (`node outils/forces_fronts.js`, section 5).
 - Rien n'est changé dans le moteur.
 
 ## 7. Les 88 matchs de l'expérience
