@@ -1,0 +1,26 @@
+{
+  "note": "Scores des 7 matchs du lot (thèmes tirés avant les matchs, validation/themes-25-30-novembre.json et themes-1-14-decembre.json), joués du 28/11 au 3/12/2026, où la règle « vérification : point fixe ou cycle de 2 → égalité » pose l'égalité. Ce sont les premiers matchs nouveaux pour cette règle, réglée le 2026-11-28 à 04 h 03 et 04 h 16 UTC sur les matchs joués jusqu'au 27/11. Les autres matchs du lot de ces jours ne sont pas ici : ce fichier ne sert qu'au test de la règle (outils/etude_nul_verification.js), il n'entre pas dans les 213 matchs joués des autres outils. Scores cherchés sur le web le 2026-12-04, chacun confirmé par au moins deux sources concordantes. Albacete – Tenerife : le lot le datait du 29/11, il a été joué le 28/11 (site du club, Canarias7) ; seule la date est corrigée, le thème ne change pas. mi_temps : score à la pause quand les minutes des buts le donnent, sinon null. Penalty et rouge non cherchés (null) ; ce que les sources en disent est recopié dans « source ».",
+  "matchs": [
+    { "match": "Sunderland – Tottenham", "date": "2026-11-29", "championnat": "Premier League", "theme": [16, 4, 10, 10], "score": [0, 2], "mi_temps": null, "penalty": null, "rouge": null,
+      "source": "Doublé de Maddison, Sunderland réduit à dix dès la 12e minute (TSN, 101 Great Goals, Fox Sports)",
+      "urls": ["https://www.tsn.ca/soccer/epl/article/maddison-double-leads-tottenham-to-victory-at-10-man-sunderland-n1-50605020/", "https://www.101greatgoals.com/?p=224431", "https://www.foxsports.com/soccer/premier-league-sunderland-vs-tottenham-hotspur-nov-29-2026-game-boxscore-891185?tab=news"] },
+    { "match": "Fulham – Bournemouth", "date": "2026-11-29", "championnat": "Premier League", "theme": [2, 3, 9, 4], "score": [1, 2], "mi_temps": null, "penalty": null, "rouge": null,
+      "source": "Tavernier, égalisation de Muniz sur penalty, but de la victoire de Kluivert (Sports Mole, NewsBytes, Flashscore)",
+      "urls": ["https://www.sportsmole.co.uk/football/fulham/news/fulham-equal-unwanted-27-year-old-premier-league-record-in-defeat-to-bournemouth_610142.html", "https://www.newsbytesapp.com/news/sports/premier-league-bournemouth-down-fulham-2-1-to-rise-further/story", "https://www.flashscoreusa.com/news/soccer-premier-league-fulham-bournemouth-report-2026-11-29/ljYSgeJ7/"] },
+    { "match": "Dortmund – Leverkusen", "date": "2026-11-29", "championnat": "Bundesliga", "theme": [6, 4, 10, 8], "score": [1, 2], "mi_temps": null, "penalty": null, "rouge": null,
+      "source": "Nmecha 8e, Schick égalise, Ezequiel Fernández 80e (BVB, ZDFheute, Volksstimme)",
+      "urls": ["https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/29/BVB-Falls-to-Leverkusen-But-Stays-in-First-Place.html", "https://www.zdfheute.de/sport/fussball-bundesliga/bundesliga-borussia-dortmund-bayer-leverkusen-spielbericht-100.html", "https://www.volksstimme.de/panorama/bvb-patzt-richtig-frustrierende-heimpleite-gegen-bayer-4365013"] },
+    { "match": "Almería – Sporting Gijón", "date": "2026-11-29", "championnat": "Liga 2", "theme": [8, 6, 16, 2], "score": [1, 0], "mi_temps": [1, 0], "penalty": null, "rouge": null,
+      "source": "Seul but de Quim Junyent vers la demi-heure (Infobae / agence, Capital)",
+      "urls": ["https://www.infobae.com/america/agencias/2026/11/29/cronica-el-almeria-gana-al-sporting-para-ser-mas-lider/", "https://capital.es/lifestyle/deportes/el-almeria-gana-al-sporting-y-refuerza-su-liderato-en-laliga-hypermotion/239378"] },
+    { "match": "Albacete – Tenerife", "date": "2026-11-28", "championnat": "Liga 2", "theme": [13, 7, 2, 1], "score": [4, 0], "mi_temps": [1, 0], "penalty": null, "rouge": null,
+      "source": "Valverde 12e, Rober González 52e et 62e, Álex Rubio 70e (site du club, 5 más el descuento) ; date du 28/11 (site du club, Canarias7)",
+      "urls": ["https://www.albacetebalompie.es/partidos/temporada-2026-2027-laliga-hypermotion-16-albacete-bp-vs-cd-tenerife-3466", "https://www.5maseldescuento.es/2026/12/la-jornada-pollos-olga-el-albacete-esta-que-se-sale-y-tambien-de-la-zona-de-descenso/", "https://www.canarias7.es/deportes/futbol/directos/liga-segunda/2026-2027/albacete-tenerife-1409-1407-0-16-sd.html"] },
+    { "match": "Casa Pia – Braga", "date": "2026-11-30", "championnat": "Portugal", "theme": [13, 8, 15, 10], "score": [1, 1], "mi_temps": [1, 0], "penalty": null, "rouge": null,
+      "source": "Casa Pia mène à la 41e, Lagerbielke égalise à la 90+4e ; deux expulsions selon la fiche (zerozero, SAPO)",
+      "urls": ["https://www.zerozero.pt/jogo/2026-11-30-casa-pia-ac-sc-braga/12278125/sintese", "https://sapo.pt/artigo/liga-portugal-betclic-12-j-resumo-flash-casa-pia-1-1-braga-6b0e071cc5870b6e08b36fce"] },
+    { "match": "Tottenham – Fulham", "date": "2026-12-03", "championnat": "Premier League", "theme": [8, 12, 10, 2], "score": [1, 1], "mi_temps": [0, 1], "penalty": null, "rouge": null,
+      "source": "Muniz 21e, Bergvall égalise vers l'heure de jeu (Sky Sports, TNT Sports, Citizen Digital)",
+      "urls": ["https://skysports.com/football/tottenham-hotspur-vs-fulham/live/559573", "https://www.tntsports.co.uk/football/premier-league/2026-2027/tottenham-hotspur-fulham_mtc21883131/live-commentary.shtml", "https://citizen.digital/article/fulham-check-tottenhams-premier-league-momentum-n395047"] }
+  ]
+}

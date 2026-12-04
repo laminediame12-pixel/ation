@@ -103,6 +103,75 @@ Les quatre égalités posées le 28/11 :
 
 Si le match 7-1-10-10 a été joué après le 28/11, c'est le deuxième point fixe venu après le réglage, et le premier juste : 1 sur 2. C'est trop peu pour conclure : la règle reste en cours d'étude.
 
+## Suite de l'étude (2026-12-04)
+
+Pour relancer : `node outils/etude_nul_verification.js`.
+
+### La règle sur des matchs nouveaux
+
+Les thèmes du 29/11 au 3/12 étaient déjà dans les lots, mais sans score. Dans 7 de ces matchs, la règle pose l'égalité. Leurs scores ont été cherchés le
+2026-12-04, chacun avec au moins deux sources concordantes (validation/resultats-verification-29-11-au-03-12.json).
+
+Avec les 4 matchs du 28/11 déjà dans le corpus et le nul du propriétaire, cela fait 12 égalités posées après le réglage :
+
+| | Égalités posées | Nuls |
+|---|---|---|
+| Matchs du réglage (jusqu'au 27/11) | 13 | 11 |
+| Après le réglage (du 28/11 au 3/12, et 7-1-10-10) | 12 | 4 |
+
+- **Point fixe : 5 sur 5 au réglage, 2 sur 5 après.**
+  - Justes : Tottenham – Fulham 1-1 et 7-1-10-10.
+  - Ratés : Wrexham – Portsmouth 1-0, Sunderland – Tottenham 0-2, Almería – Sporting Gijón 1-0.
+- **Cycle de 2 : 6 sur 8 au réglage, 2 sur 7 après.**
+  - Justes : Arouca – Rio Ave 0-0, Casa Pia – Braga 1-1.
+  - Ratés : Manchester United – Brentford 0-4, Mainz – Union Berlin 2-1, Fulham – Bournemouth 1-2, Dortmund – Leverkusen 1-2, Albacete – Tenerife 4-0.
+
+Après le réglage, la règle donne 4 nuls sur 12 (33 %), à peine plus que les 23 % de nuls de l'ensemble. Elle a retenu les cas sur lesquels elle a été
+réglée plutôt qu'un mécanisme. Le chiffre affiché par le moteur, « 12 nuls sur 17 », mélange les deux périodes : 11 des 12 nuls datent du réglage.
+
+### Les signes de 7-1-10-10, un par un (213 matchs joués)
+
+| Signe | Nuls quand il est là | Quand il manque |
+|---|---|---|
+| indice de victoire 0 | 24 % | 23 % |
+| thème de vérification → égalité | 25 % | 23 % |
+| aucun appel (forces opposées) | 25 % | 23 % |
+| deux pôles au même niveau de marquage | 30 % | 20 % (p = 0,09) |
+| Populus en maison angulaire | 39 % | 20 % (p = 0,03) |
+| chaîne sur point fixe | 64 % | 21 % (réglé sur ces matchs) |
+| noyau Terre mobile (contre le nul) | 18 % | 24 % |
+
+Seuls, la plupart de ces signes ne disent rien. « Populus en maison angulaire » est le plus net, mais il ne passe pas le seuil corrigé pour 7 essais
+(environ 0,007).
+
+### Réunis, ils disent davantage
+
+Voici le taux de nul selon le nombre de signes « pour » réunis, sur les 213 matchs joués :
+
+| Signes réunis | Matchs | Nuls |
+|---|---|---|
+| 0 | 72 | 15 % |
+| 1 | 87 | 24 % |
+| 2 | 46 | 28 % |
+| 3 | 6 | 3 |
+| 4 | 2 | 2 |
+
+- **3 signes ou plus : 5 nuls sur 8.**
+- **7-1-10-10 en réunit 6 sur 6,** du jamais vu : le plus haut des 213 matchs était 4. C'est la convergence la plus forte jamais observée vers le nul.
+- **Ce palier n'est pas encore testé.** Ces chiffres sont mesurés sur les matchs mêmes où un des signes (le point fixe) a été réglé. Les 7 matchs nouveaux
+  n'ont que 0 à 2 signes.
+- **Dans la règle, avec « aucun appel par forces opposées » : 3 nuls sur 3.** Ce sont Schalke – Stuttgart 0-0, Tottenham – Fulham 1-1 et 7-1-10-10.
+  C'est une piste, trop mince pour une règle.
+
+### Ce qu'il faut en retenir
+
+- Le moteur a trouvé le nul de 7-1-10-10 par le point fixe. Mais, seule, la règle est faible depuis son réglage : 4 nuls sur 12.
+- 7-1-10-10 est un cas à part : tous les signes d'équilibre y sont réunis en même temps.
+- Piste à suivre, sans changer le moteur : le nombre de signes réunis. Chaque nouveau match joué avec 3 signes ou plus dira si le palier tient.
+
 ## À faire
 
-Ajouter le match aux matchs joués : équipes, date et score.
+- Ajouter le match 7-1-10-10 aux matchs joués : équipes, date et score.
+- Chercher les scores des 61 autres matchs du lot joués du 29/11 au 3/12, pour mesurer le palier des signes réunis sur des matchs nouveaux.
+- Décider s'il faut afficher le bilan de la règle après son réglage (4 sur 12) à côté de « 12 nuls sur 17 ». C'est un choix du propriétaire, et le moteur
+  n'a pas été changé.
