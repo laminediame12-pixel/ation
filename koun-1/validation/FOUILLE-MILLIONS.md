@@ -644,7 +644,7 @@ Propriétaire : « Créé un champ où affiche la performance des deux équipes 
 - **Contrôles :**
   - `node outils/verifier_millions_equipes_web.js [dossier]`, avec l'API simulée : 0 écart, aucune erreur de page ;
   - `node outils/verifier_web_java.js` (nouveau) : la classe Java `Web` sur la JVM, 0 écart ;
-  - les autres contrôles de la page : `verifier_millions.js`, `verifier_millions_barre.js`, `verifier_millions_carre.js` et `verifier_millions_resultante.js` : 0 écart, aucune erreur de page ; les autres sont en cours ;
+  - les autres contrôles de la page (`verifier_millions*.js`, `verifier_competitions.js`, `verifier_millions_statistiques.js`) : 0 écart, aucune erreur de page ;
   - `aapt` : `millions.apk` n'a que la permission INTERNET. Koun, construite pour l'essai puis remise comme avant, n'en a aucune.
 - **APK :** `millions.apk` refait, avec le pont `lireWeb` et la permission INTERNET.
 - **Sources (2026-12-05) :**
