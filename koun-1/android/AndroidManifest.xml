@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Koun pour Android : la page koun.html (moteur, surveillant, archive) dans une WebView plein écran, sans connexion internet et sans permission.
+     Les boutons 🌐 des équipes de MILLIONS ouvrent leur recherche dans le navigateur du téléphone (intention ACTION_VIEW) : aucune permission requise.
      Construction : android/construire_apk.sh (le numéro de version est donné par le script). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.koun.app">

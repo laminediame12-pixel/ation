@@ -30,7 +30,8 @@ import java.util.Locale;
 
 /**
  * Koun ou MILLIONS : une page (koun.html, ou millions/1.html pour MILLIONS ; voir android/construire_apk.sh) dans une application Android,
- * sans connexion. Le nom et les couleurs de l'application sont dans Config, écrite à la construction.
+ * sans connexion : les boutons 🌐 des équipes (MILLIONS) confient leur recherche au navigateur du téléphone (Pont.ouvrirWeb).
+ * Le nom et les couleurs de l'application sont dans Config, écrite à la construction.
  * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
  * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
  */
@@ -179,8 +180,28 @@ public class MainActivity extends Activity {
         return new SimpleDateFormat("dd/MM/yyyy 'à' HH:mm", Locale.FRANCE).format(new Date(ms));
     }
 
-    /** Pont appelé par la page pour enregistrer un fichier qu'elle télécharge (data URL en base 64). */
+    /** Pont appelé par la page : enregistrer un fichier qu'elle télécharge (data URL en base 64), ouvrir une recherche dans le navigateur. */
     private class Pont {
+        /**
+         * Boutons 🌐 « État des équipes sur le web » de MILLIONS (propriétaire, 2026-12-05) : la recherche s'ouvre dans le navigateur du téléphone.
+         * Seulement une recherche Google en https ; l'application elle-même ne se connecte pas et ne demande aucune permission.
+         */
+        @JavascriptInterface
+        public void ouvrirWeb(String url) {
+            if (url == null || !url.startsWith("https://www.google.com/search?")) return;
+            final Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE);
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        startActivity(i);
+                    } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "Aucun navigateur pour ouvrir la recherche", Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+        }
+
+
         @JavascriptInterface
         public void enregistrer(String dataUrl, String nom) {
             String n = (nom == null || nom.isEmpty() ? "koun.json" : nom).replaceAll("[^A-Za-z0-9._-]", "_"), msg;

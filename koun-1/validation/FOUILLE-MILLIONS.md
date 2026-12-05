@@ -251,6 +251,8 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/verifier_competitions.js` | Contrôle la liste des compétitions et les trois questions à cocher dans les deux pages : liste et propositions de saisie complètes, choix, saisie libre, « FIFA simulation » → mode « Simulation » (koun.html), questions avec les noms saisis, questions cochées écrites dans la question d'intention (fichier 1), effacement, 390 px, aucune erreur de page. |
 | `node outils/millions_statistiques.js` | Onglet « ◷ STATISTIQUES » (§ 17) : recopie dans la page les matchs joués (`outils/corpus.js` : thème, score, nom, lot, date, mi-temps) et l'interface `millions/statistiques-koun.js` (coupon, rejeu, carnet : jeu de simulation en jetons fictifs), entre les marqueurs KOUN-STATISTIQUES. Les verdicts ne sont pas recopiés : la page les calcule avec son moteur. À relancer quand un match joué s'ajoute au corpus ou que l'interface change. |
 | `node outils/verifier_millions_statistiques.js [dossier]` | Contrôle l'onglet STATISTIQUES : lectures du coupon = lignes du verdict de koun.html (338 thèmes), rejeu = moteur (1N2 et deux marquent sur les matchs joués), ★ et ≈ du coupon = moteur et aucune sur un thème non validé, coupon simple et combiné, solde, règlement des paris (archive, mi-temps des matchs joués, résultat inscrit), retrait, carnet gardé au rechargement, remise à zéro, 390 px, erreurs de page. Avec un dossier, écrit les captures du coupon, du rejeu et du carnet. |
+| `node outils/millions_equipes_web.js` | Boutons « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » (§ 18) : recopie `millions/equipes-web.js` dans la page, entre les marqueurs KOUN-EQUIPES-WEB. À relancer quand le module change, puis refaire l'APK. |
+| `node outils/verifier_millions_equipes_web.js [dossier]` | Contrôle les boutons 🌐 : place sous les équipes, boutons éteints sans nom, adresses qui suivent la saisie, la liste des compétitions et les noms posés par la page, compétition dans la recherche (sauf « FIFA simulation »), nouvel onglet dans un navigateur, pont `KounApp.ouvrirWeb` dans l'APK (aucun onglet, la page reste), message sur une ancienne APK, pont Java limité aux adresses de la page et sans permission, 390 px, erreurs de page. Avec un dossier, écrit la capture du panneau. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -560,3 +562,31 @@ Propriétaire : « Peux tu insérer au niveau statistique une interface de simul
     - rien ne déborde à 390 px ;
   - les autres contrôles de la page (`verifier_millions*.js`, `verifier_competitions.js`) : 0 écart, aucune erreur de page.
 - **APK :** `millions.apk` refait.
+
+## 18. État des équipes sur le web (2026-12-05)
+
+Propriétaire : « Il est possible dans le champ de saisie les informations des équipes avoir un bouton accès à l'internet pour récolter les données statistiques des deux équipes concernées c'est-à-dire pour avoir l'état potentiel de l'équipe ».
+
+- **Où :** dans le panneau INFORMATION 4D, sous ÉQUIPE DOMICILE et ÉQUIPE EXTÉRIEURE, la ligne « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » a trois boutons :
+  - « 🌐 Forme : équipe 1 » et « 🌐 Forme : équipe 2 » : recherche Google « nom + football + compétition ». Google y montre en général les derniers résultats, le classement et les prochains matchs ;
+  - « 🌐 Face-à-face : équipe 1 – équipe 2 » : recherche « équipe 1 vs équipe 2 » (fiche du match, confrontations, compositions).
+- **Comportement :**
+  - les boutons suivent la saisie, la liste des compétitions et les noms posés par la page (archive, coupon), qui passent par `updateInformation4D` ;
+  - la compétition aide Google à reconnaître l'équipe (Dundee, Inter…). Elle n'est pas ajoutée pour « FIFA simulation » ;
+  - sans nom, les boutons sont éteints ; touchés, ils disent ce qu'il faut saisir.
+- **Sans permission, l'application reste hors ligne :**
+  - dans l'APK, la page ne quitte jamais l'application. Le bouton passe l'adresse au pont `KounApp.ouvrirWeb` (`MainActivity.java`), qui la confie au navigateur du téléphone (intention ACTION_VIEW) ;
+  - le pont n'accepte qu'une recherche Google en https ;
+  - l'application elle-même ne se connecte pas : le manifeste n'a toujours aucune permission, pas même INTERNET ;
+  - dans un navigateur d'ordinateur, le lien s'ouvre dans un nouvel onglet ;
+  - une ancienne APK, sans ce pont, affiche : « Cette version de l'application ne sait pas ouvrir le navigateur : installez la nouvelle version de MILLIONS. »
+- **Ce que ça ne change pas :** ces données du web ne changent ni le thème, ni la validation, ni le verdict de Koun (affichage = moteur, S10). La note sous les boutons le dit.
+- **Pas de données dans la page, pour l'instant :** les afficher dans la page demanderait :
+  - un compte et une clé chez un fournisseur de statistiques ;
+  - la permission INTERNET dans l'APK.
+
+  Les offres gratuites couvrent surtout les grands championnats. La décision revient au propriétaire.
+- **Contrôles :**
+  - `node outils/verifier_millions_equipes_web.js [dossier]` (nouveau), 0 écart, aucune erreur de page ;
+  - les autres contrôles de la page : `verifier_millions.js`, `verifier_millions_barre.js`, `verifier_millions_carre.js` et `verifier_millions_resultante.js` : 0 écart, aucune erreur de page ; les autres sont en cours.
+- **APK :** `millions.apk` refait (version 26120519), avec le pont `ouvrirWeb`.
