@@ -1,11 +1,11 @@
 // DEUX THÈMES TIRÉS D'UN MÊME THÈME (propriétaire, 2026-12-05) : le thème lui-même (mères M1 à M4) et un second thème dont les mères sont quatre autres
 // maisons du premier. « Les premières figures 1 à 4 et 5 à 8 du même thème, essaie de développer ça en deux thèmes » (le thème des filles :
-// outils/theme_filles.js, validation/ETUDE-THEME-DES-FILLES.md), puis « Prends 1 à 4 et 13 à 16 comme deux thèmes » (validation/ETUDE-THEME-13-16.md).
+// outils/theme_filles.js, validation/ETUDE-THEME-DES-FILLES.md), puis « Prends 1 à 4 et 13 à 16 comme deux thèmes » (validation/ETUDE-THEME-13-16.md), puis « Teste M9 à M12 » (validation/ETUDE-THEME-9-12.md).
 // Migration d'un pôle : le front de sa figure dans le second thème, situé par rapport à son front dans le premier (même front, front prédateur, front
 // protecteur, front proie), comme pour la vérification (outils/migration_poles.js).
 // Sections : 0) la structure (exacte, sur les 65 536 thèmes) ; 1) le thème donné ; 2) les verdicts des deux thèmes ; 3) la migration des pôles et les
 // résultats ; 4) les verdicts du moteur selon la migration ; 5) croisement avec le signal du nul du thème des filles et de la vérification ;
-// 6) règles « → nul » essayées. Matchs joués seulement (S13 : outils/corpus.js).
+// 6) règles « → nul » essayées ; pour finir, la place du thème donné dans l'étude. Matchs joués seulement (S13 : outils/corpus.js).
 // Usage : node outils/deux_themes.js [--maisons=a-b-c-d] [--theme=m1-m2-m3-m4] [--detail]   (par défaut : maisons 13-14-15-16, thème 9-15-11-16)
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
 const ARG = process.argv.slice(2), opt = (k, d) => { const a = ARG.find(x => x.startsWith('--' + k + '=')); return (a ? a.slice(k.length + 3) : d).split('-').map(Number); };
@@ -94,3 +94,11 @@ regle('second thème contraire', r => r.b !== 'N' && r.b !== r.a);
 if (DET) { console.log('\nDétail des matchs');
   rows.forEach(r => console.log('   ' + (r.o === r.a ? '✔' : r.o === 'N' ? '=' : '✖') + ' ' + r.d.m.join('-').padEnd(12) + String(r.d.nom).slice(0, 34).padEnd(35) + r.d.sc.join('-').padEnd(6) + 'annoncé ' + r.a
     + ' · second ' + r.LB.theme.meres.join('-').padEnd(12) + r.b + ' · R1 ' + REL[r.r1] + ' · R7 ' + REL[r.r7] + ' · ' + r.lot)); }
+
+// Le thème donné, dans l'étude
+{ const LA = M.lire(THEME), LB = M.lire(second(THEME)), a = M.verdict(LA).decision.resultat, e1 = rel(LA.R1.figure, LB.R1.figure), e7 = rel(LA.R7.figure, LB.R7.figure);
+  const t = rows.filter(r => r.r1 === e1 && r.r7 === e7), s = rows.filter(r => r.r7 === e7 && r.a === a), u = rows.filter(r => r.r1 === e1 && r.r7 === e7 && r.a === a);
+  console.log('\nLe thème ' + THEME.join('-') + ' dans l\'étude : R1 ' + REL[e1] + ', R7 ' + REL[e7] + ' ; moteur : ' + ann[a]);
+  console.log('   même migration des deux pôles : ' + t.length + ' matchs, réel ' + f3(t) + ' (nuls ' + pc(nul(t), t.length) + ')');
+  console.log('   même migration de R7 et même verdict du moteur : ' + s.length + ' matchs, réel ' + f3(s) + ' · moteur juste ' + juste(s));
+  console.log('   même migration des deux pôles et même verdict du moteur : ' + u.length + ' matchs, réel ' + f3(u) + ' · moteur juste ' + juste(u)); }

@@ -67,3 +67,4 @@ Le signal du nul du thème des filles : R7 passe dans son front proie, 55 matchs
 - **Mais il ne donne pas de signal par lui-même,** ni pour la victoire ni pour le nul.
 - **Le signal du nul reste celui du thème des filles** (R7 dans son front proie : 45 % de nuls dans chaque lot). Le thème de M13 à M16 ne peut que le préciser, sur peu de matchs.
 - **Rien n'est intégré au moteur.**
+- **Suite (2026-12-05) :** le thème de M9 à M12, et la comparaison des quatre seconds thèmes (`validation/ETUDE-THEME-9-12.md`).
