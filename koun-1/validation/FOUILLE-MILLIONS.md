@@ -588,5 +588,5 @@ Propriétaire : « Il est possible dans le champ de saisie les informations des 
   Les offres gratuites couvrent surtout les grands championnats. La décision revient au propriétaire.
 - **Contrôles :**
   - `node outils/verifier_millions_equipes_web.js [dossier]` (nouveau), 0 écart, aucune erreur de page ;
-  - les autres contrôles de la page : `verifier_millions.js`, `verifier_millions_barre.js`, `verifier_millions_carre.js` et `verifier_millions_resultante.js` : 0 écart, aucune erreur de page ; les autres sont en cours.
+  - les autres contrôles de la page (`verifier_millions*.js`, `verifier_competitions.js`, `verifier_millions_statistiques.js`) : 0 écart, aucune erreur de page.
 - **APK :** `millions.apk` refait (version 26120519), avec le pont `ouvrirWeb`.
