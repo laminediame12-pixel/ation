@@ -83,8 +83,9 @@ Outil : `node outils/juge_decode.js [--theme=m1-m2-m3-m4]`. Toutes les lois ci-d
 | 2 (les six figures de croisement) | 224 | 99 / 54 / 71 | 24 % |
 | **4 (Via)** | **23** | **5 / 10 / 8** | **43 %** |
 
-- **La montée est la même dans chaque lot :** dev 13 → 21 → 44 %, jv 20 → 27 → 33 %, nouveau 20 → 27 → 50 % (tendance : p = 0,033).
-- **Elle tient dans le signal des filles** (50 → 41 → 71 %) **et hors du signal** (13 → 20 → 31 %).
+- **La montée se voit dans chaque lot :** dev 13 → 21 → 44 %, jv 20 → 27 → 33 %, nouveau 20 → 27 → 50 % (tendance sur les 282 matchs : p = 0,033).
+- **Hors du signal des filles, elle tient :** 13 → 20 → 31 %.
+- **Dans le signal, Via reste en tête :** 71 %, contre 41 % pour les six figures. Populus n'y a que 4 matchs.
 - **Lecture :** plus la mère et la fille de même rang s'opposent en parité, plus le nul monte.
 
 ### Le passage 1 + 1 → 2

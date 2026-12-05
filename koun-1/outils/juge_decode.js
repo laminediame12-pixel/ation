@@ -81,7 +81,7 @@ console.log('\n   le nul selon q (niveaux où les deux témoins sont simples : 1
 [[0, 'q = 0'], [1, 'q = 1'], [2, 'q = 2'], [3, 'q = 3 ou 4']].forEach(([k, t]) => { const a = rows.filter(r => k === 3 ? r.q >= 3 : r.q === k);
   console.log('   ' + t.padEnd(12) + String(a.length).padEnd(5) + tri(a).padEnd(16) + 'nuls ' + pc(nul(a), a.length).padEnd(6) + parLot(a)); });
 [['hors du signal des filles', false], ['dans le signal', true]].forEach(([t, s]) => { const B = rows.filter(r => r.signal === s), a = B.filter(r => r.q === 0), b = B.filter(r => r.q > 0);
-  console.log('   ' + t + ' : q = 0 ' + tri(a) + ' (' + pc(nul(a), a.length) + ') · q > 0 ' + tri(b) + ' (' + pc(nul(b), b.length) + ') · q = 0 par lot : ' + parLot(a)); });
+  console.log('   ' + t + ' : q = 0 ' + tri(a) + ' (' + pc(nul(a), a.length) + ') · q > 0 ' + tri(b) + ' (' + pc(nul(b), b.length) + ') · q = 0 par lot : ' + parLot(a) + ' · q > 0 par lot : ' + parLot(b)); });
 console.log('   règle « → nul » : q = 0 ' + conv(rows.filter(r => r.q === 0)) + ' · juge Via ' + conv(rows.filter(r => r.s === 4)) + ' · axe angulaire ' + conv(rows.filter(r => r.axe)));
 
 // 3. Le juge et les cas de l'axe angulaire
