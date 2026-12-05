@@ -251,8 +251,9 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/verifier_competitions.js` | Contrôle la liste des compétitions et les trois questions à cocher dans les deux pages : liste et propositions de saisie complètes, choix, saisie libre, « FIFA simulation » → mode « Simulation » (koun.html), questions avec les noms saisis, questions cochées écrites dans la question d'intention (fichier 1), effacement, 390 px, aucune erreur de page. |
 | `node outils/millions_statistiques.js` | Onglet « ◷ STATISTIQUES » (§ 17) : recopie dans la page les matchs joués (`outils/corpus.js` : thème, score, nom, lot, date, mi-temps) et l'interface `millions/statistiques-koun.js` (coupon, rejeu, carnet : jeu de simulation en jetons fictifs), entre les marqueurs KOUN-STATISTIQUES. Les verdicts ne sont pas recopiés : la page les calcule avec son moteur. À relancer quand un match joué s'ajoute au corpus ou que l'interface change. |
 | `node outils/verifier_millions_statistiques.js [dossier]` | Contrôle l'onglet STATISTIQUES : lectures du coupon = lignes du verdict de koun.html (338 thèmes), rejeu = moteur (1N2 et deux marquent sur les matchs joués), ★ et ≈ du coupon = moteur et aucune sur un thème non validé, coupon simple et combiné, solde, règlement des paris (archive, mi-temps des matchs joués, résultat inscrit), retrait, carnet gardé au rechargement, remise à zéro, 390 px, erreurs de page. Avec un dossier, écrit les captures du coupon, du rejeu et du carnet. |
-| `node outils/millions_equipes_web.js` | Boutons « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » (§ 18) : recopie `millions/equipes-web.js` dans la page, entre les marqueurs KOUN-EQUIPES-WEB. À relancer quand le module change, puis refaire l'APK. |
-| `node outils/verifier_millions_equipes_web.js [dossier]` | Contrôle les boutons 🌐 : place sous les équipes, boutons éteints sans nom, adresses qui suivent la saisie, la liste des compétitions et les noms posés par la page, compétition dans la recherche (sauf « FIFA simulation »), nouvel onglet dans un navigateur, pont `KounApp.ouvrirWeb` dans l'APK (aucun onglet, la page reste), message sur une ancienne APK, pont Java limité aux adresses de la page et sans permission, 390 px, erreurs de page. Avec un dossier, écrit la capture du panneau. |
+| `node outils/millions_equipes_web.js` | Boutons « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » et champ « 📊 5 DERNIERS MATCHS » (§ 18 et 19) : recopie `millions/equipes-web.js` dans la page, entre les marqueurs KOUN-EQUIPES-WEB. À relancer quand le module change, puis refaire l'APK. |
+| `node outils/verifier_millions_equipes_web.js [dossier]` | Contrôle les boutons 🌐 et le champ des 5 derniers matchs, avec une API football-data.org simulée (format v4) : place sous les équipes, boutons éteints sans nom, adresses Google qui suivent la saisie, la liste des compétitions et les noms posés par la page ; nouvel onglet dans un navigateur, pont `KounApp.ouvrirWeb` dans l'APK, message sur une ancienne APK ; clé demandée, refusée si mal formée, gardée, effacée ; compétitions reconnues, noms français, équipes trouvées puis gardées (aucune nouvelle demande au second clic), 5 derniers matchs (V/N/D, points, buts, tirs au but), équipe ambiguë ou introuvable, recherche incomplète, limite de demandes, clé refusée, période refusée, pas de connexion, lecture par `fetch` dans un navigateur ; adresses acceptées par le pont Java ; permission INTERNET pour MILLIONS seulement (`aapt`) ; 390 px, erreurs de page. Avec un dossier, écrit les captures du champ (clé, matchs simulés). |
+| `node outils/verifier_web_java.js` | Contrôle la classe Java `Web` (lecture de football-data.org dans l'APK) sur la JVM, avec un serveur local : adresses et clés acceptées ou refusées, en-têtes envoyés, texte UTF-8, erreur 429, redirection non suivie, réponse trop longue, serveur absent, chaîne rendue à la page. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -565,6 +566,8 @@ Propriétaire : « Peux tu insérer au niveau statistique une interface de simul
 
 ## 18. État des équipes sur le web (2026-12-05)
 
+> Mis à jour le même jour par le § 19 : « Face-à-face » ouvre le champ des 5 derniers matchs (la recherche Google du match devient un lien de ce champ), et MILLIONS a maintenant la permission INTERNET pour lire football-data.org. Koun reste sans permission.
+
 Propriétaire : « Il est possible dans le champ de saisie les informations des équipes avoir un bouton accès à l'internet pour récolter les données statistiques des deux équipes concernées c'est-à-dire pour avoir l'état potentiel de l'équipe ».
 
 - **Où :** dans le panneau INFORMATION 4D, sous ÉQUIPE DOMICILE et ÉQUIPE EXTÉRIEURE, la ligne « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » a trois boutons :
@@ -590,3 +593,63 @@ Propriétaire : « Il est possible dans le champ de saisie les informations des 
   - `node outils/verifier_millions_equipes_web.js [dossier]` (nouveau), 0 écart, aucune erreur de page ;
   - les autres contrôles de la page (`verifier_millions*.js`, `verifier_competitions.js`, `verifier_millions_statistiques.js`) : 0 écart, aucune erreur de page.
 - **APK :** `millions.apk` refait (version 26120519), avec le pont `ouvrirWeb`.
+
+## 19. Les 5 derniers matchs des deux équipes (2026-12-05)
+
+Propriétaire : « Créé un champ où affiche la performance des deux équipes sur leurs 5 derniers matchs récents après avoir cliqué bouton Face-à-face des deux équipes ».
+
+- **Où :** « 🌐 Face-à-face » ouvre, sous les boutons, le champ « 📊 5 DERNIERS MATCHS ». Pour chaque équipe :
+  - V, N ou D pour chacun des 5 derniers matchs terminés, du plus récent au plus ancien ;
+  - le total : victoires, nuls, défaites, points (sur 15), buts marqués et encaissés ;
+  - une ligne par match : date, compétition, domicile ou extérieur, adversaire, score vu de l'équipe, résultat. « tab » signale des tirs au but ; le match compte alors comme un nul ;
+  - en tête du champ, les points pris par chaque équipe.
+
+  Le champ garde le lien « 🌐 Recherche Google du match » (l'ancien Face-à-face). ✕ le ferme ; il se ferme aussi quand les équipes changent.
+- **Source : football-data.org, offre gratuite.** C'est la seule offre gratuite trouvée qui donne la saison en cours :
+  - l'offre gratuite d'API-Football refuse la saison en cours ;
+  - celle de TheSportsDB ne donne que les matchs à domicile et ne cherche que « Arsenal ».
+
+  Ce que donne football-data.org :
+  - 12 compétitions : Premier League, Championship, Liga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Brésil Série A, Ligue des champions, Euro et Coupe du monde ;
+  - pas l'Écosse, la Ligue 2, la Liga 2, la Turquie, la Suisse, la Russie ni l'Afrique ;
+  - 10 demandes par minute, usage non commercial, scores différés.
+- **La clé :**
+  - il faut une clé gratuite : inscription sur football-data.org, la clé arrive par e-mail ;
+  - la première fois, le champ explique comment l'obtenir et la demande ; un bouton ouvre la page d'inscription ;
+  - elle est gardée sur l'appareil (`localStorage`, `millions_cle_fd`) ; « ⚙ Clé » la change ou l'efface.
+- **Comment la page trouve les équipes :**
+  - elle lit d'abord la liste de la compétition du panneau. Les noms de la liste des compétitions et de l'archive sont reconnus : « Eredivisie », « Pays-Bas », « Portugal », « Brésil »… ;
+  - puis elle lit les autres listes, au plus 6 par clic à cause de la limite de 10 demandes par minute. Si la recherche n'est pas finie, le champ dit « Recherche incomplète » : il faut toucher encore Face-à-face une minute plus tard ;
+  - les listes (identifiant et noms seulement) sont gardées 14 jours, les matchs 5 minutes ;
+  - les noms français sont acceptés : Fribourg, Bayern Munich, Inter Milan, ADO La Haye, PSG, OM, Rennes… ;
+  - hors de la compétition choisie, seuls les mots identiques comptent : Queen's Park n'est pas Queens Park Rangers ;
+  - si plusieurs équipes sont possibles (« Manchester »), le champ demande de préciser.
+- **Messages du champ :**
+  - équipe introuvable ;
+  - compétition hors de l'offre gratuite : seuls les matchs des 12 compétitions apparaissent ;
+  - limite atteinte : « réessayez dans 33 s » ;
+  - clé refusée : le champ redemande la clé ;
+  - pas de connexion ;
+  - période refusée : la page redemande la saison en cours.
+- **Android :**
+  - `android/construire_apk.sh` ajoute la permission INTERNET à MILLIONS seulement ; Koun reste sans aucune permission ;
+  - la page ne se connecte pas elle-même. Le pont `KounApp.lireWeb` (`MainActivity.java`, classe `Web`) lit l'adresse hors du fil de l'écran et rend la réponse à la page ;
+  - le pont n'accepte que l'API football-data.org en https, et une clé faite de lettres et de chiffres ;
+  - `ouvrirWeb` accepte aussi le site football-data.org, pour l'inscription ;
+  - dans un navigateur d'ordinateur, la page lit par `fetch`. Si le site refuse une page ouverte depuis un fichier, le champ le dit.
+- **Ce que ça ne change pas :** ces données ne changent ni le thème, ni la validation, ni le verdict de Koun (S10). La note du champ le dit.
+- **Limites :**
+  - le vrai football-data.org n'a pas pu être interrogé d'ici, car le réseau est fermé. Les contrôles utilisent une API simulée, au format v4 décrit par le fournisseur ; le premier essai réel se fera sur le téléphone ;
+  - si le fournisseur répond autrement, le champ affiche son message.
+- **Contrôles :**
+  - `node outils/verifier_millions_equipes_web.js [dossier]`, avec l'API simulée : 0 écart, aucune erreur de page ;
+  - `node outils/verifier_web_java.js` (nouveau) : la classe Java `Web` sur la JVM, 0 écart ;
+  - les autres contrôles de la page : `verifier_millions.js`, `verifier_millions_barre.js`, `verifier_millions_carre.js` et `verifier_millions_resultante.js` : 0 écart, aucune erreur de page ; les autres sont en cours ;
+  - `aapt` : `millions.apk` n'a que la permission INTERNET. Koun, construite pour l'essai puis remise comme avant, n'en a aucune.
+- **APK :** `millions.apk` refait, avec le pont `lireWeb` et la permission INTERNET.
+- **Sources (2026-12-05) :**
+  - [football-data.org : inscription](https://www.football-data.org/client/register) ;
+  - [football-data.org : ressource Team, filtres des matchs d'une équipe](https://docs.football-data.org/general/v4/team.html) ;
+  - [football-data.org : règles d'usage](https://docs.football-data.org/general/v4/policies.html) ;
+  - [API-Football : saison en cours refusée par l'offre gratuite (rapport d'un développeur)](https://github.com/MatrixLabSports/MATRIX-LAB/issues/3) ;
+  - [TheSportsDB : documentation (clé gratuite limitée)](https://www.thesportsdb.com/documentation).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construit une application Android : une page HTML dans une WebView plein écran, sans connexion.
+# Construit une application Android : une page HTML dans une WebView plein écran (Koun sans connexion ; MILLIONS lit football-data.org, voir plus bas).
 #   koun     : koun.html (moteur, surveillant, archive)     → paquet com.koun.app, application « Koun »
 #   millions : millions/1.html, la page MILLIONS              → paquet com.koun.millions, application « MILLIONS », qui s'installe à côté de Koun
 #              (propriétaire, 2026-12-04 : « fais le fichier 1 en APK »)
@@ -40,6 +40,15 @@ sed -e "s/package=\"com.koun.app\"/package=\"$PAQUET\"/" -e "s/android:label=\"K
 for m in "package=\"$PAQUET\"" "android:label=\"$NOM_APP\"" 'android:name="com.koun.app.MainActivity"'; do
   grep -qF "$m" "$T/AndroidManifest.xml" || { echo "manifeste : $m absent"; exit 1; }
 done
+# MILLIONS lit football-data.org pour le champ « 5 derniers matchs » (propriétaire, 2026-12-05) : permission INTERNET pour MILLIONS seulement ;
+# Koun reste sans aucune permission
+if [ "$APP" = millions ]; then
+  sed -i 's#^\( *\)<uses-sdk #\1<uses-permission android:name="android.permission.INTERNET" />\n\1<uses-sdk #' "$T/AndroidManifest.xml"
+  [ "$(grep -c '<uses-permission' "$T/AndroidManifest.xml")" = 1 ] && grep -qF 'android:name="android.permission.INTERNET"' "$T/AndroidManifest.xml" \
+    || { echo "manifeste de MILLIONS : la permission INTERNET (seule) est attendue"; exit 1; }
+elif grep -q '<uses-permission' "$T/AndroidManifest.xml"; then
+  echo "manifeste de Koun : aucune permission attendue"; exit 1
+fi
 
 # durée d'utilisation et page chiffrée (clé tirée à chaque construction, seulement dans l'APK)
 DEBUT_MS=$(( $(date -u +%s) * 1000 ))

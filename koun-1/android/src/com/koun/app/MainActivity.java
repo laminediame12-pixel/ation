@@ -29,8 +29,9 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Koun ou MILLIONS : une page (koun.html, ou millions/1.html pour MILLIONS ; voir android/construire_apk.sh) dans une application Android,
- * sans connexion : les boutons 🌐 des équipes (MILLIONS) confient leur recherche au navigateur du téléphone (Pont.ouvrirWeb).
+ * Koun ou MILLIONS : une page (koun.html, ou millions/1.html pour MILLIONS ; voir android/construire_apk.sh) dans une application Android.
+ * Koun ne se connecte pas. Dans MILLIONS, les boutons 🌐 des équipes confient leur recherche au navigateur du téléphone (Pont.ouvrirWeb), et le champ
+ * « 5 derniers matchs » lit football-data.org avec la clé de l'utilisateur (Pont.lireWeb, classe Web ; permission INTERNET de MILLIONS seulement).
  * Le nom et les couleurs de l'application sont dans Config, écrite à la construction.
  * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
  * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
@@ -180,15 +181,25 @@ public class MainActivity extends Activity {
         return new SimpleDateFormat("dd/MM/yyyy 'à' HH:mm", Locale.FRANCE).format(new Date(ms));
     }
 
-    /** Pont appelé par la page : enregistrer un fichier qu'elle télécharge (data URL en base 64), ouvrir une recherche dans le navigateur. */
+    /** Rend à la page la réponse d'une lecture (Pont.lireWeb) : window.kounReponseWeb(id, code, texte), sur le fil de l'écran. */
+    private void repondre(String id, int code, String texte) {
+        final String js = "window.kounReponseWeb&&window.kounReponseWeb(" + Web.js(id) + "," + code + "," + Web.js(texte) + ")";
+        vue.post(new Runnable() {
+            public void run() {
+                if (!fini) vue.evaluateJavascript(js, null);
+            }
+        });
+    }
+
+    /** Pont appelé par la page : enregistrer un fichier qu'elle télécharge (data URL en base 64), ouvrir une adresse dans le navigateur, lire football-data.org. */
     private class Pont {
         /**
          * Boutons 🌐 « État des équipes sur le web » de MILLIONS (propriétaire, 2026-12-05) : la recherche s'ouvre dans le navigateur du téléphone.
-         * Seulement une recherche Google en https ; l'application elle-même ne se connecte pas et ne demande aucune permission.
+         * Seulement une recherche Google ou une page du site football-data.org (inscription pour la clé), en https.
          */
         @JavascriptInterface
         public void ouvrirWeb(String url) {
-            if (url == null || !url.startsWith("https://www.google.com/search?")) return;
+            if (url == null || !(url.startsWith("https://www.google.com/search?") || url.startsWith("https://www.football-data.org/"))) return;
             final Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE);
             runOnUiThread(new Runnable() {
                 public void run() {
@@ -201,6 +212,25 @@ public class MainActivity extends Activity {
             });
         }
 
+
+        /**
+         * Champ « 5 derniers matchs » de MILLIONS (propriétaire, 2026-12-05) : lit une adresse de l'API football-data.org avec la clé de l'utilisateur,
+         * hors du fil de l'écran ; la réponse revient par window.kounReponseWeb(id, code, texte). Toute autre adresse est refusée (code 0).
+         */
+        @JavascriptInterface
+        public void lireWeb(final String id, final String url, final String cle) {
+            if (id == null || id.length() > 40) return;
+            if (!Web.autorisee(url) || !Web.cleValide(cle)) {
+                repondre(id, 0, "adresse ou clé refusée par l'application");
+                return;
+            }
+            new Thread(new Runnable() {
+                public void run() {
+                    Object[] r = Web.lire(url, cle, 15000);
+                    repondre(id, (Integer) r[0], (String) r[1]);
+                }
+            }).start();
+        }
 
         @JavascriptInterface
         public void enregistrer(String dataUrl, String nom) {
