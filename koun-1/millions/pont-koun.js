@@ -12,11 +12,11 @@
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
     'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche',
-    'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)',
+    'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', 'axe-angulaire': 'axe angulaire du thème des filles → égalité', nette: 'victoire nette (qualificatif)',
     confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)',
-    appuyee: 'victoire appuyée par Populus en M15 (qualificatif)', assuree: 'victoire assurée (qualificatif)'
+    appuyee: 'victoire appuyée par Populus en M15 (qualificatif)', assuree: 'victoire assurée (qualificatif)', 'terrain-nul': 'terrain de nul (qualificatif)'
   };
-  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
+  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11', 'axe-angulaire': 'axe angulaire des filles' };
   var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 
@@ -38,7 +38,7 @@
       meres: m, version: M.version, mode: L.mode,
       R1: { maison: L.R1.maison, figure: K.nom(L.R1.figure) }, R7: { maison: L.R7.maison, figure: K.nom(L.R7.figure) },
       resultat: d.resultat, winner: cote(d.resultat), type: d.type || null, etape: d.etape, regle: REGLES[d.etape] || d.etape, raison: d.raison || '',
-      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee, assuree: !!d.assuree,
+      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee, assuree: !!d.assuree, terrainNul: !!d.terrainNul,
       etapes: (V.etapes || []).map(function (e) { return { etape: e.etape, nom: REGLES[e.etape] || e.etape, resultat: e.resultat, avant: e.avant || null, qualificatif: !!e.qualificatif }; }),
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
       equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' }
@@ -59,9 +59,10 @@
 
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function libelle(k) {
-    if (k.resultat === 'N') return 'égalité' + (TYPES_N[k.type] ? ' · ' + TYPES_N[k.type] : '');
+    var t = k.terrainNul ? ' · terrain de nul' : ''; // terrain de nul (2026-12-05) : sur une victoire comme sur une égalité
+    if (k.resultat === 'N') return 'égalité' + (TYPES_N[k.type] ? ' · ' + TYPES_N[k.type] : '') + t;
     var p = k.resultat === '1' ? 'R1' : 'R7', nom = k.equipes[p];
-    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '') + (k.appuyee ? ' · appuyée (Populus en M15)' : '') + (k.assuree ? ' · assurée' : '');
+    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '') + (k.appuyee ? ' · appuyée (Populus en M15)' : '') + (k.assuree ? ' · assurée' : '') + t;
   }
 
   // Panneau « MOTEUR KOUN — VERDICT 1N2 » : ce que le moteur a calculé, sans rien y ajouter.

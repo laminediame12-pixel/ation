@@ -53,6 +53,32 @@ Les anciennes règles du nul ont été supprimées le 2026-11-27 ; seules l'éga
 Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bloque toujours, car elle n'a pas de résultante, elle se reflète elle-même ») et les victoires sans justification claire (S14 : avantage du domicile seul, ou victoire de R1 qui ne marque pas quand seul R7 marque) ; voir `validation/RAPPORT-SURVEILLANT.md`.
 **f. Pôles identiques (règle du propriétaire, 2026-11-28 ; en cours d'étude)** : quand R1 et R7 sont la même figure, le verdict est celui du thème de vérification (victoire ou égalité). Matchs joués : 3 cas, la vérification a eu raison les 3 fois (Aston Villa – Sunderland 0-0, Sabah – Barcelona 1-4, Dinamo Zagreb – Leverkusen 0-2) ; verdicts justes 110 → 112 sur 161 (jamais vus 25 → 26).
 
+**g. Égalité par l'axe angulaire du thème des filles** (2026-12-05 ; propriétaire : « Vas y » ; en observation). Placée après la somme symétrique, sur le thème principal seulement.
+- **Le thème des filles** prend M5 à M8 du principal comme mères. Signal du nul : R7 y passe dans son front proie (282 matchs joués : 25 nuls sur 55, dans chaque lot ; `validation/ETUDE-THEME-DES-FILLES.md`).
+- **Les deux cas de l'axe angulaire, dans ce signal** (`validation/ETUDE-AXE-ANGULAIRE-FILLES.md`) :
+  - R7 passe dans son front prédateur, de la vérification du principal (mères M1, M4, M7, M10) à la vérification des filles ;
+  - ou M10 garde son front du principal aux filles. Le juge M15 a alors l'Eau et la Terre égales : Via, Populus, Fortuna Major ou Fortuna Minor (`validation/DECODAGE-JUGE.md`).
+  - Ensemble : 21 matchs joués, 16 nuls.
+- **La règle :** dans ces cas, une victoire annoncée devient une égalité ; une égalité déjà posée reste.
+- **Les garde-fous**, comme pour la somme symétrique : la victoire reste quand une règle du propriétaire la garde (victoire verrouillée par la vérification, règle A ; pôles identiques ; départage du même front). Le surveillant le signale à trancher (S22).
+- **Matchs joués :**
+  - 11 victoires changées en égalité : 9 nuls (Sevilla – Betis, Manchester City – Napoli, Sunderland – Jagiellonia, Derby County – Watford, Vitória Guimarães – Estrela Amadora, Arsenal – Manchester City, PEC Zwolle – AZ Alkmaar, Portland – FC Dallas, Palmeiras – Coritiba) et 2 victoires justes perdues (Al Kholood – Al Khaleej 2-1 ; Blackburn – Charlton 1-0, une victoire assurée) ;
+  - 6 égalités déjà annoncées : 6 nuls ;
+  - 4 victoires gardées : Falkirk – St Johnstone 2-1 et Rayo Vallecano – Valencia 0-1 (règle A), Club Bruges – Liverpool 0-3 (départage du même front), toutes justes ; Bolton – Portsmouth 1-1 (règle A), un nul ;
+  - verdicts justes : 168 → 175 (126 premiers +2, jamais vus +1, matchs du 28/11 au 4/12 +4). Sans les garde-fous, la règle gagnait 5 verdicts.
+- **Limites :**
+  - trouvée après coup, sur ces mêmes matchs ;
+  - les 69 matchs du 28/11 au 4/12 ont servi à ce réglage : ils ne sont plus des matchs nouveaux. Avant lui, le moteur y avait 27 verdicts justes, « toujours le domicile » 29 ;
+  - le bilan des matchs nouveaux repart de zéro (lot « apres » d'`outils/corpus.js`).
+- **Affichage :**
+  - koun.html : « Égalité (axe angulaire) » ;
+  - fichier 1 : « égalité · axe angulaire des filles » dans le libellé du panneau Koun ;
+  - dans les deux pages : le texte du moteur dans l'explication (thème des filles, migrations de R7, M10) et l'étape « axe-angulaire » dans la trace.
+- **Contrôles :**
+  - surveillant 1.5.0 : S22 (la règle agit ; garde-fous à trancher), S18 (l'étape appartient aux approches des trois duels), S10 (affichage) ;
+  - `outils/verifier_tout.js` recalcule les cas depuis le noyau seul, sur les 65 536 thèmes ;
+  - `outils/constantes.js` tient les chiffres (AXE_OBS).
+
 **Qualificatif « victoire confirmée (vérification) »** (2026-11-28, renforcé le même jour ; en cours d'étude ; la décision ne change pas) : la chaîne des vérifications finit sur un cycle de 2 ou de 4 thèmes et aucun de ces thèmes n'annonce le perdant (ils annoncent le vainqueur ou une égalité). Matchs joués : 45 cas, le vainqueur annoncé a gagné 38 fois et n'a perdu que 4 fois (jamais vus 7/8 ; cycle de 2 25/29, cycle de 4 13/16) ; autres victoires annoncées 53 sur 87. Première forme (cycle de 2, les deux thèmes d'accord) : 19 sur 22. **Affinée** (après Al Ettifaq – Al Hilal, où le cycle annonçait Al Ettifaq et la vérification elle-même Al Hilal) : le thème de vérification ne doit pas non plus annoncer le perdant — quand il l'annonce, 9 victoires sur 13 seulement ; sinon 29 sur 32 (126 premiers 26/29, jamais vus 3/3 ; cycle de 2 19/21, cycle de 4 10/11), autres victoires annoncées 62 sur 100. Affiché « ✔ Confirmée (vérification) » à côté de la ligne Victoire.
 
 **Qualificatif « victoire nette »** (jamais sur une égalité) : score de convergence de victoire |≥ 2| dans le sens de la décision et au moins un arrêt.
@@ -85,6 +111,30 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - le surveillant 1.4.2 vérifie que la page l'affiche (S10) ;
   - `outils/verifier_tout.js` recalcule les deux cas sans le code du moteur, sur les 65 536 thèmes, et vérifie que le qualificatif ne pose jamais la décision.
 - **Étude :** `validation/ETUDE-VICTOIRE-ASSUREE.md` ; outil : `node outils/victoire_assuree.js`.
+- **Depuis l'axe angulaire (2026-12-05) :**
+  - Blackburn – Charlton 1-0 (cas « attaque ») est passé à l'égalité. Les deux cas font 28 victoires sur 30 (cas « attaque » : 16 sur 17) ; autres victoires annoncées : 107 sur 179 ;
+  - les matchs du 28/11 au 4/12 ont servi au réglage : le texte ne cite plus de matchs joués après le dernier réglage, tant qu'aucun n'a été joué ;
+  - victoire appuyée (Populus en M15) : Vitória Guimarães – Estrela Amadora 1-1 est passé à l'égalité ; 22 victoires sur 25, le vainqueur annoncé n'a perdu qu'une fois (113 sur 184 sans Populus en M15).
+
+**Qualificatif « terrain de nul »** (2026-12-05 ; propriétaire : « Vas y » ; en cours d'étude ; la décision ne change pas). Donné sur toute décision, victoire ou égalité, quand aucun niveau n'est simple à la fois dans M13 et dans M14.
+- **Ce que cela veut dire :**
+  - des témoins au juge, aucun niveau ne passe par 1 + 1 → 2 (`validation/DECODAGE-JUGE.md`) ;
+  - aucun rang n'a sa mère et sa fille toutes deux impaires ;
+  - le juge Via (témoins opposés) y est toujours.
+- **Matchs joués :**
+  - 29 nuls sur 75 (39 %), contre 41 sur 207 sinon (20 %) ; juge Via : 10 nuls sur 23 ;
+  - par lot : 126 premiers 36 %, jamais vus 29 %, matchs du 28/11 au 4/12 52 % ;
+  - hors du signal des filles : 33 % contre 16 %.
+- **Le moteur sur ce terrain** (avec l'axe angulaire) : victoires annoncées 29 justes sur 48, 12 nuls ; égalités annoncées 17 justes sur 27.
+- **Pourquoi un qualificatif et pas une règle :** en règle « → égalité », il ferait perdre 17 verdicts. Les victoires annoncées y tiennent plus souvent que le nul n'arrive.
+- **Affichage :**
+  - koun.html : badge « ≈ Terrain de nul » à côté du verdict, le texte du moteur en infobulle ;
+  - fichier 1 : « · terrain de nul » dans le libellé du panneau Koun ;
+  - dans les deux pages, le texte du moteur s'ajoute à l'explication, et l'étape « terrain-nul » (qualificatif) à la trace.
+- **Contrôles :**
+  - le surveillant 1.5.0 vérifie que la page l'affiche (S10) ;
+  - `outils/verifier_tout.js` recalcule la condition depuis le noyau seul, sur les 65 536 thèmes (elle couvre 20 992 thèmes), et vérifie que le qualificatif ne pose jamais la décision ;
+  - `outils/constantes.js` tient les chiffres (TERRAIN_NUL_OBS).
 
 ## 2. Deux marquent (`hierarchie` → `deux`)
 **Oui** seulement si R1 **et** R7 marquent selon la règle de marquage (partie 3). Sinon Non.

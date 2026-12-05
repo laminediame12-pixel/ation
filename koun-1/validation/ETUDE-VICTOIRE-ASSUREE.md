@@ -108,3 +108,8 @@ Sur les 65 536 thèmes, 6 218 reçoivent le qualificatif (2 444 « appuyee », 3
   - `node outils/verifier_tout.js` recalcule les deux cas sans le code du moteur, sur les 65 536 thèmes : 0 écart ;
   - `node outils/verifier_affichage.js` vérifie le badge, et `node outils/verifier_millions_surveillant.js` le libellé : 0 écart ;
   - `node outils/constantes.js` : 32 chiffres à jour.
+
+## Suite (2026-12-05) : après l'axe angulaire du thème des filles
+
+- **Blackburn – Charlton 1-0** (cas « attaque ») est dans un cas de l'axe angulaire : le moteur annonce maintenant l'égalité. Les deux cas font 28 victoires sur 30 (cas « attaque » : 16 sur 17).
+- **Les matchs du 28/11 au 4/12** ont servi à ce réglage : ils ne comptent plus comme matchs joués après le dernier réglage.

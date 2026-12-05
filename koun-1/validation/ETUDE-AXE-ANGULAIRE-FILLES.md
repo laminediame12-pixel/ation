@@ -76,5 +76,6 @@ Propriétaire :
 - **Usage possible dans le moteur,** au choix du propriétaire :
   - une règle « → égalité », en observation ; elle aurait gagné 5 verdicts ;
   - ou un simple qualificatif, sans changer la décision 1N2.
-- **Rien n'est intégré au moteur.**
+- **À la date de l'étude, rien n'était intégré au moteur** (voir plus bas).
 - **Suite (2026-12-05) :** dans le signal, R1 qui passe dans son front prédateur de la vérification à ses filles donne 10 nuls sur 14, mais 9 de ces matchs sont déjà dans les deux cas ci-dessus : il n'ajoute rien (`validation/ETUDE-FILLES-VERIFICATION.md`).
+- **Intégré au moteur (2026-12-05 ; propriétaire : « Vas y ») :** règle « → égalité », en observation, placée après la somme symétrique. Comme pour la somme symétrique, la victoire reste quand la règle A (victoire verrouillée), les pôles identiques ou le départage du même front la gardent : le surveillant le signale à trancher (S22). Matchs joués : 11 victoires changées en égalité (9 nuls), verdicts justes 168 → 175 (sans les garde-fous : +5). Détail : `validation/CONDITIONS-DU-VERDICT.md`, § 1 g.

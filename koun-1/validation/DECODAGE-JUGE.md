@@ -111,7 +111,8 @@ Outil : `node outils/juge_decode.js [--theme=m1-m2-m3-m4]`. Toutes les lois ci-d
 ### Avec le moteur
 
 - **Ni q = 0 ni le juge Via ne font une règle :** en règle « → nul », q = 0 ferait perdre 15 verdicts, le juge Via 4. Les victoires que le moteur y annonce tiennent plus souvent que le nul n'arrive.
-- **L'axe angulaire reste la seule règle « → nul » qui gagne** (+5). Le juge l'explique en partie : dans le signal, les cas de l'axe couvrent 67 % des thèmes à juge Via ou Fortuna Minor, contre 25 à 28 % pour Amissio, Carcer, Conjunctio et Aquisitio.
+- **L'axe angulaire reste la seule règle « → nul » qui gagne** (+5 sans garde-fous ; +7 tel qu'intégré). Le juge l'explique en partie : dans le signal, les cas de l'axe couvrent 67 % des thèmes à juge Via ou Fortuna Minor, contre 25 à 28 % pour Amissio, Carcer, Conjunctio et Aquisitio.
 - **Usage possible, au choix du propriétaire :** un qualificatif « terrain de nul » (q = 0, ou juge Via), sans changer la décision 1N2.
 - **Trouvé après coup :** à confirmer sur les prochains matchs.
-- **Rien n'est intégré au moteur.**
+- **À la date de l'étude, rien n'était intégré au moteur** (voir la ligne suivante).
+- **Intégré (2026-12-05 ; propriétaire : « Vas y ») :** le qualificatif « terrain de nul » (q = 0 ; le juge Via y est toujours), sans changer la décision 1N2. Sur les matchs joués, avec la règle de l'axe angulaire intégrée le même jour : victoires annoncées sur ce terrain 29 justes sur 48 (12 nuls), égalités annoncées 17 justes sur 27. Détail : `validation/CONDITIONS-DU-VERDICT.md`, § 1.

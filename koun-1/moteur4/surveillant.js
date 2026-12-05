@@ -34,17 +34,20 @@
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)', appuyee: 'victoire appuyée par Populus en M15 (qualificatif)', assuree: 'victoire assurée (qualificatif)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', 'axe-angulaire': 'axe angulaire du thème des filles → égalité', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)', appuyee: 'victoire appuyée par Populus en M15 (qualificatif)', assuree: 'victoire assurée (qualificatif)', 'terrain-nul': 'terrain de nul (qualificatif)'
   };
   // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
-  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique', 'confirmee'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique', 'confirmee'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique', 'confirmee'] }; // confirmee : la règle A (verrouillée) pose la décision, quel que soit le duel
+  var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique', 'axe-angulaire', 'confirmee'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique', 'axe-angulaire', 'confirmee'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique', 'axe-angulaire', 'confirmee'] }; // confirmee : la règle A (verrouillée) pose la décision, quel que soit le duel
   var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
-  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee', 'contredite', 'appuyee', 'assuree'];
+  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'axe-angulaire', 'nette', 'confirmee', 'contredite', 'appuyee', 'assuree', 'terrain-nul'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
   var add = function (a, b) { var x = K.niveaux(a), y = K.niveaux(b); return CLE[x.map(function (v, i) { return v === y[i] ? 2 : 1; }).join()]; };
   var res = function (r) { return r === '1' ? 'victoire de R1' : r === '2' ? 'victoire de R7' : 'égalité'; };
+  // les 16 maisons d'un thème, recalculées ici à part depuis ses 4 mères (filles = niveaux des mères ; M9 = M1+M2 … M16 = M15+M1)
+  var theme16 = function (m) { var x = [null, m[0], m[1], m[2], m[3]]; for (var l = 0; l < 4; l++) x[5 + l] = CLE[m.map(function (f) { return K.niveaux(f)[l]; }).join()];
+    x[9] = add(x[1], x[2]); x[10] = add(x[3], x[4]); x[11] = add(x[5], x[6]); x[12] = add(x[7], x[8]); x[13] = add(x[9], x[10]); x[14] = add(x[11], x[12]); x[15] = add(x[13], x[14]); x[16] = add(x[15], x[1]); return x; };
   // un écart : t = ce que fait le moteur sur ce thème ; p = le point où il dérape (l'étape et la règle ou la partie du moteur, sans détail du thème, pour compter) ;
   // e = l'étape de ce point ; r = la règle du verdict en cause (marquée dans la trace)
   var X = function (t, p, e, r) { return { t: t, p: p, e: e, r: r || null }; };
@@ -55,7 +58,7 @@
     var tg = function (X) { return X.impose ? (X.marque ? 'Marque' : 'Ne marque pas') : ({ assure: 'Marque (assuré)', marque: 'Marque', possible: 'Marque possible', non: 'Ne marque pas' })[X.propre.niveau]; };
     return {
       titre: somme ? 'Verdict du thème somme (' + meres.join('-') + ')' : 'Verdict',
-      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'contradiction' ? 'Égalité (contradiction vérif.)' : d.type === 'verification' ? 'Égalité (vérification)' : d.type === 'somme-symetrique' ? 'Égalité (somme symétrique)' : d.type === 'n-n' ? 'Égalité (n-n)' : 'Égalité') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
+      v: d.resultat === 'N' ? (d.type === 'bloques' ? 'Égalité (pôles bloqués)' : d.type === 'contradiction' ? 'Égalité (contradiction vérif.)' : d.type === 'verification' ? 'Égalité (vérification)' : d.type === 'somme-symetrique' ? 'Égalité (somme symétrique)' : d.type === 'axe-angulaire' ? 'Égalité (axe angulaire)' : d.type === 'n-n' ? 'Égalité (n-n)' : 'Égalité') : 'Victoire ' + (d.resultat === '1' ? e1 : e2),
       e: V.noyauTerre.phase, b: H.deux.oui ? 'Oui' : 'Non', m1: tg(H.R1), m7: tg(H.R7), bt: '≈ ' + String(H.buts.valeur).replace('.', ',') + ' buts',
       r: H.mt1.butAttendu ? 'But : ' + (H.mt1.marqueurs.length ? H.mt1.marqueurs.map(nm).join(' et ') : 'équipe non déterminée') : 'Pas de but',
       s: H.mt2.marqueurs.length ? 'But : ' + H.mt2.marqueurs.map(nm).join(' et ') : 'Équipe non désignée',
@@ -64,16 +67,17 @@
       i: I.penalty.niveau === 'probable' ? 'Oui — pour ' + nm(I.penalty.camp) : I.penalty.niveau === 'possible' ? 'Possible pour ' + nm(I.penalty.camp) : 'Non',
       vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : d.contredite ? '⚠ Contredite (vérification)' : '',
       pop: d.appuyee ? '✔ Appuyée (Populus en M15)' : '', // victoire appuyée par Populus en M15 (2026-12-05), deuxième badge à côté du verdict
-      ass: d.assuree ? '✔ Assurée' : '' // victoire assurée (2026-12-05), troisième badge à côté du verdict
+      ass: d.assuree ? '✔ Assurée' : '', // victoire assurée (2026-12-05), troisième badge à côté du verdict
+      nul: d.terrainNul ? '≈ Terrain de nul' : '' // terrain de nul (2026-12-05), quatrième badge, sur une victoire comme sur une égalité
     };
   }
-  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »', pop: 'badge « Appuyée (Populus en M15) »', ass: 'badge « Assurée »' };
+  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »', pop: 'badge « Appuyée (Populus en M15) »', ass: 'badge « Assurée »', nul: 'badge « Terrain de nul »' };
 
   // Lignes que la page MILLIONS (millions/1.html, le fichier 1) doit afficher, recalculées depuis le moteur (consigne S10 ; propriétaire, 2026-12-04 :
   // « ajoute le surveillant fichier 1 ») : le verdict final 1N2 du verdict global et le panneau « MOTEUR KOUN — VERDICT 1N2 » (millions/pont-koun.js).
   // La page ne publie le verdict que pour un thème validé par Koun (FI-5, figure du jour comprise quand la date est saisie ; jour lu en GMT).
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
-  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
+  var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11', 'axe-angulaire': 'axe angulaire des filles' };
   var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
   function jourDe(date) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''); if (!m) return null;
@@ -85,7 +89,7 @@
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
       pred: F.valide ? (r === 'N' ? 'Égalité' : r === '1' ? 'Victoire domicile (1)' : 'Victoire extérieur (2)') : 'Thème non validé · audit ' + r,
       k1n2: r,
-      libelle: r === 'N' ? 'égalité' + (TYPES_N[d.type] ? ' · ' + TYPES_N[d.type] : '') : 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (d.force === 'nette' ? ' · nette' : '') + (d.appuyee ? ' · appuyée (Populus en M15)' : '') + (d.assuree ? ' · assurée' : ''),
+      libelle: (r === 'N' ? 'égalité' + (TYPES_N[d.type] ? ' · ' + TYPES_N[d.type] : '') : 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (d.force === 'nette' ? ' · nette' : '') + (d.appuyee ? ' · appuyée (Populus en M15)' : '') + (d.assuree ? ' · assurée' : '')) + (d.terrainNul ? ' · terrain de nul' : ''),
       poles: 'R1 = M' + L.R1.maison + ' · ' + N(L.R1.figure) + ' · R7 = M' + L.R7.maison + ' · ' + N(L.R7.figure) + ' · ' + (MODES[L.mode] || L.mode),
       etape: REGLES[d.etape] || d.etape, raison: d.raison || '', conf: d.confirmee ? '✓ ' + d.confirmee.texte : '',
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
@@ -193,6 +197,15 @@
       controle: function (c) { var d = c.V.decision; if (!c.V.duel || c.V.duel.type !== 3 || (d.resultat !== '1' && d.resultat !== '2')) return null; if (!d.contredite) return { erreurs: [] };
         return { erreurs: [], aTrancher: [X('duel de boucles différentes (' + c.V.duel.sous + ') : le verdict donne ' + res(d.resultat) + ', le thème de vérification (mères ' + c.V.verification.meres.join('-') + ') annonce ' + res(d.resultat === '1' ? '2' : '1'),
           'étape 5 — règle « ' + REGLES[d.etape] + ' » : sa victoire est contredite par la vérification (duel de boucles différentes)', 5, d.etape)] }; } },
+    // S22 (propriétaire, 2026-12-05 : « Vas y », à la proposition d'intégrer au moteur l'axe angulaire du thème des filles ; validation/ETUDE-AXE-ANGULAIRE-FILLES.md)
+    { id: 'S22', etape: 5, ou: 'theme', source: 'propriétaire, 2026-12-05', mots: '« Vas y » — l\'axe angulaire du thème des filles intégré au moteur (règle « → égalité »)',
+      regle: 'quand R7 passe dans son front proie du thème principal à son thème des filles (M5 à M8 prises comme mères), et que R7 passe dans son front prédateur de la vérification du principal à celle des filles, ou que M10 garde son front du principal aux filles, le moteur n\'annonce pas de victoire ; si la règle A (victoire verrouillée par la vérification), le départage du même front ou les pôles identiques la gardent, c\'est à trancher',
+      controle: function (c) { var fz = function (f) { return (f - 1) % 4; }, rel = function (x, y) { return ((fz(y) - fz(x)) % 4 + 4) % 4; }, r7 = function (x) { return x[mod(x[1] + 6)]; };
+        var b = theme16(c.meres), f = theme16([b[5], b[6], b[7], b[8]]), v = theme16([b[1], b[4], b[7], b[10]]), vf = theme16([f[1], f[4], f[7], f[10]]);
+        if (rel(r7(b), r7(f)) !== 3 || !(rel(r7(v), r7(vf)) === 1 || rel(b[10], f[10]) === 0)) return null; var d = c.V.decision; if (d.resultat === 'N') return { erreurs: [] };
+        var gd = d.verrouille ? 'la règle A (victoire verrouillée par la vérification)' : d.polesIdentiques ? 'les pôles identiques (la vérification tranche)' : d.frontDirect || (c.V.departageFront && c.V.departageFront.gagnant === d.resultat) ? 'le départage du même front' : null;
+        return gd ? { erreurs: [], aTrancher: [X('cas de l\'axe angulaire du thème des filles, mais la ' + res(d.resultat) + ' reste, gardée par ' + gd, 'étape 5 — règle « ' + REGLES['axe-angulaire'] + ' » : deux règles du propriétaire se contredisent', 5, 'axe-angulaire')] }
+          : { erreurs: [X('cas de l\'axe angulaire du thème des filles, et le verdict reste la ' + res(d.resultat), 'étape 5 — règle « ' + REGLES['axe-angulaire'] + ' » : l\'égalité n\'est pas posée', 5, 'axe-angulaire')] }; } },
     { id: 'S7', etape: 6, ou: 'theme', source: 'propriétaire : aucune contradiction', mots: 'le verdict ne se contredit pas',
       regle: 'le vainqueur annoncé marque',
       controle: function (c) { var d = c.V.decision.resultat; if (d === 'N') return null; var p = d === '1' ? 'R1' : 'R7';
@@ -249,7 +262,7 @@
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.4.2', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.5.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

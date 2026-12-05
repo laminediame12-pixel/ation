@@ -436,3 +436,31 @@ Propriétaire : « Maintenant on crée une cartographie du nom de structure atom
   - `node outils/verifier_millions_resultante.js` et `node outils/verifier_millions_barre.js` : 0 écart.
 - **APK :** `koun.apk` et `millions.apk` refaits.
 
+
+## 15. Égalité de l'axe angulaire et terrain de nul (2026-12-05)
+
+Propriétaire : « Vas y » (réponse à la proposition : intégrer l'axe angulaire du thème des filles au moteur, et afficher le « terrain de nul » comme qualificatif).
+
+- **Moteur, règle « axe angulaire du thème des filles → égalité »** (`axeAngulaireFilles`, étape `axe-angulaire`, après la somme symétrique) :
+  - le signal : R7 passe dans son front proie du thème principal à son thème des filles (M5 à M8 prises comme mères) ;
+  - le cas : en plus, R7 passe dans son front prédateur de la vérification à la vérification des filles, ou M10 garde son front ;
+  - une victoire devient égalité, sauf si la règle A (victoire verrouillée), les pôles identiques ou le départage du même front la gardent ;
+  - matchs joués : 16 nuls sur 21 dans ce cas ; 11 victoires changées en égalité, dont 9 nuls ; verdicts justes 168 → 175 (dev +2, jv +1, nouveau +4) ; 2 perdus (Al Kholood – Al Khaleej 2-1, Blackburn 1-0).
+- **Moteur, qualificatif « terrain de nul »** (`terrainNul`, `V.decision.terrainNul`) : aucun niveau n'est simple à la fois dans M13 et M14, donc aucun passage 1 + 1 → 2 vers le juge (q = 0 ; le juge Via y est toujours). 29 nuls sur 75 dans ce cas (39 %), 41 sur 207 sinon (20 %). La décision ne change pas. Détail : `validation/DECODAGE-JUGE.md`.
+- **Le lot « nouveau » a servi à ce réglage :** le bilan hors réglage repart de zéro (lot « apres » dans `outils/corpus.js`, vide pour l'instant). Avant ce réglage, le moteur avait 27 justes sur 69, contre 29 pour « toujours le domicile ».
+- **Panneau Koun du fichier 1** (`millions/pont-koun.js`) :
+  - libellé « égalité · axe angulaire des filles » ;
+  - « · terrain de nul » à la fin du libellé, pour une égalité comme pour une victoire ;
+  - la trace montre les étapes « axe angulaire du thème des filles → égalité » et « terrain de nul (qualificatif) ».
+- **koun.html :**
+  - le verdict « Égalité (axe angulaire) » ;
+  - badge bleu « ≈ Terrain de nul » à côté du verdict, le texte du moteur en infobulle.
+- **Surveillant 1.5.0 :**
+  - il connaît les deux étapes et vérifie le libellé et le badge (S10) ;
+  - nouvelle consigne S22 : l'axe est recalculé à part ; sur les 65 536 thèmes, 4 746 bons, 1 318 à trancher (victoire gardée par une autre règle du propriétaire), 0 erreur ;
+  - S8 passe de 3 839 à 4 921 erreurs : comme pour les égalités de la vérification et de la somme, la hiérarchie fait marquer un seul pôle (exemple : Arsenal – Manchester City, 2-2).
+- **Contrôles :**
+  - `node outils/verifier_tout.js` : l'axe et le terrain de nul recalculés sans le code du moteur, sur les 65 536 thèmes ;
+  - `node outils/constantes.js` : 34 chiffres à jour ;
+  - `node outils/verifier_affichage.js`, `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js` et `node outils/verifier_millions_theme.js` : 0 écart, aucune erreur de page.
+- **APK :** `koun.apk` et `millions.apk` refaits.

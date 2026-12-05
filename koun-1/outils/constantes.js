@@ -6,8 +6,9 @@
 // Depuis le 2026-12-04, tous ces chiffres portent sur les mêmes matchs joués (avant : 80, 117, 126 ou 213 selon la date de la règle). Restent sur leurs
 // propres données : la 2e mi-temps (tous les matchs à mi-temps connue), la parité de l'incident (scores réels où penalty et rouge sont connus) et INCIDENT_OBS
 // (124 matchs à incidents connus, non contrôlé ici ; les 68 matchs du lot n'ont pas d'incidents cherchés).
-// NOUVEAUX_OBS : le verdict sur les matchs nouveaux, joués après le dernier changement des règles du verdict (2026-11-29), affiché avec chaque verdict.
-// Si une règle du verdict change, ces matchs ne sont plus nouveaux pour elle : vider la liste NOUVEAUX d'outils/corpus.js jusqu'aux prochains matchs joués.
+// NOUVEAUX_OBS : le verdict sur les matchs nouveaux, joués après le dernier changement des règles du verdict (2026-12-05), affiché avec chaque verdict
+// (lot 'apres' d'outils/corpus.js, liste APRES). Si une règle du verdict change, ces matchs ne sont plus nouveaux pour elle : les passer dans un lot du réglage
+// et vider la liste APRES jusqu'aux prochains matchs joués (ainsi le 2026-12-05 : les 69 du lot 'nouveau' ont servi à l'axe angulaire du thème des filles).
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), C = require('./corpus.js');
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), FM = path.join(R, 'moteur4/moteur.js');
 let src = fs.readFileSync(FM, 'utf8');
@@ -109,14 +110,27 @@ if (base === 'tous') {
     if (dec.appuyee) { pm.sur++; if (r === dec.resultat) pm.gagne++; if (r === dec.resultat || r === 'N') pm.nePerdPas++; } else { pm.autres.sur++; if (r === dec.resultat) pm.autres.gagne++; } });
   ch('POPULUS_M15_OBS', 'propre', OBJ('POPULUS_M15_OBS'), cst('POPULUS_M15_OBS', pm));
   // victoire assurée (2026-12-05) : victoires annoncées avec V.decision.assuree, par cas (appuyee : Populus en M15 sans dérivé contre ; attaque : victoire nette
-  // du pôle attaqué), sur les matchs du lot nouveau, les autres victoires annoncées, et les victoires assurées contredites par la vérification
+  // du pôle attaqué), sur les matchs joués après le dernier réglage (lot 'apres'), les autres victoires annoncées, et les victoires assurées contredites par la vérification
   const va = { gagne: 0, sur: 0, nePerdPas: 0, appuyee: { gagne: 0, sur: 0, nePerdPas: 0 }, attaque: { gagne: 0, sur: 0, nePerdPas: 0 }, nouveau: { gagne: 0, sur: 0 }, autres: { gagne: 0, sur: 0 }, contredite: { gagne: 0, sur: 0 } };
   LL.forEach(({ V, r, d }) => { const dec = V.decision; if (dec.resultat === 'N') return; const g = r === dec.resultat, np = g || r === 'N';
     if (!dec.assuree) { va.autres.sur++; if (g) va.autres.gagne++; return; } const c = va[dec.assuree.cas];
-    va.sur++; c.sur++; if (g) { va.gagne++; c.gagne++; } if (np) { va.nePerdPas++; c.nePerdPas++; } if (d.lot === 'nouveau') { va.nouveau.sur++; if (g) va.nouveau.gagne++; } if (dec.contredite) { va.contredite.sur++; if (g) va.contredite.gagne++; } });
+    va.sur++; c.sur++; if (g) { va.gagne++; c.gagne++; } if (np) { va.nePerdPas++; c.nePerdPas++; } if (d.lot === 'apres') { va.nouveau.sur++; if (g) va.nouveau.gagne++; } if (dec.contredite) { va.contredite.sur++; if (g) va.contredite.gagne++; } });
   ch('ASSUREE_OBS', 'propre', OBJ('ASSUREE_OBS'), cst('ASSUREE_OBS', va));
-  // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, NOUVEAUX) ; bilan du moteur et de l'étape qui décide
-  const NV = LL.filter(x => x.d.lot === 'nouveau'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
+  // axe angulaire du thème des filles (2026-12-05, règle « → égalité ») : les matchs dans un de ses deux cas (M.axeAngulaireFilles), puis, parmi eux, ceux où la
+  // règle change la victoire en égalité (étape « axe-angulaire »), ceux où le moteur annonçait déjà l'égalité, et ceux où une règle du propriétaire garde la victoire
+  const ax = { cas: 0, nuls: 0, regle: { sur: 0, nuls: 0 }, egalite: { sur: 0, nuls: 0 }, gardee: { sur: 0, gagne: 0 } };
+  LL.forEach(({ L, V, r }) => { if (!M.axeAngulaireFilles(L).oui) return; const dec = V.decision; ax.cas++; if (r === 'N') ax.nuls++;
+    if (dec.etape === 'axe-angulaire') { ax.regle.sur++; if (r === 'N') ax.regle.nuls++; } else if (dec.resultat === 'N') { ax.egalite.sur++; if (r === 'N') ax.egalite.nuls++; } else { ax.gardee.sur++; if (r === dec.resultat) ax.gardee.gagne++; } });
+  ch('AXE_OBS', 'propre', OBJ('AXE_OBS'), cst('AXE_OBS', ax));
+  // terrain de nul (2026-12-05, qualificatif) : aucun niveau des témoins M13 et M14 simple des deux côtés (M.terrainNul) ; les autres matchs ; le juge Via ;
+  // la décision du moteur sur ce terrain (victoire annoncée : tenue ou nul ; égalité annoncée : juste)
+  const tn = { sur: 0, nuls: 0, autres: { sur: 0, nuls: 0 }, via: { sur: 0, nuls: 0 }, victoires: { sur: 0, gagne: 0, nuls: 0 }, egalites: { sur: 0, nuls: 0 } };
+  LL.forEach(({ L, V, r }) => { const T = M.terrainNul(L), dec = V.decision; if (!T.oui) { tn.autres.sur++; if (r === 'N') tn.autres.nuls++; return; }
+    tn.sur++; if (r === 'N') tn.nuls++; if (T.via) { tn.via.sur++; if (r === 'N') tn.via.nuls++; }
+    if (dec.resultat === 'N') { tn.egalites.sur++; if (r === 'N') tn.egalites.nuls++; } else { tn.victoires.sur++; if (r === dec.resultat) tn.victoires.gagne++; if (r === 'N') tn.victoires.nuls++; } });
+  ch('TERRAIN_NUL_OBS', 'propre', OBJ('TERRAIN_NUL_OBS'), cst('TERRAIN_NUL_OBS', tn));
+  // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
+  const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
     const o = et[dec.etape] = et[dec.etape] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; });
   Object.keys(et).sort((a, b) => et[b].sur - et[a].sur || (a < b ? -1 : 1)).forEach(k => { nv.etapes[k] = et[k]; });
