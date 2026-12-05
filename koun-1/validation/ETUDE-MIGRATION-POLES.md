@@ -184,6 +184,7 @@ Propriétaire : « Je fais un effort pour établir un principe pour le nul. Vér
 - **Le principe « Populus en M15 » (§ 7) ne donne pas le nul.** Populus en M15 appuie au contraire la victoire annoncée par le moteur : 22 justes sur 26. C'est le signal de victoire le plus net trouvé ici, mais il a été trouvé après coup. Il est intégré le 2026-12-05, avec l'accord du propriétaire, comme qualificatif « victoire appuyée (Populus en M15) » ; la décision 1N2 ne change pas, et son bilan est remesuré à chaque nouveau score.
 - **Le pôle fixé en M1 (§ 6) perd peu, mais fait un tiers de nuls.** Ce qui départage sa victoire du nul ne se trouve ni dans la migration de l'autre pôle, ni dans la lecture par maison : rien n'est intégré.
 - **Sur toute la chaîne des dérivés (§ 9), la migration n'apporte rien de plus.** Le signal du nul est au premier pas. Ce que dit la boucle finale, le moteur le trouve déjà par ses règles de vérification.
+- **Le même signal, entre le thème des mères et le thème des filles (2026-12-05),** est plus fort et plus régulier : 45 % de nuls dans chaque lot, et l'égalité du moteur juste 12 fois sur 13 (`validation/ETUDE-THEME-DES-FILLES.md`).
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.
 
 ## 9. Sur toute la chaîne des dérivés, jusqu'à la boucle finale (2026-12-05)
