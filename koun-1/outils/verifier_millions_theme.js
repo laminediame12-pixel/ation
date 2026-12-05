@@ -10,7 +10,10 @@
 //     principal, de D1 et de la superposition, chaque combinaison proposée et des choix de maisons au hasard, couche base et couche résultante, cliqués
 //     dans la page : même grille et même résultat que l'outil de koun.html cliqué de la même façon sur le même thème ; les maisons choisies restent
 //     quand la vue change.
-// Puis la mise en page : aucun débordement horizontal, et la fenêtre du verdict ne couvre aucune maison, sur ordinateur (1400 px) et sur téléphone (390 px).
+//   · la fenêtre de la migration des pôles (2026-12-05), dans les vues du principal et de D1 seulement : pour R1 et R7, la maison, l'équipe, la figure et le
+//     front dans le thème principal puis dans le thème de vérification, la migration et « immobile », recalculés ici (mères M1, M4, M7, M10 ; front = (n − 1) mod 4).
+// Puis la mise en page : aucun débordement horizontal ; la fenêtre du verdict et celle de la migration ne couvrent aucune maison ni l'une l'autre,
+// sur ordinateur (1400 px) et sur téléphone (390 px).
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_theme.js
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
 const R = path.join(__dirname, '..'), N = require('../moteur3/noyau.js'), M = require('../moteur4/moteur.js');
@@ -53,7 +56,8 @@ function lireVue() {
     chaine: [...document.querySelectorAll('#kounThemeNote .k-chaine tr.k-lien')].map(tr => [...tr.cells].map(td => td.textContent)),
     avert: !!document.querySelector('#kounThemeBar .k-warn'), err: !!document.querySelector('#themePyramid .k-err'),
     verdict: (v => v ? { r: v.dataset.r, txt: v.textContent } : null)(document.querySelector('#themePyramid .k-vd:not(.k-vd-liste)')),
-    liste: [...document.querySelectorAll('#themePyramid .k-vd-li')].map(x => ({ r: x.dataset.r, txt: x.textContent }))
+    liste: [...document.querySelectorAll('#themePyramid .k-vd-li')].map(x => ({ r: x.dataset.r, txt: x.textContent })),
+    mgFen: document.querySelectorAll('#themePyramid .k-mg').length, migration: [...document.querySelectorAll('#themePyramid .k-mg-p')].map(x => ({ p: x.dataset.p, txt: x.textContent }))
   };
 }
 
@@ -65,6 +69,19 @@ function controlerFenetre(nom, q, V, E, ecarts) {
   if (q.verdict.r !== V) ecarts.push(nom + ' : fenêtre de verdict ' + q.verdict.r + ', moteur ' + V);
   const att = V === 'N' ? ['MATCH NUL', nomEq(E, '1') + ' – ' + nomEq(E, '2')] : ['VICTOIRE', nomEq(E, V), 'équipe ' + V + ' · ' + (V === '1' ? 'domicile · R1' : 'extérieur · R7')];
   att.forEach(t => { if (!q.verdict.txt.includes(t)) ecarts.push(nom + ' : la fenêtre de verdict « ' + q.verdict.txt + ' » ne contient pas « ' + t + ' »'); });
+}
+
+// Fenêtre de la migration des pôles, recalculée ici : chaque pôle garde sa maison ; relation = front dans la vérification − front dans le principal (mod 4).
+const MIG = ['même front', 'front prédateur', 'front protecteur', 'front proie'];
+function controlerMigration(nom, q, L0, E, ecarts) {
+  const b = L0.theme.bases, LV = M.lire([b[1], b[4], b[7], b[10]]), fz = n => (n - 1) % 4, FR = 'ABCD';
+  if (q.mgFen !== 1 || q.migration.length !== 2) { ecarts.push(nom + ' : fenêtre de la migration ' + q.mgFen + ', ' + q.migration.length + ' lignes'); return; }
+  ['R1', 'R7'].forEach((p, i) => {
+    const a = L0[p].figure, v = LV[p].figure, h = L0[p].maison, rel = ((fz(v) - fz(a)) % 4 + 4) % 4, t = q.migration[i];
+    if (LV[p].maison !== h) ecarts.push(nom + ' : ' + p + ' change de maison dans la vérification');
+    const att = [p + 'M' + h + ' · ' + nomEq(E, p === 'R1' ? '1' : '2'), N.nom(a) + ' ' + FR[fz(a)] + ' → ' + N.nom(v) + ' ' + FR[fz(v)], MIG[rel] + (a === v ? ' · immobile' : '')];
+    if (t.p !== p || att.some(x => !t.txt.includes(x)) || (a !== v && t.txt.includes('immobile'))) ecarts.push(nom + ' : migration « ' + t.txt + ' », attendue « ' + att.join(' | ') + ' »');
+  });
 }
 
 // Comparaison d'une vue au moteur
@@ -98,7 +115,7 @@ function controler(nom, q, Ls, D, ecarts) {
   await p.goto('file://' + path.join(R, 'millions/1.html'), { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof run === 'function' && typeof kounThemeWindowUI === 'function' && window.KOUN4, null, { timeout: 30000 });
   let vues = 0;
-  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0 };
+  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0, migrations: 0 };
   const EQUIPES = { 'spéciaux': ['', ''], 'joués': ['Barcelone', 'Real Madrid'], 'hasard': ['Al Ahly', ''] };
   for (const [lot, liste] of [['spéciaux', speciaux], ['joués', joues], ['hasard', hasard]]) {
     const E = EQUIPES[lot];
@@ -121,6 +138,7 @@ function controler(nom, q, Ls, D, ecarts) {
       if (r.P.onglets.join('|') !== att.join('|')) ecarts.push(nom + ' : onglets ' + r.P.onglets.join('|') + ', attendus ' + att.join('|'));
       controler(nom + ' principal', r.P, L0, null, ecarts); vues++;
       if (r.P.verdict || r.P.liste.length) ecarts.push(nom + ' : fenêtre de verdict dans la vue du thème principal');
+      controlerMigration(nom + ' principal', r.P, L0, E, ecarts); stats.migrations++;
       if (!/THÈME PRINCIPAL/.test(r.P.absTitre)) ecarts.push(nom + ' : titre des figures absentes « ' + r.P.absTitre + ' »');
       const pres = new Set(); for (let h = 1; h <= 16; h++) { pres.add(L0.base(h)); pres.add(L0.resu(h)); } stats.absentes[16 - pres.size] = (stats.absentes[16 - pres.size] || 0) + 1;
       for (let h = 1; h < 16; h++) stats.actives += N.niveaux(L0.base(h)).filter((x, j) => x === 1 && N.niveaux(L0.resu(h))[j] === 2).length;
@@ -130,6 +148,8 @@ function controler(nom, q, Ls, D, ecarts) {
         if (!q) { ecarts.push(nom + ' : vue D' + (k + 1) + ' non affichée'); return; }
         controler(nom + ' D' + (k + 1), q, Lk, null, ecarts); vues++;
         controlerFenetre(nom + ' D' + (k + 1), q, M.verdict(Lk).decision.resultat, E, ecarts); stats.fenetres++;
+        if (k === 0) { controlerMigration(nom + ' D1', q, L0, E, ecarts); stats.migrations++; }
+        else if (q.mgFen) ecarts.push(nom + ' D' + (k + 1) + ' : fenêtre de la migration hors des deux thèmes');
         if (!q.onglets.includes('D' + (k + 1) + '*')) ecarts.push(nom + ' : onglet D' + (k + 1) + ' non marqué');
         if (!q.absTitre.includes('D' + (k + 1))) ecarts.push(nom + ' : titre des figures absentes de D' + (k + 1) + ' « ' + q.absTitre + ' »');
       });
@@ -137,6 +157,7 @@ function controler(nom, q, Ls, D, ecarts) {
         controler(nom + ' superposition', r.S, L0, LD, ecarts); vues++;
         const lignes = [L0].concat(LD), meres = [m].concat(TD.derives);
         if (r.S.verdict) ecarts.push(nom + ' : fenêtre d\'un seul verdict dans la vue superposée');
+        if (r.S.mgFen) ecarts.push(nom + ' : fenêtre de la migration dans la vue superposée');
         if (r.S.liste.length !== nD) ecarts.push(nom + ' : liste des verdicts des dérivés, ' + r.S.liste.length + ' lignes pour ' + nD + ' dérivés');
         r.S.liste.forEach((x, k) => { const V = LD[k] && M.verdict(LD[k]).decision.resultat, t = V === 'N' ? 'nul' : nomEq(E, V);
           if (x.r !== V || !x.txt.startsWith('D' + (k + 1) + V) || !x.txt.includes(t)) ecarts.push(nom + ' : liste des verdicts, ligne « ' + x.txt + ' », moteur D' + (k + 1) + ' ' + V + ' ' + t); });
@@ -239,8 +260,12 @@ function controler(nom, q, Ls, D, ecarts) {
           const fv = document.querySelector('#themePyramid .k-vd'), fr = fv && fv.getBoundingClientRect(), py = document.getElementById('themePyramid').getBoundingClientRect();
           const couvre = fr ? cells.filter(c => { const z = c.getBoundingClientRect(); return fr.left < z.right && fr.right > z.left && fr.top < z.bottom && fr.bottom > z.top; }).map(c => 'M' + c.dataset.h) : [];
           if (fr && (fr.left < py.left - 1 || fr.right > py.right + 1 || fv.scrollWidth > fv.clientWidth + 1)) couvre.push('hors de la pyramide');
+          const fm = document.querySelector('#themePyramid .k-mg'), mr = fm && fm.getBoundingClientRect(), sur = (u, z) => u.left < z.right && u.right > z.left && u.top < z.bottom && u.bottom > z.top;
+          const couvreM = mr ? cells.filter(c => sur(mr, c.getBoundingClientRect())).map(c => 'M' + c.dataset.h) : [];
+          if (mr && fr && sur(mr, fr)) couvreM.push('la fenêtre du verdict');
+          if (mr && (mr.left < py.left - 1 || mr.right > py.right + 1 || fm.scrollWidth > fm.clientWidth + 1 || [...fm.querySelectorAll('div')].some(x => x.scrollWidth > x.clientWidth + 1))) couvreM.push('hors de la pyramide ou texte qui déborde');
           const kc = document.getElementById('kounCalc'), calc = kc ? kc.scrollWidth - kc.clientWidth + [...kc.querySelectorAll('.k-calc-m,.k-calc-b')].filter(x => x.scrollWidth > x.clientWidth + 1).length : -1;
-          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height), calc });
+          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height), calc, couvreM, migration: !!fm });
         }
         closeThemeWindow(); return out;
       }, { m, FIG });
@@ -251,11 +276,13 @@ function controler(nom, q, Ls, D, ecarts) {
         if (x.deb.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : figures qui sortent de leur case ' + x.deb.join(' '));
         if (x.couvre.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre du verdict couvre ' + x.couvre.join(' '));
         if (x.verdict !== (x.v !== 'P')) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : fenêtre du verdict ' + (x.verdict ? 'présente' : 'absente'));
+        if (x.couvreM.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre de la migration couvre ' + x.couvreM.join(' '));
+        if (x.migration !== (x.v === 'P' || x.v === '1')) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : fenêtre de la migration ' + (x.migration ? 'présente' : 'absente'));
       });
     }
   }
   await b.close();
-  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés');
+  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés, ' + stats.migrations + ' fenêtres de la migration des pôles');
   console.log('  thèmes dérivés par thème : ' + JSON.stringify(stats.derives) + ' · figures absentes par thème : ' + JSON.stringify(stats.absentes) + ' · niveaux activés (M1 à M15, thèmes principaux) : ' + stats.actives);
   console.log('Maisons de calcul : ' + statsCalc.themes + ' thèmes, ' + statsCalc.resultats + ' résultats comparés à koun.html (combinaisons proposées et maisons au hasard, couches base et résultante)');
   mesures.forEach(x => console.log('  ' + x));

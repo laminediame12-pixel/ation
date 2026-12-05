@@ -333,3 +333,22 @@ Outil : `python3 outils/millions_accueil.py`. Chaque fenêtre est supprimée de 
 
 - **Chaîne d'outils :** tous les outils de la page relancés après l'allègement la laissent identique. L'outil de la fenêtre RÉSULTANTE accepte maintenant le bloc de la validation entre ceux du thème et des schémas (son contrôle d'ordre bloquait depuis l'ajout de la validation).
 - **Page :** aucune erreur ni aucun avertissement dans la console, au téléphone comme sur un écran large, et la page ne déborde pas en largeur.
+
+## 10. Migration des pôles dans la fenêtre THÈME (2026-12-05)
+
+Propriétaire : « Pour les deux thèmes indique les migrations des pôles de R. »
+
+- **Moteur :** `KOUN4.migrationPoles(L)` (`moteur4/moteur.js`). Pour R1 et R7, il donne :
+  - la maison, la même dans les deux thèmes ;
+  - la figure et son front dans le thème principal, puis dans le thème de vérification ;
+  - la migration : même front, front prédateur, front protecteur ou front proie ;
+  - « immobile » quand la maison garde la même figure.
+
+  C'est une information seulement : la décision 1N2 n'en dépend pas. L'étude est dans `validation/ETUDE-MIGRATION-POLES.md`.
+- **Fichier 1 :** dans la fenêtre THÈME, vues THÈME PRINCIPAL et D1 (thème de vérification), une petite fenêtre « MIGRATION DES PÔLES » à gauche de M15 et M16 (`millions/theme-koun.js`, recopié par `python3 outils/millions_theme.py`). Les autres dérivés et la vue superposée ne l'ont pas.
+- **koun.html :** sous la pyramide, en vue simple et en vue double (« Afficher le thème de vérification »).
+- **Contrôles :**
+  - `node outils/verifier_millions_theme.js` : 588 thèmes, 1 172 fenêtres de migration recalculées hors de la page, 0 écart. La fenêtre ne couvre ni aucune maison ni la fenêtre du verdict, à 1 400 et à 390 px.
+  - `node outils/verifier_affichage.js` : 352 thèmes identiques au moteur, en vue principale et en vue somme (où la migration n'est pas affichée).
+  - `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js`, `node outils/tester_moteur4.js` et `node outils/constantes.js` : 0 écart.
+- **APK :** `koun.apk` et `millions.apk` refaits (version 2026-12-05).

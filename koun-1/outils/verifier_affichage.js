@@ -5,10 +5,12 @@
 //   les explications du marquage : la fréquence observée du niveau, et le signal « marquage fragile » exactement quand le moteur le donne ;
 //   pour les 40 premiers thèmes, les « Maisons de calcul » : l'implication de chaque combinaison de la liste et ses remarques en rouge ;
 //   et la pyramide : base et résultante de chaque maison (lues dans les points) et les maisons de R1 et R7 ;
+//   la migration des pôles sous la pyramide (2026-12-05) : pour R1 et R7, maison, migration, « immobile », figures et fronts dans le thème principal et
+//   dans le thème de vérification, recalculés ici (mères M1, M4, M7, M10 ; front = (n − 1) mod 4) ; absente de la vue « thème somme » ;
 //   enfin le surveillant de la page : son badge est celui que donne moteur4/surveillant.js, et sa consigne S10 (affichage = moteur) est respectée.
 // Deuxième passe, vue « thème somme » : les mêmes lignes doivent être celles que le moteur calcule sur le thème somme (M.themeSomme), avec le titre qui le dit.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), SV = require('../moteur4/surveillant.js');
-const NUM = {}; for (let f = 1; f <= 16; f++) NUM[K.niveaux(f).join()] = f;
+const MIG = ['même front', 'front prédateur', 'front protecteur', 'front proie'], NUM = {}; for (let f = 1; f <= 16; f++) NUM[K.niveaux(f).join()] = f;
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
 const T = new Set(); lire('validation/themes-25-30-novembre.json').forEach(x => T.add(x.theme));
 lire('validation/scores-reels.json').forEach(x => T.add(x.themes.join('-'))); lire('validation/resultats-aveugles-2026-11-23.json').matchs.forEach(x => T.add(x.theme.join('-')));
@@ -31,6 +33,10 @@ for (let i = 0; i < 100; i++) T.add([0, 1, 2, 3].map(() => 1 + Math.floor(Math.r
     if (k <= 40) { const cells = await p.evaluate(() => [...document.querySelectorAll('#py .ht')].map(c => { const lv = pt => pt ? [...pt.querySelectorAll(':scope > i')].map(i => i.querySelectorAll('b').length).join() : null;
         return { h: +c.getAttribute('data-h'), b: lv(c.querySelector(':scope > .dd > .pt')), r: lv(c.querySelector(':scope > .rs > .dd > .pt')), p1: c.classList.contains('p1'), p7: c.classList.contains('p7') }; }));
       veut('pyramide : nombre de maisons', cells.length, 16); cells.forEach(c => { veut('pyramide M' + c.h + ' base', NUM[c.b], LL.theme.bases[c.h]); veut('pyramide M' + c.h + ' résultante', NUM[c.r], c.h === 16 ? LL.theme.bases[16] : LL.theme.resultantes[c.h]); veut('pyramide M' + c.h + ' pôles', (c.p1 ? 'R1' : '') + (c.p7 ? 'R7' : ''), (LL.R1.maison === c.h ? 'R1' : '') + (LL.R7.maison === c.h ? 'R7' : '')); }); }
+    { const mg = await p.evaluate(() => [...document.querySelectorAll('#mgr .abc')].map(x => x.textContent)), L0 = M.lire(t0.split('-').map(Number)), bb = L0.theme.bases, LV = M.lire([bb[1], bb[4], bb[7], bb[10]]), fz = n => (n - 1) % 4;
+      if (somme) veut('migration des pôles dans la vue somme', mg.length, 0);
+      else { veut('migration des pôles : cartes', mg.length, 2); ['R1', 'R7'].forEach((q, i) => { const a = L0[q].figure, v = LV[q].figure, rel = ((fz(v) - fz(a)) % 4 + 4) % 4;
+        veut('migration ' + q, (mg[i] || '').replace(/^→/, ''), q + ' · M' + L0[q].maison + ' · ' + MIG[rel] + (a === v ? ' · immobile' : '') + K.nom(a) + ' (front ' + 'ABCD'[fz(a)] + ') → ' + K.nom(v) + ' (front ' + 'ABCD'[fz(v)] + ')'); }); } }
     if (k <= 40) { calc++; const imp = await p.evaluate(() => { document.getElementById('calc').open = true; const out = [];
         document.querySelectorAll('#cPre button.imp').forEach(bt => { bt.click(); const x = document.querySelector('#cOut .res.imp .t'), n = document.querySelector('#cOut .res.imp .sm[style*="d92d20"]'); out.push({ t: x ? x.textContent : '', n: n ? n.textContent : '' }); }); return out; });
       M.combinaisonsListe().forEach((c, i) => { const r = M.lectureCombinaison(LL, c.maisons); veut('implication ' + c.maisons.join('-'), (imp[i] || {}).t, 'Implication (' + c.nom + ') : ' + r.implication); veut('remarques ' + c.maisons.join('-'), (imp[i] || {}).n, r.notes.join(' · ')); }); }

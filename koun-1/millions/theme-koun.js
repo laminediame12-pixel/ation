@@ -15,6 +15,9 @@
      combinaison, couche base ou résultante, figure somme, présence dans le thème, équivalence, caractère et lecture de la combinaison.
    · Chaque thème dérivé porte son verdict (moteur Koun) dans une petite fenêtre à droite de la pyramide : nul, ou victoire de l'équipe 1
      (domicile, R1) ou de l'équipe 2 (extérieur, R7), avec les noms saisis dans la page ; la vue superposée liste les verdicts de tous les dérivés.
+   · Migration des pôles (propriétaire, 2026-12-05 : « Pour les deux thèmes indique les migrations des pôles de R ») : dans la vue du thème principal
+     et dans celle du thème de vérification (D1), une petite fenêtre à gauche de M15 et M16 donne, pour R1 et R7, la figure et le front du pôle dans
+     chaque thème et sa migration (KOUN4.migrationPoles) : même front, front prédateur, front protecteur ou front proie ; « immobile » : même figure.
    Recopié dans 1.html par outils/millions_theme.py. */
 (function (root) {
   'use strict';
@@ -57,6 +60,21 @@
       var r = M.verdict(x.L).decision.resultat;
       return '<div class="k-vd-li ' + classeVerdict(r) + '" data-r="' + r + '"><b>' + x.id + '</b><i>' + r + '</i><span>' + (r === 'N' ? 'nul' : blason(E[r], 16) + esc(nomEquipe(E, r))) + '</span></div>';
     }).join('') + '</div>';
+  }
+
+  // Fenêtre MIGRATION DES PÔLES : chaque pôle garde sa maison dans le thème de vérification ; sa migration est le front de sa figure dans la vérification,
+  // situé par rapport à son front dans le principal. Calcul du moteur (KOUN4.migrationPoles) ; la fenêtre occupe la place libre à gauche de M15 et M16.
+  var PLACE_MIGRATION = 'grid-column:1 / span 6;grid-row:4 / span 2';
+  function fenetreMigration(L0, E) {
+    var G = M.migrationPoles(L0);
+    function ligne(p) {
+      var x = G[p], a = x.principal, b = x.verification, eq = p === 'R1' ? '1' : '2';
+      return '<div class="k-mg-p k-mg' + eq + '" data-p="' + p + '" title="' + esc(p + ' (' + nomEquipe(E, eq) + ') en M' + x.maison + ' : ' + K.nom(a.figure) + ', front ' + a.front + ', dans le thème principal ; ' +
+        K.nom(b.figure) + ', front ' + b.front + ', dans le thème de vérification') + '"><div class="k-mg-n"><b>' + p + '</b>M' + x.maison + ' · ' + esc(nomEquipe(E, eq)) + '</div>' +
+        '<div class="k-mg-f">' + esc(K.nom(a.figure)) + ' <i>' + a.front + '</i> → ' + esc(K.nom(b.figure)) + ' <i>' + b.front + '</i></div>' +
+        '<div class="k-mg-r">' + esc(x.migration) + (x.immobile ? ' · immobile' : '') + '</div></div>';
+    }
+    return '<div class="k-mg" style="' + PLACE_MIGRATION + '"><div class="k-mg-t">MIGRATION DES PÔLES<small>thème principal → thème de vérification</small></div>' + ligne('R1') + ligne('R7') + '</div>';
   }
 
   // Niveaux activés d'une maison : niveaux à 1 point dans la base et à 2 points dans la résultante (indices 0 à 3 : Feu, Air, Eau, Terre).
@@ -262,7 +280,7 @@
       }).join('') + '</div><div class="k-cap">' + cap + '</div>' +
         (ecart.length ? '<div class="k-cap k-warn">⚠ Maisons de la page différentes du moteur Koun : ' + ecart.join(' ') + ' (la fenêtre montre le calcul du moteur)</div>' : '');
       var E = equipes();
-      out.innerHTML = pyramide(L, D, k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : '');
+      out.innerHTML = pyramide(L, D, (vue === 'P' || k === 1 ? fenetreMigration(L0, E) : '') + (k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : ''));
       note.className = 'k-note';
       note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD, E) : '');
       calc.L = vue === 'S' ? L0 : L; calc.titre = k ? 'D' + k : 'THÈME PRINCIPAL';

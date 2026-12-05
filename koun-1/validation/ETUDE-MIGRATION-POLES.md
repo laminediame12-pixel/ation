@@ -16,6 +16,7 @@ Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2) :
   - front proie, celui qu'il attaque.
 - **9-4-1-11 :** R1 passe dans son front prédateur (de A à B), R7 dans son front proie (de D à C).
 - **Matchs :** matchs joués seulement (S13 : `outils/corpus.js`, 282 matchs).
+- **Affichage (2026-12-05) :** le moteur calcule la migration (`KOUN4.migrationPoles`). koun.html la montre sous la pyramide. Le fichier 1 la montre dans la fenêtre THÈME, vues du thème principal et de D1 (voir `validation/FOUILLE-MILLIONS.md`, § 10).
 
 ## 1. La migration et les résultats
 
