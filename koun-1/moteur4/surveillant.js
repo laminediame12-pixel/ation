@@ -198,11 +198,12 @@
         return { erreurs: [], aTrancher: [X('duel de boucles différentes (' + c.V.duel.sous + ') : le verdict donne ' + res(d.resultat) + ', le thème de vérification (mères ' + c.V.verification.meres.join('-') + ') annonce ' + res(d.resultat === '1' ? '2' : '1'),
           'étape 5 — règle « ' + REGLES[d.etape] + ' » : sa victoire est contredite par la vérification (duel de boucles différentes)', 5, d.etape)] }; } },
     // S22 (propriétaire, 2026-12-05 : « Vas y », à la proposition d'intégrer au moteur l'axe angulaire du thème des filles ; validation/ETUDE-AXE-ANGULAIRE-FILLES.md)
+    // 1.5.1 (propriétaire, 2026-12-05 : « Ok vas ») : la victoire assurée garde la victoire contre l'axe ; c'est respecté, pas à trancher.
     { id: 'S22', etape: 5, ou: 'theme', source: 'propriétaire, 2026-12-05', mots: '« Vas y » — l\'axe angulaire du thème des filles intégré au moteur (règle « → égalité »)',
-      regle: 'quand R7 passe dans son front proie du thème principal à son thème des filles (M5 à M8 prises comme mères), et que R7 passe dans son front prédateur de la vérification du principal à celle des filles, ou que M10 garde son front du principal aux filles, le moteur n\'annonce pas de victoire ; si la règle A (victoire verrouillée par la vérification), le départage du même front ou les pôles identiques la gardent, c\'est à trancher',
+      regle: 'quand R7 passe dans son front proie du thème principal à son thème des filles (M5 à M8 prises comme mères), et que R7 passe dans son front prédateur de la vérification du principal à celle des filles, ou que M10 garde son front du principal aux filles, le moteur n\'annonce pas de victoire, sauf une victoire assurée (propriétaire, 2026-12-05 : « Ok vas » — la victoire assurée garde la victoire contre l\'axe) ; si la règle A (victoire verrouillée par la vérification), le départage du même front ou les pôles identiques la gardent, c\'est à trancher',
       controle: function (c) { var fz = function (f) { return (f - 1) % 4; }, rel = function (x, y) { return ((fz(y) - fz(x)) % 4 + 4) % 4; }, r7 = function (x) { return x[mod(x[1] + 6)]; };
         var b = theme16(c.meres), f = theme16([b[5], b[6], b[7], b[8]]), v = theme16([b[1], b[4], b[7], b[10]]), vf = theme16([f[1], f[4], f[7], f[10]]);
-        if (rel(r7(b), r7(f)) !== 3 || !(rel(r7(v), r7(vf)) === 1 || rel(b[10], f[10]) === 0)) return null; var d = c.V.decision; if (d.resultat === 'N') return { erreurs: [] };
+        if (rel(r7(b), r7(f)) !== 3 || !(rel(r7(v), r7(vf)) === 1 || rel(b[10], f[10]) === 0)) return null; var d = c.V.decision; if (d.resultat === 'N' || d.assuree) return { erreurs: [] };
         var gd = d.verrouille ? 'la règle A (victoire verrouillée par la vérification)' : d.polesIdentiques ? 'les pôles identiques (la vérification tranche)' : d.frontDirect || (c.V.departageFront && c.V.departageFront.gagnant === d.resultat) ? 'le départage du même front' : null;
         return gd ? { erreurs: [], aTrancher: [X('cas de l\'axe angulaire du thème des filles, mais la ' + res(d.resultat) + ' reste, gardée par ' + gd, 'étape 5 — règle « ' + REGLES['axe-angulaire'] + ' » : deux règles du propriétaire se contredisent', 5, 'axe-angulaire')] }
           : { erreurs: [X('cas de l\'axe angulaire du thème des filles, et le verdict reste la ' + res(d.resultat), 'étape 5 — règle « ' + REGLES['axe-angulaire'] + ' » : l\'égalité n\'est pas posée', 5, 'axe-angulaire')] }; } },
@@ -262,7 +263,7 @@
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.5.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.5.1', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

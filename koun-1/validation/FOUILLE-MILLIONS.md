@@ -247,6 +247,8 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `python3 outils/millions_surveillant.py` | Recopie le surveillant (`moteur4/surveillant.js`, le même que koun.html) et son panneau (`millions/surveillant-koun.js`) dans la page, place le panneau « 🛡 SURVEILLANT » sous le panneau du moteur Koun et le lance à la fin de chaque calcul (§ 8). À relancer après `millions_verdict.py` et après chaque mise à jour du surveillant. |
 | `node outils/verifier_millions_surveillant.js` | Contrôle le surveillant de la page sur 1 108 thèmes (527 matchs de l'archive avec équipes et date, 281 matchs joués, 300 thèmes au hasard) : chaque consigne, chaque point de dérapage, le duel et la trace égaux au surveillant calculé hors de la page ; S10 respectée (chaque ligne affichée = moteur) ; S11 et S13 sur les scores de l'archive ; un affichage faussé exprès est signalé ; un score saisi pour un match à venir est signalé par S13 ; le panneau tient à 390 et 1 400 px ; aucune erreur de page. |
 | `python3 outils/millions_accueil.py` | Accueil allégé : retire de la page les quatre fenêtres et les deux écritures de l'en-tête (§ 9), avec le code qui ne servait qu'à elles. À relancer après les autres outils de la page ; déjà fait, rien ne change. |
+| `node outils/competitions_page.js` | Recopie la liste des compétitions (`outils/competitions.js` : 311 compétitions en 23 groupes, « FIFA simulation » en tête) dans koun.html et dans la page MILLIONS (§ 16). À relancer après une modification de la liste. |
+| `node outils/verifier_competitions.js` | Contrôle la liste des compétitions et les trois questions à cocher dans les deux pages : liste et propositions de saisie complètes, choix, saisie libre, « FIFA simulation » → mode « Simulation » (koun.html), questions avec les noms saisis, questions cochées écrites dans la question d'intention (fichier 1), effacement, 390 px, aucune erreur de page. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -445,7 +447,8 @@ Propriétaire : « Vas y » (réponse à la proposition : intégrer l'axe angula
   - le signal : R7 passe dans son front proie du thème principal à son thème des filles (M5 à M8 prises comme mères) ;
   - le cas : en plus, R7 passe dans son front prédateur de la vérification à la vérification des filles, ou M10 garde son front ;
   - une victoire devient égalité, sauf si la règle A (victoire verrouillée), les pôles identiques ou le départage du même front la gardent ;
-  - matchs joués : 16 nuls sur 21 dans ce cas ; 11 victoires changées en égalité, dont 9 nuls ; verdicts justes 168 → 175 (dev +2, jv +1, nouveau +4) ; 2 perdus (Al Kholood – Al Khaleej 2-1, Blackburn 1-0).
+  - matchs joués : 16 nuls sur 21 dans ce cas ; 11 victoires changées en égalité, dont 9 nuls ; verdicts justes 168 → 175 (dev +2, jv +1, nouveau +4) ; 2 perdus (Al Kholood – Al Khaleej 2-1, Blackburn 1-0) ;
+  - puis la victoire assurée garde aussi la victoire (§ 16) : Blackburn reste une victoire, 176.
 - **Moteur, qualificatif « terrain de nul »** (`terrainNul`, `V.decision.terrainNul`) : aucun niveau n'est simple à la fois dans M13 et M14, donc aucun passage 1 + 1 → 2 vers le juge (q = 0 ; le juge Via y est toujours). 29 nuls sur 75 dans ce cas (39 %), 41 sur 207 sinon (20 %). La décision ne change pas. Détail : `validation/DECODAGE-JUGE.md`.
 - **Le lot « nouveau » a servi à ce réglage :** le bilan hors réglage repart de zéro (lot « apres » dans `outils/corpus.js`, vide pour l'instant). Avant ce réglage, le moteur avait 27 justes sur 69, contre 29 pour « toujours le domicile ».
 - **Panneau Koun du fichier 1** (`millions/pont-koun.js`) :
@@ -463,4 +466,32 @@ Propriétaire : « Vas y » (réponse à la proposition : intégrer l'axe angula
   - `node outils/verifier_tout.js` : l'axe et le terrain de nul recalculés sans le code du moteur, sur les 65 536 thèmes ;
   - `node outils/constantes.js` : 34 chiffres à jour ;
   - `node outils/verifier_affichage.js`, `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js` et `node outils/verifier_millions_theme.js` : 0 écart, aucune erreur de page.
+- **APK :** `koun.apk` et `millions.apk` refaits.
+
+## 16. Victoire assurée contre l'axe, liste des compétitions et questions à cocher (2026-12-05)
+
+Propriétaire : « Ok vas » (la victoire assurée garde la victoire contre l'axe angulaire), puis : « au niveau du champ de compétition championnats mets tous les championnats dedans, ainsi que FIFA simulation, et au niveau options question à cocher ajoute les : équipe 1 saisie va-t-il gagner le match dans le temps réglementaire ? Un penalty ou rouge sera-t-il sifflé dans cette rencontre entre équipe 1 et équipe 2 ? Nul ou victoire dans cette rencontre ? »
+
+- **Moteur :**
+  - dans un cas de l'axe angulaire, une victoire assurée reste une victoire (`casAssuree`, le même calcul que le qualificatif) ;
+  - Blackburn – Charlton 1-0 reste une victoire de R1 : verdicts justes 175 → 176 (dev 92/126, jv 53/87, nouveau 31/69) ;
+  - les verdicts des dérivés, lus par le cas « appuyée », sont pris sur deux niveaux (`ASSUREE_NIVEAU`) : sans cela, 6 thèmes se disaient assurés alors qu'un dérivé affiché annonçait le perdant. Détail : `validation/ETUDE-VICTOIRE-ASSUREE.md`, dernière section.
+- **Surveillant 1.5.1 :** S22 respectée quand la victoire assurée garde la victoire ; les autres garde-fous restent à trancher (1 182 thèmes au lieu de 1 318).
+- **Liste des compétitions** (`outils/competitions.js`, recopiée par `node outils/competitions_page.js`) :
+  - 311 compétitions en 23 groupes : « FIFA simulation » en tête, compétitions mondiales et continentales, puis les championnats et coupes par pays (Angleterre, Espagne, Italie, Allemagne, France, Sénégal, toute l'Europe, toute l'Afrique, les Amériques, l'Asie et l'Océanie) ;
+  - les noms courts de l'archive (Premier League, Liga, Ligue 1…) sont gardés ;
+  - **fichier 1 :** le champ « COMPÉTITION / CHAMPIONNAT » de l'information 4D a une liste déroulante ; la saisie reste libre, avec les mêmes noms proposés en tapant ;
+  - **koun.html :** nouveau champ « Compétition / championnat » dans la fiche du match, gardé avec le thème enregistré ; « FIFA simulation » met le mode de jeu sur « Simulation ».
+- **Questions à cocher :**
+  - « {équipe 1} va-t-il gagner le match dans le temps réglementaire ? » ;
+  - « Un penalty ou un rouge sera-t-il sifflé dans cette rencontre entre {équipe 1} et {équipe 2} ? » ;
+  - « Nul ou victoire dans cette rencontre ? » ;
+  - les noms saisis s'y écrivent ;
+  - **koun.html :** sous les trois questions qui existaient, dans « Questions posées au thème » ;
+  - **fichier 1 :** sous la question d'intention. Une question cochée s'y écrit, une question décochée s'en retire. Elle suit les noms saisis.
+- **Contrôles :**
+  - `node outils/verifier_tout.js` : toutes les conditions sur les 65 536 thèmes ;
+  - `node outils/constantes.js` : 34 chiffres à jour ;
+  - `node outils/verifier_competitions.js` (nouveau) : la liste et les questions dans les deux pages, 0 écart ;
+  - `node outils/verifier_affichage.js`, `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js`, `node outils/verifier_millions_theme.js`, `node outils/verifier_millions_archive.js` : 0 écart, aucune erreur de page.
 - **APK :** `koun.apk` et `millions.apk` refaits.

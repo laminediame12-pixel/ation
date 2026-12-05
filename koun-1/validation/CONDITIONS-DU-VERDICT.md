@@ -61,11 +61,12 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - Ensemble : 21 matchs joués, 16 nuls.
 - **La règle :** dans ces cas, une victoire annoncée devient une égalité ; une égalité déjà posée reste.
 - **Les garde-fous**, comme pour la somme symétrique : la victoire reste quand une règle du propriétaire la garde (victoire verrouillée par la vérification, règle A ; pôles identiques ; départage du même front). Le surveillant le signale à trancher (S22).
+- **La victoire assurée garde aussi la victoire** (2026-12-05 ; propriétaire : « Ok vas ») : ses deux cas, Populus en M15 sans dérivé qui annonce le perdant, ou victoire nette du pôle attaqué. Le propriétaire l'a décidé : S22 est respectée, rien à trancher. Sur les 65 536 thèmes, elle garde 373 victoires (77 cas « appuyée », 296 cas « attaque ») ; la règle change 2 850 victoires en égalité.
 - **Matchs joués :**
-  - 11 victoires changées en égalité : 9 nuls (Sevilla – Betis, Manchester City – Napoli, Sunderland – Jagiellonia, Derby County – Watford, Vitória Guimarães – Estrela Amadora, Arsenal – Manchester City, PEC Zwolle – AZ Alkmaar, Portland – FC Dallas, Palmeiras – Coritiba) et 2 victoires justes perdues (Al Kholood – Al Khaleej 2-1 ; Blackburn – Charlton 1-0, une victoire assurée) ;
+  - 10 victoires changées en égalité : 9 nuls (Sevilla – Betis, Manchester City – Napoli, Sunderland – Jagiellonia, Derby County – Watford, Vitória Guimarães – Estrela Amadora, Arsenal – Manchester City, PEC Zwolle – AZ Alkmaar, Portland – FC Dallas, Palmeiras – Coritiba) et 1 victoire juste perdue (Al Kholood – Al Khaleej 2-1) ;
   - 6 égalités déjà annoncées : 6 nuls ;
-  - 4 victoires gardées : Falkirk – St Johnstone 2-1 et Rayo Vallecano – Valencia 0-1 (règle A), Club Bruges – Liverpool 0-3 (départage du même front), toutes justes ; Bolton – Portsmouth 1-1 (règle A), un nul ;
-  - verdicts justes : 168 → 175 (126 premiers +2, jamais vus +1, matchs du 28/11 au 4/12 +4). Sans les garde-fous, la règle gagnait 5 verdicts.
+  - 5 victoires gardées : Falkirk – St Johnstone 2-1 et Rayo Vallecano – Valencia 0-1 (règle A), Club Bruges – Liverpool 0-3 (départage du même front), Blackburn – Charlton 1-0 (victoire assurée, cas « attaque »), toutes justes ; Bolton – Portsmouth 1-1 (règle A), un nul ;
+  - verdicts justes : 168 → 176 (126 premiers +2, jamais vus +2, matchs du 28/11 au 4/12 +4), dont 175 → 176 par la garde de la victoire assurée. Sans les garde-fous, la règle gagnait 5 verdicts.
 - **Limites :**
   - trouvée après coup, sur ces mêmes matchs ;
   - les 69 matchs du 28/11 au 4/12 ont servi à ce réglage : ils ne sont plus des matchs nouveaux. Avant lui, le moteur y avait 27 verdicts justes, « toujours le domicile » 29 ;
@@ -75,7 +76,7 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - fichier 1 : « égalité · axe angulaire des filles » dans le libellé du panneau Koun ;
   - dans les deux pages : le texte du moteur dans l'explication (thème des filles, migrations de R7, M10) et l'étape « axe-angulaire » dans la trace.
 - **Contrôles :**
-  - surveillant 1.5.0 : S22 (la règle agit ; garde-fous à trancher), S18 (l'étape appartient aux approches des trois duels), S10 (affichage) ;
+  - surveillant 1.5.1 : S22 (la règle agit ; la victoire assurée la garde, c'est respecté ; les autres garde-fous sont à trancher : 1 182 thèmes), S18 (l'étape appartient aux approches des trois duels), S10 (affichage) ;
   - `outils/verifier_tout.js` recalcule les cas depuis le noyau seul, sur les 65 536 thèmes ;
   - `outils/constantes.js` tient les chiffres (AXE_OBS).
 
@@ -112,9 +113,9 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - `outils/verifier_tout.js` recalcule les deux cas sans le code du moteur, sur les 65 536 thèmes, et vérifie que le qualificatif ne pose jamais la décision.
 - **Étude :** `validation/ETUDE-VICTOIRE-ASSUREE.md` ; outil : `node outils/victoire_assuree.js`.
 - **Depuis l'axe angulaire (2026-12-05) :**
-  - Blackburn – Charlton 1-0 (cas « attaque ») est passé à l'égalité. Les deux cas font 28 victoires sur 30 (cas « attaque » : 16 sur 17) ; autres victoires annoncées : 107 sur 179 ;
+  - Blackburn – Charlton 1-0 (cas « attaque ») était passé à l'égalité ; depuis que la victoire assurée garde la victoire contre l'axe (propriétaire : « Ok vas »), il reste une victoire. Les deux cas font 29 victoires sur 31 (cas « attaque » : 17 sur 18) ; autres victoires annoncées : 107 sur 179 ;
   - les matchs du 28/11 au 4/12 ont servi au réglage : le texte ne cite plus de matchs joués après le dernier réglage, tant qu'aucun n'a été joué ;
-  - victoire appuyée (Populus en M15) : Vitória Guimarães – Estrela Amadora 1-1 est passé à l'égalité ; 22 victoires sur 25, le vainqueur annoncé n'a perdu qu'une fois (113 sur 184 sans Populus en M15).
+  - victoire appuyée (Populus en M15) : Vitória Guimarães – Estrela Amadora 1-1 est passé à l'égalité ; 22 victoires sur 25, le vainqueur annoncé n'a perdu qu'une fois (114 sur 185 sans Populus en M15, depuis la garde de la victoire assurée).
 
 **Qualificatif « terrain de nul »** (2026-12-05 ; propriétaire : « Vas y » ; en cours d'étude ; la décision ne change pas). Donné sur toute décision, victoire ou égalité, quand aucun niveau n'est simple à la fois dans M13 et dans M14.
 - **Ce que cela veut dire :**
@@ -125,8 +126,8 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - 29 nuls sur 75 (39 %), contre 41 sur 207 sinon (20 %) ; juge Via : 10 nuls sur 23 ;
   - par lot : 126 premiers 36 %, jamais vus 29 %, matchs du 28/11 au 4/12 52 % ;
   - hors du signal des filles : 33 % contre 16 %.
-- **Le moteur sur ce terrain** (avec l'axe angulaire) : victoires annoncées 29 justes sur 48, 12 nuls ; égalités annoncées 17 justes sur 27.
-- **Pourquoi un qualificatif et pas une règle :** en règle « → égalité », il ferait perdre 17 verdicts. Les victoires annoncées y tiennent plus souvent que le nul n'arrive.
+- **Le moteur sur ce terrain** (avec l'axe angulaire) : victoires annoncées 30 justes sur 49, 12 nuls ; égalités annoncées 17 justes sur 26.
+- **Pourquoi un qualificatif et pas une règle :** en règle « → égalité », il ferait perdre 18 verdicts (12 nuls trouvés, 30 victoires justes perdues). Les victoires annoncées y tiennent plus souvent que le nul n'arrive.
 - **Affichage :**
   - koun.html : badge « ≈ Terrain de nul » à côté du verdict, le texte du moteur en infobulle ;
   - fichier 1 : « · terrain de nul » dans le libellé du panneau Koun ;

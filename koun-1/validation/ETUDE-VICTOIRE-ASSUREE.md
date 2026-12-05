@@ -99,7 +99,7 @@ Sur les 65 536 thèmes, 6 218 reçoivent le qualificatif (2 444 « appuyee », 3
 
 - **Moteur :** `V.decision.assuree = { cas, derives, texte }`.
   - Le calcul est fait sur le thème principal seulement.
-  - Les verdicts des dérivés sont calculés avec une garde (`ASSUREE_EN_COURS`) : pas de qualificatif « assurée » dans ces verdicts imbriqués, et leur décision ne change pas.
+  - Les verdicts des dérivés sont calculés sans qualificatif « assurée ». Depuis que la victoire assurée garde la victoire contre l'axe angulaire, ils sont lus par niveaux (`ASSUREE_NIVEAU`, voir la fin).
   - Le texte s'ajoute à l'explication de la victoire, et l'étape « assuree » (qualificatif) à la trace. Elle ne pose jamais la décision.
 - **koun.html :** badge vert « ✔ Assurée » à côté du verdict, avec le texte du moteur en infobulle.
 - **Fichier 1 :** le libellé du panneau Koun se termine par « · assurée ».
@@ -111,5 +111,22 @@ Sur les 65 536 thèmes, 6 218 reçoivent le qualificatif (2 444 « appuyee », 3
 
 ## Suite (2026-12-05) : après l'axe angulaire du thème des filles
 
-- **Blackburn – Charlton 1-0** (cas « attaque ») est dans un cas de l'axe angulaire : le moteur annonce maintenant l'égalité. Les deux cas font 28 victoires sur 30 (cas « attaque » : 16 sur 17).
+- **Blackburn – Charlton 1-0** (cas « attaque ») est dans un cas de l'axe angulaire : le moteur annonçait l'égalité. Les deux cas faisaient 28 victoires sur 30 (cas « attaque » : 16 sur 17). Voir la section suivante.
 - **Les matchs du 28/11 au 4/12** ont servi à ce réglage : ils ne comptent plus comme matchs joués après le dernier réglage.
+
+## Suite (2026-12-05) : la victoire assurée garde la victoire contre l'axe angulaire
+
+Propriétaire : « Ok vas » (à la proposition : « la victoire assurée peut aussi protéger la victoire contre l'axe : Blackburn redeviendrait juste »).
+
+- **La règle :** dans un cas de l'axe angulaire, une victoire assurée reste une victoire, comme celles que la règle A, les pôles identiques ou le départage du même front gardent.
+- **Matchs joués :**
+  - Blackburn – Charlton 1-0 reste une victoire de R1 : verdicts justes 175 → 176 ;
+  - les deux cas font de nouveau 29 victoires sur 31 (cas « attaque » : 17 sur 18) ;
+  - ce réglage est fait sur les mêmes matchs ; il ne prouve rien de neuf.
+- **Sur les 65 536 thèmes :** l'axe angulaire change 2 850 victoires en égalité ; la victoire assurée en garde 373 (77 cas « appuyée », 296 cas « attaque »).
+- **Les thèmes dérivés, lus par niveaux** (`ASSUREE_NIVEAU`, `ASSUREE_PROFONDEUR = 2` dans `moteur4/moteur.js`) :
+  - le cas « appuyée » lit les verdicts des dérivés, et ces verdicts peuvent maintenant dépendre de leur propre victoire assurée ;
+  - avec un seul niveau, 6 thèmes se disaient assurés (« aucun dérivé n'annonce le perdant ») alors qu'un dérivé affiché annonçait le perdant (exemple : 2-8-3-8, dont le 2e dérivé 2-11-12-7 annonce R7) ;
+  - lus sur deux niveaux, les résultats 1N2 sont les mêmes aux niveaux 1, 2 et 3 sur les 65 536 thèmes, et le qualificatif « assurée » aux niveaux 2 et 3 : plus aucune contradiction (`node outils/verifier_tout.js`).
+- **Surveillant 1.5.1 :** S22 est respectée quand la victoire assurée garde la victoire ; les autres garde-fous restent à trancher (1 318 → 1 182 thèmes).
+

@@ -557,15 +557,21 @@
     Y.marqueurs = Y.marqueurs.filter(mq); if (!n) Y.butAttendu = false; S.marqueurs = S.marqueurs.filter(mq);
     return { decision: d, deux: deux, R1: m.R1, R7: m.R7, buts: { valeur: v, propre: B.attendus, ajuste: aj, detail: B }, mt1: Y, mt2: S }; }
   // Indice contre les boucles (2026-11-28) : 161 matchs, cas où l'indice est à −2 ou moins contre le vainqueur des boucles (mis à jour par la mesure ci-dessous).
-  var INDICE_CONTRE_BOUCLES_OBS = { autre: 10, nul: 3, boucles: 2 }; // matchs joués (outils/constantes.js), verdicts finals après la somme symétrique M10/M11
+  var INDICE_CONTRE_BOUCLES_OBS = { autre: 11, nul: 3, boucles: 2 }; // matchs joués (outils/constantes.js), verdicts finals après la somme symétrique M10/M11
   // Victoire confirmée par la vérification (2026-11-28, renforcée, puis affinée après Al Ettifaq – Al Hilal) : matchs joués, vainqueur annoncé quand ni le thème de
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
-  var CONTREDITE_OBS = { gagne: 59, sur: 87, nul: 10, nePerdPas: 69, autres: { gagne: 76, sur: 122 } }; // règle B corrigée : matchs joués (outils/constantes.js)
+  var CONTREDITE_OBS = { gagne: 59, sur: 87, nul: 10, nePerdPas: 69, autres: { gagne: 77, sur: 123 } }; // règle B corrigée : matchs joués (outils/constantes.js)
   var VERIF_CONFIRME_OBS = { gagne: 36, sur: 50, nePerdPas: 42 }; // matchs joués (outils/constantes.js) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
-  var POPULUS_M15_OBS = { gagne: 22, sur: 25, nePerdPas: 24, autres: { gagne: 113, sur: 184 } }; // victoire appuyée par Populus en M15 : matchs joués (outils/constantes.js)
+  var POPULUS_M15_OBS = { gagne: 22, sur: 25, nePerdPas: 24, autres: { gagne: 114, sur: 185 } }; // victoire appuyée par Populus en M15 : matchs joués (outils/constantes.js)
   // victoire assurée (2026-12-05) : matchs joués (outils/constantes.js) ; cas 1 : appuyée et aucun dérivé n'annonce l'autre pôle ; cas 2 : victoire nette du pôle attaqué
-  var ASSUREE_OBS = { gagne: 28, sur: 30, nePerdPas: 29, appuyee: { gagne: 12, sur: 13, nePerdPas: 13 }, attaque: { gagne: 16, sur: 17, nePerdPas: 16 }, nouveau: { gagne: 0, sur: 0 }, autres: { gagne: 107, sur: 179 }, contredite: { gagne: 10, sur: 10 } };
-  var ASSUREE_EN_COURS = false; // pendant le calcul des verdicts des dérivés pour la victoire assurée : pas de qualificatif « assurée » dans ces verdicts
+  var ASSUREE_OBS = { gagne: 29, sur: 31, nePerdPas: 30, appuyee: { gagne: 12, sur: 13, nePerdPas: 13 }, attaque: { gagne: 17, sur: 18, nePerdPas: 17 }, nouveau: { gagne: 0, sur: 0 }, autres: { gagne: 107, sur: 179 }, contredite: { gagne: 10, sur: 10 } };
+  // VICTOIRE ASSURÉE ET THÈMES DÉRIVÉS. Son cas « appuyee » lit les verdicts des thèmes dérivés, et la victoire assurée garde la victoire contre l'axe angulaire
+  // (propriétaire, 2026-12-05 : « Ok vas ») : le verdict d'un dérivé peut donc dépendre de ses propres dérivés. On les lit par niveaux : au niveau 0, le cas
+  // « appuyee » n'est pas cherché ; au niveau k, il lit les dérivés au niveau k − 1 ; le thème affiché est au niveau ASSUREE_PROFONDEUR. ASSUREE_NIVEAU vaut null
+  // pour le thème affiché (qualificatif « assurée » calculé), sinon le niveau du verdict en cours. Sur les 65 536 thèmes, les résultats 1N2 sont les mêmes aux
+  // niveaux 1, 2 et 3, et le qualificatif « assurée » aux niveaux 2 et 3 ; avec un seul niveau, 6 thèmes se disaient assurés (« aucun dérivé n'annonce le
+  // perdant ») alors qu'un dérivé affiché annonçait le perdant (outils/verifier_tout.js).
+  var ASSUREE_NIVEAU = null, ASSUREE_PROFONDEUR = 2;
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
@@ -612,7 +618,7 @@
   // base de M10 ou sa résultante), les deux maisons symétriques se répondent en base : l'équilibre est fait ; quand c'est la résultante de M11 qui reprend M10, il ne
   // se fait pas. 213 matchs joués (2026-11-29, outils/nul_m10m11_somme.js) : base 18 nuls sur 34, résultante 3 sur 34, ni l'un ni l'autre 29 sur 145 ; la carte des
   // 16 figures de M10+M11 se retrouve d'un lot à l'autre dans les deux sens. M2+M3 et M6+M7 ne donnent rien.
-  var SOMME_SYM_OBS = { base: { nuls: 20, sur: 43 }, egalite: { nuls: 9, sur: 13 }, r7: { nuls: 6, sur: 11, r7: 4 }, r1: { justes: 9, sur: 19, nuls: 5 }, resultante: { nuls: 6, sur: 43 }, victoires: { justes: 29, sur: 36 } };
+  var SOMME_SYM_OBS = { base: { nuls: 20, sur: 43 }, egalite: { nuls: 9, sur: 12 }, r7: { nuls: 6, sur: 11, r7: 4 }, r1: { justes: 10, sur: 20, nuls: 5 }, resultante: { nuls: 6, sur: 43 }, victoires: { justes: 29, sur: 36 } };
   function sommeSymetrique(L) { var T = K.construire(themeSomme(L).meres), b = T.bases, r = T.resultantes,
       rencontre = b[11] === b[10] ? 'la base de M11 reprend la base de M10' : b[11] === r[10] ? 'la base de M11 reprend la résultante de M10' : r[11] === b[10] ? 'la résultante de M11 reprend la base de M10' : r[11] === r[10] ? 'la résultante de M11 reprend la résultante de M10' : null;
     return { meres: T.meres, m10: { base: b[10], resultante: r[10] }, m11: { base: b[11], resultante: r[11] }, cote: b[11] === b[10] || b[11] === r[10] ? 'base' : r[11] === b[10] || r[11] === r[10] ? 'resultante' : null, rencontre: rencontre, obs: SOMME_SYM_OBS }; }
@@ -621,7 +627,7 @@
   // dans son front proie (282 matchs joués : 25 nuls sur 55, dans chaque lot). Dans ce signal, deux cas de l'axe angulaire : R7 passe dans son front prédateur
   // de la vérification du principal (mères M1, M4, M7, M10) à celle des filles ; ou M10 garde son front du principal aux filles (le juge M15 a alors l'Eau et la
   // Terre égales : Via, Populus, Fortuna Major ou Fortuna Minor ; validation/DECODAGE-JUGE.md). Ces deux cas : 16 nuls sur 21 matchs joués (trouvé après coup).
-  var AXE_OBS = { cas: 21, nuls: 16, regle: { sur: 11, nuls: 9 }, egalite: { sur: 6, nuls: 6 }, gardee: { sur: 4, gagne: 3 } }; // matchs joués (outils/constantes.js)
+  var AXE_OBS = { cas: 21, nuls: 16, regle: { sur: 10, nuls: 9 }, egalite: { sur: 6, nuls: 6 }, gardee: { sur: 5, gagne: 4 } }; // matchs joués (outils/constantes.js)
   function axeAngulaireFilles(L) { var b = L.theme.bases, F = lire([b[5], b[6], b[7], b[8]]), fb = F.theme.bases, Vp = lire([b[1], b[4], b[7], b[10]]), VF = lire([fb[1], fb[4], fb[7], fb[10]]),
       z = function (f) { return (f - 1) % 4; }, rel = function (x, y) { return ((z(y) - z(x)) % 4 + 4) % 4; }, Nm = K.nom, fr = function (f) { return Nm(f) + ', front ' + K.front(f); },
       signal = rel(L.R7.figure, F.R7.figure) === 3, pred = rel(Vp.R7.figure, VF.R7.figure) === 1, m10 = rel(b[10], fb[10]) === 0, oui = signal && (pred || m10);
@@ -635,7 +641,7 @@
   // niveau par niveau : 2 + 2 → 2, 1 + 2 → 1, 1 + 1 → 2. Terrain de nul : aucun niveau ne passe par 1 + 1 → 2 (q = 0 : aucun rang n'a sa mère et sa fille toutes
   // deux impaires). Le juge Via (deux témoins opposés) y est toujours. 282 matchs joués : 29 nuls sur 75 (39 %), contre 41 sur 207 sinon (20 %), dans chaque lot.
   // Qualificatif seulement : la décision 1N2 ne change pas. Thème principal seulement ; chiffres tenus par outils/constantes.js.
-  var TERRAIN_NUL_OBS = { sur: 75, nuls: 29, autres: { sur: 207, nuls: 41 }, via: { sur: 23, nuls: 10 }, victoires: { sur: 48, gagne: 29, nuls: 12 }, egalites: { sur: 27, nuls: 17 } }; // matchs joués (outils/constantes.js)
+  var TERRAIN_NUL_OBS = { sur: 75, nuls: 29, autres: { sur: 207, nuls: 41 }, via: { sur: 23, nuls: 10 }, victoires: { sur: 49, gagne: 30, nuls: 12 }, egalites: { sur: 26, nuls: 17 } }; // matchs joués (outils/constantes.js)
   function terrainNul(L) { var b = L.theme.bases, un = function (f, l) { return K.niveaux(f)[l] === 1; }, plein = 0, mixte = 0, q = 0;
     for (var l = 0; l < 4; l++) { var x = un(b[13], l), y = un(b[14], l); if (x && y) q++; else if (x || y) mixte++; else plein++; }
     return { m13: b[13], m14: b[14], juge: b[15], plein: plein, mixte: mixte, q: q, oui: q === 0, via: b[15] === 5, obs: TERRAIN_NUL_OBS }; }
@@ -673,7 +679,7 @@
       d = function (p, x) { return p + ' (' + K.nom(x.figure) + ') ' + (x.chez ? 'chez lui en M' + x.figure : 'pas chez lui') + ', son front direct ' + K.nom(x.frontDirect) + (x.fdChez ? ' chez lui en M' + x.frontDirect : ' pas chez lui'); };
     return { domaine: true, R1: a, R7: c, gagnant: w, texte: 'R1 et R7 dans le même front (' + L.R1.front + ') : départage par le front direct — ' + d('R1', a) + ' ; ' + d('R7', c) }; }
   // MATCHS NOUVEAUX (2026-12-04) : bilan du verdict sur les matchs joués après le dernier changement de ses règles, qui n'ont servi à aucun réglage
-  // (outils/corpus.js, lot « apres » ; chiffres tenus par outils/constantes.js). Dernier changement : le 2026-12-05 (axe angulaire du thème des filles, réglé
+  // (outils/corpus.js, lot « apres » ; chiffres tenus par outils/constantes.js). Dernier changement : le 2026-12-05 (axe angulaire du thème des filles, puis la victoire assurée qui garde la victoire contre lui, réglés
   // aussi sur les 69 matchs joués du 28/11 au 4/12, nouveaux jusque-là : le moteur d'avant y avait 27 justes, « toujours le domicile » 29). Rien n'est affiché
   // tant qu'aucun match n'a été joué depuis. Le verdict l'affiche à côté des chiffres du réglage : l'étape qui décide et
   // le moteur entier, comparé à « toujours le domicile ».
@@ -778,15 +784,27 @@
     // victoire que la règle A verrouille (voir plus bas, VICTOIRE CONFIRMÉE) : chaîne des vérifications en cycle de 2 ou de 4, ni le thème de vérification ni
     // aucun thème du cycle n'annonce le perdant
     var verrouA = function () { var r = V.decision.resultat, a = r === '1' ? '2' : '1'; return !!(!sansVerification && V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && (r === '1' || r === '2') && V.verification.verdictsCycle && V.verification.verdictsCycle.indexOf(a) < 0 && V.verification.decision !== a); };
+    // LES DEUX CAS DE LA VICTOIRE ASSURÉE d'une victoire r du thème principal (voir VICTOIRE ASSURÉE plus bas) ; null hors de ces cas. Le cas « appuyee » demande les
+    // verdicts des thèmes dérivés, lus au niveau inférieur (voir ASSUREE_NIVEAU) ; au niveau 0, ce cas n'est pas cherché. Le cas « attaque » ne dépend que du
+    // thème : il est cherché à tous les niveaux.
+    var memoAss = {}, casAssuree = function (r) { if (r in memoAss) return memoAss[r]; var niv = ASSUREE_NIVEAU === null ? ASSUREE_PROFONDEUR : ASSUREE_NIVEAU;
+      var w = r === '1' ? 'R1' : 'R7', l = w === 'R1' ? 'R7' : 'R1', autre = r === '1' ? '2' : '1', oA = ASSUREE_OBS, c = null;
+      if (niv >= 1 && L.theme.bases[15] === 16) { var dA, avantN = ASSUREE_NIVEAU; ASSUREE_NIVEAU = niv - 1; try { dA = themesDerives(L).derives.map(function (m) { return verdict(lire(m)).decision.resultat; }); } finally { ASSUREE_NIVEAU = avantN; }
+        if (dA.indexOf(autre) < 0) c = { cas: 'appuyee', derives: dA, texte: 'Populus en M15 et aucun des ' + dA.length + ' thèmes dérivés n\'annonce ' + l, obs: oA.appuyee }; }
+      if (!c && Math.abs(VC.score) >= 2 && arrets(L).nombre >= 1 && (VC.score > 0) === (r === '1') && V.duel.type === 3 && V.duel.attaque === w)
+        c = { cas: 'attaque', texte: 'victoire nette de ' + w + ', le pôle attaqué (le front de ' + l + ' attaque le sien)', obs: oA.attaque };
+      return (memoAss[r] = c); };
     // AXE ANGULAIRE DU THÈME DES FILLES (voir axeAngulaireFilles ; propriétaire, 2026-12-05 : « Vas y » ; en observation) : dans ses deux cas, une victoire annoncée
     // devient une égalité, sauf quand une règle du propriétaire la garde (comme pour la somme symétrique) : victoire verrouillée par la vérification (règle A),
-    // pôles identiques (la vérification tranche), départage du même front. Une égalité déjà posée reste une égalité. Seulement sur le thème principal.
-    // Matchs joués, au moment de l'intégration : verdicts justes 168 → 175 (9 nuls trouvés, 2 victoires justes perdues) ; écrite sans ces garde-fous, la règle
-    // gagnait 5 verdicts (validation/ETUDE-AXE-ANGULAIRE-FILLES.md).
+    // pôles identiques (la vérification tranche), départage du même front, et victoire assurée (propriétaire, 2026-12-05 : « Ok vas » ; ses deux cas, casAssuree).
+    // Une égalité déjà posée reste une égalité. Seulement sur le thème principal. Matchs joués, au moment de l'intégration : verdicts justes 168 → 175 (9 nuls
+    // trouvés, 2 victoires justes perdues), puis 176 avec la garde de la victoire assurée (Blackburn – Charlton 1-0 reste une victoire) ; écrite sans garde-fous,
+    // la règle gagnait 5 verdicts (validation/ETUDE-AXE-ANGULAIRE-FILLES.md).
     if (!sansVerification && !profondeur) { var AX = axeAngulaireFilles(L), oX = AXE_OBS; V.axeAngulaire = AX;
-      if (AX.oui) { var rX = V.decision.resultat, nX = rX === '1' ? 'R1' : 'R7',
+      if (AX.oui) { var rX = V.decision.resultat, nX = rX === '1' ? 'R1' : 'R7', cX = null,
           gX = rX === 'N' ? null : verrouA() ? 'la victoire est verrouillée par la vérification (règle A)' : V.decision.polesIdentiques ? 'R1 et R7 sont la même figure : la vérification tranche'
-            : V.decision.frontDirect || (V.departageFront && V.departageFront.gagnant === rX) ? 'le départage du même front donne ' + nX : null;
+            : V.decision.frontDirect || (V.departageFront && V.departageFront.gagnant === rX) ? 'le départage du même front donne ' + nX
+            : (cX = casAssuree(rX)) ? 'la victoire est assurée : ' + cX.texte : null;
         if (rX === 'N') V.decision.raison += ' · ' + AX.texte + ' : l\'axe angulaire annonce aussi l\'égalité (' + oX.egalite.nuls + ' nuls sur ' + oX.egalite.sur + ' matchs joués quand le moteur annonce déjà l\'égalité dans ce cas)';
         else if (gX) V.decision.raison += ' · ' + AX.texte + ' : l\'axe angulaire annonce l\'égalité, mais ' + gX + ' ; la victoire reste (' + oX.gardee.gagne + ' victoires sur ' + oX.gardee.sur + ' matchs joués où une règle la garde dans ce cas)';
         else V.decision = { resultat: 'N', type: 'axe-angulaire', avant: rX, raison: AX.texte + ' → égalité au lieu de la victoire de ' + nX + ' (en observation : ' + oX.nuls + ' nuls sur ' + oX.cas + ' matchs joués dans ce cas ; là où la règle change la victoire en égalité, ' + oX.regle.nuls + ' nuls sur ' + oX.regle.sur + ') · avant : ' + V.decision.raison }; } }
@@ -830,12 +848,8 @@
     //   2. victoire nette du pôle attaqué : duel de boucles différentes, le front du perdant attaque celui du vainqueur, et la victoire est nette : 17 sur 18.
     // Qualificatif seulement : la décision ne change pas. Thème principal seulement ; chiffres tenus par outils/constantes.js. Quand la vérification contredit
     // aussi la victoire (badge « ⚠ Contredite »), le texte le dit avec son bilan : une victoire assurée contredite a tenu 10 fois sur 10.
-    if (!sansVerification && !profondeur && !ASSUREE_EN_COURS && (V.decision.resultat === '1' || V.decision.resultat === '2')) {
-      var wA = V.decision.resultat === '1' ? 'R1' : 'R7', lA = wA === 'R1' ? 'R7' : 'R1', autreA = V.decision.resultat === '1' ? '2' : '1', casA = null, oA = ASSUREE_OBS;
-      if (V.decision.appuyee) { var dA; ASSUREE_EN_COURS = true; try { dA = themesDerives(L).derives.map(function (m) { return verdict(lire(m)).decision.resultat; }); } finally { ASSUREE_EN_COURS = false; }
-        if (dA.indexOf(autreA) < 0) casA = { cas: 'appuyee', derives: dA, texte: 'Populus en M15 et aucun des ' + dA.length + ' thèmes dérivés n\'annonce ' + lA, obs: oA.appuyee }; }
-      if (!casA && V.decision.force === 'nette' && V.duel.type === 3 && V.duel.attaque === wA)
-        casA = { cas: 'attaque', texte: 'victoire nette de ' + wA + ', le pôle attaqué (le front de ' + lA + ' attaque le sien)', obs: oA.attaque };
+    if (!sansVerification && !profondeur && ASSUREE_NIVEAU === null && (V.decision.resultat === '1' || V.decision.resultat === '2')) {
+      var wA = V.decision.resultat === '1' ? 'R1' : 'R7', lA = wA === 'R1' ? 'R7' : 'R1', oA = ASSUREE_OBS, casA = casAssuree(V.decision.resultat);
       if (casA) { var cA = casA.obs, pA = oA.sur - oA.nePerdPas;
         V.decision.assuree = { cas: casA.cas, derives: casA.derives || null, texte: 'victoire assurée (en cours d\'étude) : ' + casA.texte + ' — ce cas : ' + cA.gagne + ' victoires sur ' + cA.sur + ' sur les matchs joués ; les deux cas de victoire assurée : ' + oA.gagne + ' sur ' + oA.sur +
           ', le vainqueur annoncé ' + (pA === 0 ? 'n\'a jamais perdu' : pA === 1 ? 'n\'a perdu qu\'une fois' : 'n\'a perdu que ' + pA + ' fois') + (oA.nouveau.sur ? ' ; sur les matchs joués après le dernier réglage : ' + oA.nouveau.gagne + ' sur ' + oA.nouveau.sur : '') +

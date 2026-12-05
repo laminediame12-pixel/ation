@@ -55,10 +55,11 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
     if (V.decision.etape === 'assuree') e('victoire assurée : le qualificatif pose la décision', s); }
   // axe angulaire du thème des filles (2026-12-05, règle « → égalité ») : recalculé ici depuis le noyau seul. Thème des filles : M5 à M8 comme mères ; ses cas :
   // R7 passe dans son front proie du principal aux filles, et R7 passe dans son front prédateur de la vérification du principal à celle des filles, ou M10 garde
-  // son front. Dans ses cas, jamais de victoire, sauf règle A (verrouillée), pôles identiques ou départage du même front ; l'étape « axe-angulaire » seulement là.
+  // son front. Dans ses cas, jamais de victoire, sauf règle A (verrouillée), pôles identiques, départage du même front ou victoire assurée (recalculée plus
+  // haut) ; l'étape « axe-angulaire » seulement là.
   { const bz = m => K.construire(m).bases, r7 = x => x[((x[1] + 5) % 16) + 1], fz = f => (f - 1) % 4, rl = (x, y) => ((fz(y) - fz(x)) % 4 + 4) % 4;
     const B = bz(t), F = bz([B[5], B[6], B[7], B[8]]), Vp = bz([B[1], B[4], B[7], B[10]]), VF = bz([F[1], F[4], F[7], F[10]]), d = V.decision;
-    const cas = rl(r7(B), r7(F)) === 3 && (rl(r7(Vp), r7(VF)) === 1 || rl(B[10], F[10]) === 0), garde = d.verrouille || d.polesIdentiques || d.frontDirect || (V.departageFront && V.departageFront.gagnant === d.resultat);
+    const cas = rl(r7(B), r7(F)) === 3 && (rl(r7(Vp), r7(VF)) === 1 || rl(B[10], F[10]) === 0), garde = d.verrouille || d.polesIdentiques || d.frontDirect || (V.departageFront && V.departageFront.gagnant === d.resultat) || !!d.assuree;
     if (cas !== !!(V.axeAngulaire && V.axeAngulaire.oui)) e('axe angulaire : le cas du moteur ne suit pas sa condition', s);
     if (cas && d.resultat !== 'N' && !garde) e('axe angulaire : cas de l\'axe, victoire sans règle qui la garde', s);
     if (d.type === 'axe-angulaire' && (!cas || !d.avant || d.avant === 'N')) e('égalité « axe angulaire » sans sa condition', s);
