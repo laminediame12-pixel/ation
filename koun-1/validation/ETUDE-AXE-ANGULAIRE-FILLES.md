@@ -77,3 +77,4 @@ Propriétaire :
   - une règle « → égalité », en observation ; elle aurait gagné 5 verdicts ;
   - ou un simple qualificatif, sans changer la décision 1N2.
 - **Rien n'est intégré au moteur.**
+- **Suite (2026-12-05) :** dans le signal, R1 qui passe dans son front prédateur de la vérification à ses filles donne 10 nuls sur 14, mais 9 de ces matchs sont déjà dans les deux cas ci-dessus : il n'ajoute rien (`validation/ETUDE-FILLES-VERIFICATION.md`).
