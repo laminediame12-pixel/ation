@@ -11,14 +11,19 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.util.Base64;
+import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -26,6 +31,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
 
 /**
@@ -35,6 +41,8 @@ import java.util.Locale;
  * Le nom et les couleurs de l'application sont dans Config, écrite à la construction.
  * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
  * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
+ * Sécurité (propriétaire, 2026-12-05, voir Garde) : la page ne charge rien d'internet ni des fichiers du téléphone, porte des règles CSP, n'a ni
+ * caméra, ni micro, ni position ; le débogage de la page est fermé ; le pont n'ouvre que des adresses connues et n'enregistre que des fichiers JSON.
  */
 public class MainActivity extends Activity {
 
@@ -63,6 +71,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
+        WebView.setWebContentsDebuggingEnabled(false); // personne ne lit ni ne pilote la page depuis un ordinateur branché au téléphone
         vue = new WebView(this);
         WebSettings r = vue.getSettings();
         r.setJavaScriptEnabled(true);
@@ -71,8 +80,26 @@ public class MainActivity extends Activity {
         r.setAllowFileAccess(true);
         r.setUseWideViewPort(true);
         r.setLoadWithOverviewMode(true);
+        // sécurité : la page ne lit rien sur internet (MILLIONS lit football-data.org hors de la page, classe Web) ; une page ouverte depuis les
+        // ressources ne lit pas d'autre fichier ; pas de position, pas de contenu http dans une page https, pas de formulaires mémorisés
+        r.setBlockNetworkLoads(true);
+        r.setAllowFileAccessFromFileURLs(false);
+        r.setAllowUniversalAccessFromFileURLs(false);
+        r.setGeolocationEnabled(false);
+        r.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        r.setSaveFormData(false);
         // la page peut demander un fichier (bouton 🖼 du logo d'une équipe, import d'une collection) : on ouvre le sélecteur d'Android (galerie, fichiers)
         vue.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest demande) {
+                demande.deny(); // ni caméra, ni micro
+            }
+
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origine, GeolocationPermissions.Callback rappel) {
+                rappel.invoke(origine, false, false); // ni position
+            }
+
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> rappel, FileChooserParams params) {
                 if (choix != null) choix.onReceiveValue(null);
@@ -97,6 +124,13 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
                 return !url.startsWith(BASE); // la page ne quitte jamais l'application
             }
+
+            /** Toute ressource d'internet ou d'un autre fichier du téléphone est refusée (Garde.bloquee) : réponse vide, code 403. */
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest demande) {
+                if (!Garde.bloquee(String.valueOf(demande.getUrl()))) return null;
+                return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+            }
         });
         vue.addJavascriptInterface(new Pont(), "KounApp");
         setContentView(vue);
@@ -108,7 +142,7 @@ public class MainActivity extends Activity {
             int n;
             while ((n = in.read(t)) > 0) b.write(t, 0, n);
             in.close();
-            vue.loadDataWithBaseURL(BASE, Coffre.ouvrir(b.toByteArray(), Config.CLE, Config.IV), "text/html", "UTF-8", null);
+            vue.loadDataWithBaseURL(BASE, Garde.avecCsp(Coffre.ouvrir(b.toByteArray(), Config.CLE, Config.IV)), "text/html", "UTF-8", null);
         } catch (Exception e) {
             ecran(Config.NOM + " ne peut pas s'ouvrir", "La page de l'application est illisible : " + e.getMessage());
             return;
@@ -195,11 +229,11 @@ public class MainActivity extends Activity {
     private class Pont {
         /**
          * Boutons 🌐 « État des équipes sur le web » de MILLIONS (propriétaire, 2026-12-05) : la recherche s'ouvre dans le navigateur du téléphone.
-         * Seulement une recherche Google ou une page du site football-data.org (inscription pour la clé), en https.
+         * Seulement une recherche Google ou une page du site football-data.org (inscription pour la clé), en https (Garde.adresseNavigateur).
          */
         @JavascriptInterface
         public void ouvrirWeb(String url) {
-            if (url == null || !(url.startsWith("https://www.google.com/search?") || url.startsWith("https://www.football-data.org/"))) return;
+            if (!Garde.adresseNavigateur(url)) return;
             final Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE);
             runOnUiThread(new Runnable() {
                 public void run() {
@@ -232,13 +266,16 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /**
+         * Enregistre un fichier que la page télécharge (export des scores saisis, des thèmes, des logos) : seulement un fichier JSON (Garde),
+         * jamais une application ni une page qu'on pourrait ouvrir ensuite depuis Téléchargements.
+         */
         @JavascriptInterface
         public void enregistrer(String dataUrl, String nom) {
-            String n = (nom == null || nom.isEmpty() ? "koun.json" : nom).replaceAll("[^A-Za-z0-9._-]", "_"), msg;
+            String n = Garde.nomFichier(nom), msg, type = "application/json";
             try {
-                int v = dataUrl.indexOf(','), pv = dataUrl.indexOf(';');
-                String type = dataUrl.startsWith("data:") && pv > 5 && pv < v ? dataUrl.substring(5, pv) : "application/octet-stream";
-                byte[] octets = Base64.decode(dataUrl.substring(v + 1), Base64.DEFAULT);
+                byte[] octets = n != null && Garde.dataUrlAcceptee(dataUrl) ? Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), Base64.DEFAULT) : null;
+                if (!Garde.jsonPlausible(octets)) throw new IllegalArgumentException("l'application n'enregistre que les fichiers JSON de la page");
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues cv = new ContentValues();
                     cv.put("_display_name", n);

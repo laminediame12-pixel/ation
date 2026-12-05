@@ -265,8 +265,12 @@ const AVEC_CLE = 'try { localStorage.setItem("millions_cle_fd", "' + CLE + '"); 
   veut('Paris FC – PSG : les deux équipes de Paris ne sont pas confondues', [F.eq.map(e => [e.nom, e.err]), chemins().slice(-2).map(c => c.split('/')[1]).sort()],
     [[['Paris FC', 'Aucun match terminé trouvé ces derniers mois.'], ['PSG', 'Aucun match terminé trouvé ces derniers mois.']], ['1045', '524']]);
   veut('à 390 px, rien ne déborde', await deborde(p), false);
-  const prefixes = ((JAVA.split('public void ouvrirWeb')[1] || '').split('\n')[1] || '').match(/startsWith\("[^"]+"\)/g) || [];
-  veut('le pont Java ouvre la recherche Google et le site football-data.org (inscription), rien d’autre', prefixes, ['startsWith("https://www.google.com/search?")', 'startsWith("https://www.football-data.org/")']);
+  // le pont Java (MainActivity.ouvrirWeb) ne passe au navigateur que les adresses que Garde.adresseNavigateur accepte (voir outils/verifier_securite.js)
+  const GARDE = fs.readFileSync(path.join(R, 'android/src/com/koun/app/Garde.java'), 'utf8');
+  const prefixes = ((GARDE.split('static boolean adresseNavigateur')[1] || '').split('for (')[0] || '').match(/startsWith\("[^"]+"\)/g) || [];
+  veut('le pont Java ouvre la recherche Google et le site football-data.org (inscription), rien d’autre',
+    [/^\s*if \(!Garde\.adresseNavigateur\(url\)\) return;$/.test((JAVA.split('public void ouvrirWeb')[1] || '').split('\n')[1] || ''), prefixes],
+    [true, ['startsWith("https://www.google.com/search?")', 'startsWith("https://www.football-data.org/")']]);
   veut('le pont Java lit football-data.org hors du fil de l’écran', [/public void lireWeb\(final String id, final String url, final String cle\)/.test(JAVA), /Web\.autorisee\(url\)/.test(JAVA), /new Thread/.test(JAVA), /kounReponseWeb/.test(JAVA)], [true, true, true, true]);
   await ctx.close();
 

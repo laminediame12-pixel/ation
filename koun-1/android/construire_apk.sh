@@ -37,9 +37,11 @@ python3 "$ICI/icone.py" "$T/res" "$APP"
 # manifeste : paquet et nom de l'application ; l'activité garde sa classe com.koun.app.MainActivity (même code pour les deux applications)
 sed -e "s/package=\"com.koun.app\"/package=\"$PAQUET\"/" -e "s/android:label=\"Koun\"/android:label=\"$NOM_APP\"/" \
     -e 's/android:name="\.MainActivity"/android:name="com.koun.app.MainActivity"/' "$ICI/AndroidManifest.xml" > "$T/AndroidManifest.xml"
-for m in "package=\"$PAQUET\"" "android:label=\"$NOM_APP\"" 'android:name="com.koun.app.MainActivity"'; do
+# sécurité (propriétaire, 2026-12-05) : ni sauvegarde automatique des données de l'application, ni connexion en clair, ni débogage
+for m in "package=\"$PAQUET\"" "android:label=\"$NOM_APP\"" 'android:name="com.koun.app.MainActivity"' 'android:allowBackup="false"' 'android:usesCleartextTraffic="false"'; do
   grep -qF "$m" "$T/AndroidManifest.xml" || { echo "manifeste : $m absent"; exit 1; }
 done
+if grep -q 'android:debuggable' "$T/AndroidManifest.xml"; then echo "manifeste : android:debuggable n'est pas attendu"; exit 1; fi
 # MILLIONS lit football-data.org pour le champ « 5 derniers matchs » (propriétaire, 2026-12-05) : permission INTERNET pour MILLIONS seulement ;
 # Koun reste sans aucune permission
 if [ "$APP" = millions ]; then
@@ -93,5 +95,6 @@ mkdir -p "$ICI/cle"
 apksigner sign --ks "$CLE_SIGNATURE" --ks-pass pass:android --key-pass pass:android --ks-key-alias koun --out "$ICI/sortie/$NOM" "$T/$APP.aligne.apk"
 apksigner verify "$ICI/sortie/$NOM"
 rm -f "$ICI/sortie/$NOM.idsig"
+if aapt dump badging "$ICI/sortie/$NOM" | grep -q 'application-debuggable'; then echo "l'APK est en mode débogage"; exit 1; fi
 echo "→ android/sortie/$NOM ($(du -h "$ICI/sortie/$NOM" | cut -f1)) · $NOM_APP ($PAQUET) · version $VN ($VC)"
 if [ "$DUREE_H" -gt 0 ]; then echo "  utilisable du $(date -u -d @$((DEBUT_MS / 1000)) '+%d/%m/%Y %H:%M') au $(date -u -d @$((FIN_MS / 1000)) '+%d/%m/%Y %H:%M') (heure GMT)"; fi

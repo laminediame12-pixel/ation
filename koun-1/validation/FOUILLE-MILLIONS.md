@@ -254,6 +254,7 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/millions_equipes_web.js` | Boutons « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » et champ « 📊 5 DERNIERS MATCHS » (§ 18 et 19) : recopie `millions/equipes-web.js` dans la page, entre les marqueurs KOUN-EQUIPES-WEB. À relancer quand le module change, puis refaire l'APK. |
 | `node outils/verifier_millions_equipes_web.js [dossier]` | Contrôle les boutons 🌐 et le champ des 5 derniers matchs, avec une API football-data.org simulée (format v4) : place sous les équipes, boutons éteints sans nom, adresses Google qui suivent la saisie, la liste des compétitions et les noms posés par la page ; nouvel onglet dans un navigateur, pont `KounApp.ouvrirWeb` dans l'APK, message sur une ancienne APK ; clé demandée, refusée si mal formée, gardée, effacée ; compétitions reconnues, noms français, équipes trouvées puis gardées (aucune nouvelle demande au second clic), 5 derniers matchs (V/N/D, points, buts, tirs au but), équipe ambiguë ou introuvable, recherche incomplète, limite de demandes, clé refusée, période refusée, pas de connexion, lecture par `fetch` dans un navigateur ; adresses acceptées par le pont Java ; permission INTERNET pour MILLIONS seulement (`aapt`) ; 390 px, erreurs de page. Avec un dossier, écrit les captures du champ (clé, matchs simulés). |
 | `node outils/verifier_web_java.js` | Contrôle la classe Java `Web` (lecture de football-data.org dans l'APK) sur la JVM, avec un serveur local : adresses et clés acceptées ou refusées, en-têtes envoyés, texte UTF-8, erreur 429, redirection non suivie, réponse trop longue, serveur absent, chaîne rendue à la page. |
+| `node outils/verifier_securite.js` | Contrôle la sécurité des deux applications (§ 20) : classe `Garde` sur la JVM (ressources refusées, règles CSP placées dans la page, adresses du navigateur, fichiers enregistrés) ; les deux pages avec leurs règles CSP dans Chromium (rien de refusé à l'ouverture ni pendant le champ des 5 derniers matchs, téléchargement par le pont, un script glissé dans la page ne joint ni internet ni les fichiers ; témoin sans les règles) ; rien dans les pages que les règles refuseraient ; réglages de `MainActivity` ; manifeste et APK (`aapt` : sauvegarde, connexion en clair, débogage, composants, permissions, `Garde` dans le code). |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -653,3 +654,49 @@ Propriétaire : « Créé un champ où affiche la performance des deux équipes 
   - [football-data.org : règles d'usage](https://docs.football-data.org/general/v4/policies.html) ;
   - [API-Football : saison en cours refusée par l'offre gratuite (rapport d'un développeur)](https://github.com/MatrixLabSports/MATRIX-LAB/issues/3) ;
   - [TheSportsDB : documentation (clé gratuite limitée)](https://www.thesportsdb.com/documentation).
+
+## 20. Sécurité des applications (2026-12-05)
+
+Demande du propriétaire : « Peux tu faire pour que personne ne puisse pirater l'application ni mon téléphone ».
+
+- **Ce qui est fait (Koun et MILLIONS, même code Android ; nouvelle classe `Garde`) :**
+  - **Page coupée d'internet.** La WebView ne charge rien du réseau (`setBlockNetworkLoads`). Elle refuse toute ressource http, https, ws ou ftp, et tout fichier du téléphone hors de l'application (`shouldInterceptRequest` : réponse vide, code 403). La lecture de football-data.org (MILLIONS) se fait hors de la page, par la classe `Web`, vers cette seule API.
+  - **Règles CSP ajoutées à la page** au chargement (balise meta juste après `<head>`, avant tout script). Aucun script, aucune image, aucune police, aucune connexion ne vient d'ailleurs ; seules les données de la page passent (data:, blob:). Un script glissé dans la page ne peut donc rien envoyer.
+  - **Fichiers fermés.** Une page ouverte depuis l'application ne lit aucun autre fichier.
+  - **Débogage fermé.** Personne ne peut lire ni piloter la page depuis un ordinateur branché au téléphone.
+  - **Caméra, micro et position** refusés à la page. Pas de contenu http dans une page https, pas de formulaires mémorisés.
+  - **Pont de l'application : trois fonctions seulement.**
+    - Le navigateur ne s'ouvre que sur une recherche Google ou le site football-data.org, en https, sans caractère piégé.
+    - Un téléchargement n'enregistre qu'un fichier JSON : nom en `.json`, contenu qui commence par `{` ou `[`, au plus 64 Mio. Jamais une application (APK) ni une page qu'on ouvrirait ensuite depuis Téléchargements.
+  - **Manifeste :**
+    - pas de sauvegarde automatique des données de l'application (`allowBackup="false"`) ;
+    - aucune connexion en clair (`usesCleartextTraffic="false"`) ;
+    - pas de débogage, une seule activité ;
+    - Koun sans permission, MILLIONS avec INTERNET seulement.
+
+    Le script de construction refuse un manifeste ou une APK qui s'en écarte.
+  - **Conséquence pour l'utilisateur :** les scores saisis ne suivent plus tout seuls sur un nouveau téléphone. Les exporter avant (fichier JSON).
+- **Ce qui reste, et que le propriétaire décide :**
+  - **Le dépôt GitHub est public.** Il contient la clé de signature des APK : `android/cle/koun.keystore`, mot de passe « android », demandée le 2026-11-29. Avec elle, n'importe qui peut signer une fausse « mise à jour » de Koun ou de MILLIONS. Le téléphone l'installerait par-dessus la vraie, avec ses données.
+  - **Le remède, en deux temps :**
+    1. Rendre le dépôt privé.
+    2. Changer de clé.
+       - `apksigner rotate` (présent ici) fait une rotation de clé (signature v3). Sur Android 9 et plus, la nouvelle version s'installe par-dessus l'ancienne sans perdre les scores. L'ancienne clé ne peut plus signer de mise à jour pour ce téléphone.
+       - La nouvelle clé n'entre dans le dépôt qu'une fois celui-ci privé.
+  - **Le chiffrement de la page dans l'APK est un brouillage :** la clé est dans l'application. Il gêne la copie, il ne l'empêche pas.
+- **Limites :**
+  - Pas d'Android ici : la WebView réelle n'est pas lancée. Les règles CSP sont essayées dans Chromium, `Garde` sur la JVM, et les APK sont lues par `aapt`.
+  - Aucune application n'est inviolable. Ces mesures ferment les voies connues : page ou fichier piégé, connexion espionnée, débogage, sauvegarde, fausse mise à jour (après le changement de clé).
+- **Côté téléphone (conseils au propriétaire) :**
+  - Android à jour et Play Protect actif.
+  - N'installer que les APK reçues du propriétaire lui-même. Après l'installation, retirer l'autorisation « installer des applis inconnues » à l'application qui a servi.
+  - Verrouillage d'écran ; téléphone non « rooté ».
+  - Double authentification sur le compte GitHub.
+  - Clé football-data.org gardée pour soi.
+- **Contrôles :**
+  - `node outils/verifier_securite.js` (nouveau) : 0 écart.
+    - Témoin : sans les règles CSP, le même script glissé joint bien le serveur simulé.
+    - Avec les règles : 0 demande au réseau ; 7 refus notés par la page (4 connexions, 2 images, 1 script).
+  - `node outils/verifier_web_java.js` : 0 écart.
+  - `node outils/verifier_millions_equipes_web.js` : 0 écart, aucune erreur de page.
+- **APK :** `koun.apk` et `millions.apk` refaits (version 26120520).
