@@ -6,7 +6,8 @@
 // protecteur (son front binôme), front proie (celui qu'il attaque). Matchs joués seulement (S13 : outils/corpus.js).
 // Sections : 1) la migration et les résultats ; 2) le nul ; 3) les verdicts du moteur selon la migration ; 4) recherche d'une règle « → nul », choisie sur le
 // lot dev et contrôlée sur jv et nouveau ; 5) refuser les nuls que la migration n'appuie pas ; 6) signal de victoire nette ; 7) le motif croisé avec les signaux
-// du moteur ; 8) chaque pôle dans le front protecteur de l'autre ; 9) le pôle immobile (Puer ou Conjunctio en M1) et la lecture par maison.
+// du moteur ; 8) chaque pôle dans le front protecteur de l'autre ; 9) le pôle immobile (Puer ou Conjunctio en M1) et la lecture par maison ;
+// 10) le principe « Populus en M15 » pour le nul.
 // Usage : node outils/migration_poles.js
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
 const res = sc => sc[0] > sc[1] ? '1' : sc[0] < sc[1] ? '2' : 'N', fr = f => (f - 1) % 4, LOTS = ['dev', 'jv', 'nouveau'];
@@ -132,3 +133,26 @@ const nul = l => l.filter(x => x.o === 'N').length;
     ['les deux disparaissent', r => !r.o1.length && !r.o7.length], ['échange des maisons', r => r.o1.includes(r.h7) && r.o7.includes(r.h1)]];
   console.log('   lecture par maison (la figure du pôle dans la vérification) :');
   parMaison.forEach(([n, f]) => { const l = O.filter(f); console.log('     ' + n + ' : ' + f3(tri(l)) + ' (' + l.length + ', nuls ' + Math.round(100 * nul(l) / l.length) + ' %) · par lot ' + lot3(l)); }); }
+
+// 10. Principe du propriétaire pour le nul (2026-12-05) : « Populus est en M15 et R1 et R7 chacun a sa front dans les deux thèmes ». Populus en M15 : les deux
+// témoins sont identiques (M13 = M14 ; 8 192 thèmes sur 65 536). Trois lectures de « chacun a sa front » : (a) chaque pôle garde son front d'un thème à l'autre ;
+// (b) chaque pôle est dans le front de sa maison, dans les deux thèmes ; (c) R1 et R7 sont de fronts différents dans les deux thèmes.
+{ const P = rows.map(r => { const L = M.lire(r.d.m), LV = M.lire(M.themeVerification(L).meres), z = n => (n - 1) % 4;
+    return Object.assign({}, r, { p15: L.theme.bases[15] === 16, p15v: LV.theme.bases[15] === 16, a: r.r1 === 0 && r.r7 === 0,
+      b: ['R1', 'R7'].every(p => z(L[p].figure) === z(L[p].maison) && z(LV[p].figure) === z(L[p].maison)), c: z(L.R1.figure) !== z(L.R7.figure) && z(LV.R1.figure) !== z(LV.R7.figure) }); });
+  const lot3 = l => LOTS.map(x => x + ' ' + f3(tri(l.filter(r => r.d.lot === x)))).join(', ');
+  const gainN = l => LOTS.map(x => { const q = l.filter(r => r.d.lot === x && r.v !== 'N'); return x + ' ' + (nul(q) - q.filter(r => r.o === r.v).length); }).join(', ');
+  console.log('\n10. Principe du propriétaire pour le nul : « Populus est en M15 et R1 et R7 chacun a sa front dans les deux thèmes »');
+  for (const [n, f] of [['Populus en M15 (principal)', r => r.p15], ['Populus en M15 (vérification)', r => r.p15v], ['Populus en M15 dans les deux thèmes', r => r.p15 && r.p15v],
+    ['(a) Populus en M15, chaque pôle garde son front', r => r.p15 && r.a], ['(b) Populus en M15, chaque pôle dans le front de sa maison', r => r.p15 && r.b],
+    ['(c) Populus en M15, R1 et R7 de fronts différents', r => r.p15 && r.c], ['(a) seul : chaque pôle garde son front, avec ou sans Populus en M15', r => r.a]]) {
+    const l = P.filter(f); console.log('   ' + n + ' : ' + f3(tri(l)) + ' (' + l.length + ' matchs, nuls ' + Math.round(100 * nul(l) / l.length) + ' %) · par lot ' + lot3(l) +
+      ' · moteur ' + l.filter(r => r.o === r.v).length + ' justes · règle « → nul » : ' + gainN(l)); }
+  console.log('   ailleurs : nuls ' + nul(P.filter(r => !r.p15)) + ' sur ' + P.filter(r => !r.p15).length + ' sans Populus en M15 · tous les matchs ' + nul(P) + ' sur ' + P.length);
+  const av = P.filter(r => r.v !== 'N'), q = av.filter(r => r.p15), o = av.filter(r => !r.p15), j = x => x.filter(r => r.o === r.v).length, j1 = x => x.filter(r => r.v === '1');
+  const w = P.filter(r => r.p15), wo = P.filter(r => !r.p15), g1 = x => x.filter(r => r.o === '1').length;
+  console.log('   Populus en M15, R1 gagne ' + g1(w) + ' sur ' + w.length + ' contre ' + g1(wo) + ' sur ' + wo.length + ' · p = ' + pf(fisher(g1(w), w.length - g1(w), g1(wo), wo.length - g1(wo))));
+  console.log('   victoire annoncée par le moteur, avec Populus en M15 : juste ' + j(q) + ' sur ' + q.length + ' contre ' + j(o) + ' sur ' + o.length + ' · p = ' + pf(fisher(j(q), q.length - j(q), j(o), o.length - j(o))) +
+    ' · le vainqueur annoncé ne perd pas ' + q.filter(r => r.o !== (r.v === '1' ? '2' : '1')).length + ' fois sur ' + q.length + ' · R1 annoncé ' + j(j1(q)) + ' sur ' + j1(q).length + ', R7 annoncé ' + j(q.filter(r => r.v === '2')) + ' sur ' + q.filter(r => r.v === '2').length);
+  console.log('     par lot : ' + LOTS.map(x => x + ' ' + j(q.filter(r => r.d.lot === x)) + '/' + q.filter(r => r.d.lot === x).length + ' contre ' + j(o.filter(r => r.d.lot === x)) + '/' + o.filter(r => r.d.lot === x).length).join(' · '));
+  const nq = P.filter(r => r.p15 && r.v === 'N'); console.log('   égalité annoncée avec Populus en M15 : juste ' + nq.filter(r => r.o === 'N').length + ' sur ' + nq.length + ' (réel ' + f3(tri(nq)) + ')'); }

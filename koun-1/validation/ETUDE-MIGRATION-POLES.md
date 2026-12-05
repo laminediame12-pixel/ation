@@ -7,7 +7,7 @@ Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2) :
 
 ## Définitions
 
-- **Outil :** `node outils/migration_poles.js` (le pôle fixé en M1 : section 9).
+- **Outil :** `node outils/migration_poles.js` (le pôle fixé en M1 : section 9 ; Populus en M15 : section 10).
 - **Thème de vérification :** ses mères sont les figures de M1, M4, M7 et M10 du principal. La première mère ne change pas, donc la rotation non plus : chaque pôle garde sa maison dans les deux thèmes (vérifié sur les 282 matchs).
 - **Migration d'un pôle :** le front de sa figure dans la vérification, situé par rapport à son front dans le principal. Il y a quatre cas :
   - même front ;
@@ -140,7 +140,35 @@ Propriétaire : « Puer en M1 gagne le plus souvent, 90 % des cas. Pourquoi ? Pa
   - les deux pôles disparaissent : 8 nuls sur 21 (38 %), mais pas dans tous les lots (dev 2/3/1, jv 3/4/2, nouveau 0/1/5) ;
   - échange des maisons : 4 matchs, 2 nuls.
 
-## 7. Ce que l'on en tire
+## 7. Le principe « Populus en M15 » pour le nul
+
+Propriétaire : « Je fais un effort pour établir un principe pour le nul. Vérifie : Populus est en M15, et R1 et R7 ont chacun leur front dans les deux thèmes. »
+
+- **Populus en M15 :** les deux témoins sont identiques (M13 = M14). C'est le cas de 8 192 thèmes sur 65 536.
+- **« Chacun a son front dans les deux thèmes »** a été lu de trois façons :
+  - (a) chaque pôle garde son front d'un thème à l'autre ;
+  - (b) chaque pôle est dans le front de sa maison, dans les deux thèmes ;
+  - (c) R1 et R7 sont de fronts différents, dans les deux thèmes.
+
+| Cas | Matchs | R1 gagne / nul / R7 gagne | Nuls | Règle « → nul » (dev, jv, nouveau) |
+|---|---|---|---|---|
+| Populus en M15, lecture (a) | 11 | 6 / 3 / 2 | 27 % | −2, −2, 0 |
+| Populus en M15, lecture (b) | 4 | 4 / 0 / 0 | 0 % | −2, −1, −1 |
+| Populus en M15, lecture (c) | 25 | 14 / 6 / 5 | 24 % | −5, −6, 0 |
+| Populus en M15 (principal), seul | 35 | 22 / 6 / 7 | **17 %** | −10, −7, −2 |
+| Populus en M15 dans les deux thèmes | 6 | 5 / 0 / 1 | 0 % | −2, −1, 0 |
+| Tous les matchs | 282 | 126 / 70 / 86 | 25 % | — |
+
+- **Le principe ne donne pas le nul :** 3 nuls sur 11 matchs dans la lecture (a), autant qu'ailleurs. Aucune lecture ne fait mieux.
+- **Populus en M15 va contre le nul :** 6 nuls sur 35 matchs (17 %), et R1 gagne 22 fois (p = 0,028).
+- **Il appuie la victoire annoncée par le moteur.** Avec Populus en M15, la victoire annoncée est juste 22 fois sur 26 (85 %), contre 115 sur 194 sans (p = 0,016) :
+  - le vainqueur annoncé ne perd que 1 fois sur 26 ;
+  - victoire de R1 annoncée : 18 justes sur 21 ; victoire de R7 : 4 sur 5 ;
+  - par lot : dev 11/13 (contre 63/89), jv 8/9 (contre 31/55), nouveau 3/4 (contre 21/50) ;
+  - trouvé en vérifiant le principe, donc après coup, et sur 26 matchs : à suivre.
+- **L'égalité annoncée avec Populus en M15** n'est juste que 3 fois sur 9 (réel 4 / 3 / 2).
+
+## 8. Ce que l'on en tire
 
 - **La migration ne trouve pas de nuls de plus.** Les nuls qu'elle signale (R7 dans son front proie), le moteur les annonce déjà : 14 des 27.
 - **Elle dit quelles égalités du moteur tiennent :**
@@ -151,5 +179,6 @@ Propriétaire : « Puer en M1 gagne le plus souvent, 90 % des cas. Pourquoi ? Pa
   - « égalité appuyée par la migration » ;
   - « victoire de R7 fragile ».
 - **Le propriétaire a demandé un signal de victoire nette assurée (§ 5) : il n'y en a pas.** Le moteur n'est pas changé.
+- **Le principe « Populus en M15 » (§ 7) ne donne pas le nul.** Populus en M15 appuie au contraire la victoire annoncée par le moteur : 22 justes sur 26. C'est le signal de victoire le plus net trouvé ici, mais il est trouvé après coup : rien n'est intégré sans l'accord du propriétaire.
 - **Le pôle fixé en M1 (§ 6) perd peu, mais fait un tiers de nuls.** Ce qui départage sa victoire du nul ne se trouve ni dans la migration de l'autre pôle, ni dans la lecture par maison : rien n'est intégré.
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.
