@@ -249,6 +249,8 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `python3 outils/millions_accueil.py` | Accueil allégé : retire de la page les quatre fenêtres et les deux écritures de l'en-tête (§ 9), avec le code qui ne servait qu'à elles. À relancer après les autres outils de la page ; déjà fait, rien ne change. |
 | `node outils/competitions_page.js` | Recopie la liste des compétitions (`outils/competitions.js` : 311 compétitions en 23 groupes, « FIFA simulation » en tête) dans koun.html et dans la page MILLIONS (§ 16). À relancer après une modification de la liste. |
 | `node outils/verifier_competitions.js` | Contrôle la liste des compétitions et les trois questions à cocher dans les deux pages : liste et propositions de saisie complètes, choix, saisie libre, « FIFA simulation » → mode « Simulation » (koun.html), questions avec les noms saisis, questions cochées écrites dans la question d'intention (fichier 1), effacement, 390 px, aucune erreur de page. |
+| `node outils/millions_statistiques.js` | Onglet « ◷ STATISTIQUES » (§ 17) : recopie dans la page les matchs joués (`outils/corpus.js` : thème, score, nom, lot, date, mi-temps) et l'interface `millions/statistiques-koun.js` (coupon, rejeu, carnet : jeu de simulation en jetons fictifs), entre les marqueurs KOUN-STATISTIQUES. Les verdicts ne sont pas recopiés : la page les calcule avec son moteur. À relancer quand un match joué s'ajoute au corpus ou que l'interface change. |
+| `node outils/verifier_millions_statistiques.js [dossier]` | Contrôle l'onglet STATISTIQUES : lectures du coupon = lignes du verdict de koun.html (338 thèmes), rejeu = moteur (1N2 et deux marquent sur les matchs joués), ★ et ≈ du coupon = moteur et aucune sur un thème non validé, coupon simple et combiné, solde, règlement des paris (archive, mi-temps des matchs joués, résultat inscrit), retrait, carnet gardé au rechargement, remise à zéro, 390 px, erreurs de page. Avec un dossier, écrit les captures du coupon, du rejeu et du carnet. |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
 ## 6. Archive des matchs dans la page (2026-12-04)
@@ -495,3 +497,66 @@ Propriétaire : « Ok vas » (la victoire assurée garde la victoire contre l'ax
   - `node outils/verifier_competitions.js` (nouveau) : la liste et les questions dans les deux pages, 0 écart ;
   - `node outils/verifier_affichage.js`, `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js`, `node outils/verifier_millions_theme.js`, `node outils/verifier_millions_archive.js` : 0 écart, aucune erreur de page.
 - **APK :** `koun.apk` et `millions.apk` refaits.
+
+## 17. Onglet STATISTIQUES : jeu de simulation en jetons fictifs (2026-12-05)
+
+Propriétaire : « Peux tu insérer au niveau statistique une interface de simulation de l'interface 1xbet, un jeu de simulation ». Sur les quatre maquettes proposées (coupon, rejeu de l'archive, match virtuel en direct, carnet), « Vas y » pour le conseil : le coupon et le carnet, puis le rejeu. Le match virtuel en direct n'est pas construit.
+
+- **Principes :**
+  - style générique de site de paris, aux couleurs de MILLIONS : ni le nom, ni le logo, ni les couleurs d'un site réel ;
+  - jetons fictifs seulement (10 000 au départ) ; rien ne sort de l'appareil ;
+  - affichage = moteur (S10) ; seuls les matchs joués comptent (S13).
+- **Ouverture :** le bouton « ◷ STATISTIQUES » de la barre ouvre un panneau, comme ▤ ARCHIVES, à trois onglets : Coupon, Rejeu, Carnet. FERMER ou un autre bouton de la barre le ferme.
+- **Coupon :**
+  - le match calculé dans la page : mères, équipes, date et championnat de l'information 4D ;
+  - 15 marchés en 4 groupes : 1N2, double chance, deux marquent, chaque équipe marque ; total de buts 1,5, 2,5 et 3,5 ; but en 1re mi-temps, chaque équipe en 1re et en 2e mi-temps ; rouge, penalty ;
+  - ★ = lecture du moteur Koun de la page, tirée des mêmes fonctions (`verdict`, `hierarchie`, `incidentVerdict`) et avec les mêmes mots que les lignes du verdict de koun.html ; ≈ = lecture « possible » ;
+  - pas de ★ sur le total de buts : koun.html dit « pas de verdict » ; l'estimation (≈ x buts) est montrée ;
+  - aucune ★ quand Koun ne valide pas le thème (FI-5) : son verdict n'est alors pas publié ;
+  - le surveillant de la page est rappelé ; avec une erreur : « lecture à prendre avec prudence » ;
+  - sous chaque ★, ce que la même lecture a donné sur les matchs joués, et la cote juste (1 ÷ taux) :
+    - 1N2 : par qualificatif ; quand il y en a plusieurs, la cote la plus prudente ;
+    - deux marquent, chaque équipe marque ;
+    - mi-temps : sur les 101 matchs dont la mi-temps est connue ;
+    - pas de bilan pour le rouge et le penalty, qui ne sont pas relevés dans les matchs joués ;
+  - les cotes sont saisies par l'utilisateur, dans le coupon ou avec « ✎ Saisir les cotes » sur les issues ; elles sont gardées par match ;
+  - simple (une mise par pari) ou combiné (cotes multipliées, une issue par marché et par match) ; la mise est contrôlée contre le solde.
+- **Carnet :**
+  - les paris validés, gardés dans le navigateur (clés `millions_paris…`) ;
+  - réglés tout seuls par le score réel, cherché dans cet ordre :
+    1. l'archive de la page, scores saisis compris (même thème, mêmes équipes, même date) ;
+    2. les matchs joués (score et mi-temps) ;
+    3. sinon, « Inscrire le résultat » ne demande que ce qui manque : score, mi-temps, rouge, penalty ;
+  - un penalty ou un rouge marqué « probable » dans l'archive n'est pas pris pour un fait ;
+  - un combiné est perdu dès qu'une sélection perd, gagné quand toutes gagnent ; « Retirer » rend la mise d'un pari en attente ;
+  - bilan : mises, retours, gain ou perte ; suivre la ★ de Koun ou non ; par marché, par compétition, par règle de Koun (paris 1N2) ;
+  - remise à zéro en deux temps.
+- **Rejeu :**
+  - le verdict du moteur de la page sur les 282 matchs joués (`window.KOUN_JOUES`). Seuls les matchs sont recopiés d'`outils/corpus.js` ; la page calcule les verdicts à l'ouverture, en moins d'une seconde ;
+  - marché 1N2 ou deux marquent ; mise et cote réglables ; filtres par lot, verdict, règle et qualificatif ; courbe du solde qui montre le match touché du doigt ;
+  - 1N2 : 176/282 justes (62,4 %). À la cote 1,80, le solde passe de 10 000 à 13 480 jetons (+12,3 %) ; il faut une cote au-dessus de 282 ÷ 176 = 1,602 pour gagner, soit 1,61 au moins (à 1,60, le rejeu perd encore 40 jetons) ;
+  - deux marquent : 156/282 justes ;
+  - par qualificatif : assurée 29/31, appuyée 22/25, nette 46/58, contredite 59/87, terrain de nul 47/75, sans qualificatif 51/100 ;
+  - la page le dit :
+    - les règles ont été réglées sur ces matchs, le rendement est donc optimiste ;
+    - aucun match n'a encore été joué depuis le dernier changement des règles (lot « après » vide) ;
+    - la cote est supposée : l'archive n'a pas les cotes réelles.
+- **Lectures du coupon sur les matchs joués** (la page les montre sous chaque ★ ; le moteur n'est pas changé) :
+  - verdict : 1 juste 96/153 (63 %), N 40/72 (56 %), 2 40/57 (70 %) ;
+  - deux marquent : « oui » 122/213 (57 %), « non » 34/69 (49 %) ;
+  - R1 marque : « Marque (assuré) » 26/38 (68 %), « Marque » 155/187 (83 %), « Marque possible » 30/33 (91 %), « Ne marque pas » 8/24 (33 %) ;
+  - R7 marque : « Marque (assuré) » 27/38 (71 %), « Marque » 121/168 (72 %), « Marque possible » 18/27 (67 %), « Ne marque pas » 20/49 (41 %) ;
+  - mi-temps (101 matchs) : but en 1re mi-temps « oui » 43/56 (77 %), « pas de but » 17/45 (38 %) ; R1 marque en 1re 10/23, R7 en 1re 12/19, R1 en 2e 24/41, R7 en 2e 17/39 ;
+  - à noter pour le propriétaire :
+    - « ne marque pas », « deux marquent : non » et « pas de but en 1re mi-temps » se trompent plus souvent qu'elles ne tombent juste ;
+    - pour R1, « Marque (assuré) » tombe juste moins souvent que « Marque » et « Marque possible ».
+- **Contrôles :**
+  - `node outils/verifier_millions_statistiques.js [dossier]` (nouveau), 0 écart, aucune erreur de page :
+    - 338 thèmes (les 282 matchs joués et des thèmes de l'archive) : le coupon les lit exactement comme les lignes du verdict de koun.html ;
+    - rejeu = moteur : 176/282 et 156/282 ; solde, rendement et cote de rentabilité aux cotes 1,80 et 2,00 ; à la cote affichée « rentable » (1,61), le solde gagne ; à 1,60, il ne gagne pas ;
+    - ★ et ≈ du coupon = moteur ; aucune sur un thème non validé ;
+    - coupon simple et combiné, solde ;
+    - règlement par l'archive, par la mi-temps des matchs joués, par un résultat inscrit ; retrait ; rechargement ; remise à zéro ;
+    - rien ne déborde à 390 px ;
+  - les autres contrôles de la page (`verifier_millions*.js`, `verifier_competitions.js`) : 0 écart, aucune erreur de page.
+- **APK :** `millions.apk` refait.
