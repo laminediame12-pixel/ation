@@ -102,4 +102,5 @@ Dans les deux thèmes à la fois, R7 ne gagne qu'une fois sur 19.
   - un qualificatif « égalité appuyée par le thème des filles » (12 justes sur 13) ;
   - un avertissement « nul possible » sur la victoire annoncée (13 nuls sur 42).
 - **À remesurer** à chaque nouveau score.
+- **Suite (2026-12-05) :** l'axe angulaire précise le signal. Il y a 16 nuls sur 21 quand R7 passe aussi dans son front prédateur d'une vérification à l'autre, ou quand M10 garde son front (`validation/ETUDE-AXE-ANGULAIRE-FILLES.md`).
 - **Suite (2026-12-05) :** le thème de M13 à M16, pris de la même façon, ne donne pas de signal par lui-même (`validation/ETUDE-THEME-13-16.md`, outil générique `outils/deux_themes.js`).
