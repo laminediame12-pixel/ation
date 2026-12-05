@@ -1,0 +1,40 @@
+pôles : 426 (252 de développement, 174 jamais vus) · marquent 74 % · règle actuelle juste 68 % (dév 67 %, jamais vus 70 %)
+
+1. MATRICE DES BUTS — maison Terre du front du pôle × figure en base : le pôle a marqué / essais (tous les matchs)
+  M4  Puer 3/4 · Laetitia 6/6 · Caput 5/7 · Albus 8/11 · Via 9/10 · Amissio 3/3 · Rubeus 7/7 · Tristitia 6/9 · Fortuna Mi 5/6 · Carcer 4/7 · Conjunctio 8/9 · Fortuna Ma 7/9 · Cauda Drac 7/10 · Puella 5/6 · Aquisitio 7/9 · Populus 7/12
+  M8  Puer 7/8 · Laetitia 3/4 · Caput 6/9 · Albus 5/6 · Via 8/8 · Amissio 8/9 · Rubeus 6/7 · Tristitia 3/5 · Fortuna Mi 6/10 · Carcer 3/8 · Conjunctio 4/4 · Fortuna Ma 12/14 · Cauda Drac 9/10 · Puella 4/5 · Aquisitio 3/4 · Populus 10/14
+  M12 Puer 5/5 · Laetitia 3/3 · Caput 7/8 · Albus 16/17 · Via 7/10 · Amissio 4/5 · Rubeus 6/6 · Tristitia 8/12 · Fortuna Mi 4/5 · Carcer 4/5 · Conjunctio 7/9 · Fortuna Ma 6/8 · Cauda Drac 3/4 · Puella 4/8 · Aquisitio 5/6 · Populus 8/14
+  M13 Puer 7/9 · Laetitia 4/10 · Caput 4/5 · Albus 8/9 · Via 5/10 · Amissio 3/4 · Rubeus 5/6 · Tristitia 6/7 · Fortuna Mi 9/11 · Carcer 6/6 · Conjunctio 3/4 · Fortuna Ma 4/6 · Cauda Drac 3/3 · Puella 5/5 · Aquisitio 5/5
+  M14 Puer 5/9 · Laetitia 6/6 · Caput 3/6 · Albus 4/4 · Via 3/5 · Amissio 6/7 · Rubeus 2/4 · Tristitia 3/5 · Fortuna Mi 6/6 · Carcer 2/5 · Conjunctio 4/7 · Fortuna Ma 6/6 · Cauda Drac 2/2 · Puella 5/9 · Aquisitio 3/6 · Populus 6/10
+  M15 Via 6/9 · Amissio 5/9 · Fortuna Mi 12/17 · Carcer 11/14 · Conjunctio 13/18 · Fortuna Ma 4/6 · Aquisitio 12/17 · Populus 12/14
+
+2. LES LISTES PROPOSÉES lues sur les buts (porteuses : M8 Via, Rubeus ; M12 Albus, Conjunctio ; M13 Aquisitio, Caput, Puer ; M14 Aquisitio, Cauda ; M15 Conjunctio, Fortuna Minor)
+  maisons Terre du front du pôle           porteuse : marque 79 % (97) · bloqueuse : 68 % (78) · ni l'une ni l'autre : 74 % (255)
+  maisons Terre de la boucle du pôle       porteuse : marque 77 % (162) · bloqueuse : 72 % (157) · ni l'une ni l'autre : 74 % (149)
+  les six maisons Terre (les deux pôles)   porteuse : marque 76 % (246) · bloqueuse : 73 % (252) · ni l'une ni l'autre : 70 % (56)
+  pôles que la règle actuelle ne fait pas marquer (79, ont marqué 66 %) : avec une porteuse dans leur boucle 73 % (26), sans 62 % (53)
+
+3. PORTEUSES / BLOQUEUSES APPRISES SUR LE DÉVELOPPEMENT, contrôle sur les jamais vus
+  front  développement  passage + : marque 100 % (43) · passage − : 52 % (33) · 0 : 76 % (176) | marquage juste : règle actuelle 67 %, passage puis règle 71 %
+  front  jamais vus     passage + : marque 69 % (26) · passage − : 63 % (16) · 0 : 70 % (132) | marquage juste : règle actuelle 70 %, passage puis règle 68 %
+     porteuses apprises : M4 Via, Fortuna Major ; M12 Albus, Via, Rubeus ; M13 Albus ; M14 Fortuna Minor, Fortuna Major ; M15 Populus | bloqueuses : M4 Populus ; M8 Carcer ; M12 Tristitia, Puella, Populus ; M14 Caput ; M15 Amissio
+  boucle développement  passage + : marque 100 % (42) · passage − : 55 % (55) · 0 : 79 % (155) | marquage juste : règle actuelle 67 %, passage puis règle 69 %
+  boucle jamais vus     passage + : marque 61 % (31) · passage − : 64 % (45) · 0 : 74 % (98) | marquage juste : règle actuelle 70 %, passage puis règle 61 %
+     porteuses apprises : M4 Laetitia, Fortuna Major ; M8 Via, Cauda Draconis ; M14 Puer, Fortuna Major ; M15 Populus | bloqueuses : M4 Puer, Cauda Draconis, Populus ; M8 Laetitia, Carcer, Conjunctio, Populus ; M12 Puella ; M13 Laetitia ; M14 Puella, Aquisitio
+
+4. FIGURE DU FRONT DU PÔLE LOGÉE DANS UN NŒUD TERRE (M4, M8, M12, M13, M14, M15), saturée ou non
+  tous           logée : marque 76 % (374) · aucune : 60 % (52) · logée avec Terre saturée en résultante 73 % (277) · logée sans Terre saturée 84 % (97)
+  développement  logée : marque 78 % (222) · aucune : 67 % (30) · logée avec Terre saturée en résultante 75 % (166) · logée sans Terre saturée 89 % (56)
+  jamais vus     logée : marque 72 % (152) · aucune : 50 % (22) · logée avec Terre saturée en résultante 71 % (111) · logée sans Terre saturée 76 % (41)
+  pôles que la règle actuelle ne fait pas marquer : figure du front logée dans un nœud Terre 71 % (45), aucune 59 % (34)
+
+5. FIGURE DU FRONT LOGÉE DANS UN NŒUD TERRE : avec réaction (règle actuelle) ou intacte
+  tous           avec réaction 73 % (196) · les deux 79 % (123) · intacte seulement 80 % (55) · aucune 60 % (52)
+  développement  avec réaction 74 % (118) · les deux 83 % (70) · intacte seulement 85 % (34) · aucune 67 % (30)
+  jamais vus     avec réaction 72 % (78) · les deux 74 % (53) · intacte seulement 71 % (21) · aucune 50 % (22)
+
+6. RÈGLES COMPARÉES (marquage juste)
+  toujours « marque »                                  tous 74 % · dév 77 % · jamais vus 70 % · annonce « ne marque pas » 0 fois, juste —
+  règle actuelle                                       tous 68 % · dév 67 % · jamais vus 70 % · annonce « ne marque pas » 79 fois, juste 34 %
+  une figure du front logée (avec ou sans réaction)    tous 72 % · dév 73 % · jamais vus 70 % · annonce « ne marque pas » 52 fois, juste 40 %
+  règle actuelle ou figure logée                       tous 73 % · dév 73 % · jamais vus 72 % · annonce « ne marque pas » 34 fois, juste 41 %

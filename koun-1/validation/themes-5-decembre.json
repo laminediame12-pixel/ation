@@ -1,0 +1,102 @@
+[
+ {
+  "date": "2026-12-05",
+  "championnat": "Championnat d’Écosse (Premiership)",
+  "equipe1": "Aberdeen",
+  "equipe2": "Dundee United",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "7-8-7-4",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championnat d’Écosse (Premiership)",
+  "equipe1": "Celtic",
+  "equipe2": "St Johnstone",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "15-16-7-12",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championnat d’Écosse (Premiership)",
+  "equipe1": "Motherwell",
+  "equipe2": "Kilmarnock",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "16-3-6-10",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championnat d’Écosse (Premiership)",
+  "equipe1": "Dundee",
+  "equipe2": "Falkirk",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "2-10-6-15",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championnat d’Écosse (Premiership)",
+  "equipe1": "St Mirren",
+  "equipe2": "Hearts",
+  "jour": "Samedi",
+  "heure_gmt": "17:30",
+  "theme": "3-16-1-11",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship (Écosse)",
+  "equipe1": "Morton",
+  "equipe2": "Inverness",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "3-4-8-13",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship (Écosse)",
+  "equipe1": "Partick Thistle",
+  "equipe2": "Dunfermline",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "9-8-3-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship (Écosse)",
+  "equipe1": "Queen’s Park",
+  "equipe2": "Arbroath",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "14-7-8-16",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship (Écosse)",
+  "equipe1": "Stenhousemuir",
+  "equipe2": "Ayr United",
+  "jour": "Samedi",
+  "heure_gmt": "15:00",
+  "theme": "12-16-12-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 2",
+  "equipe1": "Saint-Étienne",
+  "equipe2": "Nancy",
+  "jour": "Samedi",
+  "heure_gmt": "19:45",
+  "theme": "14-16-4-14",
+  "essais": 2
+ }
+]

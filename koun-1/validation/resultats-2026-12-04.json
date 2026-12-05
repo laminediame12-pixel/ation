@@ -1,0 +1,16 @@
+{
+ "note": "Score donné par le propriétaire le 2026-12-04 : « Le score est 3-2 pour R1 ». Match du lot du 1er au 14 décembre (validation/themes-1-14-decembre.json), thème tiré avant le match. score : temps réglementaire, dans le sens du lot (équipe 1 = R1, à domicile, d'abord). Mi-temps, penalty et rouge : non donnés. Match joué après le dernier changement des règles du verdict (2026-11-29) : il entre dans les matchs nouveaux d'outils/corpus.js.",
+ "matchs": [
+  {
+   "match": "Galatasaray – Rizespor",
+   "date": "2026-12-04",
+   "championnat": "Turquie",
+   "theme": [9, 4, 4, 8],
+   "score": [3, 2],
+   "mi_temps": null,
+   "penalty": null,
+   "rouge": null,
+   "source": "propriétaire, 2026-12-04"
+  }
+ ]
+}

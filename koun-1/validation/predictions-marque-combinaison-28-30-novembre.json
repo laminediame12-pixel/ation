@@ -1,0 +1,924 @@
+{
+ "note": "Prédictions figées le 2026-11-28 avant de consulter tout résultat (lot du 24 au 30 novembre : matchs du 28 au 30 ; certains matchs du 28 ont pu commencer). Piste du marquage par la combinaison M3+M7+M11 (même figure que M2+M4+M8+M16) : le pôle dont le front porte en base la figure-somme ou son protecteur, l'autre pôle non, est annoncé marqueur. Sur les 126 matchs : 58 sur 63 ; sur les 34 matchs du 26 et du 27 novembre, jamais vus : 14 sur 15 (les autres pôles : 72 % et 68 %). Trouvée parmi 30 940 essais (outils/combinaisons_inevitables.js) : c'est ici qu'elle se juge. moteur : marquage du moteur au moment du figeage, pour comparer. outils/figer_marque_combinaison.js.",
+ "retrait_S13": "retiré le 2026-11-29 : les matchs pas encore joués (29 et 30 novembre), règle S13 du propriétaire — « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » ; un match pas encore joué n'a pas de score : il ne compte dans aucune mesure : 48 matchs retirés.",
+ "matchs": [
+  {
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "match": "Leeds – Coventry",
+   "theme": "2-2-5-16",
+   "somme": "Tristitia",
+   "protecteur": "Laetitia",
+   "designation": {
+    "R1": "M2 Laetitia",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "match": "Manchester United – Brentford",
+   "theme": "3-2-10-14",
+   "somme": "Via",
+   "protecteur": "Aquisitio",
+   "designation": {
+    "R1": null,
+    "R7": "M9 Via"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "match": "Ipswich – Aston Villa",
+   "theme": "5-12-1-16",
+   "somme": "Tristitia",
+   "protecteur": "Laetitia",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Lincoln City – Wolverhampton",
+   "theme": "6-6-6-4",
+   "somme": "Puella",
+   "protecteur": "Tristitia",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Preston – Norwich",
+   "theme": "1-11-16-15",
+   "somme": "Tristitia",
+   "protecteur": "Laetitia",
+   "designation": {
+    "R1": "M5 Laetitia",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Blackburn – Charlton",
+   "theme": "3-8-10-1",
+   "somme": "Puella",
+   "protecteur": "Tristitia",
+   "designation": {
+    "R1": "M2 Tristitia",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "ne marque pas",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Derby County – Watford",
+   "theme": "9-2-6-10",
+   "somme": "Via",
+   "protecteur": "Aquisitio",
+   "designation": {
+    "R1": null,
+    "R7": "M16 Via"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Millwall – Burnley",
+   "theme": "9-8-3-1",
+   "somme": "Caput",
+   "protecteur": "Cauda Draconis",
+   "designation": {
+    "R1": "M13 Caput",
+    "R7": "M8 Caput"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "ne marque pas",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "West Ham – Stoke City",
+   "theme": "12-16-16-3",
+   "somme": "Laetitia",
+   "protecteur": "Fortuna Major",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Wrexham – Portsmouth",
+   "theme": "15-8-7-9",
+   "somme": "Cauda Draconis",
+   "protecteur": "Rubeus",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "West Bromwich – Bristol City",
+   "theme": "8-7-2-4",
+   "somme": "Via",
+   "protecteur": "Aquisitio",
+   "designation": {
+    "R1": "M14 Via",
+    "R7": "M9 Aquisitio, M13 Via"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "QPR – Sheffield United",
+   "theme": "5-8-2-9",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Birmingham – Bolton",
+   "theme": "15-1-5-8",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "match": "Swansea – Cardiff",
+   "theme": "8-10-11-6",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": null,
+    "R7": "M6 Albus"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "match": "Angers – Lens",
+   "theme": "2-16-13-2",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "match": "PSG – Lorient",
+   "theme": "9-13-6-7",
+   "somme": "Via",
+   "protecteur": "Aquisitio",
+   "designation": {
+    "R1": "M16 Aquisitio",
+    "R7": "M14 Aquisitio"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "match": "Le Mans – Lille",
+   "theme": "6-6-9-8",
+   "somme": "Fortuna Minor",
+   "protecteur": "Caput",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "match": "Le Havre – Strasbourg",
+   "theme": "4-12-4-6",
+   "somme": "Fortuna Minor",
+   "protecteur": "Caput",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "match": "Nice – Troyes",
+   "theme": "7-2-5-5",
+   "somme": "Populus",
+   "protecteur": "Carcer",
+   "designation": {
+    "R1": "M12 Populus",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "match": "Betis – Rayo Vallecano",
+   "theme": "9-7-11-15",
+   "somme": "Fortuna Major",
+   "protecteur": "Amissio",
+   "designation": {
+    "R1": "M10 Fortuna Major",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "match": "Málaga – Athletic",
+   "theme": "9-12-3-1",
+   "somme": "Fortuna Major",
+   "protecteur": "Amissio",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "match": "Elche – Atlético",
+   "theme": "2-16-14-7",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": "M8 Albus",
+    "R7": "M8 Albus"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "match": "Real Madrid – Alavés",
+   "theme": "3-13-7-14",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": "M11 Puella",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "match": "Frosinone – Parma",
+   "theme": "1-12-10-13",
+   "somme": "Cauda Draconis",
+   "protecteur": "Rubeus",
+   "designation": {
+    "R1": "M9 Cauda Draconis",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "match": "Torino – Lazio",
+   "theme": "3-11-10-14",
+   "somme": "Puella",
+   "protecteur": "Tristitia",
+   "designation": {
+    "R1": null,
+    "R7": "M4 Puella, M8 Puella"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "match": "Inter – Genoa",
+   "theme": "13-13-5-3",
+   "somme": "Tristitia",
+   "protecteur": "Laetitia",
+   "designation": {
+    "R1": "M10 Laetitia",
+    "R7": "M13 Laetitia"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "match": "Mainz – Union Berlin",
+   "theme": "13-10-1-2",
+   "somme": "Populus",
+   "protecteur": "Carcer",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "match": "Hambourg – Bayern",
+   "theme": "4-15-8-8",
+   "somme": "Puer",
+   "protecteur": "Conjunctio",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "ne marque pas",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "match": "Cologne – Elversberg",
+   "theme": "12-14-13-3",
+   "somme": "Rubeus",
+   "protecteur": "Puer",
+   "designation": {
+    "R1": "M8 Puer",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "match": "Paderborn – Schalke 04",
+   "theme": "6-5-12-8",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "match": "Stuttgart – Eintracht Francfort",
+   "theme": "11-10-1-15",
+   "somme": "Laetitia",
+   "protecteur": "Fortuna Major",
+   "designation": {
+    "R1": null,
+    "R7": "M7 Laetitia"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "match": "Westerlo – La Louvière",
+   "theme": "3-6-2-3",
+   "somme": "Amissio",
+   "protecteur": "Populus",
+   "designation": {
+    "R1": "M2 Amissio",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "match": "Lommel – Zulte Waregem",
+   "theme": "3-3-10-3",
+   "somme": "Puella",
+   "protecteur": "Tristitia",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "match": "Charleroi – Beveren",
+   "theme": "5-8-13-12",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "match": "Cercle Bruges – Malines",
+   "theme": "7-11-10-5",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "match": "Excelsior – Telstar",
+   "theme": "15-16-9-4",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "match": "PSV – Go Ahead Eagles",
+   "theme": "1-7-4-12",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "match": "Cambuur – Sparta Rotterdam",
+   "theme": "14-14-7-1",
+   "somme": "Conjunctio",
+   "protecteur": "Via",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "match": "Moreirense – Santa Clara",
+   "theme": "9-10-11-15",
+   "somme": "Fortuna Major",
+   "protecteur": "Amissio",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "match": "Arouca – Rio Ave",
+   "theme": "8-12-8-14",
+   "somme": "Aquisitio",
+   "protecteur": "Fortuna Minor",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "match": "Académico Viseu – Alverca",
+   "theme": "2-16-12-15",
+   "somme": "Laetitia",
+   "protecteur": "Fortuna Major",
+   "designation": {
+    "R1": "M8 Fortuna Major",
+    "R7": "M8 Fortuna Major"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "match": "Vitória Guimarães – Estrela Amadora",
+   "theme": "3-1-8-15",
+   "somme": "Populus",
+   "protecteur": "Carcer",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "match": "Iraklis – Panetolikos",
+   "theme": "10-11-10-6",
+   "somme": "Fortuna Major",
+   "protecteur": "Amissio",
+   "designation": {
+    "R1": "M4 Amissio, M8 Amissio",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "match": "Volos – Asteras Tripolis",
+   "theme": "6-8-11-3",
+   "somme": "Conjunctio",
+   "protecteur": "Via",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "ne marque pas",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "match": "Kifisia – Kalamata",
+   "theme": "11-8-15-8",
+   "somme": "Caput",
+   "protecteur": "Cauda Draconis",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "match": "Al Hazem – Al Nassr",
+   "theme": "3-10-9-13",
+   "somme": "Carcer",
+   "protecteur": "Albus",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "match": "Al Ettifaq – Al Hilal",
+   "theme": "12-7-15-5",
+   "somme": "Amissio",
+   "protecteur": "Populus",
+   "designation": {
+    "R1": "M16 Amissio",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "match": "Al Ahli – Al Taawoun",
+   "theme": "2-12-15-4",
+   "somme": "Amissio",
+   "protecteur": "Populus",
+   "designation": {
+    "R1": null,
+    "R7": "M11 Amissio"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "Columbus – Inter Miami",
+   "theme": "14-7-13-13",
+   "somme": "Carcer",
+   "protecteur": "Albus",
+   "designation": {
+    "R1": null,
+    "R7": null
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "ne marque pas"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "Real Salt Lake – Vancouver",
+   "theme": "6-9-2-8",
+   "somme": "Amissio",
+   "protecteur": "Populus",
+   "designation": {
+    "R1": "M11 Amissio",
+    "R7": null
+   },
+   "annonce": "R1 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "Charlotte – Chicago",
+   "theme": "2-1-4-10",
+   "somme": "Carcer",
+   "protecteur": "Albus",
+   "designation": {
+    "R1": null,
+    "R7": "M3 Albus, M7 Albus, M11 Carcer"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "Houston – San Jose",
+   "theme": "13-16-14-13",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": "M14 Puella",
+    "R7": "M14 Puella"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "Philadelphie – New England",
+   "theme": "3-9-15-8",
+   "somme": "Caput",
+   "protecteur": "Cauda Draconis",
+   "designation": {
+    "R1": null,
+    "R7": "M6 Cauda Draconis"
+   },
+   "annonce": "R7 marque",
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "match": "FC Cincinnati – Nashville",
+   "theme": "14-4-11-11",
+   "somme": "Albus",
+   "protecteur": "Puella",
+   "designation": {
+    "R1": "M1 Puella",
+    "R7": "M11 Puella"
+   },
+   "annonce": null,
+   "moteur": {
+    "R1": "marque",
+    "R7": "marque"
+   }
+  }
+ ]
+}

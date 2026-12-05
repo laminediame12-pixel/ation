@@ -1,0 +1,2798 @@
+[
+ {
+  "date": "2026-12-01",
+  "championnat": "Premier League",
+  "equipe1": "Coventry",
+  "equipe2": "Ipswich",
+  "jour": "Mardi",
+  "theme": "1-14-11-11",
+  "essais": 1,
+  "autres_dates": [
+   "2026-12-02"
+  ],
+  "valide_aussi": [
+   "Mercredi"
+  ]
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Chelsea",
+  "equipe2": "Crystal Palace",
+  "jour": "Mercredi",
+  "theme": "5-16-5-7",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Hull City",
+  "equipe2": "Nottingham Forest",
+  "jour": "Mercredi",
+  "theme": "1-5-9-4",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Liverpool",
+  "equipe2": "Sunderland",
+  "jour": "Mercredi",
+  "theme": "9-4-3-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Manchester City",
+  "equipe2": "Leeds",
+  "jour": "Mercredi",
+  "theme": "15-7-14-9",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Bournemouth",
+  "equipe2": "Brighton",
+  "jour": "Mercredi",
+  "theme": "1-10-15-3",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Aston Villa",
+  "equipe2": "Everton",
+  "jour": "Mercredi",
+  "theme": "14-13-7-1",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Brentford",
+  "equipe2": "Arsenal",
+  "jour": "Mercredi",
+  "theme": "11-5-15-1",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-02",
+  "championnat": "Premier League",
+  "equipe1": "Newcastle",
+  "equipe2": "Manchester United",
+  "jour": "Mercredi",
+  "theme": "8-4-15-6",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Premier League",
+  "equipe1": "Tottenham",
+  "equipe2": "Fulham",
+  "jour": "Jeudi",
+  "theme": "8-12-10-2",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Chelsea",
+  "equipe2": "Liverpool",
+  "jour": "Samedi",
+  "theme": "10-9-4-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Aston Villa",
+  "equipe2": "Crystal Palace",
+  "jour": "Samedi",
+  "theme": "10-3-3-1",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Bournemouth",
+  "equipe2": "Hull City",
+  "jour": "Samedi",
+  "theme": "1-9-9-14",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Leeds",
+  "equipe2": "Ipswich",
+  "jour": "Samedi",
+  "theme": "14-9-16-4",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Manchester United",
+  "equipe2": "Coventry",
+  "jour": "Samedi",
+  "theme": "12-4-1-11",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Nottingham Forest",
+  "equipe2": "Brighton",
+  "jour": "Samedi",
+  "theme": "1-5-3-15",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Premier League",
+  "equipe1": "Brentford",
+  "equipe2": "Manchester City",
+  "jour": "Samedi",
+  "theme": "10-15-15-11",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Premier League",
+  "equipe1": "Everton",
+  "equipe2": "Fulham",
+  "jour": "Dimanche",
+  "theme": "8-9-1-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Premier League",
+  "equipe1": "Newcastle",
+  "equipe2": "Sunderland",
+  "jour": "Dimanche",
+  "theme": "12-8-6-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Premier League",
+  "equipe1": "Tottenham",
+  "equipe2": "Arsenal",
+  "jour": "Dimanche",
+  "theme": "8-9-2-6",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Premier League",
+  "equipe1": "Fulham",
+  "equipe2": "Brentford",
+  "jour": "Samedi",
+  "theme": "11-6-1-2",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Premier League",
+  "equipe1": "Ipswich",
+  "equipe2": "Newcastle",
+  "jour": "Samedi",
+  "theme": "4-8-7-16",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Premier League",
+  "equipe1": "Liverpool",
+  "equipe2": "Leeds",
+  "jour": "Samedi",
+  "theme": "3-10-16-13",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Premier League",
+  "equipe1": "Manchester City",
+  "equipe2": "Chelsea",
+  "jour": "Samedi",
+  "theme": "7-2-13-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Premier League",
+  "equipe1": "Arsenal",
+  "equipe2": "Bournemouth",
+  "jour": "Dimanche",
+  "theme": "4-1-5-3",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Premier League",
+  "equipe1": "Brighton",
+  "equipe2": "Everton",
+  "jour": "Dimanche",
+  "theme": "9-11-6-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Premier League",
+  "equipe1": "Sunderland",
+  "equipe2": "Nottingham Forest",
+  "jour": "Dimanche",
+  "theme": "12-9-5-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Premier League",
+  "equipe1": "Coventry",
+  "equipe2": "Aston Villa",
+  "jour": "Dimanche",
+  "theme": "11-12-16-13",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Premier League",
+  "equipe1": "Crystal Palace",
+  "equipe2": "Manchester United",
+  "jour": "Dimanche",
+  "theme": "14-6-15-4",
+  "essais": 11
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Premier League",
+  "equipe1": "Hull City",
+  "equipe2": "Tottenham",
+  "jour": "Lundi",
+  "theme": "3-4-9-5",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Championship",
+  "equipe1": "Sheffield United",
+  "equipe2": "West Ham",
+  "jour": "Vendredi",
+  "theme": "12-11-11-10",
+  "essais": 1,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Bolton",
+  "equipe2": "Blackburn",
+  "jour": "Samedi",
+  "theme": "9-2-11-10",
+  "essais": 15
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Bristol City",
+  "equipe2": "Swansea",
+  "jour": "Samedi",
+  "theme": "3-12-12-1",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Middlesbrough",
+  "equipe2": "Derby County",
+  "jour": "Samedi",
+  "theme": "3-15-10-7",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Watford",
+  "equipe2": "Millwall",
+  "jour": "Samedi",
+  "theme": "10-1-13-8",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Cardiff",
+  "equipe2": "Lincoln City",
+  "jour": "Samedi",
+  "theme": "12-12-8-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Charlton",
+  "equipe2": "Birmingham",
+  "jour": "Samedi",
+  "theme": "4-8-1-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Norwich",
+  "equipe2": "Wrexham",
+  "jour": "Samedi",
+  "theme": "12-9-4-14",
+  "essais": 15
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Portsmouth",
+  "equipe2": "West Bromwich",
+  "jour": "Samedi",
+  "theme": "15-12-13-10",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Stoke City",
+  "equipe2": "QPR",
+  "jour": "Samedi",
+  "theme": "7-15-7-14",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Championship",
+  "equipe1": "Wolverhampton",
+  "equipe2": "Southampton",
+  "jour": "Samedi",
+  "theme": "2-3-11-7",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Championship",
+  "equipe1": "Burnley",
+  "equipe2": "Preston",
+  "jour": "Dimanche",
+  "theme": "5-8-6-11",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "Birmingham",
+  "equipe2": "Watford",
+  "jour": "Mardi",
+  "theme": "16-10-13-15",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "Blackburn",
+  "equipe2": "Norwich",
+  "jour": "Mardi",
+  "theme": "10-3-8-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "Millwall",
+  "equipe2": "Sheffield United",
+  "jour": "Mardi",
+  "theme": "8-13-12-16",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "QPR",
+  "equipe2": "Wolverhampton",
+  "jour": "Mardi",
+  "theme": "9-1-13-9",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "Swansea",
+  "equipe2": "Bolton",
+  "jour": "Mardi",
+  "theme": "11-15-2-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "West Bromwich",
+  "equipe2": "Cardiff",
+  "jour": "Mardi",
+  "theme": "2-9-4-8",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "West Ham",
+  "equipe2": "Middlesbrough",
+  "jour": "Mardi",
+  "theme": "3-12-2-12",
+  "essais": 16
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Championship",
+  "equipe1": "Wrexham",
+  "equipe2": "Charlton",
+  "jour": "Mardi",
+  "theme": "11-6-9-1",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Championship",
+  "equipe1": "Derby County",
+  "equipe2": "Bristol City",
+  "jour": "Mercredi",
+  "theme": "2-14-6-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Championship",
+  "equipe1": "Lincoln City",
+  "equipe2": "Stoke City",
+  "jour": "Mercredi",
+  "theme": "11-11-10-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Championship",
+  "equipe1": "Preston",
+  "equipe2": "Portsmouth",
+  "jour": "Mercredi",
+  "theme": "9-5-5-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Championship",
+  "equipe1": "Southampton",
+  "equipe2": "Burnley",
+  "jour": "Mercredi",
+  "theme": "6-9-6-14",
+  "essais": 13
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Championship",
+  "equipe1": "Bolton",
+  "equipe2": "Wrexham",
+  "jour": "Vendredi",
+  "theme": "4-13-6-6",
+  "essais": 1,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Stoke City",
+  "equipe2": "West Bromwich",
+  "jour": "Samedi",
+  "theme": "1-16-15-3",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Preston",
+  "equipe2": "Middlesbrough",
+  "jour": "Samedi",
+  "theme": "7-10-14-7",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Wolverhampton",
+  "equipe2": "Millwall",
+  "jour": "Samedi",
+  "theme": "6-4-16-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Cardiff",
+  "equipe2": "Southampton",
+  "jour": "Samedi",
+  "theme": "15-5-12-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Sheffield United",
+  "equipe2": "Burnley",
+  "jour": "Samedi",
+  "theme": "13-9-14-13",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "West Ham",
+  "equipe2": "Bristol City",
+  "jour": "Samedi",
+  "theme": "1-12-6-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Charlton",
+  "equipe2": "Swansea",
+  "jour": "Samedi",
+  "theme": "1-2-13-3",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Blackburn",
+  "equipe2": "Derby County",
+  "jour": "Samedi",
+  "theme": "6-5-11-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Lincoln City",
+  "equipe2": "Norwich",
+  "jour": "Samedi",
+  "theme": "7-8-9-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "Portsmouth",
+  "equipe2": "Birmingham",
+  "jour": "Samedi",
+  "theme": "1-14-12-7",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Championship",
+  "equipe1": "QPR",
+  "equipe2": "Watford",
+  "jour": "Samedi",
+  "theme": "2-15-5-2",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Ligue 1",
+  "equipe1": "Toulouse",
+  "equipe2": "PSG",
+  "jour": "Vendredi",
+  "theme": "8-9-11-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 1",
+  "equipe1": "Lille",
+  "equipe2": "Auxerre",
+  "jour": "Samedi",
+  "theme": "3-11-15-14",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 1",
+  "equipe1": "Strasbourg",
+  "equipe2": "Lorient",
+  "jour": "Samedi",
+  "theme": "15-9-2-11",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 1",
+  "equipe1": "Paris FC",
+  "equipe2": "Le Mans",
+  "jour": "Samedi",
+  "theme": "10-4-9-8",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 1",
+  "equipe1": "Monaco",
+  "equipe2": "Angers",
+  "jour": "Samedi",
+  "theme": "13-3-10-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Ligue 1",
+  "equipe1": "Lens",
+  "equipe2": "Le Havre",
+  "jour": "Samedi",
+  "theme": "10-13-11-12",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Ligue 1",
+  "equipe1": "Troyes",
+  "equipe2": "Lyon",
+  "jour": "Dimanche",
+  "theme": "13-9-11-12",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Ligue 1",
+  "equipe1": "Rennes",
+  "equipe2": "Brest",
+  "jour": "Dimanche",
+  "theme": "16-10-12-10",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Ligue 1",
+  "equipe1": "Marseille",
+  "equipe2": "Nice",
+  "jour": "Dimanche",
+  "theme": "3-16-15-13",
+  "essais": 8,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Ligue 1",
+  "equipe1": "Auxerre",
+  "equipe2": "Toulouse",
+  "jour": "Vendredi",
+  "theme": "10-6-14-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Ligue 1",
+  "equipe1": "PSG",
+  "equipe2": "Paris FC",
+  "jour": "Samedi",
+  "theme": "13-9-11-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Ligue 1",
+  "equipe1": "Nice",
+  "equipe2": "Lens",
+  "jour": "Samedi",
+  "theme": "12-3-2-8",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Ligue 1",
+  "equipe1": "Le Havre",
+  "equipe2": "Le Mans",
+  "jour": "Samedi",
+  "theme": "1-13-4-3",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Ligue 1",
+  "equipe1": "Brest",
+  "equipe2": "Troyes",
+  "jour": "Samedi",
+  "theme": "5-8-4-11",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Ligue 1",
+  "equipe1": "Angers",
+  "equipe2": "Strasbourg",
+  "jour": "Samedi",
+  "theme": "5-6-5-7",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Ligue 1",
+  "equipe1": "Lorient",
+  "equipe2": "Lille",
+  "jour": "Dimanche",
+  "theme": "13-12-11-15",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Ligue 1",
+  "equipe1": "Rennes",
+  "equipe2": "Monaco",
+  "jour": "Dimanche",
+  "theme": "7-8-3-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Ligue 1",
+  "equipe1": "Lyon",
+  "equipe2": "Marseille",
+  "jour": "Dimanche",
+  "theme": "12-5-2-12",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Liga",
+  "equipe1": "Alavés",
+  "equipe2": "Espanyol",
+  "jour": "Vendredi",
+  "theme": "11-10-1-7",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga",
+  "equipe1": "Racing Santander",
+  "equipe2": "Deportivo",
+  "jour": "Samedi",
+  "theme": "10-10-11-14",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga",
+  "equipe1": "Rayo Vallecano",
+  "equipe2": "Levante",
+  "jour": "Samedi",
+  "theme": "8-2-5-9",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga",
+  "equipe1": "Villarreal",
+  "equipe2": "Real Sociedad",
+  "jour": "Samedi",
+  "theme": "5-12-6-7",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga",
+  "equipe1": "Barcelona",
+  "equipe2": "Celta Vigo",
+  "jour": "Samedi",
+  "theme": "12-6-8-13",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga",
+  "equipe1": "Osasuna",
+  "equipe2": "Elche",
+  "jour": "Dimanche",
+  "theme": "11-10-8-15",
+  "essais": 11
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga",
+  "equipe1": "Athletic",
+  "equipe2": "Real Madrid",
+  "jour": "Dimanche",
+  "theme": "7-15-3-1",
+  "essais": 10
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga",
+  "equipe1": "Getafe",
+  "equipe2": "Valencia",
+  "jour": "Dimanche",
+  "theme": "12-9-4-10",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga",
+  "equipe1": "Atlético",
+  "equipe2": "Betis",
+  "jour": "Dimanche",
+  "theme": "15-1-10-3",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Liga",
+  "equipe1": "Séville",
+  "equipe2": "Málaga",
+  "jour": "Lundi",
+  "theme": "9-10-2-11",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Liga",
+  "equipe1": "Elche",
+  "equipe2": "Séville",
+  "jour": "Vendredi",
+  "theme": "11-14-10-1",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Liga",
+  "equipe1": "Levante",
+  "equipe2": "Alavés",
+  "jour": "Samedi",
+  "theme": "1-9-4-5",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Liga",
+  "equipe1": "Villarreal",
+  "equipe2": "Rayo Vallecano",
+  "jour": "Samedi",
+  "theme": "9-5-13-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Liga",
+  "equipe1": "Málaga",
+  "equipe2": "Barcelona",
+  "jour": "Samedi",
+  "theme": "15-6-15-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Liga",
+  "equipe1": "Betis",
+  "equipe2": "Racing Santander",
+  "jour": "Samedi",
+  "theme": "12-12-11-10",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga",
+  "equipe1": "Atlético",
+  "equipe2": "Valencia",
+  "jour": "Dimanche",
+  "theme": "14-15-12-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga",
+  "equipe1": "Deportivo",
+  "equipe2": "Athletic",
+  "jour": "Dimanche",
+  "theme": "13-11-13-14",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga",
+  "equipe1": "Real Sociedad",
+  "equipe2": "Getafe",
+  "jour": "Dimanche",
+  "theme": "3-11-7-4",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga",
+  "equipe1": "Real Madrid",
+  "equipe2": "Osasuna",
+  "jour": "Dimanche",
+  "theme": "12-15-7-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Liga",
+  "equipe1": "Espanyol",
+  "equipe2": "Celta Vigo",
+  "jour": "Lundi",
+  "theme": "6-14-8-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga 2",
+  "equipe1": "Real Sociedad B",
+  "equipe2": "Leganés",
+  "jour": "Samedi",
+  "theme": "11-11-2-8",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga 2",
+  "equipe1": "Sabadell",
+  "equipe2": "Eibar",
+  "jour": "Samedi",
+  "theme": "12-3-7-10",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga 2",
+  "equipe1": "Andorra",
+  "equipe2": "Oviedo",
+  "jour": "Samedi",
+  "theme": "11-8-12-5",
+  "essais": 3,
+  "autres_dates": [
+   "2026-12-06"
+  ],
+  "valide_aussi": [
+   "Dimanche"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Liga 2",
+  "equipe1": "Tenerife",
+  "equipe2": "Eldense",
+  "jour": "Samedi",
+  "theme": "8-10-4-2",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Celta Fortuna",
+  "equipe2": "Mallorca",
+  "jour": "Dimanche",
+  "theme": "12-2-5-5",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Castellón",
+  "equipe2": "Almería",
+  "jour": "Dimanche",
+  "theme": "10-12-3-11",
+  "essais": 17
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Ceuta",
+  "equipe2": "Albacete",
+  "jour": "Dimanche",
+  "theme": "8-14-14-8",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Burgos",
+  "equipe2": "Cádiz",
+  "jour": "Dimanche",
+  "theme": "6-4-3-12",
+  "essais": 7,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Sporting Gijón",
+  "equipe2": "Granada",
+  "jour": "Dimanche",
+  "theme": "12-10-4-4",
+  "essais": 3,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Liga 2",
+  "equipe1": "Girona",
+  "equipe2": "Valladolid",
+  "jour": "Dimanche",
+  "theme": "10-15-5-9",
+  "essais": 2,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Liga 2",
+  "equipe1": "Córdoba",
+  "equipe2": "Las Palmas",
+  "jour": "Lundi",
+  "theme": "12-13-10-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Liga 2",
+  "equipe1": "Almería",
+  "equipe2": "Albacete",
+  "jour": "Vendredi",
+  "theme": "9-2-1-14",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga 2",
+  "equipe1": "Valladolid",
+  "equipe2": "Tenerife",
+  "jour": "Dimanche",
+  "theme": "1-15-7-6",
+  "essais": 5,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga 2",
+  "equipe1": "Granada",
+  "equipe2": "Girona",
+  "jour": "Dimanche",
+  "theme": "12-12-16-11",
+  "essais": 2,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga 2",
+  "equipe1": "Cádiz",
+  "equipe2": "Sabadell",
+  "jour": "Dimanche",
+  "theme": "3-5-2-9",
+  "essais": 1,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga 2",
+  "equipe1": "Mallorca",
+  "equipe2": "Burgos",
+  "jour": "Dimanche",
+  "theme": "9-2-8-11",
+  "essais": 6,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Liga 2",
+  "equipe1": "Eibar",
+  "equipe2": "Sporting Gijón",
+  "jour": "Dimanche",
+  "theme": "11-6-8-9",
+  "essais": 3,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Liga 2",
+  "equipe1": "Eldense",
+  "equipe2": "Andorra",
+  "jour": "Lundi",
+  "theme": "8-1-13-6",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Serie A",
+  "equipe1": "Bologna",
+  "equipe2": "Roma",
+  "jour": "Vendredi",
+  "theme": "7-11-9-6",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Serie A",
+  "equipe1": "Monza",
+  "equipe2": "Como",
+  "jour": "Samedi",
+  "theme": "13-14-7-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Serie A",
+  "equipe1": "Frosinone",
+  "equipe2": "Inter",
+  "jour": "Samedi",
+  "theme": "3-1-10-13",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Serie A",
+  "equipe1": "Napoli",
+  "equipe2": "Lecce",
+  "jour": "Samedi",
+  "theme": "2-7-13-10",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Serie A",
+  "equipe1": "Genoa",
+  "equipe2": "Torino",
+  "jour": "Dimanche",
+  "theme": "16-6-14-14",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Serie A",
+  "equipe1": "Lazio",
+  "equipe2": "Atalanta",
+  "jour": "Dimanche",
+  "theme": "7-5-7-5",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Serie A",
+  "equipe1": "Juventus",
+  "equipe2": "Udinese",
+  "jour": "Dimanche",
+  "theme": "15-12-7-6",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Serie A",
+  "equipe1": "AC Milan",
+  "equipe2": "Parma",
+  "jour": "Dimanche",
+  "theme": "10-6-4-12",
+  "essais": 23
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Serie A",
+  "equipe1": "Venezia",
+  "equipe2": "Sassuolo",
+  "jour": "Lundi",
+  "theme": "1-16-10-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Serie A",
+  "equipe1": "Fiorentina",
+  "equipe2": "Cagliari",
+  "jour": "Lundi",
+  "theme": "8-2-8-14",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Serie A",
+  "equipe1": "Udinese",
+  "equipe2": "Frosinone",
+  "jour": "Vendredi",
+  "theme": "14-4-9-16",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Serie A",
+  "equipe1": "Cagliari",
+  "equipe2": "Venezia",
+  "jour": "Samedi",
+  "theme": "3-5-6-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Serie A",
+  "equipe1": "Lecce",
+  "equipe2": "Sassuolo",
+  "jour": "Samedi",
+  "theme": "4-8-9-6",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Serie A",
+  "equipe1": "Como",
+  "equipe2": "Bologna",
+  "jour": "Samedi",
+  "theme": "3-5-9-14",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Serie A",
+  "equipe1": "Lazio",
+  "equipe2": "Roma",
+  "jour": "Dimanche",
+  "theme": "1-12-14-12",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Serie A",
+  "equipe1": "Inter",
+  "equipe2": "Torino",
+  "jour": "Dimanche",
+  "theme": "10-14-14-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Serie A",
+  "equipe1": "Parma",
+  "equipe2": "Fiorentina",
+  "jour": "Dimanche",
+  "theme": "4-11-12-4",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Serie A",
+  "equipe1": "Napoli",
+  "equipe2": "AC Milan",
+  "jour": "Dimanche",
+  "theme": "1-16-2-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Serie A",
+  "equipe1": "Atalanta",
+  "equipe2": "Genoa",
+  "jour": "Lundi",
+  "theme": "12-1-8-8",
+  "essais": 10
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Serie A",
+  "equipe1": "Juventus",
+  "equipe2": "Monza",
+  "jour": "Lundi",
+  "theme": "10-14-5-3",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Bundesliga",
+  "equipe1": "Bayern",
+  "equipe2": "Paderborn",
+  "jour": "Vendredi",
+  "theme": "1-4-4-4",
+  "essais": 10,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "RB Leipzig",
+  "equipe2": "Mainz",
+  "jour": "Samedi",
+  "theme": "4-4-4-12",
+  "essais": 10,
+  "autres_dates": [
+   "2026-12-04"
+  ],
+  "valide_aussi": [
+   "Vendredi"
+  ]
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "Leverkusen",
+  "equipe2": "Mönchengladbach",
+  "jour": "Samedi",
+  "theme": "10-6-6-4",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "Fribourg",
+  "equipe2": "Hoffenheim",
+  "jour": "Samedi",
+  "theme": "6-4-8-10",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "Augsburg",
+  "equipe2": "Cologne",
+  "jour": "Samedi",
+  "theme": "5-8-12-3",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "Union Berlin",
+  "equipe2": "Hambourg",
+  "jour": "Samedi",
+  "theme": "11-8-4-3",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Bundesliga",
+  "equipe1": "Eintracht Francfort",
+  "equipe2": "Werder Brême",
+  "jour": "Samedi",
+  "theme": "9-12-5-16",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Bundesliga",
+  "equipe1": "Schalke 04",
+  "equipe2": "Dortmund",
+  "jour": "Dimanche",
+  "theme": "11-13-16-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Bundesliga",
+  "equipe1": "Elversberg",
+  "equipe2": "Stuttgart",
+  "jour": "Dimanche",
+  "theme": "9-10-4-1",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Bundesliga",
+  "equipe1": "Hambourg",
+  "equipe2": "Schalke 04",
+  "jour": "Vendredi",
+  "theme": "4-12-9-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Bundesliga",
+  "equipe1": "Dortmund",
+  "equipe2": "Augsburg",
+  "jour": "Samedi",
+  "theme": "13-4-8-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Bundesliga",
+  "equipe1": "Stuttgart",
+  "equipe2": "Union Berlin",
+  "jour": "Samedi",
+  "theme": "5-3-16-11",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Bundesliga",
+  "equipe1": "Cologne",
+  "equipe2": "RB Leipzig",
+  "jour": "Samedi",
+  "theme": "15-9-4-9",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Bundesliga",
+  "equipe1": "Paderborn",
+  "equipe2": "Elversberg",
+  "jour": "Samedi",
+  "theme": "6-11-13-8",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Bundesliga",
+  "equipe1": "Mönchengladbach",
+  "equipe2": "Eintracht Francfort",
+  "jour": "Samedi",
+  "theme": "8-6-6-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Bundesliga",
+  "equipe1": "Mainz",
+  "equipe2": "Fribourg",
+  "jour": "Dimanche",
+  "theme": "4-8-6-4",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Bundesliga",
+  "equipe1": "Hoffenheim",
+  "equipe2": "Bayern",
+  "jour": "Dimanche",
+  "theme": "8-8-8-4",
+  "essais": 11
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Bundesliga",
+  "equipe1": "Werder Brême",
+  "equipe2": "Leverkusen",
+  "jour": "Dimanche",
+  "theme": "2-15-12-1",
+  "essais": 4,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Belgique",
+  "equipe1": "Genk",
+  "equipe2": "OH Louvain",
+  "jour": "Vendredi",
+  "theme": "1-2-3-6",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Belgique",
+  "equipe1": "Courtrai",
+  "equipe2": "Lommel",
+  "jour": "Samedi",
+  "theme": "3-12-16-14",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Belgique",
+  "equipe1": "La Louvière",
+  "equipe2": "Royal Antwerp",
+  "jour": "Samedi",
+  "theme": "11-9-1-1",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Belgique",
+  "equipe1": "Zulte Waregem",
+  "equipe2": "Standard",
+  "jour": "Samedi",
+  "theme": "7-1-4-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Belgique",
+  "equipe1": "Beveren",
+  "equipe2": "Cercle Bruges",
+  "jour": "Samedi",
+  "theme": "10-9-4-6",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Belgique",
+  "equipe1": "Anderlecht",
+  "equipe2": "Charleroi",
+  "jour": "Dimanche",
+  "theme": "10-2-5-11",
+  "essais": 9
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Belgique",
+  "equipe1": "Club Bruges",
+  "equipe2": "Westerlo",
+  "jour": "Dimanche",
+  "theme": "3-6-9-4",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Belgique",
+  "equipe1": "Malines",
+  "equipe2": "Union Saint-Gilloise",
+  "jour": "Dimanche",
+  "theme": "14-10-8-16",
+  "essais": 12
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Belgique",
+  "equipe1": "La Gantoise",
+  "equipe2": "Saint-Trond",
+  "jour": "Dimanche",
+  "theme": "13-2-12-5",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Pays-Bas",
+  "equipe1": "Telstar",
+  "equipe2": "Groningue",
+  "jour": "Vendredi",
+  "theme": "16-2-12-10",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Pays-Bas",
+  "equipe1": "Willem II",
+  "equipe2": "Feyenoord",
+  "jour": "Samedi",
+  "theme": "8-7-4-2",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Pays-Bas",
+  "equipe1": "Sparta Rotterdam",
+  "equipe2": "NEC Nimègue",
+  "jour": "Samedi",
+  "theme": "10-11-10-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Pays-Bas",
+  "equipe1": "AZ Alkmaar",
+  "equipe2": "PSV",
+  "jour": "Samedi",
+  "theme": "4-7-10-1",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Pays-Bas",
+  "equipe1": "Fortuna Sittard",
+  "equipe2": "PEC Zwolle",
+  "jour": "Samedi",
+  "theme": "12-14-7-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Pays-Bas",
+  "equipe1": "Heerenveen",
+  "equipe2": "Cambuur",
+  "jour": "Dimanche",
+  "theme": "4-1-8-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Pays-Bas",
+  "equipe1": "Ajax",
+  "equipe2": "Utrecht",
+  "jour": "Dimanche",
+  "theme": "1-11-3-16",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Pays-Bas",
+  "equipe1": "Go Ahead Eagles",
+  "equipe2": "Twente",
+  "jour": "Dimanche",
+  "theme": "16-5-4-14",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Pays-Bas",
+  "equipe1": "ADO La Haye",
+  "equipe2": "Excelsior",
+  "jour": "Dimanche",
+  "theme": "10-12-3-13",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Pays-Bas",
+  "equipe1": "Utrecht",
+  "equipe2": "Fortuna Sittard",
+  "jour": "Samedi",
+  "theme": "6-4-5-3",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Pays-Bas",
+  "equipe1": "Heerenveen",
+  "equipe2": "Go Ahead Eagles",
+  "jour": "Samedi",
+  "theme": "11-6-10-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Pays-Bas",
+  "equipe1": "PEC Zwolle",
+  "equipe2": "Excelsior",
+  "jour": "Samedi",
+  "theme": "12-14-9-12",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Pays-Bas",
+  "equipe1": "Twente",
+  "equipe2": "Sparta Rotterdam",
+  "jour": "Samedi",
+  "theme": "4-14-1-2",
+  "essais": 4,
+  "autres_dates": [
+   "2026-12-11"
+  ],
+  "valide_aussi": [
+   "Vendredi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Pays-Bas",
+  "equipe1": "PSV",
+  "equipe2": "Telstar",
+  "jour": "Dimanche",
+  "theme": "10-15-7-12",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Pays-Bas",
+  "equipe1": "Groningue",
+  "equipe2": "Feyenoord",
+  "jour": "Dimanche",
+  "theme": "9-13-1-11",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Pays-Bas",
+  "equipe1": "Willem II",
+  "equipe2": "ADO La Haye",
+  "jour": "Dimanche",
+  "theme": "16-16-12-8",
+  "essais": 12
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Pays-Bas",
+  "equipe1": "AZ Alkmaar",
+  "equipe2": "NEC Nimègue",
+  "jour": "Dimanche",
+  "theme": "15-1-11-8",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Pays-Bas",
+  "equipe1": "Ajax",
+  "equipe2": "Cambuur",
+  "jour": "Dimanche",
+  "theme": "11-4-10-13",
+  "essais": 10
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Portugal",
+  "equipe1": "Sporting",
+  "equipe2": "Marítimo",
+  "jour": "Vendredi",
+  "theme": "3-14-15-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Portugal",
+  "equipe1": "Nacional",
+  "equipe2": "Benfica",
+  "jour": "Samedi",
+  "theme": "6-7-7-9",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Portugal",
+  "equipe1": "Santa Clara",
+  "equipe2": "FC Porto",
+  "jour": "Samedi",
+  "theme": "12-4-2-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Portugal",
+  "equipe1": "Braga",
+  "equipe2": "Arouca",
+  "jour": "Samedi",
+  "theme": "4-13-6-6",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Portugal",
+  "equipe1": "Rio Ave",
+  "equipe2": "Casa Pia",
+  "jour": "Dimanche",
+  "theme": "10-1-5-5",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Portugal",
+  "equipe1": "Estrela Amadora",
+  "equipe2": "Gil Vicente",
+  "jour": "Dimanche",
+  "theme": "7-1-7-14",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Portugal",
+  "equipe1": "Estoril",
+  "equipe2": "Vitória Guimarães",
+  "jour": "Dimanche",
+  "theme": "11-13-14-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Portugal",
+  "equipe1": "Famalicão",
+  "equipe2": "Académico Viseu",
+  "jour": "Dimanche",
+  "theme": "2-12-11-2",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Portugal",
+  "equipe1": "Alverca",
+  "equipe2": "Moreirense",
+  "jour": "Lundi",
+  "theme": "10-16-4-13",
+  "essais": 14
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Portugal",
+  "equipe1": "Académico Viseu",
+  "equipe2": "Arouca",
+  "jour": "Vendredi",
+  "theme": "5-10-3-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Portugal",
+  "equipe1": "Estoril",
+  "equipe2": "Santa Clara",
+  "jour": "Samedi",
+  "theme": "1-8-6-6",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Portugal",
+  "equipe1": "Marítimo",
+  "equipe2": "Rio Ave",
+  "jour": "Samedi",
+  "theme": "13-10-11-6",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Portugal",
+  "equipe1": "Gil Vicente",
+  "equipe2": "Sporting",
+  "jour": "Samedi",
+  "theme": "9-8-13-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Portugal",
+  "equipe1": "Casa Pia",
+  "equipe2": "Nacional",
+  "jour": "Dimanche",
+  "theme": "10-13-5-9",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Portugal",
+  "equipe1": "Moreirense",
+  "equipe2": "Famalicão",
+  "jour": "Dimanche",
+  "theme": "14-9-11-5",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Portugal",
+  "equipe1": "Vitória Guimarães",
+  "equipe2": "Alverca",
+  "jour": "Dimanche",
+  "theme": "8-5-6-10",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Portugal",
+  "equipe1": "FC Porto",
+  "equipe2": "Estrela Amadora",
+  "jour": "Dimanche",
+  "theme": "12-6-2-5",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Portugal",
+  "equipe1": "Benfica",
+  "equipe2": "Braga",
+  "jour": "Lundi",
+  "theme": "4-5-1-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Turquie",
+  "equipe1": "Galatasaray",
+  "equipe2": "Rizespor",
+  "jour": "Vendredi",
+  "theme": "9-4-4-8",
+  "essais": 14
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Turquie",
+  "equipe1": "Konyaspor",
+  "equipe2": "Gaziantep",
+  "jour": "Samedi",
+  "theme": "10-6-10-8",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Turquie",
+  "equipe1": "Amedspor",
+  "equipe2": "Alanyaspor",
+  "jour": "Samedi",
+  "theme": "3-12-6-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Turquie",
+  "equipe1": "Başakşehir",
+  "equipe2": "Fenerbahçe",
+  "jour": "Samedi",
+  "theme": "4-3-12-14",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Turquie",
+  "equipe1": "Erzurumspor",
+  "equipe2": "Kocaelispor",
+  "jour": "Dimanche",
+  "theme": "9-6-3-10",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Turquie",
+  "equipe1": "Beşiktaş",
+  "equipe2": "Samsunspor",
+  "jour": "Dimanche",
+  "theme": "9-12-6-11",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Turquie",
+  "equipe1": "Gençlerbirliği",
+  "equipe2": "Eyüpspor",
+  "jour": "Dimanche",
+  "theme": "14-13-11-16",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Turquie",
+  "equipe1": "Trabzonspor",
+  "equipe2": "Çorum",
+  "jour": "Dimanche",
+  "theme": "10-12-11-3",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-07",
+  "championnat": "Turquie",
+  "equipe1": "Kasımpaşa",
+  "equipe2": "Göztepe",
+  "jour": "Lundi",
+  "theme": "4-8-2-10",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Turquie",
+  "equipe1": "Çorum",
+  "equipe2": "Amedspor",
+  "jour": "Vendredi",
+  "theme": "5-10-6-11",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Turquie",
+  "equipe1": "Erzurumspor",
+  "equipe2": "Kasımpaşa",
+  "jour": "Samedi",
+  "theme": "11-6-10-1",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Turquie",
+  "equipe1": "Alanyaspor",
+  "equipe2": "Samsunspor",
+  "jour": "Samedi",
+  "theme": "4-7-13-5",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Turquie",
+  "equipe1": "Eyüpspor",
+  "equipe2": "Galatasaray",
+  "jour": "Samedi",
+  "theme": "11-3-9-13",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Turquie",
+  "equipe1": "Kocaelispor",
+  "equipe2": "Gençlerbirliği",
+  "jour": "Dimanche",
+  "theme": "1-10-4-6",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Turquie",
+  "equipe1": "Rizespor",
+  "equipe2": "Başakşehir",
+  "jour": "Dimanche",
+  "theme": "12-1-8-12",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Turquie",
+  "equipe1": "Göztepe",
+  "equipe2": "Konyaspor",
+  "jour": "Dimanche",
+  "theme": "9-4-13-10",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Turquie",
+  "equipe1": "Fenerbahçe",
+  "equipe2": "Trabzonspor",
+  "jour": "Dimanche",
+  "theme": "12-16-16-16",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-14",
+  "championnat": "Turquie",
+  "equipe1": "Gaziantep",
+  "equipe2": "Beşiktaş",
+  "jour": "Lundi",
+  "theme": "5-9-9-2",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-04",
+  "championnat": "Russie",
+  "equipe1": "Dynamo Makhatchkala",
+  "equipe2": "Krylia Sovetov",
+  "jour": "Vendredi",
+  "theme": "1-14-13-6",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Russie",
+  "equipe1": "Akron Togliatti",
+  "equipe2": "Orenbourg",
+  "jour": "Samedi",
+  "theme": "5-1-16-7",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Russie",
+  "equipe1": "Rodina Moscou",
+  "equipe2": "CSKA Moscou",
+  "jour": "Samedi",
+  "theme": "10-3-4-3",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Russie",
+  "equipe1": "Zénith",
+  "equipe2": "Baltika",
+  "jour": "Samedi",
+  "theme": "1-13-12-6",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Russie",
+  "equipe1": "Akhmat Grozny",
+  "equipe2": "Lokomotiv Moscou",
+  "jour": "Samedi",
+  "theme": "2-13-15-4",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Russie",
+  "equipe1": "Fakel Voronej",
+  "equipe2": "Rostov",
+  "jour": "Dimanche",
+  "theme": "6-3-12-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Russie",
+  "equipe1": "Spartak Moscou",
+  "equipe2": "Dynamo Moscou",
+  "jour": "Dimanche",
+  "theme": "3-2-8-14",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Russie",
+  "equipe1": "Krasnodar",
+  "equipe2": "Rubin Kazan",
+  "jour": "Dimanche",
+  "theme": "4-11-10-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Flamengo",
+  "equipe2": "Chapecoense",
+  "jour": "Jeudi",
+  "theme": "14-10-11-11",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Vasco",
+  "equipe2": "Vitória",
+  "jour": "Jeudi",
+  "theme": "12-16-8-5",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Santos",
+  "equipe2": "Botafogo",
+  "jour": "Jeudi",
+  "theme": "7-14-13-5",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Palmeiras",
+  "equipe2": "Coritiba",
+  "jour": "Jeudi",
+  "theme": "4-13-7-10",
+  "essais": 9
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Bragantino",
+  "equipe2": "Fluminense",
+  "jour": "Jeudi",
+  "theme": "5-13-2-9",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Cruzeiro",
+  "equipe2": "Internacional",
+  "jour": "Jeudi",
+  "theme": "16-9-12-2",
+  "essais": 15
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Grêmio",
+  "equipe2": "Mirassol",
+  "jour": "Jeudi",
+  "theme": "12-16-8-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Remo",
+  "equipe2": "Corinthians",
+  "jour": "Jeudi",
+  "theme": "3-9-9-4",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Bahia",
+  "equipe2": "Atlético-MG",
+  "jour": "Jeudi",
+  "theme": "6-7-6-4",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-03",
+  "championnat": "Brésil",
+  "equipe1": "Athletico-PR",
+  "equipe2": "São Paulo",
+  "jour": "Jeudi",
+  "theme": "1-3-6-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Australie",
+  "equipe1": "Western Sydney",
+  "equipe2": "Perth Glory",
+  "jour": "Samedi",
+  "theme": "4-16-10-8",
+  "essais": 10
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Australie",
+  "equipe1": "Wellington Phoenix",
+  "equipe2": "Adelaide United",
+  "jour": "Dimanche",
+  "theme": "4-3-1-15",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Australie",
+  "equipe1": "Sydney FC",
+  "equipe2": "Melbourne Victory",
+  "jour": "Dimanche",
+  "theme": "6-6-10-12",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Australie",
+  "equipe1": "Adelaide United",
+  "equipe2": "Macarthur",
+  "jour": "Vendredi",
+  "theme": "10-16-6-4",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-11",
+  "championnat": "Australie",
+  "equipe1": "Perth Glory",
+  "equipe2": "Melbourne City",
+  "jour": "Vendredi",
+  "theme": "6-8-4-12",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Australie",
+  "equipe1": "Auckland FC",
+  "equipe2": "Sydney FC",
+  "jour": "Samedi",
+  "theme": "3-2-4-1",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Australie",
+  "equipe1": "Central Coast Mariners",
+  "equipe2": "Brisbane Roar",
+  "jour": "Samedi",
+  "theme": "14-2-2-2",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Australie",
+  "equipe1": "Melbourne Victory",
+  "equipe2": "Newcastle Jets",
+  "jour": "Samedi",
+  "theme": "1-1-1-3",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Australie",
+  "equipe1": "Western Sydney",
+  "equipe2": "Wellington Phoenix",
+  "jour": "Dimanche",
+  "theme": "5-16-9-8",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Suisse",
+  "equipe1": "Thoune",
+  "equipe2": "Lucerne",
+  "jour": "Samedi",
+  "theme": "1-11-11-13",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Suisse",
+  "equipe1": "Vaduz",
+  "equipe2": "Young Boys",
+  "jour": "Samedi",
+  "theme": "16-14-5-7",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-05",
+  "championnat": "Suisse",
+  "equipe1": "Zurich",
+  "equipe2": "Lugano",
+  "jour": "Samedi",
+  "theme": "12-14-1-4",
+  "essais": 17
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Suisse",
+  "equipe1": "Bâle",
+  "equipe2": "Servette",
+  "jour": "Dimanche",
+  "theme": "1-1-5-4",
+  "essais": 5,
+  "autres_dates": [
+   "2026-12-05"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Suisse",
+  "equipe1": "Lausanne-Sport",
+  "equipe2": "Sion",
+  "jour": "Dimanche",
+  "theme": "9-4-6-8",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-06",
+  "championnat": "Suisse",
+  "equipe1": "Saint-Gall",
+  "equipe2": "Grasshopper",
+  "jour": "Dimanche",
+  "theme": "13-7-9-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Suisse",
+  "equipe1": "Saint-Gall",
+  "equipe2": "Vaduz",
+  "jour": "Samedi",
+  "theme": "2-1-9-4",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Suisse",
+  "equipe1": "Young Boys",
+  "equipe2": "Lausanne-Sport",
+  "jour": "Samedi",
+  "theme": "2-15-14-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-12",
+  "championnat": "Suisse",
+  "equipe1": "Zurich",
+  "equipe2": "Grasshopper",
+  "jour": "Samedi",
+  "theme": "7-16-9-1",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Suisse",
+  "equipe1": "Lucerne",
+  "equipe2": "Servette",
+  "jour": "Dimanche",
+  "theme": "10-4-3-11",
+  "essais": 8,
+  "autres_dates": [
+   "2026-12-12"
+  ],
+  "valide_aussi": [
+   "Samedi"
+  ]
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Suisse",
+  "equipe1": "Lugano",
+  "equipe2": "Thoune",
+  "jour": "Dimanche",
+  "theme": "12-2-16-14",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-13",
+  "championnat": "Suisse",
+  "equipe1": "Sion",
+  "equipe2": "Bâle",
+  "jour": "Dimanche",
+  "theme": "15-11-10-3",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Viking",
+  "equipe2": "Feyenoord",
+  "jour": "Mardi",
+  "theme": "2-8-14-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Villarreal",
+  "equipe2": "Sabah",
+  "jour": "Mardi",
+  "theme": "9-15-13-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "AEK",
+  "equipe2": "Galatasaray",
+  "jour": "Mardi",
+  "theme": "14-1-1-16",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Roma",
+  "equipe2": "Sporting",
+  "jour": "Mardi",
+  "theme": "1-7-16-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Aston Villa",
+  "equipe2": "PSG",
+  "jour": "Mardi",
+  "theme": "11-10-7-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Barcelona",
+  "equipe2": "Manchester City",
+  "jour": "Mardi",
+  "theme": "10-13-11-4",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Bayern",
+  "equipe2": "Slavia Prague",
+  "jour": "Mardi",
+  "theme": "1-5-3-14",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Manchester United",
+  "equipe2": "Leipzig",
+  "jour": "Mardi",
+  "theme": "15-13-9-4",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-08",
+  "championnat": "Ligue des champions",
+  "equipe1": "Napoli",
+  "equipe2": "Club Bruges",
+  "jour": "Mardi",
+  "theme": "13-6-16-9",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Betis",
+  "equipe2": "Como",
+  "jour": "Mercredi",
+  "theme": "9-16-15-11",
+  "essais": 5
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Slovan Bratislava",
+  "equipe2": "Shakhtar Donetsk",
+  "jour": "Mercredi",
+  "theme": "9-15-14-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Arsenal",
+  "equipe2": "Real Madrid",
+  "jour": "Mercredi",
+  "theme": "11-2-10-16",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Dortmund",
+  "equipe2": "Inter",
+  "jour": "Mercredi",
+  "theme": "11-9-7-13",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "LASK",
+  "equipe2": "Fenerbahçe",
+  "jour": "Mercredi",
+  "theme": "9-13-2-7",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Liverpool",
+  "equipe2": "Porto",
+  "jour": "Mercredi",
+  "theme": "1-5-5-2",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "PSV",
+  "equipe2": "Atlético",
+  "jour": "Mercredi",
+  "theme": "1-13-3-14",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Lens",
+  "equipe2": "Bodø/Glimt",
+  "jour": "Mercredi",
+  "theme": "16-14-10-14",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-09",
+  "championnat": "Ligue des champions",
+  "equipe1": "Stuttgart",
+  "equipe2": "Lille",
+  "jour": "Mercredi",
+  "theme": "16-16-4-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "AZ Alkmaar",
+  "equipe2": "Sturm Graz",
+  "jour": "Jeudi",
+  "theme": "6-10-14-8",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Ararat-Armenia",
+  "equipe2": "NEC Nimègue",
+  "jour": "Jeudi",
+  "theme": "3-14-2-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Hapoel Beer-Sheva",
+  "equipe2": "Juventus",
+  "jour": "Jeudi",
+  "theme": "11-16-9-15",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Jagiellonia",
+  "equipe2": "Crystal Palace",
+  "jour": "Jeudi",
+  "theme": "1-13-5-13",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Marseille",
+  "equipe2": "Celta Vigo",
+  "jour": "Jeudi",
+  "theme": "6-3-16-2",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Omonia",
+  "equipe2": "Celtic",
+  "jour": "Jeudi",
+  "theme": "1-11-7-12",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Anderlecht",
+  "equipe2": "Hoffenheim",
+  "jour": "Jeudi",
+  "theme": "15-15-16-9",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Rennes",
+  "equipe2": "Dinamo Zagreb",
+  "jour": "Jeudi",
+  "theme": "5-13-10-11",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Celje",
+  "equipe2": "Olympiacos",
+  "jour": "Jeudi",
+  "theme": "3-1-7-11",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "AC Milan",
+  "equipe2": "Sunderland",
+  "jour": "Jeudi",
+  "theme": "11-4-13-13",
+  "essais": 1
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Bournemouth",
+  "equipe2": "Viktoria Plzeň",
+  "jour": "Jeudi",
+  "theme": "8-15-15-11",
+  "essais": 7
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Leverkusen",
+  "equipe2": "Beşiktaş",
+  "jour": "Jeudi",
+  "theme": "6-16-7-9",
+  "essais": 8
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Salzbourg",
+  "equipe2": "Sparta Prague",
+  "jour": "Jeudi",
+  "theme": "2-6-8-16",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Lech Poznań",
+  "equipe2": "Ferencváros",
+  "jour": "Jeudi",
+  "theme": "4-1-1-6",
+  "essais": 3
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Lyon",
+  "equipe2": "Union Saint-Gilloise",
+  "jour": "Jeudi",
+  "theme": "9-4-5-15",
+  "essais": 4
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Levski Sofia",
+  "equipe2": "Lillestrøm",
+  "jour": "Jeudi",
+  "theme": "10-6-9-12",
+  "essais": 6
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Real Sociedad",
+  "equipe2": "Torreense",
+  "jour": "Jeudi",
+  "theme": "9-11-11-16",
+  "essais": 2
+ },
+ {
+  "date": "2026-12-10",
+  "championnat": "Europa League",
+  "equipe1": "Benfica",
+  "equipe2": "OFI Crète",
+  "jour": "Jeudi",
+  "theme": "3-8-16-6",
+  "essais": 3
+ }
+]
