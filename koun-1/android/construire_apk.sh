@@ -3,6 +3,10 @@
 #   koun     : koun.html (moteur, surveillant, archive)     → paquet com.koun.app, application « Koun »
 #   millions : millions/1.html, la page MILLIONS              → paquet com.koun.millions, application « MILLIONS », qui s'installe à côté de Koun
 #              (propriétaire, 2026-12-04 : « fais le fichier 1 en APK »)
+#   simple   : koun-simple.html (saisie et verdict de Koun)  → paquet com.koun.simple, application « Koun Simple », qui s'installe à côté
+#              (propriétaire, 2026-12-05 : « une version simple qui n'affiche [que le] champ de saisie des informations et le résultat du verdict ») ;
+#              la page est refaite depuis koun.html (outils/koun_simple.js) ; version discrète : avec une durée, l'application n'affiche rien
+#              du temps qui reste (ni message au démarrage, ni date de fin avant la fin, ni durée dans le nom de version) ; → android/sortie/koun-simple.apk
 # Outils : paquets Ubuntu aapt, dalvik-exchange, zipalign, apksigner, android-sdk-platform-23 ; Java (javac, keytool) ; openssl ; Python 3 avec Pillow (icônes).
 #   apt-get install -y aapt dalvik-exchange zipalign apksigner android-sdk-platform-23
 # Usage : bash android/construire_apk.sh               → android/sortie/koun.apk, sans limite de durée
@@ -10,6 +14,7 @@
 #                                                         l'application ne remet pas le compteur à zéro ; propriétaire, 2026-11-29 : « utilisable deux jours seulement »)
 #         bash android/construire_apk.sh millions      → android/sortie/millions.apk, sans limite de durée
 #         bash android/construire_apk.sh millions 48   → android/sortie/millions-48h.apk, utilisable 48 heures
+#         bash android/construire_apk.sh simple 2520   → android/sortie/koun-simple.apk, utilisable 2 520 heures (3 mois et 15 jours à partir du 5 décembre)
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
 RACINE="$(dirname "$ICI")"
@@ -19,14 +24,22 @@ for t in aapt dalvik-exchange zipalign apksigner javac keytool openssl python3; 
 done
 [ -f "$JAR" ] || { echo "android.jar manquant (apt-get install -y android-sdk-platform-23)"; exit 1; }
 APP=koun
-if [ "${1:-}" = koun ] || [ "${1:-}" = millions ]; then APP="$1"; shift; fi
+if [ "${1:-}" = koun ] || [ "${1:-}" = millions ] || [ "${1:-}" = simple ]; then APP="$1"; shift; fi
 DUREE_H="${1:-0}"
 [[ "$DUREE_H" =~ ^[0-9]+$ ]] || { echo "durée en heures attendue (ex. 48)"; exit 1; }
 # la page, le paquet, le nom de l'application et les couleurs de son écran de fin (Ecran.java)
 case "$APP" in
   koun)     PAGE="$RACINE/koun.html";       PAQUET=com.koun.app;      NOM_APP=Koun;     FOND='#8a4b12'; TEXTE='#fff4de' ;;
   millions) PAGE="$RACINE/millions/1.html"; PAQUET=com.koun.millions; NOM_APP=MILLIONS; FOND='#03101c'; TEXTE='#dff7ff' ;;
+  simple)   PAGE="$RACINE/koun-simple.html"; PAQUET=com.koun.simple;  NOM_APP="Koun Simple"; FOND='#14532d'; TEXTE='#ecfdf5' ;;
 esac
+# Koun Simple : la page suit koun.html (refaite à chaque construction) ; version discrète (rien sur le temps qui reste, voir Config.DISCRET)
+DISCRET=false
+if [ "$APP" = simple ]; then
+  command -v node >/dev/null || { echo "outil manquant : node (pour outils/koun_simple.js)"; exit 1; }
+  node "$RACINE/outils/koun_simple.js"
+  DISCRET=true
+fi
 [ -f "$PAGE" ] || { echo "page introuvable : $PAGE"; exit 1; }
 
 T="$ICI/construction"
@@ -62,7 +75,10 @@ openssl enc -d -aes-128-cbc -K "$CLE" -iv "$IV" -in "$T/assets/koun.bin" | cmp -
 cat > "$T/gen/com/koun/app/Config.java" <<EOF
 package com.koun.app;
 
-/** Écrit par android/construire_apk.sh : nom et couleurs de l'application, début et fin de la durée d'utilisation (FIN_MS = 0 : sans limite), clé de la page chiffrée. */
+/**
+ * Écrit par android/construire_apk.sh : nom et couleurs de l'application, début et fin de la durée d'utilisation (FIN_MS = 0 : sans limite), clé de la
+ * page chiffrée ; DISCRET : l'application n'affiche rien du temps qui reste (Koun Simple).
+ */
 final class Config {
     static final String NOM = "${NOM_APP}";
     static final String FOND = "${FOND}";
@@ -71,6 +87,7 @@ final class Config {
     static final long FIN_MS = ${FIN_MS}L;
     static final String CLE = "${CLE}";
     static final String IV = "${IV}";
+    static final boolean DISCRET = ${DISCRET};
 }
 EOF
 
@@ -79,6 +96,8 @@ VC=$(date -u +%y%m%d%H)
 VN=$(date -u +%Y-%m-%d)
 NOM="$APP.apk"
 if [ "$DUREE_H" -gt 0 ]; then VN="$VN ($DUREE_H h)"; NOM="$APP-${DUREE_H}h.apk"; fi
+# Koun Simple : ni la durée dans le nom de version (visible dans les réglages du téléphone), ni dans le nom du fichier
+if [ "$DISCRET" = true ]; then VN=$(date -u +%Y-%m-%d); NOM="koun-simple.apk"; fi
 
 aapt package -f -m -J "$T/gen" -M "$T/AndroidManifest.xml" -S "$T/res" -I "$JAR"
 javac -nowarn -Xlint:-options -encoding UTF-8 -source 1.8 -target 1.8 -bootclasspath "$JAR" -d "$T/classes" $(find "$ICI/src" "$T/gen" -name '*.java')

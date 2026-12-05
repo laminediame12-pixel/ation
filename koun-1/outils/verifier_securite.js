@@ -10,7 +10,7 @@
 //   3. les pages ne contiennent rien que les règles refuseraient (eval, Worker, iframe, feuille ou image externe…) ;
 //   4. MainActivity : réseau de la page bloqué, ressources interceptées, débogage fermé, caméra, micro et position refusés, pont restreint ;
 //   5. manifeste et APK (aapt) : pas de sauvegarde automatique, pas de connexion en clair, pas de débogage, une seule activité, permissions
-//      (Koun : aucune ; MILLIONS : INTERNET seulement) ; la classe Garde et les règles CSP sont dans l'APK.
+//      (Koun et Koun Simple : aucune ; MILLIONS : INTERNET seulement) ; la classe Garde et les règles CSP sont dans l'APK.
 // Limite : pas d'Android ici ; la WebView réelle n'est pas lancée (Chromium de bureau pour les règles CSP, JVM pour Garde, aapt pour les APK).
 // Usage : node outils/verifier_securite.js
 const path = require('path'), fs = require('fs'), os = require('os'), { execFileSync } = require('child_process');
@@ -100,7 +100,8 @@ public class TestGarde {
     }
 }
 `;
-const PAGES = [['Koun', path.join(R, 'koun.html'), path.join(T, 'koun-csp.html')], ['MILLIONS', path.join(R, 'millions/1.html'), path.join(T, 'millions-csp.html')]];
+const PAGES = [['Koun', path.join(R, 'koun.html'), path.join(T, 'koun-csp.html')], ['MILLIONS', path.join(R, 'millions/1.html'), path.join(T, 'millions-csp.html')],
+  ['Koun Simple', path.join(R, 'koun-simple.html'), path.join(T, 'koun-simple-csp.html')]];
 function jvm() {
   fs.mkdirSync(path.join(T, 'src'), { recursive: true });
   fs.writeFileSync(path.join(T, 'src', 'TestGarde.java'), TEST);
@@ -237,7 +238,7 @@ async function sondes(p) {
         (MAN.match(/<activity\b/g) || []).length], [true, true, false, false, false, 1]);
     let aapt = null; try { aapt = execFileSync('sh', ['-c', 'command -v aapt'], { encoding: 'utf8' }).trim(); } catch (e) {}
     if (!aapt) console.log('  (aapt absent : APK non contrôlés)');
-    for (const [apk, perms] of [['koun.apk', []], ['millions.apk', ['android.permission.INTERNET']]]) {
+    for (const [apk, perms] of [['koun.apk', []], ['millions.apk', ['android.permission.INTERNET']], ['koun-simple.apk', []]]) {
       const f = path.join(A, 'sortie', apk);
       if (!aapt || !fs.existsSync(f)) continue;
       const x = execFileSync(aapt, ['dump', 'xmltree', f, 'AndroidManifest.xml'], { encoding: 'utf8' });

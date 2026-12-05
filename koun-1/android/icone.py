@@ -1,8 +1,9 @@
 # Icônes de lancement des applications Android.
 #   koun     : Populus (deux points sur chacune des quatre lignes), points crème sur fond brun (la couleur d'accent de koun.html, #8a4b12).
+#   simple   : Koun Simple : le dessin de Koun (Populus) sur fond vert (#14532d), pour la distinguer de Koun.
 #   millions : le logo de la page MILLIONS (millions/1.html) : triangle blanc dans un carré arrondi bleu nuit, cadre cyan
 #              (fond radial #0b3154 → #03101c, cadre #38bfff, comme .brand-logo de la page).
-# Usage : python3 android/icone.py DOSSIER_RES [koun|millions]   → DOSSIER_RES/mipmap-*/ic_launcher.png
+# Usage : python3 android/icone.py DOSSIER_RES [koun|millions|simple]   → DOSSIER_RES/mipmap-*/ic_launcher.png
 import os
 import sys
 
@@ -12,11 +13,11 @@ TAILLES = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
 K = 4  # dessin suréchantillonné, puis réduit : bords lisses
 
 
-def icone_koun(n):
+def icone_koun(n, fond=(138, 75, 18, 255)):
     N = n * K
     im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, N - 1, N - 1], radius=int(N * 0.22), fill=(138, 75, 18, 255))
+    d.rounded_rectangle([0, 0, N - 1, N - 1], radius=int(N * 0.22), fill=fond)
     r = N * 0.075
     for i in range(4):
         y = N * (0.24 + 0.173 * i)
@@ -48,7 +49,7 @@ def icone_millions(n):
 
 if __name__ == '__main__':
     sortie = sys.argv[1]
-    dessin = {'koun': icone_koun, 'millions': icone_millions}[sys.argv[2] if len(sys.argv) > 2 else 'koun']
+    dessin = {'koun': icone_koun, 'millions': icone_millions, 'simple': lambda n: icone_koun(n, (20, 83, 45, 255))}[sys.argv[2] if len(sys.argv) > 2 else 'koun']
     for q, n in TAILLES.items():
         os.makedirs(os.path.join(sortie, 'mipmap-' + q), exist_ok=True)
         dessin(n).save(os.path.join(sortie, 'mipmap-' + q, 'ic_launcher.png'))

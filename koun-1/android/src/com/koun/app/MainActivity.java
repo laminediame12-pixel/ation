@@ -147,7 +147,8 @@ public class MainActivity extends Activity {
             ecran(Config.NOM + " ne peut pas s'ouvrir", "La page de l'application est illisible : " + e.getMessage());
             return;
         }
-        if (Config.FIN_MS > 0) Toast.makeText(this, Config.NOM + " : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
+        // Koun Simple (Config.DISCRET, propriétaire, 2026-12-05 : « n'affiche pas d'avertissement sur le temps qui reste ni qui s'écoule ») : rien
+        if (Config.FIN_MS > 0 && !Config.DISCRET) Toast.makeText(this, Config.NOM + " : utilisable jusqu'au " + date(Config.FIN_MS), Toast.LENGTH_LONG).show();
     }
 
     @Override
@@ -199,7 +200,8 @@ public class MainActivity extends Activity {
         if (maintenant > vu) p.edit().putLong("vu", maintenant).apply();
         if (e == Duree.UTILISABLE) return true;
         if (e == Duree.TERMINEE) ecran("La période d'utilisation est terminée", "Cette version de " + Config.NOM + " était utilisable du " + date(Config.DEBUT_MS) + " au " + date(Config.FIN_MS) + ". Demande une nouvelle version.");
-        else if (e == Duree.HORLOGE_RECULEE) ecran("L'heure du téléphone a reculé", "Remets le téléphone à l'heure exacte pour utiliser " + Config.NOM + " (utilisable jusqu'au " + date(Config.FIN_MS) + ").");
+        else if (e == Duree.HORLOGE_RECULEE) ecran("L'heure du téléphone a reculé", "Remets le téléphone à l'heure exacte pour utiliser " + Config.NOM
+                + (Config.DISCRET ? "." : " (utilisable jusqu'au " + date(Config.FIN_MS) + ")."));
         else ecran("L'heure du téléphone n'est pas juste", "La date du téléphone est avant la création de cette version de " + Config.NOM + " (" + date(Config.DEBUT_MS) + "). Remets le téléphone à l'heure exacte.");
         return false;
     }

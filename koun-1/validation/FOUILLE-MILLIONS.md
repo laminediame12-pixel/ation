@@ -254,6 +254,8 @@ Les satellites de Koun (marquage, incidents) pourront les remplacer à l'étape 
 | `node outils/millions_equipes_web.js` | Boutons « 🌐 ÉTAT DES ÉQUIPES SUR LE WEB » et champ « 📊 5 DERNIERS MATCHS » (§ 18 et 19) : recopie `millions/equipes-web.js` dans la page, entre les marqueurs KOUN-EQUIPES-WEB. À relancer quand le module change, puis refaire l'APK. |
 | `node outils/verifier_millions_equipes_web.js [dossier]` | Contrôle les boutons 🌐 et le champ des 5 derniers matchs, avec une API football-data.org simulée (format v4) : place sous les équipes, boutons éteints sans nom, adresses Google qui suivent la saisie, la liste des compétitions et les noms posés par la page ; nouvel onglet dans un navigateur, pont `KounApp.ouvrirWeb` dans l'APK, message sur une ancienne APK ; clé demandée, refusée si mal formée, gardée, effacée ; compétitions reconnues, noms français, équipes trouvées puis gardées (aucune nouvelle demande au second clic), 5 derniers matchs (V/N/D, points, buts, tirs au but), équipe ambiguë ou introuvable, recherche incomplète, limite de demandes, clé refusée, période refusée, pas de connexion, lecture par `fetch` dans un navigateur ; adresses acceptées par le pont Java ; permission INTERNET pour MILLIONS seulement (`aapt`) ; 390 px, erreurs de page. Avec un dossier, écrit les captures du champ (clé, matchs simulés). |
 | `node outils/verifier_web_java.js` | Contrôle la classe Java `Web` (lecture de football-data.org dans l'APK) sur la JVM, avec un serveur local : adresses et clés acceptées ou refusées, en-têtes envoyés, texte UTF-8, erreur 429, redirection non suivie, réponse trop longue, serveur absent, chaîne rendue à la page. |
+| `node outils/koun_simple.js` | Écrit `koun-simple.html` (§ 21) à partir de koun.html : même page et même moteur, seuls la saisie et le verdict restent visibles. Relancé par `bash android/construire_apk.sh simple HEURES`. |
+| `node outils/verifier_koun_simple.js [dossier]` | Contrôle Koun Simple : page à jour ; ce qui se voit (titre, saisie, ligne 🏆 Victoire) ; même verdict que koun.html sur 675 thèmes (archive avec équipes et date, et thèmes au hasard), vue « simple » forcée ; entrée rapide et jet de sable dans la page ; 390 px ; erreurs de page ; application discrète et APK (`aapt`). Avec un dossier, écrit la capture. |
 | `node outils/verifier_securite.js` | Contrôle la sécurité des deux applications (§ 20) : classe `Garde` sur la JVM (ressources refusées, règles CSP placées dans la page, adresses du navigateur, fichiers enregistrés) ; les deux pages avec leurs règles CSP dans Chromium (rien de refusé à l'ouverture ni pendant le champ des 5 derniers matchs, téléchargement par le pont, un script glissé dans la page ne joint ni internet ni les fichiers ; témoin sans les règles) ; rien dans les pages que les règles refuseraient ; réglages de `MainActivity` ; manifeste et APK (`aapt` : sauvegarde, connexion en clair, débogage, composants, permissions, `Garde` dans le code). |
 | `bash android/construire_apk.sh millions` | Application Android MILLIONS (`android/sortie/millions.apk`, paquet `com.koun.millions`, à côté de Koun) : la page 1.html chiffrée dans une WebView plein écran, sans connexion ni permission, signée avec la clé de Koun. `bash android/construire_apk.sh millions 48` : version utilisable 48 heures. À refaire après chaque changement de 1.html. |
 
@@ -700,3 +702,31 @@ Demande du propriétaire : « Peux tu faire pour que personne ne puisse pirater 
   - `node outils/verifier_web_java.js` : 0 écart.
   - `node outils/verifier_millions_equipes_web.js` : 0 écart, aucune erreur de page.
 - **APK :** `koun.apk` et `millions.apk` refaits (version 26120520).
+
+## 21. Koun Simple : la saisie et le verdict, 3 mois et 15 jours (2026-12-05)
+
+Demande du propriétaire : « fais-moi une version simple qui n'affiche [que le] champ de saisie des informations et le résultat du verdict, prends celui de koun. Mais la durée d'utilisation 3 mois 15 jours, après 3 [mois 15 jours] d'utilisation l'application expire, n'affiche pas d'avertissement sur le temps qui reste ni qui s'écoule ».
+
+- **Page `koun-simple.html`** (`node outils/koun_simple.js`) : c'est koun.html, avec le même moteur et le même code de verdict. Rien n'est recalculé à part.
+  - **Visible :**
+    - le titre ;
+    - **Match** : équipes, lieu, mode, compétition, date, heure, questions ;
+    - **Lancement du thème** : sable, choix manuel ou entrée rapide, « Lancer le thème », validation FI-5 ;
+    - les quatre mères ;
+    - **Verdict** : les deux équipes et la ligne 🏆 Victoire, avec son explication et ses badges (confirmée, appuyée, assurée, terrain de nul).
+  - **Masqué (pas retiré) :** le thème dessiné, les maisons de calcul, le surveillant, les autres lignes du verdict (deux marquent, buts…), les analyses et les boutons flottants.
+  - **Vue du thème fixée à « simple » :** le verdict porte toujours sur le thème des quatre mères.
+- **Application « Koun Simple »** (`com.koun.simple`) : elle s'installe à côté de Koun et de MILLIONS. Icône de Koun sur fond vert. Aucune permission, et les mêmes protections que les autres (§ 20).
+- **Durée d'utilisation :** 3 mois et 15 jours à partir de la construction, du 05/12/2026 à 21 h 09 au 20/03/2027 à 21 h 09 (heure GMT).
+  - C'est une date fixe : réinstaller l'application ne remet pas le compteur à zéro, et reculer l'horloge du téléphone n'y fait rien.
+- **Rien sur le temps qui reste** (`Config.DISCRET`, Koun Simple seulement) :
+  - pas de message au démarrage ;
+  - pas de date de fin dans le message « l'heure du téléphone a reculé » ;
+  - pas de durée dans le nom de version (réglages du téléphone) ni dans le nom du fichier ;
+  - le message « utilisable jusqu'au » n'est même pas dans le code de l'APK.
+  - À la fin de la période, l'application affiche l'écran « La période d'utilisation est terminée » et ne s'ouvre plus.
+  - Koun et MILLIONS gardent leur comportement.
+- **Contrôles :**
+  - `node outils/verifier_koun_simple.js` : 0 écart. Même verdict que koun.html sur 675 thèmes : 525 de l'archive, avec leurs équipes et leur date, et 150 au hasard. Cela donne 500 victoires, 175 égalités et 459 thèmes avec au moins un badge ;
+  - `node outils/verifier_securite.js` : 0 écart, Koun Simple comprise.
+- **APK :** `android/sortie/koun-simple.apk` (version 2026-12-05, code 26120521). Pour une nouvelle période : `bash android/construire_apk.sh simple HEURES`. La période part alors de la nouvelle construction.
