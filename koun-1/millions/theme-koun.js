@@ -226,17 +226,22 @@
   root.kounCalcCouche = function (v) { calc.couche = v === 'res' ? 'res' : 'base'; calcMaj(); };
   root.kounCalcEffacer = function () { calc.sel = {}; calcMaj(); };
 
-  // Tableau de la chaîne des dérivés (le même que dans koun.html) ; une ligne cliquée affiche ce thème.
+  // Tableau de la chaîne des dérivés (le même que dans koun.html) ; une ligne cliquée affiche ce thème. Migration des pôles sur toute la chaîne (propriétaire,
+  // 2026-12-05 : « Essaie de voir sur toutes les dérivations jusqu'à la boucle finale, les migrations des pôles R ») : figure et front de R1 et de R7 dans chaque
+  // thème, leur relation, leur migration depuis le thème précédent et celle qui referme la boucle (calcul du moteur : KOUN4.migrationDerives).
   function chaine(L0, TD, E) {
-    var b0 = L0.theme.bases, nD = TD.derives.length, lignes = [['Principal', L0.theme.meres, 0]].concat(TD.derives.map(function (m, i) { return ['D' + (i + 1), m, i + 1]; }));
-    var h = '<div class="k-chaine"><div class="k-chaine-t">CHAÎNE DES THÈMES DÉRIVÉS<small>chaque dérivé prend pour mères les figures de M1, M4, M7 et M10 du précédent</small></div><table><tr><th>Thème</th><th>Mères</th><th>Place</th><th>R1 · R7</th><th>Verdict du moteur</th><th>Même figure de base que le principal</th></tr>';
+    var b0 = L0.theme.bases, nD = TD.derives.length, lignes = [['Principal', L0.theme.meres, 0]].concat(TD.derives.map(function (m, i) { return ['D' + (i + 1), m, i + 1]; })), G = M.migrationDerives(L0),
+      pc = function (p, x, d) { return '<div data-p="' + p + '"><span class="k-p' + p.charAt(1) + '">' + p + '</span> ' + esc(K.nom(x.figure)) + ' (' + x.front + ')' + (d ? ' · ' + d.migration + (d.immobile ? ' (immobile)' : '') : '') + '</div>'; },
+      mg = function (d) { return 'R1 ' + d.R1.migration + (d.R1.immobile ? ' (immobile)' : '') + ' · R7 ' + d.R7.migration + (d.R7.immobile ? ' (immobile)' : ''); };
+    var h = '<div class="k-chaine"><div class="k-chaine-t">CHAÎNE DES THÈMES DÉRIVÉS<small>chaque dérivé prend pour mères les figures de M1, M4, M7 et M10 du précédent · R1 reste en M' + G.maisons.R1 + ' et R7 en M' + G.maisons.R7 +
+      ' dans toute la chaîne ; la migration situe le front de chaque pôle par rapport au thème précédent</small></div><table><tr><th>Thème</th><th>Mères</th><th>Place</th><th>R1 · R7<small class="k-duel">figure (front) · migration depuis le thème précédent</small></th><th>Verdict du moteur</th><th>Même figure de base que le principal</th></tr>';
     lignes.forEach(function (x, i) {
-      var Lx = i ? M.lire(x[1]) : L0, d = M.verdict(Lx).decision.resultat, eq = [], k, v = i ? String(i) : 'P';
+      var Lx = i ? M.lire(x[1]) : L0, d = M.verdict(Lx).decision.resultat, eq = [], k, v = i ? String(i) : 'P', t = G.themes[i];
       for (k = 1; k <= 16; k++) if (i && Lx.theme.bases[k] === b0[k]) eq.push('M' + k);
-      h += '<tr class="k-lien' + (etat.vue === v ? ' on' : '') + '" onclick="kounThemeVue(\'' + v + '\')"><td><b>' + x[0] + '</b></td><td title="' + esc(noms(x[1])) + '">' + x[1].join('-') + '</td><td>' + (x[2] >= TD.retour ? 'boucle' : 'avant la boucle') +
-        '</td><td>' + esc(K.nom(Lx.R1.figure)) + ' · ' + esc(K.nom(Lx.R7.figure)) + '</td><td class="' + classeVerdict(d) + '">' + esc(verdictTexte(d, E)) + '</td><td>' + (i ? (eq.join(' ') || 'aucune') : '—') + '</td></tr>';
+      h += '<tr class="k-lien' + (etat.vue === v ? ' on' : '') + '" data-mg="' + i + '" onclick="kounThemeVue(\'' + v + '\')"><td><b>' + x[0] + '</b></td><td title="' + esc(noms(x[1])) + '">' + x[1].join('-') + '</td><td>' + (x[2] >= TD.retour ? 'boucle' : 'avant la boucle') +
+        '</td><td>' + pc('R1', t.R1, t.depuis && t.depuis.R1) + pc('R7', t.R7, t.depuis && t.depuis.R7) + '<small class="k-duel">' + t.duel + '</small></td><td class="' + classeVerdict(d) + '">' + esc(verdictTexte(d, E)) + '</td><td>' + (i ? (eq.join(' ') || 'aucune') : '—') + '</td></tr>';
     });
-    h += '<tr><td><b>Après D' + nD + '</b></td><td colspan="5">la chaîne revient sur ' + (TD.retour ? 'D' + TD.retour : 'le principal') + ' : boucle de ' + TD.longueur + '</td></tr>';
+    h += '<tr data-mg="f"><td><b>Après ' + (nD ? 'D' + nD : 'le principal') + '</b></td><td colspan="5">la chaîne revient sur ' + (TD.retour ? 'D' + TD.retour : 'le principal') + ' : boucle de ' + TD.longueur + ' · migration qui referme la boucle : ' + mg(G.fermeture) + '</td></tr>';
     h += '<tr><td><b>Boucle superposée</b></td><td>' + TD.superposition.join('-') + '</td><td colspan="4">' + (TD.annulee ? 'Populus dans les 16 maisons : les ' + TD.longueur + ' thèmes de la boucle s’annulent' :
       TD.longueur === 2 ? 'mères Populus, z, Populus, z (vrai pour toutes les boucles de 2)' : 'le thème de la boucle lui-même (il est sa propre vérification)') + '</td></tr></table></div>';
     return h;

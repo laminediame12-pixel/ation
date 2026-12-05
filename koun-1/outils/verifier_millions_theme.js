@@ -3,7 +3,8 @@
 // ce qu'elle affiche et on le compare au moteur Koun calculé ici, hors de la page (moteur3/noyau.js, moteur4/moteur.js) :
 //   · dans chaque maison, la base et la résultante dessinées (points), les niveaux activés et leur couleur, le cadre R1/R7 ;
 //   · les onglets (principal, D1 … Dn, dérivés superposés), chaque thème dérivé affiché seul, et la superposition des dérivés ;
-//   · le tableau de la chaîne (mères, place, verdict de chaque thème) et les figures absentes du thème affiché ;
+//   · le tableau de la chaîne (mères, place, verdict de chaque thème ; R1 et R7 avec figure, front, migration depuis le thème précédent et relation ;
+//     la migration qui referme la boucle, 2026-12-05) et les figures absentes du thème affiché ;
 //   · la petite fenêtre du verdict de chaque thème dérivé (nul, ou victoire de l'équipe 1 ou 2 avec les noms saisis), et la liste des verdicts
 //     dans la vue superposée : noms saisis pour les thèmes joués, un seul nom pour les thèmes tirés au hasard, aucun pour les cas particuliers.
 //   · les maisons de calcul (somme des figures), sous les figures absentes : pour des thèmes joués, tirés au hasard et particuliers, dans la vue du
@@ -27,6 +28,14 @@ const joues = [...tous.values()];
 const hasard = Array.from({ length: 300 }, () => [0, 0, 0, 0].map(() => 1 + crypto.randomInt(16)));
 const FIG = N.FIGURES.map(f => f[0]);
 const NIV = n => N.niveaux(n).join('');
+// Migration des pôles sur toute la chaîne (2026-12-05), recalculée ici : chaîne des dérivés (mères M1, M4, M7, M10 du précédent) jusqu'au retour ; pour chaque
+// thème, figure et front de R1 et de R7, migration depuis le thème précédent (« immobile » si la figure ne change pas), relation des deux pôles ; fermeture de la boucle.
+const MIGR = ['même front', 'front prédateur', 'front protecteur', 'front proie'], DUEL = ['même front', 'R7 attaque R1', 'fronts binômes', 'R1 attaque R7'];
+function chaineAttendue(meres) { const ch = [], vu = new Map(), fz = n => (n - 1) % 4, md = x => ((x % 4) + 4) % 4; let x = meres.slice();
+  while (!vu.has(x.join('-'))) { vu.set(x.join('-'), ch.length); ch.push(x); const bb = M.lire(x).theme.bases; x = [bb[1], bb[4], bb[7], bb[10]]; }
+  const ret = vu.get(x.join('-')), Ls = ch.map(m => M.lire(m)), n = Ls.length, pas = (a, c, q) => MIGR[md(fz(c[q].figure) - fz(a[q].figure))] + (a[q].figure === c[q].figure ? ' (immobile)' : '');
+  return { lignes: Ls.map((Lx, i) => ['R1', 'R7'].map(q => q + ' ' + N.nom(Lx[q].figure) + ' (' + 'ABCD'[fz(Lx[q].figure)] + ')' + (i ? ' · ' + pas(Ls[i - 1], Lx, q) : '')).join('') + DUEL[md(fz(Lx.R7.figure) - fz(Lx.R1.figure))]),
+    ferme: 'R1 ' + pas(Ls[n - 1], Ls[ret], 'R1') + ' · R7 ' + pas(Ls[n - 1], Ls[ret], 'R7'), retour: ret ? 'D' + ret : 'le principal' }; }
 const PARNIV = {}; for (let n = 1; n <= 16; n++) PARNIV[NIV(n)] = n;
 const sansDerive = [], retourPrincipal = [];
 for (let a = 1; a <= 16 && (sansDerive.length < 3 || retourPrincipal.length < 3); a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) {
@@ -54,6 +63,7 @@ function lireVue() {
     absTitre: (document.querySelector('#themeWindowInfo .k-abs-t') || {}).textContent || '',
     anciennesCases: document.querySelectorAll('#themeWindowInfo .theme-info-box').length,
     chaine: [...document.querySelectorAll('#kounThemeNote .k-chaine tr.k-lien')].map(tr => [...tr.cells].map(td => td.textContent)),
+    fermeture: (x => x ? x.textContent : '')(document.querySelector('#kounThemeNote .k-chaine tr[data-mg="f"]')),
     avert: !!document.querySelector('#kounThemeBar .k-warn'), err: !!document.querySelector('#themePyramid .k-err'),
     verdict: (v => v ? { r: v.dataset.r, txt: v.textContent } : null)(document.querySelector('#themePyramid .k-vd:not(.k-vd-liste)')),
     liste: [...document.querySelectorAll('#themePyramid .k-vd-li')].map(x => ({ r: x.dataset.r, txt: x.textContent })),
@@ -115,7 +125,7 @@ function controler(nom, q, Ls, D, ecarts) {
   await p.goto('file://' + path.join(R, 'millions/1.html'), { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof run === 'function' && typeof kounThemeWindowUI === 'function' && window.KOUN4, null, { timeout: 30000 });
   let vues = 0;
-  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0, migrations: 0 };
+  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0, migrations: 0, chaines: 0 };
   const EQUIPES = { 'spéciaux': ['', ''], 'joués': ['Barcelone', 'Real Madrid'], 'hasard': ['Al Ahly', ''] };
   for (const [lot, liste] of [['spéciaux', speciaux], ['joués', joues], ['hasard', hasard]]) {
     const E = EQUIPES[lot];
@@ -155,7 +165,7 @@ function controler(nom, q, Ls, D, ecarts) {
       });
       if (nD) {
         controler(nom + ' superposition', r.S, L0, LD, ecarts); vues++;
-        const lignes = [L0].concat(LD), meres = [m].concat(TD.derives);
+        const lignes = [L0].concat(LD), meres = [m].concat(TD.derives), CA = chaineAttendue(m);
         if (r.S.verdict) ecarts.push(nom + ' : fenêtre d\'un seul verdict dans la vue superposée');
         if (r.S.mgFen) ecarts.push(nom + ' : fenêtre de la migration dans la vue superposée');
         if (r.S.liste.length !== nD) ecarts.push(nom + ' : liste des verdicts des dérivés, ' + r.S.liste.length + ' lignes pour ' + nD + ' dérivés');
@@ -165,7 +175,10 @@ function controler(nom, q, Ls, D, ecarts) {
         r.S.chaine.forEach((c, k) => {
           const v = M.verdict(lignes[k]).decision.resultat, place = k >= TD.retour ? 'boucle' : 'avant la boucle';
           if (c[1] !== meres[k].join('-') || c[2] !== place || c[4] !== texteVerdict(v, E)) ecarts.push(nom + ' : ligne ' + c[0] + ' du tableau ' + c.join(' | ') + ', moteur ' + meres[k].join('-') + ' ' + place + ' ' + v);
+          if (c[3] !== CA.lignes[k]) ecarts.push(nom + ' : ligne ' + c[0] + ', pôles « ' + c[3] + ' », attendu « ' + CA.lignes[k] + ' »');
         });
+        if (!r.S.fermeture.includes('revient sur ' + CA.retour + ' ') || !r.S.fermeture.endsWith('migration qui referme la boucle : ' + CA.ferme)) ecarts.push(nom + ' : fermeture de la boucle « ' + r.S.fermeture + ' », attendu « ' + CA.ferme + ' »');
+        stats.chaines++;
       }
       if (r.retour !== 'THÈME PRINCIPAL*') ecarts.push(nom + ' : retour au principal');
     });
@@ -282,7 +295,7 @@ function controler(nom, q, Ls, D, ecarts) {
     }
   }
   await b.close();
-  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés, ' + stats.migrations + ' fenêtres de la migration des pôles');
+  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés, ' + stats.migrations + ' fenêtres de la migration des pôles, ' + stats.chaines + ' chaînes avec la migration des pôles sur tous les dérivés');
   console.log('  thèmes dérivés par thème : ' + JSON.stringify(stats.derives) + ' · figures absentes par thème : ' + JSON.stringify(stats.absentes) + ' · niveaux activés (M1 à M15, thèmes principaux) : ' + stats.actives);
   console.log('Maisons de calcul : ' + statsCalc.themes + ' thèmes, ' + statsCalc.resultats + ' résultats comparés à koun.html (combinaisons proposées et maisons au hasard, couches base et résultante)');
   mesures.forEach(x => console.log('  ' + x));

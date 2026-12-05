@@ -1,6 +1,7 @@
 // Vérifie que chaque condition intégrée s'applique à TOUS les thèmes (les 65 536 combinaisons de mères), sans exception (boucles différentes : règle du propriétaire) :
 //   aucun plantage ; R1 / R7 marque = la règle de marquage (le vainqueur annoncé marque toujours, imposé si sa règle dit le contraire) ; un seul pôle marque → R1 gagne, sauf R1 seul par M11 plein → R7 ; deux marquent = les deux pôles marquent ;
-//   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent ; même front : le départage par le front direct. Usage : node outils/verifier_tout.js
+//   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent ; même front : le départage par le front direct ;
+//   migration des pôles sur toute la chaîne des dérivés : maisons fixes, premier pas = principal → vérification, pas et fermeture de la boucle. Usage : node outils/verifier_tout.js
 const M = require('../moteur4/moteur.js'), err = {}, e = (k, t) => { err[k] = err[k] || { n: 0, ex: t }; err[k].n++; }; let n = 0;
 for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) { const t = [a, b, c, d], s = t.join('-'); n++;
   let L, H; try { L = M.lire(t); H = M.hierarchie(L); M.verdict(L); M.incidentVerdict(L); } catch (x) { e('plantage : ' + x.message, s); continue; }
@@ -39,6 +40,15 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // victoire appuyée par Populus en M15 (2026-12-05) : exactement quand une victoire est annoncée et que M15 est Populus ; qualificatif, jamais une étape qui décide
   if (!!V.decision.appuyee !== ((V.decision.resultat === '1' || V.decision.resultat === '2') && L.theme.bases[15] === 16)) e('victoire appuyée (Populus en M15) : le signal ne suit pas sa condition', s);
   if (V.decision.etape === 'appuyee') e('victoire appuyée : le qualificatif pose la décision', s);
+  // migration des pôles sur toute la chaîne des dérivés (2026-12-05) : les pôles gardent leur maison dans toute la chaîne ; le premier pas est la migration
+  // principal → vérification ; chaque pas est la différence des fronts (mod 4) ; la boucle se referme sur le thème de retour ; information seulement
+  { const G = M.migrationDerives(L), TD = M.themesDerives(L), P = M.migrationPoles(L), fz = f => (f - 1) % 4, md = x => ((x % 4) + 4) % 4, nT = G.themes.length;
+    if (nT !== TD.derives.length + 1 || G.fermeture.vers !== G.themes[TD.retour].id || G.fermeture.de !== G.themes[nT - 1].id) e('migration sur la chaîne : thèmes ou retour', s);
+    if (G.themes.some(x => x.R1.maison !== L.R1.maison || x.R7.maison !== L.R7.maison)) e('migration sur la chaîne : un pôle change de maison', s);
+    if (nT > 1 && (G.themes[1].depuis.R1.migration !== P.R1.migration || G.themes[1].depuis.R7.migration !== P.R7.migration)) e('migration sur la chaîne : premier pas différent de la migration principal → vérification', s);
+    G.themes.forEach((x, i) => { if (x.relation !== md(fz(x.R7.figure) - fz(x.R1.figure))) e('migration sur la chaîne : relation R1-R7', s);
+      if (i) ['R1', 'R7'].forEach(q => { const d = x.depuis[q], y = G.themes[i - 1][q].figure; if (d.relation !== md(fz(x[q].figure) - fz(y)) || d.immobile !== (x[q].figure === y)) e('migration sur la chaîne : pas mal calculé', s); }); });
+    ['R1', 'R7'].forEach(q => { const d = G.fermeture[q]; if (d.de !== G.themes[nT - 1][q].figure || d.vers !== G.themes[TD.retour][q].figure) e('migration sur la chaîne : fermeture de la boucle', s); }); }
   if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e('« deux marquent » différent du marquage final', s);
   if (H.mt1.marqueurs.concat(H.mt2.marqueurs).some(p => !H[p].marque)) e('mi-temps : but pour un pôle qui ne marque pas', s);
   if (H.buts.valeur < (p1 ? 1 : 0) + (p7 ? 1 : 0)) e('buts < pôles qui marquent', s); }

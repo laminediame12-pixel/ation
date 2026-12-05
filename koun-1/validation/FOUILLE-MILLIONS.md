@@ -369,3 +369,26 @@ Propriétaire : « Oui », pour afficher « victoire appuyée (Populus en M15) �
   - `node outils/verifier_tout.js` : les 65 536 thèmes ;
   - `node outils/constantes.js` : 31 chiffres à jour.
 - **APK :** `koun.apk` et `millions.apk` refaits.
+
+## 12. Migration des pôles sur toute la chaîne des dérivés (2026-12-05)
+
+Propriétaire : « Essaie de voir sur toutes les dérivations jusqu'à la boucle finale, les migrations des pôles R. »
+
+- **Moteur :** `KOUN4.migrationDerives`. Pour chaque thème de la chaîne (principal, D1 … Dn), il donne :
+  - la figure et le front de R1 et de R7 (leurs maisons ne changent pas) ;
+  - leur relation : même front, R1 attaque R7, R7 attaque R1 ou fronts binômes ;
+  - la migration de chaque pôle depuis le thème précédent ;
+  - puis la migration qui referme la boucle.
+  
+  C'est une information : la décision 1N2 n'en dépend pas.
+- **Fichier 1, tableau « CHAÎNE DES THÈMES DÉRIVÉS »** (vues des dérivés et vue superposée de la fenêtre THÈME, `millions/theme-koun.js`) :
+  - la colonne R1 · R7 donne une ligne par pôle : « R1 Amissio (B) · front prédateur » ;
+  - sous ces deux lignes, la relation des pôles ;
+  - la ligne « Après Dn » donne la migration qui referme la boucle.
+- **koun.html :** le même tableau, dans la vue « thèmes dérivés ».
+- **Contrôles :**
+  - `node outils/verifier_millions_theme.js` : chaque ligne du tableau et la fermeture de la boucle, recalculées hors du moteur, sur 585 chaînes : 0 écart ;
+  - `node outils/verifier_affichage.js` : 80 thèmes dans la vue « thèmes dérivés » de koun.html, 0 écart ;
+  - `node outils/verifier_tout.js` : les 65 536 thèmes. Les maisons restent fixes, le premier pas est la migration principal → vérification, et les pas comme la fermeture sont bien calculés.
+- **Étude :** `validation/ETUDE-MIGRATION-POLES.md`, § 9.
+- **APK :** `koun.apk` et `millions.apk` refaits.

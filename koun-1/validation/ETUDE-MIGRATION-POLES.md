@@ -7,7 +7,7 @@ Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2) :
 
 ## Définitions
 
-- **Outil :** `node outils/migration_poles.js` (le pôle fixé en M1 : section 9 ; Populus en M15 : section 10).
+- **Outil :** `node outils/migration_poles.js` (le pôle fixé en M1 : section 9 ; Populus en M15 : section 10 ; toute la chaîne des dérivés : section 11).
 - **Thème de vérification :** ses mères sont les figures de M1, M4, M7 et M10 du principal. La première mère ne change pas, donc la rotation non plus : chaque pôle garde sa maison dans les deux thèmes (vérifié sur les 282 matchs).
 - **Migration d'un pôle :** le front de sa figure dans la vérification, situé par rapport à son front dans le principal. Il y a quatre cas :
   - même front ;
@@ -17,6 +17,7 @@ Propriétaire, sur 9-4-1-11 (Celta Vigo – Villarreal, 1-2) :
 - **9-4-1-11 :** R1 passe dans son front prédateur (de A à B), R7 dans son front proie (de D à C).
 - **Matchs :** matchs joués seulement (S13 : `outils/corpus.js`, 282 matchs).
 - **Affichage (2026-12-05) :** le moteur calcule la migration (`KOUN4.migrationPoles`). koun.html la montre sous la pyramide. Le fichier 1 la montre dans la fenêtre THÈME, vues du thème principal et de D1 (voir `validation/FOUILLE-MILLIONS.md`, § 10).
+- **Affichage sur toute la chaîne (2026-12-05) :** le moteur calcule la migration d'un thème dérivé à l'autre (`KOUN4.migrationDerives`). Les deux pages la montrent dans le tableau de la chaîne des dérivés (§ 9 ; `validation/FOUILLE-MILLIONS.md`, § 12).
 
 ## 1. La migration et les résultats
 
@@ -182,4 +183,58 @@ Propriétaire : « Je fais un effort pour établir un principe pour le nul. Vér
 - **Le propriétaire a demandé un signal de victoire nette assurée (§ 5) : il n'y en a pas.** Le moteur n'est pas changé.
 - **Le principe « Populus en M15 » (§ 7) ne donne pas le nul.** Populus en M15 appuie au contraire la victoire annoncée par le moteur : 22 justes sur 26. C'est le signal de victoire le plus net trouvé ici, mais il a été trouvé après coup. Il est intégré le 2026-12-05, avec l'accord du propriétaire, comme qualificatif « victoire appuyée (Populus en M15) » ; la décision 1N2 ne change pas, et son bilan est remesuré à chaque nouveau score.
 - **Le pôle fixé en M1 (§ 6) perd peu, mais fait un tiers de nuls.** Ce qui départage sa victoire du nul ne se trouve ni dans la migration de l'autre pôle, ni dans la lecture par maison : rien n'est intégré.
+- **Sur toute la chaîne des dérivés (§ 9), la migration n'apporte rien de plus.** Le signal du nul est au premier pas. Ce que dit la boucle finale, le moteur le trouve déjà par ses règles de vérification.
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.
+
+## 9. Sur toute la chaîne des dérivés, jusqu'à la boucle finale (2026-12-05)
+
+Propriétaire : « Essaie de voir sur toutes les dérivations jusqu'à la boucle finale, les migrations des pôles R. »
+
+**La chaîne.** Chaque dérivé prend pour mères les figures de M1, M4, M7 et M10 du précédent. La chaîne s'arrête quand elle revient sur un thème déjà vu, et la boucle finale compte 1 thème (point fixe), 2 ou 4.
+
+**Ce qui reste fixe :**
+- M1 ne change jamais, donc R1 et R7 gardent leur maison dans toute la chaîne (vrai pour les 65 536 thèmes) ;
+- seule leur figure change, donc leur front aussi.
+
+**Un pas** est la migration d'un pôle depuis le thème précédent. Le dernier pas referme la boucle.
+
+**9-4-1-11** (Celta Vigo – Villarreal, 1-2) :
+- R1 passe dans son front prédateur à chaque dérivé (A → B → C → D), puis la boucle le ramène dans son front proie (D → C) ;
+- R7 passe deux fois dans son front proie (D → C → B), puis ne bouge plus.
+
+**Les résultats.** Outil : section 11. « Moteur » = verdicts justes du moteur sur ces matchs.
+
+| Cas | Matchs | R1 gagne / nul / R7 gagne | Nuls | Moteur |
+|---|---|---|---|---|
+| R7 passe dans son front proie au premier pas | 76 | 32 / 27 / 17 | **36 %** | 44 |
+| R7 n'y passe que plus loin dans la chaîne | 123 | 59 / 20 / 44 | 16 % | 75 |
+| R1 garde son front dans toute la chaîne | 42 | 21 / 12 / 9 | 29 % | 24 |
+| R7 garde son front dans toute la chaîne | 31 | 11 / 10 / 10 | 32 % | 21 |
+| Les deux gardent leur front | 8 | 3 / 2 / 3 | 25 % | 5 |
+| Boucle finale de 1 (point fixe : les pôles ne bougent plus) | 14 | 4 / 8 / 2 | **57 %** | 11 |
+| Boucle finale de 2 | 123 | 53 / 32 / 38 | 26 % | 72 |
+| Boucle finale de 4 | 145 | 69 / 30 / 46 | 21 % | 85 |
+| Dans toute la boucle finale : R1 et R7 dans le même front | 13 | 8 / 1 / 4 | 8 % | 8 |
+| Dans toute la boucle finale : R1 attaque R7 | 13 | 3 / 8 / 2 | **62 %** | 11 |
+| Dans toute la boucle finale : R7 attaque R1 | 13 | 7 / 2 / 4 | 15 % | 6 |
+| Dans toute la boucle finale : fronts binômes | 29 | 15 / 9 / 5 | 31 % | 19 |
+| Dans toute la boucle finale : boucles différentes (l'un attaque l'autre) | 44 | 16 / 17 / 11 | 39 % (ailleurs 22 %, p = 0,035) | 26 |
+| Tous les matchs | 282 | 126 / 70 / 86 | 25 % | 168 |
+
+**Ce que l'on en tire.**
+- **Le signal du nul est au premier pas.** Quand R7 passe dans son front proie dès la vérification, il y a 36 % de nuls ; quand il n'y passe que plus loin, 16 %. Les pas suivants n'ajoutent rien.
+- **La boucle finale parle, mais le moteur l'entend déjà :**
+  - point fixe, quand plus rien ne bouge : 8 nuls sur 14. C'est la règle « vérification : point fixe → égalité » du moteur (2026-11-28) ;
+  - R1 qui attaque R7 dans toute la boucle : 8 nuls sur 13. Le moteur y annonce 10 égalités (8 justes, par la vérification et n-n) et 3 victoires (3 justes), soit 11 justes sur 13 ;
+  - R1 et R7 dans le même front dans toute la boucle : 1 nul sur 13.
+- **Aucune règle nouvelle :**
+  - 200 règles « → nul » tirées des pas de la chaîne ont été essayées : aucune ne gagne 2 verdicts sur le lot dev ;
+  - 35 façons de rendre une égalité annoncée au verdict d'avant : aucune ne gagne aussi sur jv et nouveau ;
+  - victoire annoncée : seul le premier pas ressort sur dev (vainqueur qui garde son front, 40 justes sur 47). Au contrôle, il ne tient pas : 29 sur 58, contre 34 sur 60 ailleurs.
+- **À suivre :** le point fixe où R1 et R7 sont dans le même front.
+  - 0 nul sur 3. Le moteur y a annoncé 2 égalités, fausses toutes les deux : Sunderland – Tottenham 0-2 et Almería – Sporting Gijón 1-0, lot nouveau.
+  - Le verdict d'avant l'égalité était juste les deux fois.
+  - Ce sont deux cas, vus après coup : rien n'est changé.
+- **Affichage.** Le tableau de la chaîne des dérivés montre, pour chaque thème : R1 et R7 (figure, front, migration depuis le thème précédent), leur relation, et la migration qui referme la boucle. Le calcul vient du moteur (`KOUN4.migrationDerives`).
+  - koun.html : vue « thèmes dérivés » ;
+  - fichier 1 : fenêtre THÈME, vues des dérivés et vue superposée.

@@ -7,7 +7,7 @@
 // Sections : 1) la migration et les résultats ; 2) le nul ; 3) les verdicts du moteur selon la migration ; 4) recherche d'une règle « → nul », choisie sur le
 // lot dev et contrôlée sur jv et nouveau ; 5) refuser les nuls que la migration n'appuie pas ; 6) signal de victoire nette ; 7) le motif croisé avec les signaux
 // du moteur ; 8) chaque pôle dans le front protecteur de l'autre ; 9) le pôle immobile (Puer ou Conjunctio en M1) et la lecture par maison ;
-// 10) le principe « Populus en M15 » pour le nul.
+// 10) le principe « Populus en M15 » pour le nul ; 11) la migration sur toute la chaîne des dérivés, jusqu'à la boucle finale.
 // Usage : node outils/migration_poles.js
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js');
 const res = sc => sc[0] > sc[1] ? '1' : sc[0] < sc[1] ? '2' : 'N', fr = f => (f - 1) % 4, LOTS = ['dev', 'jv', 'nouveau'];
@@ -156,3 +156,54 @@ const nul = l => l.filter(x => x.o === 'N').length;
     ' · le vainqueur annoncé ne perd pas ' + q.filter(r => r.o !== (r.v === '1' ? '2' : '1')).length + ' fois sur ' + q.length + ' · R1 annoncé ' + j(j1(q)) + ' sur ' + j1(q).length + ', R7 annoncé ' + j(q.filter(r => r.v === '2')) + ' sur ' + q.filter(r => r.v === '2').length);
   console.log('     par lot : ' + LOTS.map(x => x + ' ' + j(q.filter(r => r.d.lot === x)) + '/' + q.filter(r => r.d.lot === x).length + ' contre ' + j(o.filter(r => r.d.lot === x)) + '/' + o.filter(r => r.d.lot === x).length).join(' · '));
   const nq = P.filter(r => r.p15 && r.v === 'N'); console.log('   égalité annoncée avec Populus en M15 : juste ' + nq.filter(r => r.o === 'N').length + ' sur ' + nq.length + ' (réel ' + f3(tri(nq)) + ')'); }
+
+// 11. Migration des pôles sur toute la chaîne des dérivés, jusqu'à la boucle finale (propriétaire, 2026-12-05 : « Essaie de voir sur toutes les dérivations jusqu'à
+// la boucle finale, les migrations des pôles R »). Chaque dérivé prend pour mères M1, M4, M7, M10 du précédent ; M1 ne change pas, donc les deux pôles gardent leur
+// maison dans toute la chaîne et seule leur figure change. Calcul du moteur : migrationDerives (un pas = la migration depuis le thème précédent ; le dernier pas
+// referme la boucle). Règles et signaux choisis sur dev, contrôlés sur jv et nouveau.
+{ const Z = rows.map(r => { const G = M.migrationDerives(M.lire(r.d.m)), T = G.themes, bo = T.filter(x => x.boucle);
+    const pas = q => T.slice(1).map(x => x.depuis[q].relation).concat([G.fermeture[q].relation]), garde = q => T.every(x => x[q].front === T[0][q].front);
+    return Object.assign({}, r, { G, l: G.longueur, g1: garde('R1'), g7: garde('R7'), p1: pas('R1'), p7: pas('R7'), rb: [...new Set(bo.map(x => x.relation))].sort().join(''),
+      maisons: T.every(x => x.R1.maison === T[0].R1.maison && x.R7.maison === T[0].R7.maison) }); });
+  const lot3 = l => LOTS.map(x => x + ' ' + f3(tri(l.filter(r => r.d.lot === x)))).join(', '), pc = l => l.length ? Math.round(100 * nul(l) / l.length) + ' %' : '—', j = l => l.filter(r => r.o === r.v).length;
+  const ligne = (n, l) => console.log('   ' + n + ' : ' + f3(tri(l)) + ' (' + l.length + ' matchs, nuls ' + pc(l) + ') · par lot ' + lot3(l) + ' · moteur ' + j(l) + ' justes');
+  console.log('\n11. Migration des pôles sur toute la chaîne des dérivés, jusqu\'à la boucle finale (' + Z.length + ' matchs ; pôles dans la même maison sur toute la chaîne : ' + Z.filter(r => r.maisons).length + ')');
+  const x = Z.find(r => r.d.m.join('-') === '9-4-1-11');
+  console.log('   9-4-1-11 (Celta Vigo – Villarreal, 1-2), fronts de R1 / R7 : ' + x.G.themes.map(t => t.id + ' ' + t.R1.front + '/' + t.R7.front).join(' → ') + ' → retour sur ' + x.G.fermeture.vers +
+    ' · R1 : ' + x.p1.map(k => REL[k]).join(', ') + ' · R7 : ' + x.p7.map(k => REL[k]).join(', '));
+  console.log('   R1 gagne / nul / R7 gagne (nuls sur les 282 : ' + nul(Z) + ', ' + pc(Z) + ') :');
+  ligne('R1 garde son front dans toute la chaîne', Z.filter(r => r.g1)); ligne('R7 garde son front dans toute la chaîne', Z.filter(r => r.g7)); ligne('les deux gardent leur front', Z.filter(r => r.g1 && r.g7));
+  ligne('R7 passe dans son front proie au premier pas', Z.filter(r => r.p7[0] === 3)); ligne('R7 passe dans son front proie plus loin seulement', Z.filter(r => r.p7[0] !== 3 && r.p7.slice(1).includes(3)));
+  [1, 2, 4].forEach(k => ligne('boucle finale de ' + k + (k === 1 ? ' (point fixe : les pôles ne bougent plus)' : ''), Z.filter(r => r.l === k)));
+  console.log('   relation de R1 et R7, la même dans tous les thèmes de la boucle finale :');
+  [['0', 'même front'], ['3', 'R1 attaque R7'], ['1', 'R7 attaque R1'], ['2', 'fronts binômes']].forEach(([k, n]) => ligne('  ' + n, Z.filter(r => r.rb === k)));
+  const bd = Z.filter(r => /^[13]+$/.test(r.rb)), ail = Z.filter(r => !/^[13]+$/.test(r.rb));
+  ligne('  boucles différentes dans toute la boucle (l\'un attaque l\'autre)', bd);
+  console.log('     ailleurs, nuls ' + nul(ail) + ' sur ' + ail.length + ' · p = ' + pf(fisher(nul(bd), bd.length - nul(bd), nul(ail), ail.length - nul(ail))));
+  const a3 = Z.filter(r => r.rb === '3'), N3 = a3.filter(r => r.v === 'N');
+  console.log('   R1 attaque R7 dans toute la boucle : le moteur y annonce ' + N3.length + ' égalités (' + j(N3) + ' justes ; règles : ' + [...new Set(N3.map(r => r.type))].join(', ') + ') et ' + (a3.length - N3.length) + ' victoires (' + j(a3.filter(r => r.v !== 'N')) + ' justes)');
+  const pf0 = Z.filter(r => r.l === 1);
+  console.log('   point fixe, selon la relation des pôles : ' + [['3', 'R1 attaque R7'], ['0', 'même front'], ['1', 'R7 attaque R1'], ['2', 'fronts binômes']].map(([k, n]) => n + ' ' + f3(tri(pf0.filter(r => r.rb === k)))).join(' · '));
+  const m0 = pf0.filter(r => r.rb === '0' && r.v === 'N');
+  console.log('     même front : ' + m0.length + ' égalités annoncées, ' + j(m0) + ' justes ; le verdict d\'avant l\'égalité était juste ' + m0.filter(r => r.avant === r.o).length + ' fois (' + m0.map(r => r.d.nom + ' ' + r.d.sc.join('-') + ', ' + r.d.lot).join(' ; ') + ')');
+  // règles « → nul » sur les victoires annoncées et égalités rendues au verdict d'avant, tirées des pas de la chaîne
+  const fam = { 'pas de R1': r => r.p1.join(''), 'pas de R7': r => r.p7.join(''), 'pas dans la boucle, R1 / R7': r => r.p1.slice(-r.l).sort().join('') + '/' + r.p7.slice(-r.l).sort().join(''),
+    'deuxième pas, R1 × R7': r => r.p1[1] + '-' + r.p7[1], 'relation dans la boucle': r => r.rb, 'boucle finale': r => r.l, 'R1 garde son front': r => r.g1, 'R7 garde son front': r => r.g7 };
+  const cibles = { '1 ou 2': v => v === '1' || v === '2', '1': v => v === '1', '2': v => v === '2' }, gain = l => nul(l) - j(l), g2 = l => l.filter(r => r.avant === r.o).length - nul(l), o1 = [], o2 = [];
+  for (const [fn, f] of Object.entries(fam)) for (const c of [...new Set(Z.map(f))]) {
+    for (const [tn, t] of Object.entries(cibles)) { const q = Z.filter(r => f(r) === c && t(r.v)); if (q.length >= 3) o1.push({ fn, c, tn, n: q.length, g: LOTS.map(l => gain(q.filter(r => r.d.lot === l))) }); }
+    const q = Z.filter(r => f(r) === c && r.v === 'N' && r.avant); if (q.length >= 3) o2.push({ fn, c, n: q.length, g: LOTS.map(l => g2(q.filter(r => r.d.lot === l))) }); }
+  const tient = y => y.g[0] >= 2 && y.g[1] >= 0 && y.g[2] >= 0 && y.g[1] + y.g[2] > 0;
+  console.log('   règles « → nul » tirées de la chaîne : ' + o1.length + ' essayées · gain d\'au moins 2 sur dev : ' + o1.filter(y => y.g[0] >= 2).length + ' · qui gagnent aussi sur jv et nouveau : ' + o1.filter(tient).length);
+  o1.filter(y => y.g[0] >= 2).forEach(y => console.log('     ' + y.fn + ' = ' + y.c + ', victoire de ' + y.tn + ' annoncée (' + y.n + ' matchs) : gain dev ' + y.g[0] + ', jv ' + y.g[1] + ', nouveau ' + y.g[2]));
+  console.log('   égalités annoncées rendues au verdict d\'avant : ' + o2.length + ' essayées · gain d\'au moins 2 sur dev : ' + o2.filter(y => y.g[0] >= 2).length + ' · qui gagnent aussi sur jv et nouveau : ' + o2.filter(tient).length);
+  // victoires annoncées : le vainqueur annoncé et le perdant, pas à pas
+  const W = Z.filter(r => r.v !== 'N').map(r => Object.assign({}, r, { pw: r.v === '1' ? r.p1 : r.p7, pp: r.v === '1' ? r.p7 : r.p1, gw: r.v === '1' ? r.g1 : r.g7 }));
+  const fw = { 'premier pas du vainqueur annoncé': r => REL[r.pw[0]], 'premier pas du perdant': r => REL[r.pp[0]], 'deuxième pas du vainqueur': r => REL[r.pw[1]], 'deuxième pas du perdant': r => REL[r.pp[1]],
+    'le vainqueur garde son front partout': r => r.gw, 'pas du vainqueur dans la boucle': r => r.pw.slice(-r.l).sort().join(''), 'relation dans la boucle': r => r.rb };
+  let nb = 0; const bons = [];
+  for (const [fn, f] of Object.entries(fw)) for (const c of [...new Set(W.map(f))]) {
+    const dv = W.filter(r => r.d.lot === 'dev' && f(r) === c), dO = W.filter(r => r.d.lot === 'dev' && f(r) !== c), ct = W.filter(r => r.d.lot !== 'dev' && f(r) === c), cO = W.filter(r => r.d.lot !== 'dev' && f(r) !== c);
+    if (dv.length < 5) continue; nb++; const pd = fisher(j(dv), dv.length - j(dv), j(dO), dO.length - j(dO));
+    if (pd < 0.05 && j(dv) / dv.length > j(dO) / dO.length) bons.push(fn + ' = ' + c + ' : dev ' + j(dv) + '/' + dv.length + ' (p = ' + pf(pd) + '), contrôle ' + j(ct) + '/' + ct.length + ' contre ' + j(cO) + '/' + cO.length); }
+  console.log('   victoires annoncées (' + j(W) + '/' + W.length + ' justes) : ' + nb + ' signaux essayés · plus sûrs sur dev (p < 0,05) : ' + (bons.length ? bons.join(' ; ') : 'aucun')); }
