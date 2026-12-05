@@ -415,3 +415,24 @@ Propriétaire : « D'après tout ce qu'on a étudié, fouille pour mettre un ou 
   - `node outils/constantes.js` : 32 chiffres à jour ;
   - `node outils/victoire_assuree.js` : le bilan par cas et par lot.
 - **APK :** `koun.apk` et `millions.apk` refaits.
+
+## 14. Structure atomique dans la fenêtre RÉSULTANTE (2026-12-05)
+
+Propriétaire : « Maintenant on crée une cartographie du nom de structure atomique. La représentation : trois cercles, petit, moyen et grand. Cercle grand : les 8 premières figures y sont gravées ; le moyen : les 4 suivantes en respectant les dispositions, exemple M1 et M2 donnent M9, M9 doit être entre et sous M1 et M2. Ainsi de suite. »
+
+- **Le dessin :**
+  - grand cercle : M1 à M8 ;
+  - cercle moyen : M9 à M12, chacune entre et sous ses deux figures ;
+  - petit cercle : M13 et M14 ;
+  - noyau : M15 ; M16 (M15 + M1) entre le noyau et M1.
+  
+  Le détail est dans `moteur3/STRUCTURE-ATOMIQUE.md`.
+- **koun.html :** section « Structure atomique », sous le « Cercle des fronts » (`node outils/atome_page.js`).
+- **Fenêtre RÉSULTANTE du fichier 1 :**
+  - le même dessin, en troisième schéma, avec le thème principal de la page (`python3 outils/millions_resultante.py`) ;
+  - titre : « RÉSULTANTE — CERCLE, CARTOGRAPHIE DES FRONTS ET STRUCTURE ATOMIQUE ».
+- **Contrôles :**
+  - `node outils/verifier_atome.js` : 587 thèmes dans koun.html et 151 dans le fichier 1 (même dessin), gestes, calculs de la page, mise en page 390 et 1 400 px : 0 écart ;
+  - `node outils/verifier_millions_resultante.js` et `node outils/verifier_millions_barre.js` : 0 écart.
+- **APK :** `koun.apk` et `millions.apk` refaits.
+

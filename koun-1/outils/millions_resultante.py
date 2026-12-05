@@ -1,13 +1,14 @@
 # Fenêtre « RÉSULTANTE » de la page MILLIONS (millions/1.html), demande du propriétaire du 2026-12-04 :
-# « Le bouton RÉSULTANTE : c'est ici qu'on va mettre les schémas Cercle des fronts, cartographie des fronts. »
-# 1. Fabrique millions/schemas-koun.js à partir des deux scripts de koun.html (cercle des fronts, cartographie des fronts). La logique est
+# « Le bouton RÉSULTANTE : c'est ici qu'on va mettre les schémas Cercle des fronts, cartographie des fronts. » ; le 2026-12-05, la cartographie
+# « Structure atomique » s'y ajoute (koun.html, outils/atome_page.js).
+# 1. Fabrique millions/schemas-koun.js à partir des trois scripts de koun.html (cercle des fronts, cartographie des fronts, structure atomique). La logique est
 #    recopiée telle quelle ; seuls changent les identifiants et les classes (préfixés kc, pour ne rien heurter dans la page) et les noms
-#    globaux (KOUN_CERCLE, KOUN_CARTO). Chaque remplacement est compté : si koun.html change de forme, l'outil s'arrête au lieu de deviner.
+#    globaux (KOUN_CERCLE, KOUN_CARTO, KOUN_ATOME). Chaque remplacement est compté : si koun.html change de forme, l'outil s'arrête au lieu de deviner.
 # 2. Recopie ce fichier dans 1.html (bloc <!--KOUN-SCHEMAS-->, après le bloc du thème), ajoute la fenêtre RÉSULTANTE (bloc
 #    <!--KOUN-RESULTANTE-->, avec la feuille de choix d'une figure de la cartographie) et son style, branche le bouton RÉSULTANTE de la barre,
 #    et met la fenêtre à jour à chaque calcul du thème principal. Les fenêtres THÈME, CARRÉ et BASE ferment la fenêtre RÉSULTANTE, et
-#    inversement. Les deux schémas reçoivent les quatre mères du thème principal de la page ; ils les lisent avec le noyau Koun.
-# À passer après outils/millions_verdict.py, outils/millions_theme.py et outils/millions_carre.py. Chaque retouche : déjà faite → ignorée ;
+#    inversement. Les trois schémas reçoivent les quatre mères du thème principal de la page ; ils les lisent avec le noyau Koun.
+# À passer après outils/millions_verdict.py, outils/millions_theme.py et outils/millions_carre.py, et après outils/atome_page.js (koun.html). Chaque retouche : déjà faite → ignorée ;
 # sinon le texte d'origine doit être présent une seule fois. Contrôle : node outils/verifier_millions_resultante.js
 import re
 D = '/home/user/ation/koun-1/'
@@ -18,8 +19,10 @@ k = open(D + 'koun.html', encoding='utf-8').read()
 sc = [m.group(1) for m in re.finditer(r'<script[^>]*>(.*?)</script>', k, re.S)]
 carto = [x for x in sc if 'window.CARTO=' in x]
 cercle = [x for x in sc if 'window.CERCLE=' in x and 'cfSvg' in x]
+atome = [x for x in sc if 'window.ATOME=' in x and 'atSvg' in x]
 assert len(carto) == 1 and len(cercle) == 1, 'koun.html : scripts du cercle et de la cartographie introuvables'
-carto, cercle = carto[0], cercle[0]
+assert len(atome) == 1, 'koun.html : script de la structure atomique introuvable (node outils/atome_page.js)'
+carto, cercle, atome = carto[0], cercle[0], atome[0]
 
 
 def renomme(src, paires, nom):
@@ -61,9 +64,20 @@ carto = renomme(carto, [
     ('<span class="pkd">', '<span class="kc-pkd">', 1),
     ('window.CARTO=', 'window.KOUN_CARTO=', 1),
 ], 'carto')
-for nom, src in (('cercle', cercle), ('carto', carto)):
+atome = renomme(atome, [
+    ("document.getElementById('atSvg')", "document.getElementById('kcAtomeSvg')", 2),
+    ("document.getElementById('atIns')", "document.getElementById('kcAtomeIns')", 1),
+    ("document.getElementById('atListe')", "document.getElementById('kcAtomeListe')", 1),
+    ('<marker id="ato"', '<marker id="kcAto"', 1),
+    ('url(#ato)', 'url(#kcAto)', 2),
+    ('<g class="ap" ', '<g class="kc-ap" ', 1),
+    ("closest('g.ap')", "closest('g.kc-ap')", 1),
+    ('window.ATOME=', 'window.KOUN_ATOME=', 1),
+], 'atome')
+for nom, src in (('cercle', cercle), ('carto', carto), ('atome', atome)):
     assert '</script' not in src.lower() and '<!--' not in src, nom
-    for vieux in ("'g'", "'mode'", 'ovPk', 'pkClose', 'pkRaz', 'cartoRaz', "'carto'", 'cfSvg', 'cfIns', '#cfo', 'window.CERCLE', 'window.CARTO'):
+    for vieux in ("'g'", "'mode'", 'ovPk', 'pkClose', 'pkRaz', 'cartoRaz', "'carto'", 'cfSvg', 'cfIns', '#cfo', 'window.CERCLE', 'window.CARTO',
+                  "'atSvg'", "'atIns'", "'atListe'", '#ato)', '"ato"', 'window.ATOME'):
         assert vieux not in src, nom + ' garde ' + vieux
     # aucune autre classe que celles renommées ne doit sortir des schémas (sinon elle n'aurait pas de style dans la page)
     for c in re.findall(r'class="([^"\']+)', src):
@@ -72,8 +86,9 @@ for nom, src in (('cercle', cercle), ('carto', carto)):
 ENTETE = '''/* koun — schémas des fronts de la fenêtre « RÉSULTANTE » de la page MILLIONS (millions/1.html).
    Demande du propriétaire (2026-12-04) : « Le bouton RÉSULTANTE : c'est ici qu'on va mettre les schémas Cercle des fronts, cartographie des fronts. »
    Fichier fabriqué par outils/millions_resultante.py, qui le recopie aussi dans 1.html : ne pas le modifier à la main.
-   Les deux schémas sont ceux de koun.html, logique inchangée ; seuls les identifiants et les classes sont préfixés (kc…), et leurs points
-   d'entrée s'appellent KOUN_CERCLE.maj(mères) et KOUN_CARTO.maj(mères). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
+   Le 2026-12-05, la cartographie « Structure atomique » s'y ajoute (koun.html, outils/atome_page.js).
+   Les trois schémas sont ceux de koun.html, logique inchangée ; seuls les identifiants et les classes sont préfixés (kc…), et leurs points
+   d'entrée s'appellent KOUN_CERCLE.maj(mères), KOUN_CARTO.maj(mères) et KOUN_ATOME.maj(mères). Ils lisent le thème avec le noyau Koun (KOUN_NOYAU) : la page leur
    donne les quatre mères de son thème principal (kounSchemasMaj, à la fin de ce fichier). */
 '''
 FIN = '''
@@ -96,6 +111,7 @@ FIN = '''
     if (info) info.textContent = 'Thème principal · mères ' + m.join('-') + ' : ' + m.map(function (n) { return K.nom(n); }).join(', ');
     if (root.KOUN_CERCLE) root.KOUN_CERCLE.maj(m);
     if (root.KOUN_CARTO) root.KOUN_CARTO.maj(m);
+    if (root.KOUN_ATOME) root.KOUN_ATOME.maj(m);
   };
   root.openResultWindow = function () {
     ['closeThemeWindow', 'closeSquareWindow', 'closeBaseWindow'].forEach(function (f) { if (typeof root[f] === 'function') root[f](); });
@@ -122,7 +138,8 @@ FIN = '''
   if (f) f.addEventListener('click', root.closeResultWindow);
 })(typeof window !== 'undefined' ? window : globalThis);
 '''
-module = ENTETE + '\n/* ─── Cercle des fronts (koun.html) ─── */\n' + cercle.strip() + '\n\n/* ─── Cartographie des fronts (koun.html) ─── */\n' + carto.strip() + '\n' + FIN
+module = (ENTETE + '\n/* ─── Cercle des fronts (koun.html) ─── */\n' + cercle.strip() + '\n\n/* ─── Cartographie des fronts (koun.html) ─── */\n' + carto.strip()
+          + '\n\n/* ─── Structure atomique (koun.html) ─── */\n' + atome.strip() + '\n' + FIN)
 open(D + 'millions/schemas-koun.js', 'w', encoding='utf-8').write(module)
 
 # ─── 2. millions/1.html ───
@@ -202,8 +219,17 @@ STYLE = ('<style id="koun-resultante-style">'
   '.kc-pkd{display:flex;flex-direction:column;gap:2px;min-width:20px}'
   '.kc-rw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}'
   '.kc-b{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}'
+  # structure atomique (règles de #atome dans koun.html)
+  '#kcAtome svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}'
+  '#kcAtome svg text{fill:var(--tx);font-family:system-ui,sans-serif}#kcAtome g.kc-ap{cursor:pointer}'
+  '#kcAtome details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}#kcAtome details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}'
+  '#kcAtome .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}'
+  '#kcAtome .kc-lg2{font-size:12px;color:var(--mu);text-align:center;line-height:1.6}'
+  '#kcAtome .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcAtome .kc-ins>b:first-child{color:#7ceaff}'
+  '#kcAtome .kc-atl{font-size:13px;line-height:1.7;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcAtome .kc-atl div>b:first-child{color:#7ceaff}'
   '@media(max-width:700px){#kcCarto .kc-grid{grid-template-columns:1fr}#resultWindow .kc-bloc{padding:0 8px}'
-  '#kcCarto .kc-fr{padding:6px}#kcCercle .kc-lg2{font-size:11px}#kcCercle .kc-ins{font-size:12px}}'
+  '#kcCarto .kc-fr{padding:6px}#kcCercle .kc-lg2{font-size:11px}#kcCercle .kc-ins{font-size:12px}'
+  '#kcAtome .kc-lg2{font-size:11px}#kcAtome .kc-ins,#kcAtome .kc-atl{font-size:12px}}'
   '</style>\n')
 m = re.search(r'<style id="koun-resultante-style">.*?</style>\n', s, re.S)
 if m:
@@ -217,7 +243,7 @@ FENETRE = '''<section class="theme-window result-window" id="resultWindow" aria-
   <div class="theme-window-inner result-window-inner">
     <div class="theme-window-head">
       <div>
-        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE ET CARTOGRAPHIE DES FRONTS</div>
+        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE, CARTOGRAPHIE DES FRONTS ET STRUCTURE ATOMIQUE</div>
         <div class="theme-window-sub">MOTEUR KOUN · SCHÉMAS DE KOUN.HTML · BASE, RÉSULTANTE ET FRONTS · LIÉS AU THÈME PRINCIPAL</div>
       </div>
       <button class="btn blue" id="resultWindowClose" type="button">FERMER</button>
@@ -227,11 +253,27 @@ FENETRE = '''<section class="theme-window result-window" id="resultWindow" aria-
       <div id="kcTheme" class="kc-theme"></div>
       <details class="kc-bloc" id="kcCercle" open><summary>CERCLE DES FRONTS</summary><svg id="kcCercleSvg" viewBox="-120 0 880 620" role="img" aria-label="Cercle des fronts"></svg><div class="kc-lg2"><span style="color:#ef4444">▬</span> A Feu <span style="color:#eab308">▬</span> B Air <span style="color:#3b82f6">▬</span> C Eau <span style="color:#94a3b8">▬</span> D Terre <span style="color:#16a34a">▬</span> chez elle (maison de repos)<br>Rond : la maison · à côté : la base · en dehors : « base=résultante » · anneau bleu : R1 · anneau rouge : R7 · 💔 : la figure est dans la maison de son antagoniste · trait orange plein : d'où vient la maison touchée · pointillé : ce qu'elle donne</div><div class="kc-ins" id="kcCercleIns">Touche une maison pour voir sa base, sa résultante et sa dérivation.</div></details>
       <details class="kc-bloc" id="kcCarto" open><summary>CARTOGRAPHIE DES FRONTS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Chaque front est une boucle de 4 figures. Les figures miroir (k et k+8) sont face à face, avec leurs 4 niveaux d'activation (Feu, Air, Eau, Terre) en regard. Le thème principal de la page s'applique à la carte.</p></details><div class="kc-bar"><select id="kcMode" aria-label="Carte à afficher"><option value="fronts">Les 4 fronts</option><option value="sommes">Sommes de deux fronts (A+B … D+C)</option><option value="reel">Thème réel (vraies bases dans les maisons)</option></select><button type="button" id="kcRaz">Rétablir les figures</button></div><div class="kc-lg"><span><i style="background:#ef4444"></i>Feu</span><span><i style="background:#eab308"></i>Air</span><span><i style="background:#3b82f6"></i>Eau</span><span><i style="background:#94a3b8"></i>Terre</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><details class="kc-exp"><summary>Lire la carte</summary><div class="kc-lg"><span>Croix : haut f, droite f+4, bas f+8, gauche f+12 (maisons au repos). Dans chaque branche, de l'extérieur vers le centre : anneau rouge, la figure de base (l'antagoniste n−3 de la maison) ; anneau jaune, la figure de la maison au repos ; anneau vert, la résultante (base + maison). La résultante décide, niveau par niveau, si la liaison est saturée (2, trait épais) ou non (1, tireté). Les liaisons relient les résultantes opposées ; chaque moitié porte l'état de sa résultante. Le nœud Mh est l'intersection qui détermine l'action ; le niveau Terre de la résultante de la maison h la concrétise. Point plein : deux liens saturés qui se croisent et Terre de la résultante à 2 points (action concrétisée) ; anneau plein avec un point au centre : deux liens saturés mais Terre à 1 point (action en puissance, non concrétisée) ; anneau tireté : deux non saturés ; petit point : un de chaque. La Terre dévie : du haut (f) vers la droite (f+4), du bas (f+8) vers la gauche (f+12) ; le coin n'est pas une intersection. Avec un thème : cadre bleu R1, rouge R7, tireté = figure absente du thème, 💔 = l'antagoniste est bien en base dans cette maison.</span></div></details><div class="kc-grid" id="kcGrille"></div></details>
+      @@ATOME@@
     </div>
   </div>
 </section>
 <div class="kc-ov" id="kcPk" hidden><div class="kc-sh" role="dialog" aria-label="Choisir une figure"><h2 id="kcPkT"></h2><div class="kc-sm">Choisis une figure : la résultante, les niveaux saturés et les liaisons se recalculent. Base + maison au repos = résultante ; modifier la résultante recalcule la maison au repos.</div><div class="kc-pkg" id="kcPkG"></div><div class="kc-rw"><button type="button" class="kc-b" id="kcPkRaz">Rétablir cette figure</button><button type="button" class="kc-b" id="kcPkClose">Fermer</button></div></div></div>
 '''
+# Le bloc de la structure atomique : la section de koun.html, identifiants et classes préfixés (kc), ouverte, titre en capitales.
+ma = re.search(r'<!--ATOME--><details id="atome">(.*?)</details><!--/ATOME-->', k, re.S)
+assert ma, 'koun.html : section de la structure atomique introuvable (node outils/atome_page.js)'
+at = '<details id="atome">' + ma.group(1) + '</details>'
+for a, b, n in [('<details id="atome"><summary>Structure atomique</summary>', '<details class="kc-bloc" id="kcAtome" open><summary>STRUCTURE ATOMIQUE</summary>', 1),
+                ('<details class="exp">', '<details class="kc-exp">', 1), ('<p class="s">', '<p class="kc-s">', 1),
+                ('<svg id="atSvg" ', '<svg id="kcAtomeSvg" ', 1), ('<div class="lg2">', '<div class="kc-lg2">', 1),
+                ('<div class="ins" id="atIns">', '<div class="kc-ins" id="kcAtomeIns">', 1), ('<div class="atl" id="atListe">', '<div class="kc-atl" id="kcAtomeListe">', 1),
+                ("Le thème saisi plus haut s'applique.", "Le thème principal de la page s'applique.", 1)]:
+    c = at.count(a)
+    assert c == n, 'structure atomique : « %s » trouvé %d fois, attendu %d' % (a, c, n)
+    at = at.replace(a, b)
+for c in re.findall(r'class="([^"]+)"', at):
+    assert c.startswith('kc-'), 'structure atomique : classe non préfixée ' + c
+FENETRE = FENETRE.replace('@@ATOME@@', at)
 bloc('KOUN-RESULTANTE', FENETRE, '<section class="archive-panel" id="archivePanel">')
 bloc('KOUN-SCHEMAS', '<script id="koun-schemas">\n' + module + '</script>\n', '<script>\n')
 # le bloc des schémas doit suivre celui du thème (le noyau Koun est chargé avant) et précéder le script principal de la page ;
