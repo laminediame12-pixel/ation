@@ -313,6 +313,7 @@ Propriétaire : « Tu violes la règle du surveillant. On travaille sur le prés
   - Ces deux consignes signalent, elles ne changent aucun verdict (détail : `validation/CONDITIONS-DU-VERDICT.md`).
   - Sur 9-4-4-8, le panneau montre maintenant S20 ✖, S21 ⚠, et S11 ✖ avec le score 3-2.
 - **Version 1.4.1 (2026-12-05) :** le surveillant connaît le qualificatif « victoire appuyée par Populus en M15 ». S10 vérifie que la page l'affiche : le badge dans koun.html, le libellé dans le fichier 1. Voir § 11.
+- **Version 1.4.2 (2026-12-05) :** le surveillant connaît le qualificatif « victoire assurée ». S10 vérifie que la page l'affiche : le badge « ✔ Assurée » dans koun.html, « · assurée » dans le libellé du fichier 1. Voir § 13.
 - **Équipes et date :** ce sont celles du calcul, celles avec lesquelles le verdict affiché a été calculé.
 - **Lignes lues :** les lignes du panneau Koun portent un repère `data-l` (`millions/pont-koun.js`). Le surveillant recalcule chaque ligne depuis le moteur (`attenduMillions`) et la compare au texte affiché.
 - **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 109 thèmes : 0 écart, et S10 respectée pour les 1 109. Sur les 244 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 102 démentis par le score (dont 9-4-4-8, 3-2) ; aucun score n'est inscrit pour un match à venir.
@@ -391,4 +392,26 @@ Propriétaire : « Essaie de voir sur toutes les dérivations jusqu'à la boucle
   - `node outils/verifier_affichage.js` : 80 thèmes dans la vue « thèmes dérivés » de koun.html, 0 écart ;
   - `node outils/verifier_tout.js` : les 65 536 thèmes. Les maisons restent fixes, le premier pas est la migration principal → vérification, et les pas comme la fermeture sont bien calculés.
 - **Étude :** `validation/ETUDE-MIGRATION-POLES.md`, § 9.
+- **APK :** `koun.apk` et `millions.apk` refaits.
+
+## 13. Victoire assurée (2026-12-05)
+
+Propriétaire : « D'après tout ce qu'on a étudié, fouille pour mettre un ou des cas de victoire assurée sans contestation. »
+
+- **Résultat de la fouille :** aucune victoire n'est sûre à 100 % sur les matchs joués. Deux cas s'en approchent : 29 victoires sur 31, et le vainqueur annoncé n'a perdu qu'une fois (126 premiers et jamais vus 25/25, après le dernier réglage 4/6).
+- **Moteur :** `V.decision.assuree`, qualificatif seulement : la décision ne change pas.
+  - Cas « appuyee » : Populus en M15 et aucun dérivé n'annonce le perdant, 12 sur 13.
+  - Cas « attaque » : victoire nette du pôle attaqué, 17 sur 18.
+  - Détail : `validation/CONDITIONS-DU-VERDICT.md` et `validation/ETUDE-VICTOIRE-ASSUREE.md`.
+- **Panneau Koun du fichier 1** (`millions/pont-koun.js`) :
+  - le libellé se termine par « · assurée » ;
+  - l'explication du moteur donne le cas et son bilan ;
+  - la trace montre l'étape « victoire assurée (qualificatif) ».
+- **koun.html :** badge vert « ✔ Assurée » à côté du verdict, le texte du moteur en infobulle.
+- **Surveillant 1.4.2 :** il connaît cette étape et vérifie le libellé et le badge (S10).
+- **Contrôles :**
+  - `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js`, `node outils/verifier_millions_theme.js` et `node outils/verifier_affichage.js` : 0 écart ;
+  - `node outils/verifier_tout.js` : les deux cas recalculés sans le code du moteur, sur les 65 536 thèmes ;
+  - `node outils/constantes.js` : 32 chiffres à jour ;
+  - `node outils/victoire_assuree.js` : le bilan par cas et par lot.
 - **APK :** `koun.apk` et `millions.apk` refaits.

@@ -68,6 +68,24 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
   - le surveillant 1.4.1 vérifie que la page l'affiche (S10) ;
   - `outils/verifier_tout.js` vérifie, sur les 65 536 thèmes, qu'il suit exactement sa condition et ne pose jamais la décision.
 
+**Qualificatif « victoire assurée »** (2026-12-05 ; propriétaire : « D'après tout ce qu'on a étudié, fouille pour mettre un ou des cas de victoire assurée sans contestation » ; en cours d'étude ; la décision ne change pas). Aucune victoire n'est sûre à 100 % sur les matchs joués. Le qualificatif est donné dans les deux cas les plus sûrs trouvés, qui ne se recouvrent pas :
+- **Cas « appuyee » :** la victoire est appuyée par Populus en M15, et aucun thème de la chaîne des dérivés (verdict complet de chaque dérivé) n'annonce le perdant. Matchs joués : 12 victoires sur 13, le vainqueur annoncé n'a jamais perdu (un nul : Brentford – Arsenal 1-1).
+- **Cas « attaque » :** victoire nette du pôle attaqué. R1 et R7 sont dans des boucles différentes, le front du perdant attaque celui du vainqueur, et la victoire est nette. Matchs joués : 17 victoires sur 18 (une défaite : Bahia – Atlético-MG 2-1).
+- **Les deux cas :** 29 victoires sur 31, le vainqueur annoncé n'a perdu qu'une fois.
+  - 126 premiers 15/15, jamais vus 10/10, matchs joués après le dernier réglage 4/6.
+  - Autres victoires annoncées : 108 sur 189.
+  - Si un thème est dans les deux cas, c'est le cas « appuyee » qui est nommé.
+  - Quand la vérification contredit aussi la victoire, le texte le dit : une victoire assurée contredite a tenu 10 fois sur 10.
+  - Les chiffres sont tenus par `outils/constantes.js`.
+- **Affichage :**
+  - koun.html : badge « ✔ Assurée » à côté du verdict, le texte du moteur en infobulle ;
+  - fichier 1 : « · assurée » dans le libellé du panneau Koun ;
+  - dans les deux pages, le texte du moteur s'ajoute à l'explication, et l'étape « assuree » à la trace.
+- **Contrôles :**
+  - le surveillant 1.4.2 vérifie que la page l'affiche (S10) ;
+  - `outils/verifier_tout.js` recalcule les deux cas sans le code du moteur, sur les 65 536 thèmes, et vérifie que le qualificatif ne pose jamais la décision.
+- **Étude :** `validation/ETUDE-VICTOIRE-ASSUREE.md` ; outil : `node outils/victoire_assuree.js`.
+
 ## 2. Deux marquent (`hierarchie` → `deux`)
 **Oui** seulement si R1 **et** R7 marquent selon la règle de marquage (partie 3). Sinon Non.
 Ce qu'elle impose : Oui → les deux pôles marquent ; Non → le perdant ne marque pas.

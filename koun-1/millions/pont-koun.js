@@ -14,7 +14,7 @@
     'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche',
     'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)',
     confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)',
-    appuyee: 'victoire appuyée par Populus en M15 (qualificatif)'
+    appuyee: 'victoire appuyée par Populus en M15 (qualificatif)', assuree: 'victoire assurée (qualificatif)'
   };
   var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
   var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
@@ -38,7 +38,7 @@
       meres: m, version: M.version, mode: L.mode,
       R1: { maison: L.R1.maison, figure: K.nom(L.R1.figure) }, R7: { maison: L.R7.maison, figure: K.nom(L.R7.figure) },
       resultat: d.resultat, winner: cote(d.resultat), type: d.type || null, etape: d.etape, regle: REGLES[d.etape] || d.etape, raison: d.raison || '',
-      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee,
+      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee, assuree: !!d.assuree,
       etapes: (V.etapes || []).map(function (e) { return { etape: e.etape, nom: REGLES[e.etape] || e.etape, resultat: e.resultat, avant: e.avant || null, qualificatif: !!e.qualificatif }; }),
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
       equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' }
@@ -61,7 +61,7 @@
   function libelle(k) {
     if (k.resultat === 'N') return 'égalité' + (TYPES_N[k.type] ? ' · ' + TYPES_N[k.type] : '');
     var p = k.resultat === '1' ? 'R1' : 'R7', nom = k.equipes[p];
-    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '') + (k.appuyee ? ' · appuyée (Populus en M15)' : '');
+    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '') + (k.appuyee ? ' · appuyée (Populus en M15)' : '') + (k.assuree ? ' · assurée' : '');
   }
 
   // Panneau « MOTEUR KOUN — VERDICT 1N2 » : ce que le moteur a calculé, sans rien y ajouter.

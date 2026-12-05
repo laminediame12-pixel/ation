@@ -1,7 +1,8 @@
 // Vérifie que chaque condition intégrée s'applique à TOUS les thèmes (les 65 536 combinaisons de mères), sans exception (boucles différentes : règle du propriétaire) :
 //   aucun plantage ; R1 / R7 marque = la règle de marquage (le vainqueur annoncé marque toujours, imposé si sa règle dit le contraire) ; un seul pôle marque → R1 gagne, sauf R1 seul par M11 plein → R7 ; deux marquent = les deux pôles marquent ;
 //   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent ; même front : le départage par le front direct ;
-//   migration des pôles sur toute la chaîne des dérivés : maisons fixes, premier pas = principal → vérification, pas et fermeture de la boucle. Usage : node outils/verifier_tout.js
+//   migration des pôles sur toute la chaîne des dérivés : maisons fixes, premier pas = principal → vérification, pas et fermeture de la boucle ;
+//   victoire assurée : le qualificatif exactement dans ses deux cas, recalculés sans le code du moteur. Usage : node outils/verifier_tout.js
 const M = require('../moteur4/moteur.js'), err = {}, e = (k, t) => { err[k] = err[k] || { n: 0, ex: t }; err[k].n++; }; let n = 0;
 for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) { const t = [a, b, c, d], s = t.join('-'); n++;
   let L, H; try { L = M.lire(t); H = M.hierarchie(L); M.verdict(L); M.incidentVerdict(L); } catch (x) { e('plantage : ' + x.message, s); continue; }
@@ -40,6 +41,17 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // victoire appuyée par Populus en M15 (2026-12-05) : exactement quand une victoire est annoncée et que M15 est Populus ; qualificatif, jamais une étape qui décide
   if (!!V.decision.appuyee !== ((V.decision.resultat === '1' || V.decision.resultat === '2') && L.theme.bases[15] === 16)) e('victoire appuyée (Populus en M15) : le signal ne suit pas sa condition', s);
   if (V.decision.etape === 'appuyee') e('victoire appuyée : le qualificatif pose la décision', s);
+  // victoire assurée (2026-12-05, qualificatif) : recalculée ici sans le code du moteur. Cas « appuyee » : victoire, Populus en M15 et aucun thème dérivé (verdict
+  // complet) n'annonce le perdant ; sinon cas « attaque » : victoire nette (indice à ±2 ou plus du côté du vainqueur et au moins un arrêt), R1 et R7 dans des
+  // boucles différentes et le front du perdant attaque celui du vainqueur (le front k attaque k + 3). Jamais une étape qui décide.
+  { const r = V.decision.resultat, vic = r === '1' || r === '2', wq = r === '1' ? 'R1' : 'R7', lq = wq === 'R1' ? 'R7' : 'R1', zz = q => (L[q].figure - 1) % 4;
+    let cas = null;
+    if (vic && L.theme.bases[15] === 16 && !M.themesDerives(L).derives.some(m => M.verdict(M.lire(m)).decision.resultat === (r === '1' ? '2' : '1'))) cas = 'appuyee';
+    const sc = M.victoireConvergence(L).score, nette = vic && Math.abs(sc) >= 2 && M.arrets(L).nombre >= 1 && (sc > 0) === (r === '1');
+    if (!cas && nette && zz('R1') % 2 !== zz('R7') % 2 && (zz(lq) + 3) % 4 === zz(wq)) cas = 'attaque';
+    if ((V.decision.assuree ? V.decision.assuree.cas : null) !== cas) e('victoire assurée : le qualificatif ne suit pas sa condition', s);
+    if (V.decision.assuree && V.decision.raison.indexOf(V.decision.assuree.texte) < 0) e('victoire assurée : texte absent de l\'explication', s);
+    if (V.decision.etape === 'assuree') e('victoire assurée : le qualificatif pose la décision', s); }
   // migration des pôles sur toute la chaîne des dérivés (2026-12-05) : les pôles gardent leur maison dans toute la chaîne ; le premier pas est la migration
   // principal → vérification ; chaque pas est la différence des fronts (mod 4) ; la boucle se referme sur le thème de retour ; information seulement
   { const G = M.migrationDerives(L), TD = M.themesDerives(L), P = M.migrationPoles(L), fz = f => (f - 1) % 4, md = x => ((x % 4) + 4) % 4, nT = G.themes.length;

@@ -108,6 +108,13 @@ if (base === 'tous') {
   const pm = { gagne: 0, sur: 0, nePerdPas: 0, autres: { gagne: 0, sur: 0 } }; LL.forEach(({ V, r }) => { const dec = V.decision; if (dec.resultat === 'N') return;
     if (dec.appuyee) { pm.sur++; if (r === dec.resultat) pm.gagne++; if (r === dec.resultat || r === 'N') pm.nePerdPas++; } else { pm.autres.sur++; if (r === dec.resultat) pm.autres.gagne++; } });
   ch('POPULUS_M15_OBS', 'propre', OBJ('POPULUS_M15_OBS'), cst('POPULUS_M15_OBS', pm));
+  // victoire assurée (2026-12-05) : victoires annoncées avec V.decision.assuree, par cas (appuyee : Populus en M15 sans dérivé contre ; attaque : victoire nette
+  // du pôle attaqué), sur les matchs du lot nouveau, les autres victoires annoncées, et les victoires assurées contredites par la vérification
+  const va = { gagne: 0, sur: 0, nePerdPas: 0, appuyee: { gagne: 0, sur: 0, nePerdPas: 0 }, attaque: { gagne: 0, sur: 0, nePerdPas: 0 }, nouveau: { gagne: 0, sur: 0 }, autres: { gagne: 0, sur: 0 }, contredite: { gagne: 0, sur: 0 } };
+  LL.forEach(({ V, r, d }) => { const dec = V.decision; if (dec.resultat === 'N') return; const g = r === dec.resultat, np = g || r === 'N';
+    if (!dec.assuree) { va.autres.sur++; if (g) va.autres.gagne++; return; } const c = va[dec.assuree.cas];
+    va.sur++; c.sur++; if (g) { va.gagne++; c.gagne++; } if (np) { va.nePerdPas++; c.nePerdPas++; } if (d.lot === 'nouveau') { va.nouveau.sur++; if (g) va.nouveau.gagne++; } if (dec.contredite) { va.contredite.sur++; if (g) va.contredite.gagne++; } });
+  ch('ASSUREE_OBS', 'propre', OBJ('ASSUREE_OBS'), cst('ASSUREE_OBS', va));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, NOUVEAUX) ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'nouveau'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
