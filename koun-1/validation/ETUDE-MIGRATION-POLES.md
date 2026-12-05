@@ -166,6 +166,7 @@ Propriétaire : « Je fais un effort pour établir un principe pour le nul. Vér
   - victoire de R1 annoncée : 18 justes sur 21 ; victoire de R7 : 4 sur 5 ;
   - par lot : dev 11/13 (contre 63/89), jv 8/9 (contre 31/55), nouveau 3/4 (contre 21/50) ;
   - trouvé en vérifiant le principe, donc après coup, et sur 26 matchs : à suivre.
+  - **intégré le 2026-12-05** (propriétaire : « Oui ») comme qualificatif « victoire appuyée (Populus en M15) », sans changer la décision (`validation/CONDITIONS-DU-VERDICT.md`).
 - **L'égalité annoncée avec Populus en M15** n'est juste que 3 fois sur 9 (réel 4 / 3 / 2).
 
 ## 8. Ce que l'on en tire
@@ -179,6 +180,6 @@ Propriétaire : « Je fais un effort pour établir un principe pour le nul. Vér
   - « égalité appuyée par la migration » ;
   - « victoire de R7 fragile ».
 - **Le propriétaire a demandé un signal de victoire nette assurée (§ 5) : il n'y en a pas.** Le moteur n'est pas changé.
-- **Le principe « Populus en M15 » (§ 7) ne donne pas le nul.** Populus en M15 appuie au contraire la victoire annoncée par le moteur : 22 justes sur 26. C'est le signal de victoire le plus net trouvé ici, mais il est trouvé après coup : rien n'est intégré sans l'accord du propriétaire.
+- **Le principe « Populus en M15 » (§ 7) ne donne pas le nul.** Populus en M15 appuie au contraire la victoire annoncée par le moteur : 22 justes sur 26. C'est le signal de victoire le plus net trouvé ici, mais il a été trouvé après coup. Il est intégré le 2026-12-05, avec l'accord du propriétaire, comme qualificatif « victoire appuyée (Populus en M15) » ; la décision 1N2 ne change pas, et son bilan est remesuré à chaque nouveau score.
 - **Le pôle fixé en M1 (§ 6) perd peu, mais fait un tiers de nuls.** Ce qui départage sa victoire du nul ne se trouve ni dans la migration de l'autre pôle, ni dans la lecture par maison : rien n'est intégré.
 - **À remesurer** à chaque nouveau score : on juge sur le passé et le présent seulement.

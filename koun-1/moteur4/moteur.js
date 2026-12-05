@@ -562,6 +562,7 @@
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
   var CONTREDITE_OBS = { gagne: 60, sur: 95, nul: 17, nePerdPas: 77, autres: { gagne: 77, sur: 125 } }; // règle B corrigée : matchs joués (outils/constantes.js)
   var VERIF_CONFIRME_OBS = { gagne: 36, sur: 50, nePerdPas: 42 }; // matchs joués (outils/constantes.js) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
+  var POPULUS_M15_OBS = { gagne: 22, sur: 26, nePerdPas: 25, autres: { gagne: 115, sur: 194 } }; // victoire appuyée par Populus en M15 : matchs joués (outils/constantes.js)
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
@@ -754,11 +755,21 @@
     if (!sansVerification && V.verification && (V.decision.resultat === '1' || V.decision.resultat === '2') && V.verification.decision === (V.decision.resultat === '1' ? '2' : '1')) {
       var oB = CONTREDITE_OBS; V.decision.contredite = { texte: 'victoire contredite par la vérification : son thème (mères ' + V.verification.meres.join('-') + ') annonce ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ' — la victoire annoncée a tenu ' + oB.gagne + ' fois sur ' + oB.sur + ' dans ce cas (' + oB.autres.gagne + ' sur ' + oB.autres.sur + ' sans contradiction), ' + oB.nul + ' nuls : la contradiction n\'annonce pas le nul (règle B corrigée)' };
       V.decision.raison += ' · ' + V.decision.contredite.texte; }
+    // VICTOIRE APPUYÉE PAR POPULUS EN M15 (proposée le 2026-12-05 ; propriétaire : « Oui » ; en cours d'étude). Populus en M15 : les deux témoins sont identiques
+    // (M13 = M14). Trouvée en vérifiant le principe du propriétaire pour le nul, « Populus est en M15 et R1 et R7 chacun a sa front dans les deux thèmes », qui ne
+    // donne pas le nul (validation/ETUDE-MIGRATION-POLES.md, § 7) : avec Populus en M15, la victoire annoncée tient bien plus souvent, dans les trois lots de
+    // matchs joués. Qualificatif seulement : la décision ne change pas. Thème principal seulement ; chiffres tenus par outils/constantes.js.
+    if (!sansVerification && !profondeur && (V.decision.resultat === '1' || V.decision.resultat === '2') && L.theme.bases[15] === 16) {
+      var oP = POPULUS_M15_OBS, pP = oP.sur - oP.nePerdPas;
+      V.decision.appuyee = { texte: 'victoire appuyée par Populus en M15 (les témoins M13 et M14 sont identiques) : avec Populus en M15, la victoire annoncée a tenu ' + oP.gagne + ' fois sur ' + oP.sur +
+        ' sur les matchs joués et le vainqueur annoncé ' + (pP === 0 ? 'n\'a jamais perdu' : pP === 1 ? 'n\'a perdu qu\'une fois' : 'n\'a perdu que ' + pP + ' fois') + ' (' + oP.autres.gagne + ' sur ' + oP.autres.sur + ' sans Populus en M15) — en cours d\'étude' };
+      V.decision.raison += ' · ' + V.decision.appuyee.texte; }
     // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
     if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
     V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
     if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: !V.decision.verrouille });
     if (V.decision.contredite) ET.push({ etape: 'contredite', resultat: V.decision.resultat, qualificatif: true });
+    if (V.decision.appuyee) ET.push({ etape: 'appuyee', resultat: V.decision.resultat, qualificatif: true });
     V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
     // Matchs nouveaux (voir NOUVEAUX_OBS) : thème principal seulement ; la décision ne change pas.
     if (!sansVerification && !profondeur && NOUVEAUX_OBS.matchs) { var oN = NOUVEAUX_OBS, eN = oN.etapes[V.decision.etape];

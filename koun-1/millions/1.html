@@ -1132,6 +1132,7 @@ window.kounRetour = function () {
   // vérification ni aucun thème du cycle (2 ou 4) n'annonce le perdant.
   var CONTREDITE_OBS = { gagne: 60, sur: 95, nul: 17, nePerdPas: 77, autres: { gagne: 77, sur: 125 } }; // règle B corrigée : matchs joués (outils/constantes.js)
   var VERIF_CONFIRME_OBS = { gagne: 36, sur: 50, nePerdPas: 42 }; // matchs joués (outils/constantes.js) ; Kifisia – Kalamata 2-2 est passé à l'égalité par la somme symétrique M10/M11
+  var POPULUS_M15_OBS = { gagne: 22, sur: 26, nePerdPas: 25, autres: { gagne: 115, sur: 194 } }; // victoire appuyée par Populus en M15 : matchs joués (outils/constantes.js)
   // THÈME DE VÉRIFICATION ET THÈME SOMME (propriétaire, 2026-11-28) : c'est le moteur qui les calcule, la page ne fait qu'afficher.
   // Vérification : mères = figures de M1, M4, M7, M10. Somme : le principal et sa vérification additionnés maison par maison, qui forment eux-mêmes un thème
   // (vérifié sur les 65 536) : mères M1+M1 = Populus, M2+M4, M3+M7, M4+M10 (= M3) ; R1 y est toujours en M16 et R7 en M6. La page, en vue « thème somme »,
@@ -1324,11 +1325,21 @@ window.kounRetour = function () {
     if (!sansVerification && V.verification && (V.decision.resultat === '1' || V.decision.resultat === '2') && V.verification.decision === (V.decision.resultat === '1' ? '2' : '1')) {
       var oB = CONTREDITE_OBS; V.decision.contredite = { texte: 'victoire contredite par la vérification : son thème (mères ' + V.verification.meres.join('-') + ') annonce ' + (V.decision.resultat === '1' ? 'R7' : 'R1') + ' — la victoire annoncée a tenu ' + oB.gagne + ' fois sur ' + oB.sur + ' dans ce cas (' + oB.autres.gagne + ' sur ' + oB.autres.sur + ' sans contradiction), ' + oB.nul + ' nuls : la contradiction n\'annonce pas le nul (règle B corrigée)' };
       V.decision.raison += ' · ' + V.decision.contredite.texte; }
+    // VICTOIRE APPUYÉE PAR POPULUS EN M15 (proposée le 2026-12-05 ; propriétaire : « Oui » ; en cours d'étude). Populus en M15 : les deux témoins sont identiques
+    // (M13 = M14). Trouvée en vérifiant le principe du propriétaire pour le nul, « Populus est en M15 et R1 et R7 chacun a sa front dans les deux thèmes », qui ne
+    // donne pas le nul (validation/ETUDE-MIGRATION-POLES.md, § 7) : avec Populus en M15, la victoire annoncée tient bien plus souvent, dans les trois lots de
+    // matchs joués. Qualificatif seulement : la décision ne change pas. Thème principal seulement ; chiffres tenus par outils/constantes.js.
+    if (!sansVerification && !profondeur && (V.decision.resultat === '1' || V.decision.resultat === '2') && L.theme.bases[15] === 16) {
+      var oP = POPULUS_M15_OBS, pP = oP.sur - oP.nePerdPas;
+      V.decision.appuyee = { texte: 'victoire appuyée par Populus en M15 (les témoins M13 et M14 sont identiques) : avec Populus en M15, la victoire annoncée a tenu ' + oP.gagne + ' fois sur ' + oP.sur +
+        ' sur les matchs joués et le vainqueur annoncé ' + (pP === 0 ? 'n\'a jamais perdu' : pP === 1 ? 'n\'a perdu qu\'une fois' : 'n\'a perdu que ' + pP + ' fois') + ' (' + oP.autres.gagne + ' sur ' + oP.autres.sur + ' sans Populus en M15) — en cours d\'étude' };
+      V.decision.raison += ' · ' + V.decision.appuyee.texte; }
     // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
     if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
     V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
     if (V.decision.confirmee) ET.push({ etape: 'confirmee', resultat: V.decision.resultat, qualificatif: !V.decision.verrouille });
     if (V.decision.contredite) ET.push({ etape: 'contredite', resultat: V.decision.resultat, qualificatif: true });
+    if (V.decision.appuyee) ET.push({ etape: 'appuyee', resultat: V.decision.resultat, qualificatif: true });
     V.decision.etape = ET.filter(function (e) { return !e.qualificatif; }).pop().etape; // l'étape qui a posé la décision finale
     // Matchs nouveaux (voir NOUVEAUX_OBS) : thème principal seulement ; la décision ne change pas.
     if (!sansVerification && !profondeur && NOUVEAUX_OBS.matchs) { var oN = NOUVEAUX_OBS, eN = oN.etapes[V.decision.etape];
@@ -1546,7 +1557,8 @@ window.kounRetour = function () {
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
     'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche',
     'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)',
-    confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)'
+    confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)',
+    appuyee: 'victoire appuyée par Populus en M15 (qualificatif)'
   };
   var TYPES_N = { bloques: 'pôles bloqués', 'n-n': 'égalité n-n', verification: 'vérification', 'somme-symetrique': 'somme symétrique M10/M11' };
   var MODES = { MEME_FRONT: 'même front', MEME_BOUCLE: 'même boucle', BOUCLES_DIFFERENTES: 'boucles différentes' };
@@ -1570,7 +1582,7 @@ window.kounRetour = function () {
       meres: m, version: M.version, mode: L.mode,
       R1: { maison: L.R1.maison, figure: K.nom(L.R1.figure) }, R7: { maison: L.R7.maison, figure: K.nom(L.R7.figure) },
       resultat: d.resultat, winner: cote(d.resultat), type: d.type || null, etape: d.etape, regle: REGLES[d.etape] || d.etape, raison: d.raison || '',
-      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite,
+      nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee,
       etapes: (V.etapes || []).map(function (e) { return { etape: e.etape, nom: REGLES[e.etape] || e.etape, resultat: e.resultat, avant: e.avant || null, qualificatif: !!e.qualificatif }; }),
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
       equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' }
@@ -1593,7 +1605,7 @@ window.kounRetour = function () {
   function libelle(k) {
     if (k.resultat === 'N') return 'égalité' + (TYPES_N[k.type] ? ' · ' + TYPES_N[k.type] : '');
     var p = k.resultat === '1' ? 'R1' : 'R7', nom = k.equipes[p];
-    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '');
+    return 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (k.nette ? ' · nette' : '') + (k.appuyee ? ' · appuyée (Populus en M15)' : '');
   }
 
   // Panneau « MOTEUR KOUN — VERDICT 1N2 » : ce que le moteur a calculé, sans rien y ajouter.
@@ -2295,12 +2307,12 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
     appel: 'appel Terre + coordination', m1m10: 'liaisons M1–M5 et M10–M14 en arrêt', domicile: 'aucun appel : avantage du domicile (R1)',
     boucles: 'boucles différentes (arme et défense)', marquage: 'même boucle : le marquage commande', bloques: 'les deux pôles bloqués → égalité',
     'n-n': 'égalité n-n', verification: 'vérification : point fixe ou cycle de 2 → égalité', 'contre-boucles': 'indice contre les boucles',
-    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)'
+    'front-direct': 'même front : départage par le front direct', 'poles-identiques': 'pôles identiques : la vérification tranche', 'somme-symetrique': 'somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7', nette: 'victoire nette (qualificatif)', confirmee: 'victoire confirmée et verrouillée par la vérification (règle A)', contredite: 'victoire contredite par la vérification (règle B corrigée, qualificatif)', appuyee: 'victoire appuyée par Populus en M15 (qualificatif)'
   };
   // Les trois duels (propriétaire, 2026-11-29) : les règles de l'étape 5 qui appartiennent à l'approche de chaque duel
   var APPROCHE = { 1: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'somme-symetrique', 'confirmee'], 2: ['appel', 'm1m10', 'domicile', 'marquage', 'bloques', 'n-n', 'verification', 'front-direct', 'poles-identiques', 'somme-symetrique', 'confirmee'], 3: ['boucles', 'contre-boucles', 'n-n', 'verification', 'somme-symetrique', 'confirmee'] }; // confirmee : la règle A (verrouillée) pose la décision, quel que soit le duel
   var DUELS = { 1: 'même boucle, fronts binômes (A/C ou B/D) : chacun face à sa boucle antagoniste', 2: 'même front : identiques, front direct ou miroir', 3: 'boucles différentes : R1 attaque R7 ou R7 attaque R1' };
-  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee', 'contredite'];
+  var ORDRE = ['appel', 'm1m10', 'domicile', 'boucles', 'marquage', 'bloques', 'n-n', 'verification', 'contre-boucles', 'front-direct', 'poles-identiques', 'somme-symetrique', 'nette', 'confirmee', 'contredite', 'appuyee'];
 
   // Addition recalculée ici à part, depuis la seule table des figures (le surveillant ne reprend pas le calcul du noyau qu'il contrôle)
   var CLE = {}; for (var f0 = 1; f0 <= 16; f0++) CLE[K.niveaux(f0).join()] = f0;
@@ -2323,10 +2335,11 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
       // lignes Rouge et Penalty séparées (mise à jour 4.2 du propriétaire, 2026-11-29) : « Oui » seulement quand c'est probable
       rouge: I.rouge.veto ? 'Non' : I.rouge.niveau === 'probable' ? 'Oui — contre ' + nm(I.rouge.camp) : I.rouge.niveau === 'possible' ? 'Possible contre ' + nm(I.rouge.camp) : 'Non',
       i: I.penalty.niveau === 'probable' ? 'Oui — pour ' + nm(I.penalty.camp) : I.penalty.niveau === 'possible' ? 'Possible pour ' + nm(I.penalty.camp) : 'Non',
-      vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : d.contredite ? '⚠ Contredite (vérification)' : ''
+      vs: d.raison + (d.confirmee ? ' · ' + d.confirmee.texte : ''), conf: d.confirmee ? '✔ Confirmée (vérification)' : d.contredite ? '⚠ Contredite (vérification)' : '',
+      pop: d.appuyee ? '✔ Appuyée (Populus en M15)' : '' // victoire appuyée par Populus en M15 (2026-12-05), deuxième badge à côté du verdict
     };
   }
-  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »' };
+  var LIGNES = { titre: 'titre', v: 'Victoire', e: 'Équilibre', b: 'Deux marquent', m1: 'R1 marque', m7: 'R7 marque', bt: 'Buts au total', r: '1re mi-temps', s: '2e mi-temps', rouge: 'Rouge', i: 'Penalty', vs: 'explication de la victoire', conf: 'badge « Confirmée »', pop: 'badge « Appuyée (Populus en M15) »' };
 
   // Lignes que la page MILLIONS (millions/1.html, le fichier 1) doit afficher, recalculées depuis le moteur (consigne S10 ; propriétaire, 2026-12-04 :
   // « ajoute le surveillant fichier 1 ») : le verdict final 1N2 du verdict global et le panneau « MOTEUR KOUN — VERDICT 1N2 » (millions/pont-koun.js).
@@ -2344,7 +2357,7 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
       pred: F.valide ? (r === 'N' ? 'Égalité' : r === '1' ? 'Victoire domicile (1)' : 'Victoire extérieur (2)') : 'Thème non validé · audit ' + r,
       k1n2: r,
-      libelle: r === 'N' ? 'égalité' + (TYPES_N[d.type] ? ' · ' + TYPES_N[d.type] : '') : 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (d.force === 'nette' ? ' · nette' : ''),
+      libelle: r === 'N' ? 'égalité' + (TYPES_N[d.type] ? ' · ' + TYPES_N[d.type] : '') : 'victoire de ' + p + (nom ? ' (' + nom + ')' : '') + (d.force === 'nette' ? ' · nette' : '') + (d.appuyee ? ' · appuyée (Populus en M15)' : ''),
       poles: 'R1 = M' + L.R1.maison + ' · ' + N(L.R1.figure) + ' · R7 = M' + L.R7.maison + ' · ' + N(L.R7.figure) + ' · ' + (MODES[L.mode] || L.mode),
       etape: REGLES[d.etape] || d.etape, raison: d.raison || '', conf: d.confirmee ? '✓ ' + d.confirmee.texte : '',
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
@@ -2508,7 +2521,7 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.4.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.4.1', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

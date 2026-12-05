@@ -57,6 +57,17 @@ Le surveillant contrôle cette règle (S16), le blocage par M16 (S15 : « M16 bl
 
 **Qualificatif « victoire nette »** (jamais sur une égalité) : score de convergence de victoire |≥ 2| dans le sens de la décision et au moins un arrêt.
 
+**Qualificatif « victoire appuyée (Populus en M15) »** (2026-12-05 ; propriétaire : « Oui » ; en cours d'étude ; la décision ne change pas). Il est donné quand une victoire est annoncée et que M15 du thème est Populus, c'est-à-dire quand les témoins M13 et M14 sont identiques.
+- **Matchs joués :** la victoire annoncée a tenu 22 fois sur 26, et le vainqueur annoncé n'a perdu qu'une fois. Sans Populus en M15 : 115 sur 194. Les chiffres sont tenus par `outils/constantes.js`.
+- **Origine :** trouvé en vérifiant le principe du propriétaire pour le nul, « Populus est en M15, et R1 et R7 ont chacun leur front dans les deux thèmes ». Ce principe ne donne pas le nul (`validation/ETUDE-MIGRATION-POLES.md`, § 7).
+- **Affichage :**
+  - koun.html : badge « ✔ Appuyée (Populus en M15) » à côté du verdict ;
+  - fichier 1 : « · appuyée (Populus en M15) » dans le libellé du panneau Koun ;
+  - dans les deux pages, le texte du moteur s'ajoute à l'explication, et l'étape « appuyee » à la trace.
+- **Contrôles :**
+  - le surveillant 1.4.1 vérifie que la page l'affiche (S10) ;
+  - `outils/verifier_tout.js` vérifie, sur les 65 536 thèmes, qu'il suit exactement sa condition et ne pose jamais la décision.
+
 ## 2. Deux marquent (`hierarchie` → `deux`)
 **Oui** seulement si R1 **et** R7 marquent selon la règle de marquage (partie 3). Sinon Non.
 Ce qu'elle impose : Oui → les deux pôles marquent ; Non → le perdant ne marque pas.

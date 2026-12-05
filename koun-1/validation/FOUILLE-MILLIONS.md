@@ -293,7 +293,7 @@ Propriétaire : « La validation du thème prend celle de koun pour le fichier 1
 
 Propriétaire : « Tu violes la règle du surveillant. On travaille sur le présent et le passé, pas le futur ; en plus, ajoute le surveillant au fichier 1. »
 
-**Le même surveillant que koun.html** (`moteur4/surveillant.js`, version 1.4.0). Il est séparé du moteur : il ne calcule aucun verdict et ne corrige rien. Il vérifie les consignes du propriétaire, étape par étape, sur le thème que la page vient de calculer.
+**Le même surveillant que koun.html** (`moteur4/surveillant.js`, version 1.4.1 depuis le 2026-12-05). Il est séparé du moteur : il ne calcule aucun verdict et ne corrige rien. Il vérifie les consignes du propriétaire, étape par étape, sur le thème que la page vient de calculer.
 
 | Étapes | Ce que le surveillant contrôle dans MILLIONS |
 |---|---|
@@ -312,6 +312,7 @@ Propriétaire : « Tu violes la règle du surveillant. On travaille sur le prés
   - **S21** (⚠, à trancher) : dans un duel de boucles différentes, la vérification annonce l'autre pôle que la victoire donnée.
   - Ces deux consignes signalent, elles ne changent aucun verdict (détail : `validation/CONDITIONS-DU-VERDICT.md`).
   - Sur 9-4-4-8, le panneau montre maintenant S20 ✖, S21 ⚠, et S11 ✖ avec le score 3-2.
+- **Version 1.4.1 (2026-12-05) :** le surveillant connaît le qualificatif « victoire appuyée par Populus en M15 ». S10 vérifie que la page l'affiche : le badge dans koun.html, le libellé dans le fichier 1. Voir § 11.
 - **Équipes et date :** ce sont celles du calcul, celles avec lesquelles le verdict affiché a été calculé.
 - **Lignes lues :** les lignes du panneau Koun portent un repère `data-l` (`millions/pont-koun.js`). Le surveillant recalcule chaque ligne depuis le moteur (`attenduMillions`) et la compare au texte affiché.
 - **Contrôle :** `node outils/verifier_millions_surveillant.js`, sur 1 109 thèmes : 0 écart, et S10 respectée pour les 1 109. Sur les 244 matchs de l'archive avec leur score, S11 donne 142 verdicts justes et 102 démentis par le score (dont 9-4-4-8, 3-2) ; aucun score n'est inscrit pour un match à venir.
@@ -352,3 +353,19 @@ Propriétaire : « Pour les deux thèmes indique les migrations des pôles de R.
   - `node outils/verifier_affichage.js` : 352 thèmes identiques au moteur, en vue principale et en vue somme (où la migration n'est pas affichée).
   - `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js`, `node outils/tester_moteur4.js` et `node outils/constantes.js` : 0 écart.
 - **APK :** `koun.apk` et `millions.apk` refaits (version 2026-12-05).
+
+## 11. Victoire appuyée par Populus en M15 (2026-12-05)
+
+Propriétaire : « Oui », pour afficher « victoire appuyée (Populus en M15) » à côté du verdict, sans changer la décision.
+
+- **Moteur :** `V.decision.appuyee`, avec son bilan sur les matchs joués : 22 victoires justes sur 26 ; voir `validation/CONDITIONS-DU-VERDICT.md`.
+- **Panneau Koun du fichier 1** (`millions/pont-koun.js`) :
+  - le libellé se termine par « · appuyée (Populus en M15) » ;
+  - l'explication du moteur donne le bilan ;
+  - la trace montre l'étape « victoire appuyée par Populus en M15 (qualificatif) ».
+- **Surveillant 1.4.1 :** il connaît cette étape et vérifie le libellé (S10) ; dans koun.html, il vérifie aussi le nouveau badge.
+- **Contrôles :**
+  - `node outils/verifier_millions.js`, `node outils/verifier_millions_surveillant.js` et `node outils/verifier_affichage.js` : 0 écart ;
+  - `node outils/verifier_tout.js` : les 65 536 thèmes ;
+  - `node outils/constantes.js` : 31 chiffres à jour.
+- **APK :** `koun.apk` et `millions.apk` refaits.

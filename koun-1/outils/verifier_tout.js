@@ -36,6 +36,9 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // règle B corrigée (2026-11-29) : « contredite » exactement quand la victoire finale est annoncée à l'opposé par le thème de vérification ; jamais avec « confirmée »
   { const ct = !!(V.verification && V.decision.resultat !== 'N' && V.verification.decision === (V.decision.resultat === '1' ? '2' : '1'));
     if (ct !== !!V.decision.contredite) e('victoire contredite : le signal ne suit pas sa condition', s); if (V.decision.contredite && V.decision.confirmee) e('victoire à la fois confirmée et contredite', s); }
+  // victoire appuyée par Populus en M15 (2026-12-05) : exactement quand une victoire est annoncée et que M15 est Populus ; qualificatif, jamais une étape qui décide
+  if (!!V.decision.appuyee !== ((V.decision.resultat === '1' || V.decision.resultat === '2') && L.theme.bases[15] === 16)) e('victoire appuyée (Populus en M15) : le signal ne suit pas sa condition', s);
+  if (V.decision.etape === 'appuyee') e('victoire appuyée : le qualificatif pose la décision', s);
   if (H.deux.oui !== (H.R1.marque && H.R7.marque)) e('« deux marquent » différent du marquage final', s);
   if (H.mt1.marqueurs.concat(H.mt2.marqueurs).some(p => !H[p].marque)) e('mi-temps : but pour un pôle qui ne marque pas', s);
   if (H.buts.valeur < (p1 ? 1 : 0) + (p7 ? 1 : 0)) e('buts < pôles qui marquent', s); }

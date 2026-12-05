@@ -104,6 +104,10 @@ if (base === 'tous') {
   const ip = { seul: { incident: 0, sur: 0 }, autres: { incident: 0, sur: 0 } }, vuI = new Set(); lire('validation/scores-reels.json').forEach(x => { const k = x.themes.join('-'); if (vuI.has(k) || !('penalty' in x)) return; vuI.add(k);
     const o = M.pariteIncident(M.lire(x.themes)).pole ? ip.seul : ip.autres, y = v => v === 'R1' || v === 'R7'; o.sur++; if (y(x.penalty) || y(x.rouge)) o.incident++; });
   ch('INCIDENT_PARITE_OBS', 'propre', OBJ('INCIDENT_PARITE_OBS'), cst('INCIDENT_PARITE_OBS', ip));
+  // victoire appuyée par Populus en M15 (2026-12-05) : victoires annoncées avec Populus en M15 du thème (V.decision.appuyee), et les autres victoires annoncées
+  const pm = { gagne: 0, sur: 0, nePerdPas: 0, autres: { gagne: 0, sur: 0 } }; LL.forEach(({ V, r }) => { const dec = V.decision; if (dec.resultat === 'N') return;
+    if (dec.appuyee) { pm.sur++; if (r === dec.resultat) pm.gagne++; if (r === dec.resultat || r === 'N') pm.nePerdPas++; } else { pm.autres.sur++; if (r === dec.resultat) pm.autres.gagne++; } });
+  ch('POPULUS_M15_OBS', 'propre', OBJ('POPULUS_M15_OBS'), cst('POPULUS_M15_OBS', pm));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, NOUVEAUX) ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'nouveau'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
