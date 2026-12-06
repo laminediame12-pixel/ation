@@ -936,4 +936,5 @@ Propriétaire : « colorées en bleu pour les figures occupantes les maisons pou
 - Dans les trois matrices de la fenêtre RÉSULTANTE, la case du pôle R1 (sa figure dans sa maison) est en bleu, celle de R7 en jaune (au lieu du rouge, qui se confondait avec les cases E-T).
 - Les deux cases s'agrandissent et se resserrent sans cesse (zoom de 1 à 1,35 en 1,4 seconde, avec un halo de leur couleur) ; la légende R1 / R7 bat au même rythme.
 - Style commun : `outils/millions_blocage.py` (`.kc-matrice`, animation `kcZoom`), recopié par `outils/millions_resultante.py`.
-- Contrôles : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`, `verifier_millions_resultante`, `verifier_millions`, `verifier_securite`.
+- Contrôles : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`, `verifier_millions_resultante`, `verifier_millions` (aucune erreur de page), `verifier_securite` (0 écart).
+- APK : `millions.apk` (version 2026-12-06, code 26120620).
