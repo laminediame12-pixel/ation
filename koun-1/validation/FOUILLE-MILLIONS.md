@@ -881,3 +881,26 @@ Demande du propriétaire : « Fais le même tableau mais pour le cas de saturati
   - `verifier_millions_statistiques` (176 sur 282) et `verifier_millions_archive` ;
   - `verifier_millions_equipes_web` et `verifier_securite`.
 - **APK :** `millions.apk` (version 2026-12-06, code 26120617).
+
+## 27. Cartographie d'activation des maisons (2026-12-06, fichier 1)
+
+Demande du propriétaire : « Activé : 1 + 1, un niveau actif rencontre un niveau actif ; fais-le. »
+
+- **Règle :** sur chaque canal Eau et Terre, la case est activée quand un niveau actif de la figure rencontre un niveau actif de la maison.
+  - Chaque case porte E, T, E-T ou zéro.
+  - Un **lieu actif** est une maison où la figure de base active la Terre.
+- **Fenêtre RÉSULTANTE :** le bloc « CARTOGRAPHIE D'ACTIVATION DES MAISONS » se place entre le blocage et la saturation. Les trois cas de chaque canal (bloqué, activé, saturé) ont chacun leur tableau.
+- **Outils :**
+  - `outils/activation_maisons.js` : contrôles et lectures A1 à A4, 0 écart ;
+  - `outils/millions_activation.py` : le bloc, recopié par `outils/millions_resultante.py`.
+- **Matchs joués :**
+  - Terre du pôle activée : 1,65 but par match, contre 1,53 ;
+  - Eau et Terre activées : 42 % de victoires ;
+  - activation de la boucle, en verdict : 120 sur 282, elle reste en observation.
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `verifier_millions_activation` (485 thèmes, 124 160 cases) ;
+  - `verifier_millions_saturation`, `verifier_millions_blocage` et `verifier_millions_resultante` ;
+  - `verifier_millions` et `verifier_millions_surveillant` ;
+  - `verifier_millions_statistiques` (176 sur 282) et `verifier_millions_archive` ;
+  - `verifier_millions_equipes_web` et `verifier_securite`.
+- **APK :** `millions.apk` (version 2026-12-06, code 26120617, même code que la version de la saturation, construite dans la même heure).
