@@ -56,3 +56,14 @@ Retiré parce que plus rien ne le lisait ou parce que ses règles sont réfutée
 - `node outils/constantes.js` les recalcule et signale ceux qui sont périmés ; `--ecrire` les remplace, puis `python3 outils/colle_moteur.py` recopie le moteur dans koun.html (et `python3 outils/millions_verdict.py` dans millions/1.html). Avec `--base=80`, `117`, `126` ou `213`, l'outil retrouve exactement les anciens chiffres : le calcul est le même.
 - Restent sur leurs propres données : la 2e mi-temps (matchs à mi-temps connue), les incidents (matchs où penalty et rouge sont connus) et les relevés d'étude des combinaisons (`COMBI_LISTE`).
 - `NOUVEAUX_OBS` : bilan du verdict sur les matchs joués après le dernier changement de ses règles (29/11), qui n'ont servi à aucun réglage. Chaque verdict l'affiche : l'étape qui décide et le moteur entier, à côté de « toujours le domicile ». Si une règle du verdict change, vider la liste `NOUVEAUX` d'`outils/corpus.js`.
+
+## Résultantes comme les bases (2026-12-06, en observation)
+- Demande du propriétaire : toutes les résultantes agissent comme binôme qui protège, comme front qui attaque et comme prédateur, sur le principe de la figure λ reproduite en résultante par Populus posé en base dans sa maison.
+- `KOUN4.lectureResultantes(L)` refait le verdict entier avec l'interrupteur `RESULTANTES_ROLES` allumé. `KOUN4.presences(L, g)` donne les maisons où g est présente : en base, et aussi en résultante (M1–M15) quand l'interrupteur est allumé. La résultante Populus n'agit pas comme Populus.
+- Les trois rôles :
+  - **prédateur** : la résultante A bloque A + 3 (`bloqueurs`, type « résultante ») ;
+  - **binôme qui protège** : le protecteur g − 6, en base ou en résultante, arrête l'antagoniste g − 3. L'antagoniste en M16 et la figure reproduite par Populus bloquent toujours (S15, S4) ;
+  - **front qui attaque** : l'arme et la défense des boucles différentes, et les signes de l'indice de victoire, sont cherchés aussi en résultante.
+- Bilan sur les 282 matchs joués : 157 justes, contre 176 pour le verdict. Elle reste en observation (`validation/PROTOCOLE.md`).
+- Chaque verdict du thème principal affiche sa lecture et son bilan (`RESULTANTES_OBS`, tenu par `outils/constantes.js`). La décision ne change pas : le verdict est identique sur les 65 536 thèmes.
+- Contrôle et test sur 5 thèmes : `node outils/resultantes_roles.js`. Étude : `validation/ETUDE-RESULTANTES-ROLES.md`.

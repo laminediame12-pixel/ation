@@ -730,3 +730,36 @@ Demande du propriétaire : « fais-moi une version simple qui n'affiche [que le]
   - `node outils/verifier_koun_simple.js` : 0 écart. Même verdict que koun.html sur 675 thèmes : 525 de l'archive, avec leurs équipes et leur date, et 150 au hasard. Cela donne 500 victoires, 175 égalités et 459 thèmes avec au moins un badge ;
   - `node outils/verifier_securite.js` : 0 écart, Koun Simple comprise.
 - **APK :** `android/sortie/koun-simple.apk` (version 2026-12-05, code 26120521). Pour une nouvelle période : `bash android/construire_apk.sh simple HEURES`. La période part alors de la nouvelle construction.
+
+## 22. Lecture des résultantes à côté du verdict (2026-12-06)
+
+Demande du propriétaire : « Le système rate trop. Peux-tu faire [que] toutes les résultantes agissent comme binôme qui protège, qui attaque comme front, comme prédateur, en suivant le principe de la figure λ en sa maison de repos comme résultante à travers Populus en base. Fais-le et vérifie bien si ça fonctionne bien en le testant seulement sur 5 thèmes. »
+
+- **Moteur** (`lectureResultantes`, voir `validation/ETUDE-RESULTANTES-ROLES.md`) : le verdict est refait en donnant aux résultantes les trois rôles des bases.
+  - **Prédateur :** la résultante A bloque A + 3.
+  - **Binôme qui protège :** le protecteur g − 6 arrête l'antagoniste g − 3.
+  - **Front qui attaque :** l'arme et la défense des boucles différentes sont aussi cherchées en résultante.
+- **Résultat sur les 282 matchs joués :** 157 justes, contre 176 pour le verdict du moteur. Là où les deux diffèrent (48 matchs), la lecture a eu raison 11 fois, le verdict 30 fois et aucun des deux 7 fois.
+  - Elle ne bat pas le verdict : elle reste **en observation** (`validation/PROTOCOLE.md`), et la décision 1N2 ne change pas.
+  - Verdict identique sur les 65 536 thèmes.
+- **Affichage :** à la fin de l'explication du verdict, une ligne « lecture des résultantes (règle du 06/12, en observation…) ». Elle dit « même verdict », ou le verdict que donne la lecture avec son bilan.
+  - Elle apparaît dans MILLIONS (fichier 1, « Explication du moteur »), dans Koun et dans Koun Simple.
+- **Test sur 5 thèmes** (`node outils/resultantes_roles.js`) : ce sont les 5 matchs joués les plus récents où la lecture diffère du verdict.
+  - La lecture a raison 1 fois (Sassuolo – Napoli 0-0, égalité trouvée), le verdict 1 fois (Casa Pia – Braga 1-1), et aucun des deux 3 fois.
+  - Mécanisme contrôlé sur les 65 536 thèmes : 0 écart.
+- **Koun Simple refaite sans rallonger sa période :** la fin reste le 20/03/2027 à 21 h 09 GMT, avec `FIN_UTC="2027-03-20 21:09" bash android/construire_apk.sh simple 2520`.
+- **APK :** `koun.apk`, `millions.apk` et `koun-simple.apk` sont refaits (version 2026-12-06, code 26120600). Chacun s'installe par-dessus le précédent : même clé, code plus grand.
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `outils/resultantes_roles.js` ;
+  - `verifier_tout` (65 536 thèmes) ;
+  - `verifier_affichage` (352 + 352 + 80 thèmes identiques) ;
+  - `verifier_millions` ;
+  - `verifier_millions_surveillant` ;
+  - `verifier_millions_statistiques` (rejeu 1N2 toujours 176 sur 282) ;
+  - `verifier_millions_archive` ;
+  - `verifier_koun_simple` ;
+  - `verifier_securite` ;
+  - `verifier_web_java` ;
+  - `verifier_millions_equipes_web`.
+
+  Le rapport du surveillant ne change pas, à part sa date. `outils/constantes.js` ne trouve aucun chiffre périmé.

@@ -184,6 +184,11 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   var K = root.KOUN_NOYAU;
   var mod = function (n) { return ((n - 1) % 16 + 16) % 16 + 1; };
   var pts = function (n) { return K.niveaux(n); };
+  // RÉSULTANTES COMME LES BASES (propriétaire, 2026-12-06 ; en observation : voir lectureResultantes). Interrupteur : faux pour le verdict du moteur, vrai le temps
+  // de la lecture des résultantes. presences(L, g) : les maisons où la figure g est présente pour un rôle (protecteur, arme, défense, figures de l'indice de victoire) —
+  // en base ; avec l'interrupteur, aussi en résultante (M1–M15 ; la résultante Populus n'agit pas comme Populus : c'est la figure de base chez elle, dont l'énergie passe).
+  var RESULTANTES_ROLES = false;
+  function presences(L, g) { var b = L.theme.bases, r = L.theme.resultantes, l = []; for (var h = 1; h <= 16; h++) if (b[h] === g || (RESULTANTES_ROLES && h < 16 && g !== 16 && r[h] === g)) l.push(h); return l; }
 
   function lire(meres) {
     var T = K.construire(meres), b = T.bases, r = T.resultantes, P = K.poles(T);
@@ -627,9 +632,9 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // VICTOIRE PAR CONVERGENCE (piste 1, 2026-11-25) : chaque signe désigne R1 (+1), R7 (−1) ou personne ; le score est leur somme.
   // Signes : Terre des nœuds diagonaux, nœuds de coordination, M1-M10 (→ R1), figure du pôle chez elle, front du binôme posé, protecteur posé,
   // fronts différents où la figure du pôle est posée. 106 matchs : score ≥ +2 → R1 gagne 28 fois sur 34 ; ≤ −2 → R7 gagne 12 fois sur 17.
-  function victoireConvergence(L) { var b = L.theme.bases, F = [], h, pose = function (g) { for (var x = 1; x <= 16; x++) if (b[x] === g) return true; return false; },
+  function victoireConvergence(L) { var b = L.theme.bases, F = [], h, pose = function (g) { return presences(L, g).length > 0; },
       fr = function (f) { var z = (f - 1) % 4; return [z + 1, z + 5, z + 9, z + 13]; }, sg = function (a, c) { return a > c ? 1 : a < c ? -1 : 0; }, a1 = L.R1.figure, a7 = L.R7.figure, sig = [];
-    var fronts = function (f) { var s = {}; for (var x = 1; x <= 16; x++) if (b[x] === f) s[(x - 1) % 4] = 1; return Object.keys(s).length; };
+    var fronts = function (f) { var s = {}; presences(L, f).forEach(function (x) { s[(x - 1) % 4] = 1; }); return Object.keys(s).length; };
     var fb = function (f) { return fr(K.binome(f)).filter(pose).length; };
     sig.push({ n: 'Terre des nœuds diagonaux', v: sg(diagonales(L).ecart, 0) });
     sig.push({ n: 'nœuds de coordination', v: sg(coordonnees(L).ecart, 0) });
@@ -861,6 +866,28 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   // tant qu'aucun match n'a été joué depuis. Le verdict l'affiche à côté des chiffres du réglage : l'étape qui décide et
   // le moteur entier, comparé à « toujours le domicile ».
   var NOUVEAUX_OBS = { matchs: 0, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {  } };
+  // RÉSULTANTES COMME LES BASES (propriétaire, 2026-12-06 : « Le système rate trop. Peux-tu faire [que] toutes les résultantes agissent comme binôme qui protège,
+  //   qui attaque comme front, comme prédateur, en suivant le principe de la figure λ en sa maison de repos comme résultante à travers Populus en base » ; en
+  //   observation ; étude : validation/ETUDE-RESULTANTES-ROLES.md, outils/resultantes_roles.js). Populus posé en base dans la maison λ y donne la figure λ en
+  //   résultante, et elle agit (propriétaire, 2026-11-27 : « Populus en M11 permet à Conjunctio de bloquer Puella et de protéger Puer »). La lecture étend ce
+  //   principe à toutes les résultantes (interrupteur RESULTANTES_ROLES, voir presences) et refait le verdict entier avec trois rôles :
+  //   - prédateur : la résultante A d'une maison (M1–M15) bloque A + 3, comme une base (bloqueurs, type « résultante »), sur ses nœuds comme tout bloqueur ;
+  //   - binôme qui protège : le protecteur g − 6, présent en base ou en résultante, attaque l'antagoniste g − 3 ; un bloqueur lui-même bloqué ne bloque plus
+  //     (bloqueurs) ; l'indice de victoire compte le protecteur et le front du binôme présents en résultante ;
+  //   - attaque de front : dans les boucles différentes, l'arme (front de l'attaquant) et la défense (front du binôme de l'attaqué) sont cherchées en base et en
+  //     résultante ; l'indice de victoire compte les fronts où la figure du pôle est présente en résultante.
+  //   Matchs joués (RESULTANTES_OBS, outils/constantes.js) : elle ne fait pas mieux que le verdict du moteur ; elle reste donc en observation (validation/
+  //   PROTOCOLE.md : une règle n'est adoptée comme verdict que si elle bat les bases de comparaison). Son verdict est affiché à côté ; la décision ne change pas.
+  //   Thème principal seulement.
+  var RESULTANTES_OBS = { sur: 282, justes: 157, verdict: 176, differe: 48, lecture: 11, moteur: 30, aucun: 7 }; // matchs joués (outils/constantes.js)
+  function lectureResultantes(L) { var avant = RESULTANTES_ROLES, V, bl = {}; RESULTANTES_ROLES = true;
+    try { V = verdict(L); ['R1', 'R7'].forEach(function (p) { var g = L[p].figure, brut = bloqueurs(L, g, L[p].maison, true), eff = bloqueurs(L, g, L[p].maison);
+        bl[p] = { figure: g, antagoniste: mod(g - 3), protecteur: mod(g - 6), bloqueurs: eff, proteges: brut.filter(function (x) { return !eff.some(function (y) { return y.maison === x.maison; }); })
+          .map(function (x) { return { maison: x.maison, figure: x.figure, type: x.type, par: bloqueurs(L, x.figure, x.maison, true) }; }) }; }); }
+    finally { RESULTANTES_ROLES = avant; }
+    var B = V.boucles && V.boucles.domaine ? V.boucles : null;
+    return { resultat: V.decision.resultat, type: V.decision.type || null, etape: V.decision.etape, R1: bl.R1, R7: bl.R7, victoireConvergence: V.victoireConvergence.score,
+      boucles: B ? { cas: B.cas, gagnant: B.gagnant, attaquant: B.attaquant, arme: B.arme, maisonsArme: B.maisonsArme, defense: B.defense, maisonsDefense: B.maisonsDefense } : null, obs: RESULTANTES_OBS }; }
   function verdict(L, sansVerification, profondeur) { var V = verdictBrut(L), Z = m1m10(L), NT = noyauTerre(L); V.noyauTerre = NT; V.m1m10 = Z; V.duel = duel(L);
     if (V.v === null && Z.deuxArrets) { var sz = M1M10_STATS; V.v = '1'; V.force = 'avantage'; V.regle = 'H-M1-M10'; V.statut = sz.ok + ' justes, ' + sz.ko + ' faux sur ' + (sz.ok + sz.ko) + ' appels tranchés'; V.raison = 'liaisons Terre M1–M5 et M10–M14 en arrêt : avantage R1'; }
     // DÉCISION FINALE (priorité aux appels de règles ; égalités possibles via pôles bloqués ou n-n, en cours d'étude depuis 2026-11-27) :
@@ -1039,6 +1066,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
           + (TN.via ? ' ; juge Via : ' + oT.via.nuls + ' nuls sur ' + oT.via.sur : '') + (V.decision.resultat === 'N' ? ' ; l\'égalité annoncée y a été juste ' + oT.egalites.nuls + ' fois sur ' + oT.egalites.sur
             : ' ; la victoire annoncée y a tenu ' + oT.victoires.gagne + ' fois sur ' + oT.victoires.sur + ', ' + oT.victoires.nuls + ' nuls') + ' — qualificatif seulement, la décision ne change pas (en cours d\'étude)' };
         V.decision.raison += ' · ' + V.decision.terrainNul.texte; } }
+    // RÉSULTANTES COMME LES BASES (voir lectureResultantes ; propriétaire, 2026-12-06 ; en observation) : son verdict est affiché à côté, la décision ne change pas.
+    if (!sansVerification && !profondeur && ASSUREE_NIVEAU === null && !RESULTANTES_ROLES) { var LR = lectureResultantes(L), oR = RESULTANTES_OBS, nR = function (v) { return v === 'N' ? 'l\'égalité' : v === '1' ? 'R1' : 'R7'; }; V.resultantes = LR;
+      LR.meme = LR.resultat === V.decision.resultat;
+      LR.texte = 'lecture des résultantes (règle du 06/12, en observation : toutes les résultantes protègent, attaquent et bloquent comme les bases) : ' + (LR.meme ? 'même verdict' : 'elle donne ' + nR(LR.resultat) + ' — là où elle diffère du verdict, sur les matchs joués : elle a eu raison ' + oR.lecture + ' fois, le verdict ' + oR.moteur + ' fois, aucun des deux ' + oR.aucun + ' fois')
+        + ' (en tout : ' + oR.justes + ' justes sur ' + oR.sur + ' pour cette lecture, ' + oR.verdict + ' pour le verdict)';
+      V.decision.raison += ' · ' + LR.texte; }
     // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
     if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
     V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
@@ -1064,12 +1097,16 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   //   chez elle, thème de repos saturé) : là où elle est chez elle, l'énergie de la figure passe — on ne peut pas l'y bloquer, et elle ne bloque pas (ses 1 rencontrent
   //   ses propres 1). 147 matchs : pôles chez eux que leur antagoniste bloquait, 8 changent de marquage, 6 justes ; lu à l'inverse (la figure chez elle bloque), 10 changent, 2 justes.
   // Le blocage reste à la figure de base (propriétaire) : la figure de la maison ne bloque que reproduite par Populus.
-  function bloqueurs(L, g, ici) { var A = mod(g - 3), b = L.theme.bases, r = [];
+  function bloqueurs(L, g, ici, sansProtection) { var A = mod(g - 3), b = L.theme.bases, r = [];
     if (ici === g) return r; // la figure g posée chez elle (maison ici = g) : résultante Populus, son énergie passe
     for (var h = 1; h <= 16; h++) {
       if (b[h] === A && A !== 16 && K.niveaux(A).every(function (v, l) { return v !== 1 || K.niveaux(h)[l] === 2; })) r.push({ maison: h, figure: A, type: h === 16 ? 'M16' : 'intact' });
       else if (b[h] === 16 && h === A) r.push({ maison: h, figure: A, type: 'populus' });
+      else if (RESULTANTES_ROLES && h < 16 && A !== 16 && L.theme.resultantes[h] === A) r.push({ maison: h, figure: A, type: 'resultante' }); // prédateur en résultante
     }
+    // binôme qui protège (lecture des résultantes) : le protecteur g − 6, présent en base ou en résultante, attaque A (A + 3 = g − 3) ; un bloqueur lui-même bloqué
+    // ne bloque plus. Restent toujours : l'antagoniste en M16 (S15 : « M16 bloque toujours ») et la figure reproduite par Populus (chez elle, on ne la bloque pas).
+    if (RESULTANTES_ROLES && !sansProtection) r = r.filter(function (x) { return x.type === 'M16' || x.type === 'populus' || !bloqueurs(L, x.figure, x.maison, true).length; });
     return r; }
   // NŒUDS DU BLOQUEUR (propriétaire, 2026-11-28) : « pour les attaques de front, celui qui bloque bloque pour ses nœuds, aux niveaux actifs en résultante ».
   //   Un bloqueur posé en maison h n'agit que sur les nœuds dont h porte une liaison dans la croix de son front (cela dépend de la maison occupée : haut, droite,
@@ -1093,8 +1130,8 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   var BOUCLES_OBS = { filles: { juste: 17, nul: 6, faux: 7 }, arme: { juste: 17, nul: 10, faux: 19 }, deux: { juste: 18, nul: 15, faux: 10 }, defense: { juste: 9, nul: 5, faux: 2 }, personne: { juste: 9, nul: 5, faux: 3 }, total: 152 }; // matchs joués (outils/constantes.js) ; au 2026-11-29 (213 matchs), le cas « arme » avait plus de faux que de justes
   function boucles(L) { var b = L.theme.bases, f1 = (L.R1.figure - 1) % 4, f7 = (L.R7.figure - 1) % 4, AT = { 0: 3, 1: 0, 3: 2, 2: 1 }, att = AT[f1] === f7 ? 'R1' : AT[f7] === f1 ? 'R7' : null;
     if (!att) return { domaine: false };
-    var vic = att === 'R1' ? 'R7' : 'R1', pos = function (g) { var l = []; for (var h = 1; h <= 16; h++) if (b[h] === g) l.push(h); return l; };
-    var arme = mod(L[vic].figure - 3), defense = mod(L[att].figure - 3), ha = pos(arme), hd = pos(defense), filles = hd.filter(function (h) { return h >= 5 && h <= 8; });
+    var vic = att === 'R1' ? 'R7' : 'R1';
+    var arme = mod(L[vic].figure - 3), defense = mod(L[att].figure - 3), ha = presences(L, arme), hd = presences(L, defense), filles = hd.filter(function (h) { return h >= 5 && h <= 8; });
     var cas = filles.length ? 'filles' : !ha.length && !hd.length ? 'personne' : ha.length && hd.length ? 'deux' : ha.length ? 'arme' : 'defense';
     return { domaine: true, attaquant: att, attaque: vic, arme: arme, maisonsArme: ha, defense: defense, maisonsDefense: hd, cas: cas, gagnant: cas === 'filles' ? vic : cas === 'personne' ? 'R7' : att, obs: BOUCLES_OBS[cas] }; }
   function verdictBrut(L) {
@@ -1245,7 +1282,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   var INCIDENT_PARITE_OBS = { seul: { incident: 10, sur: 16 }, autres: { incident: 3, sur: 15 } };
   function pariteIncident(L) { var Q = marquage(L), a = Q.R1.parite.impairs === 3, b = Q.R7.parite.impairs === 3, pole = a !== b ? (a ? 'R1' : 'R7') : null;
     return { pole: pole, impairsR1: Q.R1.parite.impairs, impairsR7: Q.R7.parite.impairs, obs: pole ? INCIDENT_PARITE_OBS.seul : INCIDENT_PARITE_OBS.autres }; }
-  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
+  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, lectureResultantes: lectureResultantes, presences: presences, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
   root.KOUN4 = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

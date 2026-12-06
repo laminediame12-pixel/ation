@@ -15,6 +15,8 @@
 #         bash android/construire_apk.sh millions      → android/sortie/millions.apk, sans limite de durée
 #         bash android/construire_apk.sh millions 48   → android/sortie/millions-48h.apk, utilisable 48 heures
 #         bash android/construire_apk.sh simple 2520   → android/sortie/koun-simple.apk, utilisable 2 520 heures (3 mois et 15 jours à partir du 5 décembre)
+#         FIN_UTC="2027-03-20 21:09" bash android/construire_apk.sh simple 2520 → même APK, mais la fin reste le 20/03/2027 à 21 h 09 GMT (mise à jour
+#                                                         sans rallonger la période)
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
 RACINE="$(dirname "$ICI")"
@@ -68,6 +70,13 @@ fi
 # durée d'utilisation et page chiffrée (clé tirée à chaque construction, seulement dans l'APK)
 DEBUT_MS=$(( $(date -u +%s) * 1000 ))
 FIN_MS=$(( DUREE_H > 0 ? DEBUT_MS + DUREE_H * 3600 * 1000 : 0 ))
+# fin fixe, facultative : FIN_UTC="2027-03-20 21:09" garde la date de fin d'une période déjà donnée quand l'APK est refait (mise à jour de Koun Simple
+# du 2026-12-06 : la période de 3 mois et 15 jours reste celle commencée le 5 décembre, elle ne repart pas de la nouvelle construction)
+if [ -n "${FIN_UTC:-}" ]; then
+  [ "$DUREE_H" -gt 0 ] || { echo "FIN_UTC garde la fin d'une période : donner aussi la durée (ex. simple 2520)"; exit 1; }
+  FIN_MS=$(( $(date -u -d "$FIN_UTC" +%s) * 1000 ))
+  [ "$FIN_MS" -gt "$DEBUT_MS" ] || { echo "FIN_UTC ($FIN_UTC) est déjà passée"; exit 1; }
+fi
 CLE=$(openssl rand -hex 16)
 IV=$(openssl rand -hex 16)
 openssl enc -aes-128-cbc -K "$CLE" -iv "$IV" -in "$PAGE" -out "$T/assets/koun.bin"

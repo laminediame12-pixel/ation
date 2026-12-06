@@ -129,6 +129,12 @@ if (base === 'tous') {
     tn.sur++; if (r === 'N') tn.nuls++; if (T.via) { tn.via.sur++; if (r === 'N') tn.via.nuls++; }
     if (dec.resultat === 'N') { tn.egalites.sur++; if (r === 'N') tn.egalites.nuls++; } else { tn.victoires.sur++; if (r === dec.resultat) tn.victoires.gagne++; if (r === 'N') tn.victoires.nuls++; } });
   ch('TERRAIN_NUL_OBS', 'propre', OBJ('TERRAIN_NUL_OBS'), cst('TERRAIN_NUL_OBS', tn));
+  // lecture des résultantes (2026-12-06, en observation : toutes les résultantes protègent, attaquent et bloquent comme les bases ; M.lectureResultantes) :
+  // ses justes et ceux du verdict ; là où elle diffère du verdict, qui a eu raison
+  const lr = { sur: 0, justes: 0, verdict: 0, differe: 0, lecture: 0, moteur: 0, aucun: 0 };
+  LL.forEach(({ V, r }) => { const x = V.resultantes.resultat, v = V.decision.resultat; lr.sur++; if (x === r) lr.justes++; if (v === r) lr.verdict++;
+    if (x !== v) { lr.differe++; if (x === r) lr.lecture++; else if (v === r) lr.moteur++; else lr.aucun++; } });
+  ch('RESULTANTES_OBS', 'propre', OBJ('RESULTANTES_OBS'), cst('RESULTANTES_OBS', lr));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
