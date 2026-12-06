@@ -951,3 +951,4 @@ Propriétaire : « Les figures du thème principal doivent être dans les cases 
 - Une case qui a deux rôles (pôles du même front, ou front de R7 qui est aussi l'antagoniste de R1) porte les deux couleurs en diagonale.
 - Les cases des pôles restent pleines (R1 bleu, R7 jaune) et en zoom.
 - Les vérificateurs recalculent les rôles à part : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`.
+- APK : `millions.apk` (version 2026-12-06, code 26120620, reconstruite avec les couleurs des rôles) ; `verifier_securite` : 0 écart.
