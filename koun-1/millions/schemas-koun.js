@@ -157,6 +157,88 @@ window.KOUN_CARTO={maj:function(meres){const sg=meres.join('-');if(sg!==SIG){SIG
 document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.open&&LC){pret=true;rendre(LC)}});
 })();
 
+/* ─── Cartographie de blocage des maisons (2026-12-06, outils/millions_blocage.py) ─── */
+(function (root) {
+  'use strict';
+  var d = root.document;
+  var ORDRE = [1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16], FRONTS = ['A', 'B', 'C', 'D'];
+  var CLASSE = { 'zéro': 'kc-c0', 'E': 'kc-ce', 'T': 'kc-ct', 'E-T': 'kc-cet' }, SPAN = { 'zéro': 'kc-z', 'E': 'kc-e', 'T': 'kc-t', 'E-T': 'kc-et' };
+  var dernier = null;
+  function N() { return root.KOUN_NOYAU; }
+  function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
+  function front(n) { return (n - 1) % 4; }
+  // la règle du propriétaire : canaux Eau et Terre dont le niveau diffère entre la figure et la maison (lue comme la figure de même numéro)
+  function canaux(g, h) { var a = N().niveaux(g), b = N().niveaux(h); return [a[2] !== b[2], a[3] !== b[3]]; }
+  function etiquette(g, h) { var c = canaux(g, h); return c[0] && c[1] ? 'E-T' : c[0] ? 'E' : c[1] ? 'T' : 'zéro'; }
+  function bloques(g, h) { var c = canaux(g, h); return (c[0] ? 1 : 0) + (c[1] ? 1 : 0); }
+  function pts(n) { return N().niveaux(n).join(''); }
+  function tag(e) { return '<span class="' + SPAN[e] + '">' + e + '</span>'; }
+  function lire(g, h) {
+    var e = etiquette(g, h), c = canaux(g, h), K = N(), t = '<b>' + K.nom(g) + ' en M' + h + '</b> : ' + tag(e) + ' — ';
+    t += e === 'zéro' ? 'aucun canal bloqué' : (c[0] && c[1] ? 'Eau et Terre bloquées' : c[0] ? 'Eau bloquée' : 'Terre bloquée');
+    t += ' (' + K.nom(g) + ' ' + pts(g) + ', maison lue comme ' + K.nom(h) + ' ' + pts(h) + ')';
+    t += front(g) === front(h) ? (g === h ? ' · même front : <b>maison de repos</b>, la figure est chez elle' : ' · même front') : ' · front ' + FRONTS[front(g)] + ' dans une maison du front ' + FRONTS[front(h)];
+    return t;
+  }
+  function table(th) {
+    var K = N(), b = th ? th.bases : null, P = th ? K.poles(th) : null, h, g, i, j, s = '<thead><tr><th rowspan="2">Figure \\ Maison</th>';
+    for (i = 0; i < 4; i++) s += '<th colspan="4" class="kc-g0">Maisons ' + FRONTS[i] + '</th>';
+    s += '</tr><tr>';
+    for (j = 0; j < 16; j++) s += '<th' + (j % 4 ? '' : ' class="kc-g0"') + '>M' + ORDRE[j] + '</th>';
+    s += '</tr></thead><tbody>';
+    for (i = 0; i < 16; i++) {
+      g = ORDRE[i];
+      s += '<tr><th>' + K.nom(g) + '<small>' + FRONTS[front(g)] + '</small></th>';
+      for (j = 0; j < 16; j++) {
+        h = ORDRE[j];
+        var e = etiquette(g, h), cl = [CLASSE[e]];
+        if (front(g) === front(h)) cl.push('kc-vt');
+        if (j % 4 === 0) cl.push('kc-g0');
+        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
+      }
+      s += '</tr>';
+    }
+    return s + '</tbody>';
+  }
+  function themeTexte(th) {
+    var K = N(), b = th.bases, P = K.poles(th), h, s = '<b>Le thème principal</b>', compte = { 'zéro': 0, 'E': 0, 'T': 0, 'E-T': 0 }, pas = {};
+    for (h = 1; h <= 16; h++) compte[etiquette(b[h], h)]++;
+    ['R1', 'R7'].forEach(function (p) {
+      var f = P[p].figure, m = P[p].maison, e = etiquette(f, m), l = [], tot = 0;
+      [f, mod(f + 4), mod(f + 8), mod(f + 12)].forEach(function (g, i) {
+        var w = [2, 2, 1, 1][i], o = [];
+        for (var k = 1; k <= 16; k++) if (b[k] === g) { o.push('M' + k + ' ' + tag(etiquette(g, k))); tot += w * (2 - bloques(g, k)); }
+        l.push(K.nom(g) + ' : ' + (o.length ? o.join(', ') : 'pas en base'));
+      });
+      pas[p] = tot;
+      s += '<div><b>' + p + ' ' + K.nom(f) + ' en M' + m + '</b> : ' + tag(e) + (f === m ? ' — case verte « zéro » : le pôle est chez lui, dans sa maison de repos'
+        : e === 'zéro' ? ' — aucun canal bloqué' : '') + (canaux(f, m)[1] ? '' : ' · canal Terre libre') + '<br><small>Boucle du pôle — ' + l.join(' · ') + ' · passage ' + tot + '</small></div>';
+    });
+    s += '<div>Les 16 maisons du thème : ' + ['zéro', 'E', 'T', 'E-T'].map(function (e) { return tag(e) + ' ' + compte[e]; }).join(' · ')
+      + ' · passage des boucles : R1 ' + pas.R1 + ', R7 ' + pas.R7 + ' (observation)</div>';
+    return s;
+  }
+  function maj(meres) {
+    var K = N(), t = d.getElementById('kcBlocTable'), z = d.getElementById('kcBlocTheme'), ins = d.getElementById('kcBlocIns');
+    if (!K || !t) return;
+    dernier = meres ? K.construire(meres) : null;
+    t.innerHTML = table(dernier);
+    if (z) z.innerHTML = dernier ? themeTexte(dernier) : '';
+    if (ins) ins.innerHTML = 'Touchez une case pour lire le blocage de la figure dans la maison.';
+  }
+  var t0 = d.getElementById('kcBlocTable');
+  if (t0) t0.addEventListener('click', function (ev) {
+    var c = ev.target.closest('td[data-g]'), ins = d.getElementById('kcBlocIns');
+    if (!c || !ins) return;
+    var x = t0.querySelector('td.kc-sel');
+    if (x) x.classList.remove('kc-sel');
+    c.classList.add('kc-sel');
+    ins.innerHTML = lire(+c.getAttribute('data-g'), +c.getAttribute('data-h'));
+  });
+  root.KOUN_BLOCAGE = { maj: maj, etiquette: etiquette, canaux: canaux, lire: lire };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* ─── Structure atomique (koun.html) ─── */
 (function(){
 /* Structure atomique (propriétaire, 2026-12-05 ; outils/atome_page.js) : grand cercle M1–M8, cercle moyen M9–M12, petit cercle M13–M14, noyau M15 ;
@@ -228,6 +310,7 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
     if (info) info.textContent = 'Thème principal · mères ' + m.join('-') + ' : ' + m.map(function (n) { return K.nom(n); }).join(', ');
     if (root.KOUN_CERCLE) root.KOUN_CERCLE.maj(m);
     if (root.KOUN_CARTO) root.KOUN_CARTO.maj(m);
+    if (root.KOUN_BLOCAGE) root.KOUN_BLOCAGE.maj(m);
     if (root.KOUN_ATOME) root.KOUN_ATOME.maj(m);
   };
   root.openResultWindow = function () {

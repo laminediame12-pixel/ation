@@ -799,3 +799,37 @@ Demande du propriétaire : « Je veux, sur la base du moteur créé, un algorith
   - `verifier_millions_equipes_web`.
 
   Le rapport du surveillant ne change pas. `outils/constantes.js` ne trouve aucun chiffre périmé.
+
+## 24. Cartographie de blocage des maisons (2026-12-06, fichier 1)
+
+Demande du propriétaire, avec son fichier « Matrice de blocage — Figures × Maisons (E/T) » : « On travaille sur le fichier 1 seulement. Examine le blocage
+des maisons pour renforcer le moteur. Après, intègre-le à la partie cartographie comme cartographie de blocage de maison. »
+
+- **La règle** (`validation/ETUDE-BLOCAGE-MAISONS.md`) : le numéro de la maison se lit comme la figure de même numéro. Un niveau Eau ou Terre différent de
+  celui de la figure bloque ce canal : E, T, E-T ou zéro. Les cases vertes sont celles du même front.
+- **La matrice est vérifiée** (`node outils/blocage_maisons.js`, 0 écart). Les 4 lignes du propriétaire sont identiques. Les 256 cases sont celles de la
+  résultante, Eau et Terre à 1 point. La seule case verte « zéro » de chaque figure est sa maison de repos.
+- **Ce que montrent les 282 matchs joués :**
+  - Le pôle chez lui (case verte « zéro », 65 pôles) marque **2,00 buts par match** et gagne **45 %** de ses matchs. Ailleurs, c'est 1,51 et 37 %.
+    L'écart se retrouve dans chacun des trois lots : c'est la règle S5 du moteur.
+  - Canal Terre du pôle libre : **1,61** but par match ; bloqué : 1,51.
+  - Le passage de la boucle (en verdict) donne 119 justes sur 282 : il reste en observation, et la décision 1N2 ne change pas (176).
+- **Dans la page :** la fenêtre RÉSULTANTE a un nouveau bloc, « CARTOGRAPHIE DE BLOCAGE DES MAISONS », entre la cartographie des fronts et la structure
+  atomique. Il contient :
+  - la matrice 16 × 16, avec les couleurs du propriétaire ;
+  - le thème principal : un cadre pour chaque figure posée en base, R1 en bleu, R7 en rouge ;
+  - la lecture d'une case au toucher ;
+  - la lecture des pôles et de leurs boucles ;
+  - les chiffres des matchs joués.
+
+  Le bloc est fabriqué par `outils/millions_blocage.py`, que recopie `outils/millions_resultante.py`. Koun et Koun Simple ne changent pas.
+- **APK :** seul `millions.apk` est refait (version 2026-12-06, code 26120608). Il s'installe par-dessus le précédent.
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `verifier_millions_blocage` (486 thèmes, 124 416 cases) ;
+  - `verifier_millions_resultante` ;
+  - `verifier_millions` ;
+  - `verifier_millions_surveillant` ;
+  - `verifier_millions_statistiques` (rejeu 1N2 : 176 sur 282) ;
+  - `verifier_millions_archive` ;
+  - `verifier_millions_equipes_web` ;
+  - `verifier_securite`.

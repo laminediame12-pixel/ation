@@ -1,0 +1,157 @@
+# Cartographie de blocage des maisons (fenêtre RÉSULTANTE de MILLIONS, millions/1.html, fichier 1 seulement). Propriétaire, 2026-12-06, avec son fichier
+# « matrice-blocage-1.html » : « Examine le blocage des maisons pour renforcer le moteur […], après intègre-le à la partie cartographie comme cartographie
+# de blocage de maison ». Règle : les niveaux Eau et Terre de la figure comparés à ceux de la maison (le numéro de la maison lu comme la figure de même
+# numéro) ; niveau différent → canal bloqué : E, T, E-T, ou zéro. Feu et Air donnent le front ; case verte : même front (maison de repos possible).
+# Ce module fournit à outils/millions_resultante.py le bloc HTML, le style et le script (KOUN_BLOCAGE.maj(mères)). Les chiffres des matchs joués viennent
+# de outils/blocage_maisons.js --json (étude : validation/ETUDE-BLOCAGE-MAISONS.md). Contrôle : node outils/verifier_millions_blocage.js
+import json
+import subprocess
+
+D = '/home/user/ation/koun-1/'
+OBS = json.loads(subprocess.run(['node', D + 'outils/blocage_maisons.js', '--json'], check=True, capture_output=True, text=True).stdout)
+
+
+def v(a, b):
+    return ('%.2f' % (a / b)).replace('.', ',')
+
+
+def pc(a, b):
+    return '%d %%' % round(100 * a / b)
+
+
+R, A, L, T = OBS['repos'], OBS['ailleurs'], OBS['reposLots'], OBS['terre']
+lots = ' ; '.join('%s : %s contre %s' % (nom, v(L[k][1], L[k][0]), v(L[k][3], L[k][2]))
+                  for k, nom in (('dev', '126 premiers matchs'), ('jv', '87 jamais vus'), ('nouveau', '69 nouveaux')))
+OBSERVATIONS = (
+    '<div class="kc-bo"><b>Ce que disent les %d matchs joués</b>'
+    '<div>✅ <b>Case verte « zéro » = maison de repos.</b> Le pôle chez lui (même front, aucun canal bloqué : %d pôles) marque <b>%s buts par match</b> '
+    'et gagne <b>%s</b> de ses matchs ; ailleurs (%d pôles) : %s buts et %s. Il marque davantage dans chacun des trois lots (%s). '
+    'C\'est la règle S5 du moteur (« un pôle chez lui n\'est jamais bloqué »), retrouvée par la matrice.</div>'
+    '<div>✅ <b>Le canal Terre concrétise.</b> Terre libre dans la maison du pôle : %s buts par match (%d pôles) ; Terre bloquée : %s (%d pôles).</div>'
+    '<div>👁 <b>Passage de la boucle</b> (chaque figure du front du pôle posée en base passe par 2 − ses canaux bloqués, poids 2-2-1-1) : '
+    '%d justes sur %d, en observation ; la décision reste celle du moteur (%d).</div></div>'
+) % (OBS['sur'], R['poles'], v(R['buts'], R['poles']), pc(R['victoires'], R['poles']), A['poles'], v(A['buts'], A['poles']), pc(A['victoires'], A['poles']), lots,
+     v(T['libre'][1], T['libre'][0]), T['libre'][0], v(T['bloquee'][1], T['bloquee'][0]), T['bloquee'][0], OBS['passage'], OBS['sur'], OBS['verdict'])
+
+HTML = (
+    '<details class="kc-bloc" id="kcBlocage" open><summary>CARTOGRAPHIE DE BLOCAGE DES MAISONS</summary>'
+    '<details class="kc-exp"><summary>Explications</summary><p class="kc-s">Matrice Figures × Maisons (Eau / Terre). Le numéro de la maison se lit comme la '
+    'figure de même numéro. On compare les niveaux Eau et Terre de la figure à ceux de la maison : un niveau différent bloque ce canal. Feu et Air donnent '
+    'le front, pas ce blocage. Chaque figure a 4 maisons « zéro » ; la seule qui soit aussi de son front (case verte) est sa maison de repos. Le canal '
+    'bloqué est aussi le niveau Eau ou Terre à 1 point de la résultante (figure + maison). Le thème principal de la page s\'applique : un cadre marque '
+    'chaque figure posée en base dans sa maison, bleu pour le pôle R1, rouge pour le pôle R7.</p></details>'
+    '<div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucun blocage</span><span><b style="color:#3b82f6">E</b> Eau bloquée</span>'
+    '<span><b style="color:#d97706">T</b> Terre bloquée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre bloquées</span>'
+    '<span><i style="background:#1a3d2e"></i>même front (maison de repos possible)</span></div>'
+    '<div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i style="border-color:var(--cr1);'
+    'background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div>'
+    '<div class="kc-bw"><table class="kc-bm" id="kcBlocTable" aria-label="Matrice de blocage des maisons"></table></div>'
+    '<div class="kc-ins" id="kcBlocIns">Touchez une case pour lire le blocage de la figure dans la maison.</div>'
+    '<div class="kc-bt" id="kcBlocTheme"></div>' + OBSERVATIONS + '</details>')
+
+STYLE = (
+    '#kcBlocage .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}'
+    '#kcBlocage details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}#kcBlocage details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}'
+    '#kcBlocage .kc-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}'
+    '#kcBlocage .kc-lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:5px}'
+    '#kcBlocage .kc-pl{display:inline-flex;align-items:center;gap:5px;font-weight:700}#kcBlocage .kc-pl i{border:3px solid;margin:0}'
+    '#kcBlocage .kc-bw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:#04121e;max-width:100%}'
+    '#kcBlocage table.kc-bm{border-collapse:collapse;width:100%;min-width:620px;font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace}'
+    '#kcBlocage .kc-bm th,#kcBlocage .kc-bm td{border:1px solid var(--ln);padding:4px 2px;text-align:center}'
+    '#kcBlocage .kc-bm thead th{background:#082238;color:#c5d0e0;font-weight:700;font-size:10.5px}'
+    '#kcBlocage .kc-bm tbody th{background:#082238;text-align:left;white-space:nowrap;padding:3px 6px;font-family:system-ui,sans-serif;font-weight:700}'
+    '#kcBlocage .kc-bm tbody th small{color:var(--mu);font-weight:400;margin-left:4px}'
+    '#kcBlocage .kc-bm td{cursor:pointer;font-weight:700}#kcBlocage .kc-bm td.kc-vt{background:#1a3d2e}'
+    '#kcBlocage .kc-bm td.kc-c0{color:#6b7280}#kcBlocage .kc-bm td.kc-ce{color:#3b82f6}#kcBlocage .kc-bm td.kc-ct{color:#d97706}#kcBlocage .kc-bm td.kc-cet{color:#ef4444}'
+    '#kcBlocage .kc-bm td.kc-po{outline:2px solid #dff7ff;outline-offset:-3px}'
+    '#kcBlocage .kc-bm td.kc-r1{outline:3px solid var(--cr1);outline-offset:-3px;background:var(--cr1t)}'
+    '#kcBlocage .kc-bm td.kc-r7{outline:3px solid var(--cr7);outline-offset:-3px;background:var(--cr7t)}'
+    '#kcBlocage .kc-bm td.kc-sel{box-shadow:inset 0 0 0 2px var(--ac)}'
+    '#kcBlocage .kc-bm .kc-g0{border-left:2px solid #56ddff}'
+    '#kcBlocage .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcBlocage .kc-ins b{color:#7ceaff}'
+    '#kcBlocage .kc-bt,#kcBlocage .kc-bo{font-size:13px;line-height:1.6;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}'
+    '#kcBlocage .kc-bt>div,#kcBlocage .kc-bo>div{margin:3px 0}#kcBlocage .kc-bo>b,#kcBlocage .kc-bt>b{color:#7ceaff}'
+    '#kcBlocage .kc-e{color:#3b82f6;font-weight:700}#kcBlocage .kc-t{color:#d97706;font-weight:700}#kcBlocage .kc-et{color:#ef4444;font-weight:700}#kcBlocage .kc-z{color:#9ca3af;font-weight:700}'
+    '@media(max-width:700px){#kcBlocage .kc-bt,#kcBlocage .kc-bo,#kcBlocage .kc-ins{font-size:12px}}')
+
+SCRIPT = r'''(function (root) {
+  'use strict';
+  var d = root.document;
+  var ORDRE = [1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16], FRONTS = ['A', 'B', 'C', 'D'];
+  var CLASSE = { 'zéro': 'kc-c0', 'E': 'kc-ce', 'T': 'kc-ct', 'E-T': 'kc-cet' }, SPAN = { 'zéro': 'kc-z', 'E': 'kc-e', 'T': 'kc-t', 'E-T': 'kc-et' };
+  var dernier = null;
+  function N() { return root.KOUN_NOYAU; }
+  function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
+  function front(n) { return (n - 1) % 4; }
+  // la règle du propriétaire : canaux Eau et Terre dont le niveau diffère entre la figure et la maison (lue comme la figure de même numéro)
+  function canaux(g, h) { var a = N().niveaux(g), b = N().niveaux(h); return [a[2] !== b[2], a[3] !== b[3]]; }
+  function etiquette(g, h) { var c = canaux(g, h); return c[0] && c[1] ? 'E-T' : c[0] ? 'E' : c[1] ? 'T' : 'zéro'; }
+  function bloques(g, h) { var c = canaux(g, h); return (c[0] ? 1 : 0) + (c[1] ? 1 : 0); }
+  function pts(n) { return N().niveaux(n).join(''); }
+  function tag(e) { return '<span class="' + SPAN[e] + '">' + e + '</span>'; }
+  function lire(g, h) {
+    var e = etiquette(g, h), c = canaux(g, h), K = N(), t = '<b>' + K.nom(g) + ' en M' + h + '</b> : ' + tag(e) + ' — ';
+    t += e === 'zéro' ? 'aucun canal bloqué' : (c[0] && c[1] ? 'Eau et Terre bloquées' : c[0] ? 'Eau bloquée' : 'Terre bloquée');
+    t += ' (' + K.nom(g) + ' ' + pts(g) + ', maison lue comme ' + K.nom(h) + ' ' + pts(h) + ')';
+    t += front(g) === front(h) ? (g === h ? ' · même front : <b>maison de repos</b>, la figure est chez elle' : ' · même front') : ' · front ' + FRONTS[front(g)] + ' dans une maison du front ' + FRONTS[front(h)];
+    return t;
+  }
+  function table(th) {
+    var K = N(), b = th ? th.bases : null, P = th ? K.poles(th) : null, h, g, i, j, s = '<thead><tr><th rowspan="2">Figure \\ Maison</th>';
+    for (i = 0; i < 4; i++) s += '<th colspan="4" class="kc-g0">Maisons ' + FRONTS[i] + '</th>';
+    s += '</tr><tr>';
+    for (j = 0; j < 16; j++) s += '<th' + (j % 4 ? '' : ' class="kc-g0"') + '>M' + ORDRE[j] + '</th>';
+    s += '</tr></thead><tbody>';
+    for (i = 0; i < 16; i++) {
+      g = ORDRE[i];
+      s += '<tr><th>' + K.nom(g) + '<small>' + FRONTS[front(g)] + '</small></th>';
+      for (j = 0; j < 16; j++) {
+        h = ORDRE[j];
+        var e = etiquette(g, h), cl = [CLASSE[e]];
+        if (front(g) === front(h)) cl.push('kc-vt');
+        if (j % 4 === 0) cl.push('kc-g0');
+        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
+      }
+      s += '</tr>';
+    }
+    return s + '</tbody>';
+  }
+  function themeTexte(th) {
+    var K = N(), b = th.bases, P = K.poles(th), h, s = '<b>Le thème principal</b>', compte = { 'zéro': 0, 'E': 0, 'T': 0, 'E-T': 0 }, pas = {};
+    for (h = 1; h <= 16; h++) compte[etiquette(b[h], h)]++;
+    ['R1', 'R7'].forEach(function (p) {
+      var f = P[p].figure, m = P[p].maison, e = etiquette(f, m), l = [], tot = 0;
+      [f, mod(f + 4), mod(f + 8), mod(f + 12)].forEach(function (g, i) {
+        var w = [2, 2, 1, 1][i], o = [];
+        for (var k = 1; k <= 16; k++) if (b[k] === g) { o.push('M' + k + ' ' + tag(etiquette(g, k))); tot += w * (2 - bloques(g, k)); }
+        l.push(K.nom(g) + ' : ' + (o.length ? o.join(', ') : 'pas en base'));
+      });
+      pas[p] = tot;
+      s += '<div><b>' + p + ' ' + K.nom(f) + ' en M' + m + '</b> : ' + tag(e) + (f === m ? ' — case verte « zéro » : le pôle est chez lui, dans sa maison de repos'
+        : e === 'zéro' ? ' — aucun canal bloqué' : '') + (canaux(f, m)[1] ? '' : ' · canal Terre libre') + '<br><small>Boucle du pôle — ' + l.join(' · ') + ' · passage ' + tot + '</small></div>';
+    });
+    s += '<div>Les 16 maisons du thème : ' + ['zéro', 'E', 'T', 'E-T'].map(function (e) { return tag(e) + ' ' + compte[e]; }).join(' · ')
+      + ' · passage des boucles : R1 ' + pas.R1 + ', R7 ' + pas.R7 + ' (observation)</div>';
+    return s;
+  }
+  function maj(meres) {
+    var K = N(), t = d.getElementById('kcBlocTable'), z = d.getElementById('kcBlocTheme'), ins = d.getElementById('kcBlocIns');
+    if (!K || !t) return;
+    dernier = meres ? K.construire(meres) : null;
+    t.innerHTML = table(dernier);
+    if (z) z.innerHTML = dernier ? themeTexte(dernier) : '';
+    if (ins) ins.innerHTML = 'Touchez une case pour lire le blocage de la figure dans la maison.';
+  }
+  var t0 = d.getElementById('kcBlocTable');
+  if (t0) t0.addEventListener('click', function (ev) {
+    var c = ev.target.closest('td[data-g]'), ins = d.getElementById('kcBlocIns');
+    if (!c || !ins) return;
+    var x = t0.querySelector('td.kc-sel');
+    if (x) x.classList.remove('kc-sel');
+    c.classList.add('kc-sel');
+    ins.innerHTML = lire(+c.getAttribute('data-g'), +c.getAttribute('data-h'));
+  });
+  root.KOUN_BLOCAGE = { maj: maj, etiquette: etiquette, canaux: canaux, lire: lire };
+})(typeof window !== 'undefined' ? window : globalThis);
+'''
