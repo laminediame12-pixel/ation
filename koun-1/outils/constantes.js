@@ -135,6 +135,13 @@ if (base === 'tous') {
   LL.forEach(({ V, r }) => { const x = V.resultantes.resultat, v = V.decision.resultat; lr.sur++; if (x === r) lr.justes++; if (v === r) lr.verdict++;
     if (x !== v) { lr.differe++; if (x === r) lr.lecture++; else if (v === r) lr.moteur++; else lr.aucun++; } });
   ch('RESULTANTES_OBS', 'propre', OBJ('RESULTANTES_OBS'), cst('RESULTANTES_OBS', lr));
+  // ancrage des boucles (2026-12-06, en observation : la boucle la plus ancrée dicte la victoire ; M.lectureAncrage) : ses justes et ceux du verdict ; là où elle
+  // diffère du verdict, qui a eu raison ; nombre de matchs où une boucle dicte ; buts marqués par les camps d'offense 7 ou plus et inférieure à 3 (piste)
+  const an = { sur: 0, justes: 0, verdict: 0, differe: 0, ancrage: 0, moteur: 0, aucun: 0, dicte: 0, buts: { haut: { camps: 0, buts: 0 }, bas: { camps: 0, buts: 0 } } };
+  LL.forEach(({ V, r, d }) => { const A = V.ancrage, x = A.resultat, v = V.decision.resultat; an.sur++; if (x === r) an.justes++; if (v === r) an.verdict++; if (A.dicte) an.dicte++;
+    if (x !== v) { an.differe++; if (x === r) an.ancrage++; else if (v === r) an.moteur++; else an.aucun++; }
+    ['R1', 'R7'].forEach((p, i) => { const o = A[p].offense, k = o >= 7 ? 'haut' : o < 3 ? 'bas' : null; if (k) { an.buts[k].camps++; an.buts[k].buts += d.sc[i]; } }); });
+  ch('ANCRAGE_OBS', 'propre', OBJ('ANCRAGE_OBS'), cst('ANCRAGE_OBS', an));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }

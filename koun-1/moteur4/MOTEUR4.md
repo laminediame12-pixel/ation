@@ -67,3 +67,14 @@ Retiré parce que plus rien ne le lisait ou parce que ses règles sont réfutée
 - Bilan sur les 282 matchs joués : 157 justes, contre 176 pour le verdict. Elle reste en observation (`validation/PROTOCOLE.md`).
 - Chaque verdict du thème principal affiche sa lecture et son bilan (`RESULTANTES_OBS`, tenu par `outils/constantes.js`). La décision ne change pas : le verdict est identique sur les 65 536 thèmes.
 - Contrôle et test sur 5 thèmes : `node outils/resultantes_roles.js`. Étude : `validation/ETUDE-RESULTANTES-ROLES.md`.
+
+## Ancrage des boucles (2026-12-06, en observation)
+- Demande du propriétaire : un algorithme qui dicte au moteur la boucle la plus ancrée, solide offensivement et défensivement. En base, une figure attaque ; en résultante, elle bloque ; ancrée ailleurs que chez elle, son niveau actif détermine sa force ; la figure n'attaque que si son protecteur est au moins résistant.
+- Règle, écrite avant toute mesure :
+  - `KOUN4.forceAncrage(g, h)` donne la force de la figure g posée en maison h : 4 dans sa maison de repos (h = g) ; ailleurs, le nombre de ses niveaux actifs qui rencontrent un niveau actif de la maison (règle de l'activation du 2026-11-26), de 0 à 3 ;
+  - `KOUN4.ancrageBoucle(L, p)` lit le front du pôle p : le pôle et son front direct comptent double, le miroir et la quatrième figure une fois. L'offense compte les forces en base, seulement si le protecteur f − 6 de la figure a une force d'au moins 1. La défense compte les forces en résultante (M1–M15, sans la résultante Populus). L'ancrage est la somme des deux ;
+  - `KOUN4.lectureAncrage(L, enCours)` : la boucle la plus ancrée dicte la victoire ; à égalité d'ancrage, la décision du moteur (`enCours`) reste.
+- Bilan sur les 282 matchs joués : 117 justes, contre 176 pour le verdict ; sur les 69 nouveaux, 32 contre 31. Il reste en observation (`validation/PROTOCOLE.md`).
+- Piste, vue après la mesure : l'offense suit les buts marqués (offense 7 ou plus : 1,73 but par match ; moins de 3 : 1,43).
+- Chaque verdict du thème principal affiche l'ancrage des deux boucles et son bilan (`ANCRAGE_OBS`, tenu par `outils/constantes.js`). La décision ne change pas : le verdict est identique sur les 65 536 thèmes.
+- Contrôle et test sur 5 thèmes : `node outils/ancrage_boucles.js`. Étude : `validation/ETUDE-ANCRAGE-BOUCLES.md`.
