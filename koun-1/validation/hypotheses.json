@@ -3434,6 +3434,13 @@
    "origine": "propriétaire, 2026-12-06 : « Fais le même tableau mais pour le cas de saturation, et fais le fichier 1 APK : comme ça on verra les lieux décisifs »",
    "regle": "sur chaque canal Eau / Terre : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2) ; matrice de saturation : E, T, E-T, zéro ; lieu décisif : maison où la figure de base sature la Terre. Lectures écrites avant la mesure : S1 buts du pôle selon ses canaux saturés ; S2 Terre du pôle saturée ; S3 saturation de la boucle (poids 2-2-1-1) en verdict ; S4 nombre de lieux décisifs et buts du match",
    "mesure": "outils/saturation_maisons.js (0 écart) : S1 un canal 1,64 but, 40 % de victoires (236) contre 1,51, 36 % (296) ; deux canaux 1,47 (32) ; S2 40 % contre 37 % ; S3 116/282 (62, 26, 28) contre 176 ; S4 0-2 lieux 3,33 buts (27), 3-4 3,05 (143), 5+ 3,17 (112). Page : outils/verifier_millions_saturation.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "ACTIVATION-MAISONS-2026-12-06",
+   "statut": "en observation : la matrice est affichée dans le fichier 1 (fenêtre RÉSULTANTE, lieux actifs) ; activation de la boucle en verdict 120 sur 282 contre 176",
+   "origine": "propriétaire, 2026-12-06 : « activé : 1 + 1, un niveau actif rencontre un niveau actif ; fais-le »",
+   "regle": "sur chaque canal Eau / Terre : activé quand un niveau actif de la figure rencontre un niveau actif de la maison (1 + 1) ; matrice d'activation : E, T, E-T, zéro ; lieu actif : maison où la figure de base active la Terre. Lectures écrites avant la mesure (comme pour la saturation) : A1 canaux activés du pôle ; A2 Terre du pôle activée ; A3 activation de la boucle (poids 2-2-1-1) en verdict ; A4 lieux actifs et buts du match",
+   "mesure": "outils/activation_maisons.js (0 écart) : A1 0 canal 1,57 but, 39 % (343) ; 1 canal 1,54, 35 % (185) ; 2 canaux 1,56, 42 % (36) ; A2 Terre activée 1,65 contre 1,53 ; A3 120/282 (66, 35, 19) contre 176 ; A4 3,14 / 3,12 / 3,12 buts. Page : outils/verifier_millions_activation.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
   }
  ],
  "lectures": [

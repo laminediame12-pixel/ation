@@ -354,7 +354,7 @@ window.kounRetour = function () {
   <div class="theme-window-inner result-window-inner">
     <div class="theme-window-head">
       <div>
-        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE, FRONTS, BLOCAGE ET SATURATION DES MAISONS, STRUCTURE ATOMIQUE</div>
+        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE, FRONTS, BLOCAGE, ACTIVATION ET SATURATION DES MAISONS, STRUCTURE ATOMIQUE</div>
         <div class="theme-window-sub">MOTEUR KOUN · SCHÉMAS DE KOUN.HTML · BASE, RÉSULTANTE ET FRONTS · LIÉS AU THÈME PRINCIPAL</div>
       </div>
       <button class="btn blue" id="resultWindowClose" type="button">FERMER</button>
@@ -365,6 +365,7 @@ window.kounRetour = function () {
       <details class="kc-bloc" id="kcCercle" open><summary>CERCLE DES FRONTS</summary><svg id="kcCercleSvg" viewBox="-120 0 880 620" role="img" aria-label="Cercle des fronts"></svg><div class="kc-lg2"><span style="color:#ef4444">▬</span> A Feu <span style="color:#eab308">▬</span> B Air <span style="color:#3b82f6">▬</span> C Eau <span style="color:#94a3b8">▬</span> D Terre <span style="color:#16a34a">▬</span> chez elle (maison de repos)<br>Rond : la maison · à côté : la base · en dehors : « base=résultante » · anneau bleu : R1 · anneau rouge : R7 · 💔 : la figure est dans la maison de son antagoniste · trait orange plein : d'où vient la maison touchée · pointillé : ce qu'elle donne</div><div class="kc-ins" id="kcCercleIns">Touche une maison pour voir sa base, sa résultante et sa dérivation.</div></details>
       <details class="kc-bloc" id="kcCarto" open><summary>CARTOGRAPHIE DES FRONTS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Chaque front est une boucle de 4 figures. Les figures miroir (k et k+8) sont face à face, avec leurs 4 niveaux d'activation (Feu, Air, Eau, Terre) en regard. Le thème principal de la page s'applique à la carte.</p></details><div class="kc-bar"><select id="kcMode" aria-label="Carte à afficher"><option value="fronts">Les 4 fronts</option><option value="sommes">Sommes de deux fronts (A+B … D+C)</option><option value="reel">Thème réel (vraies bases dans les maisons)</option></select><button type="button" id="kcRaz">Rétablir les figures</button></div><div class="kc-lg"><span><i style="background:#ef4444"></i>Feu</span><span><i style="background:#eab308"></i>Air</span><span><i style="background:#3b82f6"></i>Eau</span><span><i style="background:#94a3b8"></i>Terre</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><details class="kc-exp"><summary>Lire la carte</summary><div class="kc-lg"><span>Croix : haut f, droite f+4, bas f+8, gauche f+12 (maisons au repos). Dans chaque branche, de l'extérieur vers le centre : anneau rouge, la figure de base (l'antagoniste n−3 de la maison) ; anneau jaune, la figure de la maison au repos ; anneau vert, la résultante (base + maison). La résultante décide, niveau par niveau, si la liaison est saturée (2, trait épais) ou non (1, tireté). Les liaisons relient les résultantes opposées ; chaque moitié porte l'état de sa résultante. Le nœud Mh est l'intersection qui détermine l'action ; le niveau Terre de la résultante de la maison h la concrétise. Point plein : deux liens saturés qui se croisent et Terre de la résultante à 2 points (action concrétisée) ; anneau plein avec un point au centre : deux liens saturés mais Terre à 1 point (action en puissance, non concrétisée) ; anneau tireté : deux non saturés ; petit point : un de chaque. La Terre dévie : du haut (f) vers la droite (f+4), du bas (f+8) vers la gauche (f+12) ; le coin n'est pas une intersection. Avec un thème : cadre bleu R1, rouge R7, tireté = figure absente du thème, 💔 = l'antagoniste est bien en base dans cette maison.</span></div></details><div class="kc-grid" id="kcGrille"></div></details>
       <details class="kc-bloc kc-matrice" id="kcBlocage" open><summary>CARTOGRAPHIE DE BLOCAGE DES MAISONS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Matrice Figures × Maisons (Eau / Terre). Le numéro de la maison se lit comme la figure de même numéro. On compare les niveaux Eau et Terre de la figure à ceux de la maison : un niveau différent bloque ce canal. Feu et Air donnent le front, pas ce blocage. Chaque figure a 4 maisons « zéro » ; la seule qui soit aussi de son front (case verte) est sa maison de repos. Le canal bloqué est aussi le niveau Eau ou Terre à 1 point de la résultante (figure + maison). Le thème principal de la page s'applique : un cadre marque chaque figure posée en base dans sa maison, bleu pour le pôle R1, rouge pour le pôle R7.</p></details><div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucun blocage</span><span><b style="color:#3b82f6">E</b> Eau bloquée</span><span><b style="color:#d97706">T</b> Terre bloquée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre bloquées</span><span><i style="background:#1a3d2e"></i>même front (maison de repos possible)</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><div class="kc-bw"><table class="kc-bm" id="kcBlocTable" aria-label="Matrice de blocage des maisons"></table></div><div class="kc-ins" id="kcBlocIns">Touchez une case pour lire le blocage de la figure dans la maison.</div><div class="kc-bt" id="kcBlocTheme"></div><div class="kc-bo"><b>Ce que disent les 282 matchs joués</b><div>✅ <b>Case verte « zéro » = maison de repos.</b> Le pôle chez lui (même front, aucun canal bloqué : 65 pôles) marque <b>2,00 buts par match</b> et gagne <b>45 %</b> de ses matchs ; ailleurs (499 pôles) : 1,51 buts et 37 %. Il marque davantage dans chacun des trois lots (126 premiers matchs : 2,32 contre 1,64 ; 87 jamais vus : 1,82 contre 1,33 ; 69 nouveaux : 1,59 contre 1,49). C'est la règle S5 du moteur (« un pôle chez lui n'est jamais bloqué »), retrouvée par la matrice.</div><div>✅ <b>Le canal Terre concrétise.</b> Terre libre dans la maison du pôle : 1,61 buts par match (288 pôles) ; Terre bloquée : 1,51 (276 pôles).</div><div>👁 <b>Passage de la boucle</b> (chaque figure du front du pôle posée en base passe par 2 − ses canaux bloqués, poids 2-2-1-1) : 119 justes sur 282, en observation ; la décision reste celle du moteur (176).</div></div></details>
+      <details class="kc-bloc kc-matrice" id="kcActivation" open><summary>CARTOGRAPHIE D'ACTIVATION DES MAISONS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Même matrice que la cartographie de blocage : le numéro de la maison se lit comme la figure de même numéro, et l'on compare les niveaux Eau et Terre. Sur chaque canal, il n'y a que trois cas : bloqué (niveaux différents), activé (1 + 1, un niveau actif rencontre un niveau actif) ou saturé (2 + 2, un niveau saturé rencontre un niveau saturé). Ce tableau montre l'activation. Un canal activé est à 2 points dans la résultante (figure + maison), comme un canal saturé : l'activation est la rencontre de deux niveaux actifs ; c'est la règle de l'activation (2026-11-26) et la force d'ancrage, sur l'Eau et la Terre. Dans sa maison de repos, une figure active tous ses canaux actifs. Le thème principal s'applique : un cadre marque chaque figure posée en base dans sa maison, bleu pour le pôle R1, rouge pour le pôle R7 ; une case activant la Terre et posée dans le thème est un lieu actif.</p></details><div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucune activation</span><span><b style="color:#3b82f6">E</b> Eau activée</span><span><b style="color:#d97706">T</b> Terre activée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre activées</span><span><i style="background:#1a3d2e"></i>même front</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><div class="kc-bw"><table class="kc-bm" id="kcActTable" aria-label="Matrice d'activation des maisons"></table></div><div class="kc-ins" id="kcActIns">Touchez une case pour lire l'activation de la figure dans la maison.</div><div class="kc-bt" id="kcActTheme"></div><div class="kc-bo"><b>Ce que disent les 282 matchs joués</b><div>✅ <b>Terre activée dans la maison du pôle</b> (143 pôles) : <b>1,65 buts par match</b> ; sinon (421 pôles) : 1,53.</div><div>✅ <b>Eau et Terre activées toutes les deux</b> (36 pôles) : <b>42 %</b> de victoires ; aucune activée (343 pôles) : 39 %.</div><div>📍 <b>Lieux actifs du thème</b> (maisons où la figure de base active la Terre) : 0-2 maisons : 44 matchs, 3,14 buts par match · 3-4 maisons : 130 matchs, 3,12 buts par match · 5+ maisons : 108 matchs, 3,12 buts par match.</div><div>👁 <b>Activation de la boucle</b> (chaque figure du front du pôle posée en base apporte ses canaux activés, poids 2-2-1-1) : 120 justes sur 282, en observation ; la décision reste celle du moteur (176).</div></div></details>
       <details class="kc-bloc kc-matrice" id="kcSaturation" open><summary>CARTOGRAPHIE DE SATURATION DES MAISONS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Même matrice que la cartographie de blocage : le numéro de la maison se lit comme la figure de même numéro, et l'on compare les niveaux Eau et Terre. Sur chaque canal, il n'y a que trois cas : bloqué (niveaux différents), activé (1 + 1, un niveau actif rencontre un niveau actif) ou saturé (2 + 2, un niveau saturé rencontre un niveau saturé). Ce tableau montre la saturation. Un canal saturé est à 2 points dans la résultante (figure + maison), comme un canal activé : la saturation est la rencontre de deux niveaux saturés. Dans sa maison de repos, une figure sature tous ses canaux saturés. Le thème principal s'applique : un cadre marque chaque figure posée en base dans sa maison, bleu pour le pôle R1, rouge pour le pôle R7 ; une case saturant la Terre et posée dans le thème est un lieu décisif.</p></details><div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucune saturation</span><span><b style="color:#3b82f6">E</b> Eau saturée</span><span><b style="color:#d97706">T</b> Terre saturée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre saturées</span><span><i style="background:#1a3d2e"></i>même front</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><div class="kc-bw"><table class="kc-bm" id="kcSatTable" aria-label="Matrice de saturation des maisons"></table></div><div class="kc-ins" id="kcSatIns">Touchez une case pour lire la saturation de la figure dans la maison.</div><div class="kc-bt" id="kcSatTheme"></div><div class="kc-bo"><b>Ce que disent les 282 matchs joués</b><div>✅ <b>Un canal saturé dans la maison du pôle</b> (236 pôles) : <b>1,64 buts par match</b> et <b>40 %</b> de victoires ; sans saturation (296 pôles) : 1,51 buts et 36 %.</div><div>✅ <b>Terre saturée dans la maison du pôle</b> (145 pôles) : 40 % de victoires ; sinon (419 pôles) : 37 %.</div><div>📍 <b>Lieux décisifs du thème</b> (maisons où la figure de base sature la Terre) : 0-2 maisons : 27 matchs, 3,33 buts par match · 3-4 maisons : 143 matchs, 3,05 buts par match · 5+ maisons : 112 matchs, 3,17 buts par match.</div><div>👁 <b>Saturation de la boucle</b> (chaque figure du front du pôle posée en base apporte ses canaux saturés, poids 2-2-1-1) : 116 justes sur 282, en observation ; la décision reste celle du moteur (176).</div></div></details>
       <details class="kc-bloc" id="kcAtome" open><summary>STRUCTURE ATOMIQUE</summary><details class="kc-exp"><summary>Lire la structure</summary><p class="kc-s">Trois cercles autour d'un noyau. Le grand cercle porte les 8 premières figures : les mères M1 à M4 à droite, les filles M5 à M8 à gauche. Le cercle moyen porte M9 à M12 : chacune est placée entre les deux figures qui la donnent, et en dessous d'elles, vers le centre (M1 + M2 = M9, M3 + M4 = M10, M5 + M6 = M11, M7 + M8 = M12). Le petit cercle porte M13 (M9 + M10) et M14 (M11 + M12), de la même façon. Au noyau : M15 (M13 + M14). M16 (M15 + M1) se place entre le noyau et M1. Chaque figure est gravée par ses points : Feu, Air, Eau, Terre, de haut en bas. Addition de deux figures, niveau par niveau : niveaux égaux → 2 points, différents → 1 point. Le thème principal de la page s'applique.</p></details><svg id="kcAtomeSvg" viewBox="-294 -270 588 540" role="img" aria-label="Structure atomique du thème"></svg><div class="kc-lg2">Grand cercle : M1 à M8 · cercle moyen : M9 à M12 · petit cercle : M13 et M14 · noyau : M15, et M16 (M15 + M1) entre le noyau et M1<br>Couleur du rond : front de la figure <span style="color:#ef4444">▬</span> A Feu <span style="color:#eab308">▬</span> B Air <span style="color:#3b82f6">▬</span> C Eau <span style="color:#94a3b8">▬</span> D Terre · fond vert : la figure est chez elle (maison de son numéro) · anneau bleu : R1 · anneau rouge : R7 · trait orange plein : d'où vient la figure touchée · pointillé : ce qu'elle donne</div><div class="kc-ins" id="kcAtomeIns">Touchez une figure pour voir d'où elle vient et ce qu'elle donne.</div><div class="kc-atl" id="kcAtomeListe"></div></details>
     </div>
@@ -2557,6 +2558,88 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
   root.KOUN_BLOCAGE = { maj: maj, etiquette: etiquette, canaux: canaux, lire: lire };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* ─── Cartographie d'activation des maisons (2026-12-06, outils/millions_activation.py) ─── */
+(function (root) {
+  'use strict';
+  var d = root.document;
+  var ORDRE = [1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16], FRONTS = ['A', 'B', 'C', 'D'];
+  var CLASSE = { 'zéro': 'kc-c0', 'E': 'kc-ce', 'T': 'kc-ct', 'E-T': 'kc-cet' }, SPAN = { 'zéro': 'kc-z', 'E': 'kc-e', 'T': 'kc-t', 'E-T': 'kc-et' };
+  function N() { return root.KOUN_NOYAU; }
+  function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
+  function front(n) { return (n - 1) % 4; }
+  // sur chaque canal (Eau, Terre) : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2)
+  function etat(g, h, l) { var a = N().niveaux(g)[l], b = N().niveaux(h)[l]; return a !== b ? 'bloqué' : a === 1 ? 'activé' : 'saturé'; }
+  function canaux(g, h) { return [etat(g, h, 2) === 'activé', etat(g, h, 3) === 'activé']; }
+  function etiquette(g, h) { var c = canaux(g, h); return c[0] && c[1] ? 'E-T' : c[0] ? 'E' : c[1] ? 'T' : 'zéro'; }
+  function actives(g, h) { var c = canaux(g, h); return (c[0] ? 1 : 0) + (c[1] ? 1 : 0); }
+  function pts(n) { return N().niveaux(n).join(''); }
+  function tag(e) { return '<span class="' + SPAN[e] + '">' + e + '</span>'; }
+  function lire(g, h) {
+    var e = etiquette(g, h), K = N(), t = '<b>' + K.nom(g) + ' en M' + h + '</b> : ' + tag(e) + ' — Eau ' + etat(g, h, 2) + ', Terre ' + etat(g, h, 3);
+    t += ' (' + K.nom(g) + ' ' + pts(g) + ', maison lue comme ' + K.nom(h) + ' ' + pts(h) + ')';
+    t += front(g) === front(h) ? (g === h ? ' · même front : <b>maison de repos</b>, la figure est chez elle' : ' · même front') : ' · front ' + FRONTS[front(g)] + ' dans une maison du front ' + FRONTS[front(h)];
+    return t;
+  }
+  function table(th) {
+    var K = N(), b = th ? th.bases : null, P = th ? K.poles(th) : null, h, g, i, j, s = '<thead><tr><th rowspan="2">Figure \\ Maison</th>';
+    for (i = 0; i < 4; i++) s += '<th colspan="4" class="kc-g0">Maisons ' + FRONTS[i] + '</th>';
+    s += '</tr><tr>';
+    for (j = 0; j < 16; j++) s += '<th' + (j % 4 ? '' : ' class="kc-g0"') + '>M' + ORDRE[j] + '</th>';
+    s += '</tr></thead><tbody>';
+    for (i = 0; i < 16; i++) {
+      g = ORDRE[i];
+      s += '<tr><th>' + K.nom(g) + '<small>' + FRONTS[front(g)] + '</small></th>';
+      for (j = 0; j < 16; j++) {
+        h = ORDRE[j];
+        var e = etiquette(g, h), cl = [CLASSE[e]];
+        if (front(g) === front(h)) cl.push('kc-vt');
+        if (j % 4 === 0) cl.push('kc-g0');
+        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
+      }
+      s += '</tr>';
+    }
+    return s + '</tbody>';
+  }
+  function themeTexte(th) {
+    var K = N(), b = th.bases, P = K.poles(th), h, s = '<b>Le thème principal</b>', compte = { 'zéro': 0, 'E': 0, 'T': 0, 'E-T': 0 }, sc = {}, lieux = [];
+    for (h = 1; h <= 16; h++) { compte[etiquette(b[h], h)]++; if (canaux(b[h], h)[1]) lieux.push('M' + h + ' ' + K.nom(b[h])); }
+    ['R1', 'R7'].forEach(function (p) {
+      var f = P[p].figure, m = P[p].maison, e = etiquette(f, m), l = [], tot = 0;
+      [f, mod(f + 4), mod(f + 8), mod(f + 12)].forEach(function (g, i) {
+        var w = [2, 2, 1, 1][i], o = [];
+        for (var k = 1; k <= 16; k++) if (b[k] === g) { o.push('M' + k + ' ' + tag(etiquette(g, k))); tot += w * actives(g, k); }
+        l.push(K.nom(g) + ' : ' + (o.length ? o.join(', ') : 'pas en base'));
+      });
+      sc[p] = tot;
+      s += '<div><b>' + p + ' ' + K.nom(f) + ' en M' + m + '</b> : ' + tag(e) + ' — Eau ' + etat(f, m, 2) + ', Terre ' + etat(f, m, 3) + (f === m ? ' · le pôle est chez lui, dans sa maison de repos' : '')
+        + '<br><small>Boucle du pôle — ' + l.join(' · ') + ' · activation ' + tot + '</small></div>';
+    });
+    s += '<div>📍 Lieux actifs (la figure de base active la Terre) : ' + (lieux.length ? lieux.join(', ') : 'aucun') + '</div>';
+    s += '<div>Les 16 maisons du thème : ' + ['zéro', 'E', 'T', 'E-T'].map(function (e) { return tag(e) + ' ' + compte[e]; }).join(' · ')
+      + ' · activation des boucles : R1 ' + sc.R1 + ', R7 ' + sc.R7 + ' (observation)</div>';
+    return s;
+  }
+  function maj(meres) {
+    var K = N(), t = d.getElementById('kcActTable'), z = d.getElementById('kcActTheme'), ins = d.getElementById('kcActIns');
+    if (!K || !t) return;
+    var th = meres ? K.construire(meres) : null;
+    t.innerHTML = table(th);
+    if (z) z.innerHTML = th ? themeTexte(th) : '';
+    if (ins) ins.innerHTML = 'Touchez une case pour lire l\'activation de la figure dans la maison.';
+  }
+  var t0 = d.getElementById('kcActTable');
+  if (t0) t0.addEventListener('click', function (ev) {
+    var c = ev.target.closest('td[data-g]'), ins = d.getElementById('kcActIns');
+    if (!c || !ins) return;
+    var x = t0.querySelector('td.kc-sel');
+    if (x) x.classList.remove('kc-sel');
+    c.classList.add('kc-sel');
+    ins.innerHTML = lire(+c.getAttribute('data-g'), +c.getAttribute('data-h'));
+  });
+  root.KOUN_ACTIVATION = { maj: maj, etiquette: etiquette, canaux: canaux, etat: etat, lire: lire };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* ─── Cartographie de saturation des maisons (2026-12-06, outils/millions_saturation.py) ─── */
 (function (root) {
   'use strict';
@@ -2711,6 +2794,7 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
     if (root.KOUN_CERCLE) root.KOUN_CERCLE.maj(m);
     if (root.KOUN_CARTO) root.KOUN_CARTO.maj(m);
     if (root.KOUN_BLOCAGE) root.KOUN_BLOCAGE.maj(m);
+    if (root.KOUN_ACTIVATION) root.KOUN_ACTIVATION.maj(m);
     if (root.KOUN_SATURATION) root.KOUN_SATURATION.maj(m);
     if (root.KOUN_ATOME) root.KOUN_ATOME.maj(m);
   };

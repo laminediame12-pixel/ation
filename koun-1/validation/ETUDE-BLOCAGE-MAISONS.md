@@ -1,4 +1,4 @@
-# Le blocage et la saturation des maisons : les matrices Figures × Maisons, Eau et Terre (2026-12-06)
+# Le blocage, l'activation et la saturation des maisons : les matrices Figures × Maisons, Eau et Terre (2026-12-06)
 
 ## La demande
 
@@ -142,6 +142,41 @@ Exemple : Middlesbrough – Bristol City 2-0 (mères 16-2-15-10).
 
 La décision 1N2 du moteur reste la même (176 justes sur 282). Ce qui est nouveau, c'est que chaque annonce de but porte maintenant son chiffre.
 
+## Le troisième tableau : l'activation (1 + 1)
+
+Propriétaire, 2026-12-06 : « Activé : 1 + 1, un niveau actif rencontre un niveau actif ; fais-le. »
+
+**La règle.** C'est la même matrice, pour le troisième cas des canaux Eau et Terre : un niveau actif de la figure rencontre un niveau actif de la maison.
+C'est la règle de l'activation du propriétaire (2026-11-26), qui donne aussi la force d'ancrage des boucles, ici limitée à l'Eau et à la Terre.
+- Chaque case porte E, T, E-T ou zéro.
+- Dans sa maison de repos, une figure active tous ses canaux actifs.
+- Un **lieu actif** est une maison du thème où la figure de base active la Terre.
+
+Contrôles (`node outils/activation_maisons.js`, 0 écart) :
+- chaque canal est dans un seul des trois cas ;
+- un canal activé est à 2 points dans la résultante, avec un niveau actif chez la figure ;
+- l'activation ne dépasse jamais la force d'ancrage.
+
+**Ce que disent les 282 matchs joués** (lectures écrites avant la mesure)
+
+| Lecture | Résultat |
+|---|---|
+| A2 — la Terre du pôle est activée | **1,65 but par match** (143 pôles), contre 1,53 (421) |
+| A1 — Eau et Terre activées toutes les deux | **42 % de victoires** (36 pôles), contre 39 % sans activation (343) |
+| A3 — activation de la boucle, en verdict | 120 justes sur 282 : en observation, la décision reste celle du moteur (176) |
+| A4 — lieux actifs du thème | de 3,12 à 3,14 buts par match, quel que soit leur nombre |
+
+**Dans MILLIONS (fichier 1).** Le bloc **« CARTOGRAPHIE D'ACTIVATION DES MAISONS »** se place entre le blocage et la saturation.
+La fenêtre RÉSULTANTE montre ainsi les trois cas de chaque canal, l'un après l'autre.
+
+Exemple : Rome – Monza 4-0.
+- Les lieux actifs sont M1 (Caput) et M14 (Puella).
+- La boucle de R1 a une activation de 4, celle de R7 de 2.
+
+Contrôle de la page (`node outils/verifier_millions_activation.js`) :
+- 485 thèmes et 124 160 cases vérifiés ;
+- 0 écart et aucune erreur de page.
+
 ## Le même tableau pour la saturation : les lieux décisifs
 
 Propriétaire, 2026-12-06 : « Fais le même tableau mais pour le cas de saturation, et fais le fichier 1 APK : comme ça on verra les lieux décisifs. »
@@ -204,6 +239,7 @@ Exemple : Rome – Monza 4-0.
 - `outils/blocage_maisons.js` : la matrice, ses contrôles, les lectures B1 à B4 (`--json` donne les chiffres).
 - `outils/millions_blocage.py` : le bloc, son style et son script (`KOUN_BLOCAGE`), recopiés par `outils/millions_resultante.py`.
 - `outils/verifier_millions_blocage.js` : le contrôle de la page.
+- `outils/activation_maisons.js`, `outils/millions_activation.py`, `outils/verifier_millions_activation.js` : la matrice d'activation.
 - `outils/saturation_maisons.js`, `outils/millions_saturation.py`, `outils/verifier_millions_saturation.js` : la matrice de saturation.
 - `outils/fiabilite_marque.js` : la fiabilité du marquage (moteur recalculé, test hors échantillon, pourcentages).
 - `validation/hypotheses.json` : `BLOCAGE-MAISONS-2026-12-06`, `FIABILITE-MARQUE-2026-12-06`.
