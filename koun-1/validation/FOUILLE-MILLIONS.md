@@ -969,3 +969,15 @@ Propriétaire : « À travers les tableaux, peux-tu renforcer le calcul du volum
 - Les tableaux ne battent pas le calcul Koun : V1 à V3 restent en observation.
 - Signal le plus net des tableaux : un pôle **chez lui** (sa maison de repos) marque 2,00 buts par match (65 pôles), contre 1,36 à 1,71 dans les autres classes.
 - La carte « 2,5 BUTS » du fichier 1 annonce « EXTRÊME » (OVER 4.5 / 5.5) sur 234 matchs sur 283, pour 3,23 buts en moyenne : elle dit presque toujours « plus », d'où 168 / 283, comme la moyenne seule.
+
+## 33. Disposition des fronts de R1 et R7 et buts (2026-12-06, mesure)
+
+Propriétaire, sur 15-1-10-3 (Atlético – Betis 5-5, la carte « 2,5 BUTS » annonçait « unilatéral type 0-3 / 0-4 ») : « Regarde la disposition des figures de fronts de R1 et R7. » Outil : `outils/fronts_buts.js` (lectures écrites avant la mesure).
+
+- **Le thème :**
+  - le front de R7 (C, Conjunctio) occupe 6 maisons : M1, M4, M5, M13, M14, M16 ;
+  - le front de R1 (D, Fortuna Major) n'en occupe que 2 : M7 et M15 ;
+  - mais le front de R1 est celui qui attaque le front de R7 (D attaque C) : il a 6 cibles.
+  - La carte n'a vu que la masse de R7 ; les deux équipes ont marqué 5 buts.
+- **Matchs joués (283)** — buts d'une équipe selon les maisons de son front : 0–2 maisons 1,25 but (51 équipes), 3–4 maisons 1,63 (208), 5 et plus 1,56 (307). Le front qu'elle attaque, le front qui l'attaque et le nombre de maisons colorées ne séparent pas les buts (1,47 à 1,61 ; total 2,89 à 3,25). L'estimation par ces classes (erreur 1,525, 2,5 : 167 sur 283) ne bat pas le calcul Koun (1,476, 173).
+- **La mention « unilatéral » de la carte** : annoncée sur 19 matchs joués ; les deux équipes ont marqué dans 11 d'entre eux et le côté annoncé n'a gagné que 9 fois.
