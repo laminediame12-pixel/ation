@@ -938,3 +938,16 @@ Propriétaire : « colorées en bleu pour les figures occupantes les maisons pou
 - Style commun : `outils/millions_blocage.py` (`.kc-matrice`, animation `kcZoom`), recopié par `outils/millions_resultante.py`.
 - Contrôles : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`, `verifier_millions_resultante`, `verifier_millions` (aucune erreur de page), `verifier_securite` (0 écart).
 - APK : `millions.apk` (version 2026-12-06, code 26120620).
+
+## 31. Cartographies : les figures du thème colorées selon leur rôle (2026-12-06, fichier 1)
+
+Propriétaire : « Les figures du thème principal doivent être dans les cases en les colorant : les figures de front R1 bleu clair et jaune clair R7, et aussi celles antagonistes de R1 rouge et orange celles de R7. »
+
+- Dans les trois matrices (blocage, activation, saturation), chaque figure posée en base dans sa maison est colorée selon son rôle :
+  - front de R1 (les 4 figures du front de la figure de R1) : bleu clair ;
+  - front de R7 : jaune clair ;
+  - antagonistes de R1 (g − 3 pour chaque figure g du front de R1 : ensemble, le front qui attaque celui de R1, front + 1) : rouge ;
+  - antagonistes de R7 : orange.
+- Une case qui a deux rôles (pôles du même front, ou front de R7 qui est aussi l'antagoniste de R1) porte les deux couleurs en diagonale.
+- Les cases des pôles restent pleines (R1 bleu, R7 jaune) et en zoom.
+- Les vérificateurs recalculent les rôles à part : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`.

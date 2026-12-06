@@ -167,6 +167,10 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
   function N() { return root.KOUN_NOYAU; }
   function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
   function front(n) { return (n - 1) % 4; }
+  // figures du thème posées en base (propriétaire, 2026-12-06) : front de R1 bleu clair, front de R7 jaune clair ; antagonistes (g − 3) des figures du front
+  // de R1 rouge, de R7 orange — ensemble, ils forment le front qui attaque celui du pôle (front + 1 : B attaque A, C attaque B, D attaque C, A attaque D)
+  function roles(g, P) { var z = front(g), z1 = front(P.R1.figure), z7 = front(P.R7.figure), r = [];
+    if (z === z1) r.push('kc-f1'); if (z === z7) r.push('kc-f7'); if (z === (z1 + 1) % 4) r.push('kc-a1'); if (z === (z7 + 1) % 4) r.push('kc-a7'); return r; }
   // la règle du propriétaire : canaux Eau et Terre dont le niveau diffère entre la figure et la maison (lue comme la figure de même numéro)
   function canaux(g, h) { var a = N().niveaux(g), b = N().niveaux(h); return [a[2] !== b[2], a[3] !== b[3]]; }
   function etiquette(g, h) { var c = canaux(g, h); return c[0] && c[1] ? 'E-T' : c[0] ? 'E' : c[1] ? 'T' : 'zéro'; }
@@ -194,7 +198,7 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
         var e = etiquette(g, h), cl = [CLASSE[e]];
         if (front(g) === front(h)) cl.push('kc-vt');
         if (j % 4 === 0) cl.push('kc-g0');
-        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        if (b && b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7'); else cl.push.apply(cl, ['kc-po'].concat(roles(g, P))); }
         s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
       }
       s += '</tr>';
@@ -248,6 +252,10 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
   function N() { return root.KOUN_NOYAU; }
   function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
   function front(n) { return (n - 1) % 4; }
+  // figures du thème posées en base (propriétaire, 2026-12-06) : front de R1 bleu clair, front de R7 jaune clair ; antagonistes (g − 3) des figures du front
+  // de R1 rouge, de R7 orange — ensemble, ils forment le front qui attaque celui du pôle (front + 1 : B attaque A, C attaque B, D attaque C, A attaque D)
+  function roles(g, P) { var z = front(g), z1 = front(P.R1.figure), z7 = front(P.R7.figure), r = [];
+    if (z === z1) r.push('kc-f1'); if (z === z7) r.push('kc-f7'); if (z === (z1 + 1) % 4) r.push('kc-a1'); if (z === (z7 + 1) % 4) r.push('kc-a7'); return r; }
   // sur chaque canal (Eau, Terre) : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2)
   function etat(g, h, l) { var a = N().niveaux(g)[l], b = N().niveaux(h)[l]; return a !== b ? 'bloqué' : a === 1 ? 'activé' : 'saturé'; }
   function canaux(g, h) { return [etat(g, h, 2) === 'activé', etat(g, h, 3) === 'activé']; }
@@ -275,7 +283,7 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
         var e = etiquette(g, h), cl = [CLASSE[e]];
         if (front(g) === front(h)) cl.push('kc-vt');
         if (j % 4 === 0) cl.push('kc-g0');
-        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        if (b && b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7'); else cl.push.apply(cl, ['kc-po'].concat(roles(g, P))); }
         s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
       }
       s += '</tr>';
@@ -330,6 +338,10 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
   function N() { return root.KOUN_NOYAU; }
   function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
   function front(n) { return (n - 1) % 4; }
+  // figures du thème posées en base (propriétaire, 2026-12-06) : front de R1 bleu clair, front de R7 jaune clair ; antagonistes (g − 3) des figures du front
+  // de R1 rouge, de R7 orange — ensemble, ils forment le front qui attaque celui du pôle (front + 1 : B attaque A, C attaque B, D attaque C, A attaque D)
+  function roles(g, P) { var z = front(g), z1 = front(P.R1.figure), z7 = front(P.R7.figure), r = [];
+    if (z === z1) r.push('kc-f1'); if (z === z7) r.push('kc-f7'); if (z === (z1 + 1) % 4) r.push('kc-a1'); if (z === (z7 + 1) % 4) r.push('kc-a7'); return r; }
   // sur chaque canal (Eau, Terre) : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2)
   function etat(g, h, l) { var a = N().niveaux(g)[l], b = N().niveaux(h)[l]; return a !== b ? 'bloqué' : a === 1 ? 'activé' : 'saturé'; }
   function canaux(g, h) { return [etat(g, h, 2) === 'saturé', etat(g, h, 3) === 'saturé']; }
@@ -357,7 +369,7 @@ document.getElementById('kcCarto').addEventListener('toggle',function(){if(this.
         var e = etiquette(g, h), cl = [CLASSE[e]];
         if (front(g) === front(h)) cl.push('kc-vt');
         if (j % 4 === 0) cl.push('kc-g0');
-        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        if (b && b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7'); else cl.push.apply(cl, ['kc-po'].concat(roles(g, P))); }
         s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
       }
       s += '</tr>';

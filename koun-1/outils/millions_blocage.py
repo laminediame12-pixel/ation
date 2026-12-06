@@ -39,12 +39,14 @@ HTML = (
     'figure de même numéro. On compare les niveaux Eau et Terre de la figure à ceux de la maison : un niveau différent bloque ce canal. Feu et Air donnent '
     'le front, pas ce blocage. Chaque figure a 4 maisons « zéro » ; la seule qui soit aussi de son front (case verte) est sa maison de repos. Le canal '
     'bloqué est aussi le niveau Eau ou Terre à 1 point de la résultante (figure + maison). Le thème principal de la page s\'applique : un cadre marque '
-    'chaque figure posée en base dans sa maison, bleu pour le pôle R1, jaune pour le pôle R7 ; les cases des deux pôles s\'agrandissent et se resserrent (zoom) pour se voir d\'un coup d\'œil.</p></details>'
+    'chaque figure posée en base dans sa maison, bleu pour le pôle R1, jaune pour le pôle R7 ; les cases des deux pôles s\'agrandissent et se resserrent (zoom) pour se voir d\'un coup d\'œil. Les autres figures du thème sont colorées selon leur rôle : front de R1 en bleu clair, front de R7 en jaune clair, antagonistes de R1 en rouge et antagonistes de R7 en orange (l\'antagoniste d\'une figure g est g − 3 ; ensemble, les antagonistes du front d\'un pôle forment le front qui l\'attaque) ; une case qui a deux rôles porte les deux couleurs.</p></details>'
     '<div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucun blocage</span><span><b style="color:#3b82f6">E</b> Eau bloquée</span>'
     '<span><b style="color:#d97706">T</b> Terre bloquée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre bloquées</span>'
     '<span><i style="background:#1a3d2e"></i>même front (maison de repos possible)</span></div>'
     '<div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i class="kc-pr1"></i>R1</span>'
     '<span class="kc-pl"><i class="kc-pr7"></i>R7</span></div>'
+    '<div class="kc-lg"><span><i class="kc-lf1"></i>front de R1</span><span><i class="kc-lf7"></i>front de R7</span>'
+    '<span><i class="kc-la1"></i>antagonistes de R1</span><span><i class="kc-la7"></i>antagonistes de R7</span></div>'
     '<div class="kc-bw"><table class="kc-bm" id="kcBlocTable" aria-label="Matrice de blocage des maisons"></table></div>'
     '<div class="kc-ins" id="kcBlocIns">Touchez une case pour lire le blocage de la figure dans la maison.</div>'
     '<div class="kc-bt" id="kcBlocTheme"></div>' + OBSERVATIONS + '</details>')
@@ -71,6 +73,15 @@ STYLE = (
     '.kc-matrice .kc-bm td.kc-r7{outline:3px solid var(--kr7);background:var(--kr7t);--kz:rgba(250,204,21,.85)}'
     '.kc-matrice .kc-pr1,.kc-matrice .kc-pr7{animation:kcZoom 1.4s ease-in-out infinite}'
     '.kc-matrice .kc-pl i.kc-pr1{border-color:var(--kr1);background:var(--kr1t);--kz:rgba(79,125,245,.85)}.kc-matrice .kc-pl i.kc-pr7{border-color:var(--kr7);background:var(--kr7t);--kz:rgba(250,204,21,.85)}'
+    # rôles des figures du thème posées en base (propriétaire, 2026-12-06) : couleurs pleines, texte sombre ; deux rôles → deux couleurs en diagonale
+    '.kc-matrice{--kf1:#93c5fd;--kf7:#fde68a;--ka1:#ef4444;--ka7:#fb923c}'
+    '.kc-matrice .kc-bm td.kc-f1,.kc-matrice .kc-bm td.kc-f7,.kc-matrice .kc-bm td.kc-a1,.kc-matrice .kc-bm td.kc-a7{color:#0b1320}'
+    '.kc-matrice .kc-bm td.kc-f1{background:var(--kf1)}.kc-matrice .kc-bm td.kc-f7{background:var(--kf7)}.kc-matrice .kc-bm td.kc-a1{background:var(--ka1)}.kc-matrice .kc-bm td.kc-a7{background:var(--ka7)}'
+    '.kc-matrice .kc-bm td.kc-f1.kc-f7{background:linear-gradient(135deg,var(--kf1) 50%,var(--kf7) 50%)}.kc-matrice .kc-bm td.kc-a1.kc-a7{background:linear-gradient(135deg,var(--ka1) 50%,var(--ka7) 50%)}'
+    '.kc-matrice .kc-bm td.kc-f7.kc-a1{background:linear-gradient(135deg,var(--kf7) 50%,var(--ka1) 50%)}.kc-matrice .kc-bm td.kc-f1.kc-a7{background:linear-gradient(135deg,var(--kf1) 50%,var(--ka7) 50%)}'
+    '.kc-matrice .kc-lg i.kc-lf1{background:var(--kf1)}.kc-matrice .kc-lg i.kc-lf7{background:var(--kf7)}.kc-matrice .kc-lg i.kc-la1{background:var(--ka1)}.kc-matrice .kc-lg i.kc-la7{background:var(--ka7)}'
+    # pôles : couleur pleine (R1 bleu, R7 jaune), toujours en zoom
+    '.kc-matrice .kc-bm td.kc-r1{background:#2563eb;color:#fff}.kc-matrice .kc-bm td.kc-r7{background:#eab308;color:#0b1320}'
     '@keyframes kcZoom{0%,100%{transform:scale(1);box-shadow:0 0 0 0 transparent}50%{transform:scale(1.35);box-shadow:0 0 10px 2px var(--kz)}}'
     '.kc-matrice .kc-bm td.kc-sel{box-shadow:inset 0 0 0 2px var(--ac)}'
     '.kc-matrice .kc-bm .kc-g0{border-left:2px solid #56ddff}'
@@ -89,6 +100,10 @@ SCRIPT = r'''(function (root) {
   function N() { return root.KOUN_NOYAU; }
   function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
   function front(n) { return (n - 1) % 4; }
+  // figures du thème posées en base (propriétaire, 2026-12-06) : front de R1 bleu clair, front de R7 jaune clair ; antagonistes (g − 3) des figures du front
+  // de R1 rouge, de R7 orange — ensemble, ils forment le front qui attaque celui du pôle (front + 1 : B attaque A, C attaque B, D attaque C, A attaque D)
+  function roles(g, P) { var z = front(g), z1 = front(P.R1.figure), z7 = front(P.R7.figure), r = [];
+    if (z === z1) r.push('kc-f1'); if (z === z7) r.push('kc-f7'); if (z === (z1 + 1) % 4) r.push('kc-a1'); if (z === (z7 + 1) % 4) r.push('kc-a7'); return r; }
   // la règle du propriétaire : canaux Eau et Terre dont le niveau diffère entre la figure et la maison (lue comme la figure de même numéro)
   function canaux(g, h) { var a = N().niveaux(g), b = N().niveaux(h); return [a[2] !== b[2], a[3] !== b[3]]; }
   function etiquette(g, h) { var c = canaux(g, h); return c[0] && c[1] ? 'E-T' : c[0] ? 'E' : c[1] ? 'T' : 'zéro'; }
@@ -116,7 +131,7 @@ SCRIPT = r'''(function (root) {
         var e = etiquette(g, h), cl = [CLASSE[e]];
         if (front(g) === front(h)) cl.push('kc-vt');
         if (j % 4 === 0) cl.push('kc-g0');
-        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        if (b && b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7'); else cl.push.apply(cl, ['kc-po'].concat(roles(g, P))); }
         s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
       }
       s += '</tr>';

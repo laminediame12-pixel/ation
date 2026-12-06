@@ -3,7 +3,7 @@
 // Pour les thèmes joués, 200 thèmes tirés au hasard et quelques thèmes particuliers, la page est lancée sur le thème (run), la fenêtre RÉSULTANTE est
 // ouverte, puis :
 //   · les 256 cases de la matrice (étiquette, couleur, case verte) sont comparées à la règle recalculée ici avec le noyau Koun (activé = 1 + 1) ;
-//   · les cadres (figure posée en base dans sa maison, R1 bleu, R7 jaune, les deux en zoom) sont comparés au thème : 16 cadres, un par maison ;
+//   · les cadres (figure posée en base dans sa maison, R1 bleu, R7 jaune, les deux en zoom ; les autres figures posées : front de R1 bleu clair, front de R7 jaune clair, antagonistes de R1 rouge, de R7 orange) sont comparés au thème : 16 cadres, un par maison ;
 //   · la lecture du thème (pôles, lieux actifs, compte des 16 maisons, activation des boucles) est comparée au calcul fait ici ;
 //   · toucher une case donne sa lecture ; les chiffres des matchs joués affichés sont ceux de outils/activation_maisons.js --json ;
 //   · aucun débordement de page sur ordinateur (1400 px) et sur téléphone (390 px) : la matrice défile dans son cadre.
@@ -28,7 +28,9 @@ function attendu(m) {
   const th = K.construire(m), b = th.bases, P = K.poles(th), cases = [];
   ORDRE.forEach(g => ORDRE.forEach(h => { const e = etiq(g, h), cl = [CL[e]];
     if ((g - 1) % 4 === (h - 1) % 4) cl.push('kc-vt');
-    if (b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+    if (b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7');
+      else { cl.push('kc-po'); const z = (g - 1) % 4, z1 = (P.R1.figure - 1) % 4, z7 = (P.R7.figure - 1) % 4, an = p => (((K.poles(th)[p].figure - 3 - 1) % 16 + 16) % 16) % 4; // front des antagonistes : celui de f − 3
+        if (z === z1) cl.push('kc-f1'); if (z === z7) cl.push('kc-f7'); if (z === an('R1')) cl.push('kc-a1'); if (z === an('R7')) cl.push('kc-a7'); } }
     cases.push(g + '/' + h + ':' + (e === 'zéro' ? '0' : e) + ':' + cl.sort().join(',')); }));
   const compte = { 'zéro': 0, E: 0, T: 0, 'E-T': 0 }, lieux = []; for (let h = 1; h <= 16; h++) { compte[etiq(b[h], h)]++; if (canaux(b[h], h)[1]) lieux.push('M' + h + ' ' + K.nom(b[h])); }
   const pas = {}, poles = {};

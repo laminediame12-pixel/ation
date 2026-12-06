@@ -39,12 +39,14 @@ HTML = (
     '(1 + 1, un niveau actif rencontre un niveau actif) ou saturé (2 + 2, un niveau saturé rencontre un niveau saturé). Ce tableau montre l\'activation. '
     'Un canal activé est à 2 points dans la résultante (figure + maison), comme un canal saturé : l\'activation est la rencontre de deux niveaux actifs ; '
     'c\'est la règle de l\'activation (2026-11-26) et la force d\'ancrage, sur l\'Eau et la Terre. Dans sa maison de repos, une figure active tous ses canaux actifs. Le thème principal s\'applique : un cadre marque chaque figure posée en base dans '
-    'sa maison, bleu pour le pôle R1, jaune pour le pôle R7 ; les cases des deux pôles s\'agrandissent et se resserrent (zoom) pour se voir d\'un coup d\'œil ; une case activant la Terre et posée dans le thème est un lieu actif.</p></details>'
+    'sa maison, bleu pour le pôle R1, jaune pour le pôle R7 ; les cases des deux pôles s\'agrandissent et se resserrent (zoom) pour se voir d\'un coup d\'œil. Les autres figures du thème sont colorées selon leur rôle : front de R1 en bleu clair, front de R7 en jaune clair, antagonistes de R1 en rouge et antagonistes de R7 en orange (l\'antagoniste d\'une figure g est g − 3 ; ensemble, les antagonistes du front d\'un pôle forment le front qui l\'attaque) ; une case qui a deux rôles porte les deux couleurs ; une case activant la Terre et posée dans le thème est un lieu actif.</p></details>'
     '<div class="kc-lg"><span><b style="color:#6b7280">0</b> zéro : aucune activation</span><span><b style="color:#3b82f6">E</b> Eau activée</span>'
     '<span><b style="color:#d97706">T</b> Terre activée</span><span><b style="color:#ef4444">E-T</b> Eau et Terre activées</span>'
     '<span><i style="background:#1a3d2e"></i>même front</span></div>'
     '<div class="kc-lg"><span class="kc-pl"><i style="border-color:#dff7ff"></i>posée en base</span><span class="kc-pl"><i class="kc-pr1"></i>R1</span>'
     '<span class="kc-pl"><i class="kc-pr7"></i>R7</span></div>'
+    '<div class="kc-lg"><span><i class="kc-lf1"></i>front de R1</span><span><i class="kc-lf7"></i>front de R7</span>'
+    '<span><i class="kc-la1"></i>antagonistes de R1</span><span><i class="kc-la7"></i>antagonistes de R7</span></div>'
     '<div class="kc-bw"><table class="kc-bm" id="kcActTable" aria-label="Matrice d\'activation des maisons"></table></div>'
     '<div class="kc-ins" id="kcActIns">Touchez une case pour lire l\'activation de la figure dans la maison.</div>'
     '<div class="kc-bt" id="kcActTheme"></div>' + OBSERVATIONS + '</details>')
@@ -57,6 +59,10 @@ SCRIPT = r'''(function (root) {
   function N() { return root.KOUN_NOYAU; }
   function mod(n) { return ((n - 1) % 16 + 16) % 16 + 1; }
   function front(n) { return (n - 1) % 4; }
+  // figures du thème posées en base (propriétaire, 2026-12-06) : front de R1 bleu clair, front de R7 jaune clair ; antagonistes (g − 3) des figures du front
+  // de R1 rouge, de R7 orange — ensemble, ils forment le front qui attaque celui du pôle (front + 1 : B attaque A, C attaque B, D attaque C, A attaque D)
+  function roles(g, P) { var z = front(g), z1 = front(P.R1.figure), z7 = front(P.R7.figure), r = [];
+    if (z === z1) r.push('kc-f1'); if (z === z7) r.push('kc-f7'); if (z === (z1 + 1) % 4) r.push('kc-a1'); if (z === (z7 + 1) % 4) r.push('kc-a7'); return r; }
   // sur chaque canal (Eau, Terre) : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2)
   function etat(g, h, l) { var a = N().niveaux(g)[l], b = N().niveaux(h)[l]; return a !== b ? 'bloqué' : a === 1 ? 'activé' : 'saturé'; }
   function canaux(g, h) { return [etat(g, h, 2) === 'activé', etat(g, h, 3) === 'activé']; }
@@ -84,7 +90,7 @@ SCRIPT = r'''(function (root) {
         var e = etiquette(g, h), cl = [CLASSE[e]];
         if (front(g) === front(h)) cl.push('kc-vt');
         if (j % 4 === 0) cl.push('kc-g0');
-        if (b && b[h] === g) cl.push(P.R1.maison === h ? 'kc-r1' : P.R7.maison === h ? 'kc-r7' : 'kc-po');
+        if (b && b[h] === g) { if (P.R1.maison === h) cl.push('kc-r1'); else if (P.R7.maison === h) cl.push('kc-r7'); else cl.push.apply(cl, ['kc-po'].concat(roles(g, P))); }
         s += '<td class="' + cl.join(' ') + '" data-g="' + g + '" data-h="' + h + '">' + (e === 'zéro' ? '0' : e) + '</td>';
       }
       s += '</tr>';
