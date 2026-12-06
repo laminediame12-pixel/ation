@@ -763,3 +763,39 @@ Demande du propriétaire : « Le système rate trop. Peux-tu faire [que] toutes 
   - `verifier_millions_equipes_web`.
 
   Le rapport du surveillant ne change pas, à part sa date. `outils/constantes.js` ne trouve aucun chiffre périmé.
+
+## 23. Ancrage des boucles à côté du verdict (2026-12-06)
+
+Demande du propriétaire : « Je veux, sur la base du moteur créé, un algorithme qui dicte au moteur la boucle la plus ancrée, solide offensivement et défensivement. Un exemple : Puer en M1 comme base est offensif ; comme résultante en M1, il est défensif puisqu'il bloque ; et s'il est ancré ailleurs, son niveau actif détermine sa force […] Le front le plus ancré signifie aussi que son protecteur est au moins résistant pour attaquer […] Pour gagner du temps, teste-le seulement sur 5 thèmes. »
+
+- **Moteur** (`lectureAncrage`, voir `validation/ETUDE-ANCRAGE-BOUCLES.md`). La règle a été écrite avant toute mesure.
+  - **Force :** une figure posée dans sa maison de repos a la pleine force (4). Ailleurs, sa force est le nombre de ses niveaux actifs qui rencontrent un niveau actif de la maison (0 à 3).
+  - **Rôles :** en base la figure attaque (offense), en résultante elle bloque (défense).
+  - **Boucle d'un camp :** le front de son pôle. Le pôle et son front direct comptent double. Une figure n'attaque que si son protecteur (f − 6) est au moins résistant.
+  - **Décision :** la boucle la plus ancrée (offense + défense) dicte la victoire. À égalité d'ancrage, le verdict du moteur reste.
+- **Résultat sur les 282 matchs joués :** 117 justes, contre 176 pour le verdict du moteur.
+  - Sur les 69 matchs nouveaux, l'ancrage fait 32 justes, le verdict 31.
+  - Il ne bat pas le verdict : il reste **en observation** (`validation/PROTOCOLE.md`), et la décision 1N2 ne change pas.
+  - Verdict identique sur les 65 536 thèmes.
+- **Piste, vue après la mesure :** l'offense suit les buts marqués. Les camps d'offense 7 ou plus marquent 1,73 but par match, ceux d'offense inférieure à 3 en marquent 1,43.
+- **Affichage :** à la fin de l'explication du verdict, une ligne « ancrage des boucles (règle du 06/12, en observation…) ». Elle donne l'offense, la défense et l'ancrage de chaque boucle, la boucle qui dicte, les figures dont l'attaque est arrêtée faute de protecteur résistant, le bilan et la piste des buts.
+  - Elle apparaît dans MILLIONS (fichier 1, « Explication du moteur »), dans Koun et dans Koun Simple.
+- **Test sur 5 thèmes** (`node outils/ancrage_boucles.js`) : ce sont les 5 matchs joués les plus récents où l'ancrage diffère du verdict.
+  - L'ancrage a raison 1 fois (Galatasaray – Rizespor 3-2 : victoire de R1 trouvée, le moteur disait R7), le verdict 4 fois.
+  - Mécanisme contrôlé sur les 65 536 thèmes : 0 écart.
+- **Koun Simple refaite sans rallonger sa période :** la fin reste le 20/03/2027 à 21 h 09 GMT, avec `FIN_UTC="2027-03-20 21:09" bash android/construire_apk.sh simple 2520`.
+- **APK :** `koun.apk`, `millions.apk` et `koun-simple.apk` sont refaits (version 2026-12-06, code 26120601). Chacun s'installe par-dessus le précédent : même clé, code plus grand.
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `outils/ancrage_boucles.js` ;
+  - `verifier_tout` (65 536 thèmes) ;
+  - `verifier_affichage` ;
+  - `verifier_millions` ;
+  - `verifier_millions_surveillant` ;
+  - `verifier_millions_statistiques` (rejeu 1N2 toujours 176 sur 282) ;
+  - `verifier_millions_archive` ;
+  - `verifier_koun_simple` ;
+  - `verifier_securite` (refait sur les nouveaux APK) ;
+  - `verifier_web_java` ;
+  - `verifier_millions_equipes_web`.
+
+  Le rapport du surveillant ne change pas. `outils/constantes.js` ne trouve aucun chiffre périmé.
