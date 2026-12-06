@@ -39,6 +39,6 @@ console.log('2. « ne marque pas » → 0 but : ' + t(S.P.non) + ' · ' + t(S.V.
 console.log('3. S4 (antagoniste reproduit par Populus) → 0 but : ' + t(S.P.s4) + ' · ' + t(S.V.s4));
 console.log('4. ancrage, justes : ' + S.P.an + ' · ' + S.V.an + ' ; buts marqués, offense 7 ou plus : ' + bpm(S.P.haut) + ' · ' + bpm(S.V.haut) + ' ; offense inférieure à 3 : ' + bpm(S.P.bas) + ' · ' + bpm(S.V.bas));
 // chiffres de l'étude
-const att = [[S.P.v, 176], [S.V.v, 111], [S.P.non.join('/'), '32/111'], [S.V.non.join('/'), '33/118'], [S.P.s4.join('/'), '11/22'], [S.V.s4.join('/'), '7/34'], [S.P.an, 117], [S.V.an, 113]];
+const att = [[S.P.v, 178], [S.V.v, 111], [S.P.non.join('/'), '32/111'], [S.V.non.join('/'), '33/120'], [S.P.s4.join('/'), '11/22'], [S.V.s4.join('/'), '7/34'], [S.P.an, 118], [S.V.an, 114]]; // 283 matchs depuis le 2026-12-06 (sur 282 : 176, 33/118, 117, 113)
 att.forEach(([a, e], i) => { if (String(a) !== String(e)) ecart('mesure ' + i + ' : ' + a + ' (étude : ' + e + ')'); });
 console.log('\nÉcarts : ' + ecarts); process.exit(ecarts ? 1 : 0);

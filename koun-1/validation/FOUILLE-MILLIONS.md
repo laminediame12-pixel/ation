@@ -916,3 +916,15 @@ Propriétaire : « Oui, vas-y ».
 - **Surveillant :** consigne S23, qui juge chaque nouveau match joué à égalité confirmée.
 - **Contrôles :** `outils/nul_confirme.js` 0 écart ; `verifier_tout`, `verifier_affichage`, `verifier_millions`, `verifier_millions_surveillant`, `verifier_millions_statistiques` (176 sur 282), `verifier_millions_archive`, `verifier_millions_resultante`, `verifier_koun_simple`, `verifier_web_java`, `verifier_millions_equipes_web`, `constantes`, `verifier_securite` : 0 écart.
 - **APK :** `millions.apk` (version 2026-12-06, code 26120618).
+
+## 29. Nul levé (2026-12-06, dans le verdict, en cours d'étude)
+
+Propriétaire : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la faille », puis « Oui, applique-le ».
+
+- **Faille :** la vérification (cycle de 2, figure de M14 commune) changeait en égalité une victoire juste de R1, alors que le nul n'était pas confirmé et que la lecture des résultantes donnait R1.
+- **Règle :** juste après l'étape de vérification, la victoire revient si le nul n'est pas confirmé et si la lecture des résultantes désigne le même vainqueur (étape `nul-leve` de `moteur4/moteur.js`, chiffres `NUL_LEVE_OBS`).
+- **Archive :** `validation/resultats-2026-12-06.json` (11-14-10-8, 2-1, équipes et date à préciser), lu par `outils/corpus.js` : 283 matchs joués. Il figure dans le rejeu de l'onglet STATISTIQUES ; la liste 📁 (thèmes tirés par lot) attend les équipes et la date.
+- **Verdict :** 178 justes sur 283 (176 sur 282 avant ; + Argentine – Costa Rica 5-0 et ce match).
+- **Surveillant :** version 1.7.0, l'étape « nul levé » est rangée après la vérification dans l'ordre des règles et dans l'approche des trois duels.
+- **Contrôles :** `verifier_tout` (65 536 thèmes, la règle recalculée à part), `constantes` (39 chiffres), `nul_confirme`, `fiabilite_marque`, `blocage_maisons`, `activation_maisons`, `saturation_maisons`, `verification_fidele` : 0 écart ; les outils d'étude mesurent désormais 283 matchs.
+- **APK :** `millions.apk` (version 2026-12-06, code 26120619).

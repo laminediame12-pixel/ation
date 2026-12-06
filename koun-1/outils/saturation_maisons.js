@@ -54,7 +54,7 @@ log('  S3 — saturation de la boucle en verdict : ' + s3 + ' justes, verdict du
 log('  S4 — lieux décisifs (maisons où la base sature la Terre) : ' + Object.entries(L4).sort().map(([k, o]) => k + ' maisons : ' + o.matchs + ' matchs, ' + (o.buts / o.matchs).toFixed(2).replace('.', ',') + ' buts').join(' · '));
 const OBS = { sur: n, verdict: v, boucle: s3, canaux: [0, 1, 2].map(k => [T['S1-' + k].camps, T['S1-' + k].buts, T['S1-' + k].vic]),
   terre: { sat: [T['S2-sat'].camps, T['S2-sat'].buts, T['S2-sat'].vic], non: [T['S2-non'].camps, T['S2-non'].buts, T['S2-non'].vic] }, lieux: L4 };
-const ETUDE = { boucle: 116, un: [236, 386, 94], zero: [296, 448, 106] };
-if (OBS.sur !== 282 || OBS.verdict !== 176 || OBS.boucle !== ETUDE.boucle || OBS.canaux[1].join() !== ETUDE.un.join() || OBS.canaux[0].join() !== ETUDE.zero.join()) ecart('chiffres de l\'étude : ' + JSON.stringify(OBS));
+const ETUDE = { boucle: 117, un: [237, 388, 95], zero: [297, 449, 106] }; // 283 matchs depuis le 2026-12-06 (étude faite sur 282 : 116, [236, 386, 94], [296, 448, 106])
+if (OBS.sur !== 283 || OBS.verdict !== 178 || OBS.boucle !== ETUDE.boucle || OBS.canaux[1].join() !== ETUDE.un.join() || OBS.canaux[0].join() !== ETUDE.zero.join()) ecart('chiffres de l\'étude : ' + JSON.stringify(OBS));
 if (json) { process.stdout.write(JSON.stringify(OBS) + '\n'); process.exit(ecarts ? 1 : 0); }
 log('\nÉcarts : ' + ecarts); process.exit(ecarts ? 1 : 0);

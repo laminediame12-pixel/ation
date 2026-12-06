@@ -258,6 +258,24 @@ Les nouveaux matchs joués après la pose de la règle sont comptés à part ; i
 - Les comptes des matchs joués sont comparés à `NUL_CONFIRME_OBS`.
 - S23 est essayé sur Seattle – Salt Lake : 1-1 respecté, 2-0 à trancher.
 
+## Le nul levé (règle du 06/12, en cours d'étude, dans le verdict)
+
+Propriétaire, 2026-12-06 : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la faille », puis « Oui, applique-le ».
+
+**La faille.** La première lecture du moteur donnait la victoire de R1, et elle était juste. La vérification l'a changée en égalité : la chaîne des vérifications oscille entre deux thèmes (cycle de 2), aucun des deux ne désigne R1 (ils donnent R7 et R7) et la figure de M14 est la même dans le thème et sa vérification. Deux lectures disaient déjà autre chose :
+- le nul confirmé : « nul non confirmé » (R1 Terre saturée, R7 Terre bloquée) ;
+- la lecture des résultantes : R1.
+
+**La règle**, écrite avant la mesure : quand la vérification (point fixe ou cycle de 2) vient de changer une victoire en égalité, la victoire revient si le nul n'est pas confirmé et si la lecture des résultantes désigne le même vainqueur. Les règles suivantes du verdict agissent ensuite comme sur toute victoire.
+
+**Mesure**
+- Sur les 282 matchs d'avant : un seul cas, Argentine – Costa Rica 5-0, que le moteur annonçait nul. Il devient juste, aucun match n'est perdu : 177 sur 282 au lieu de 176.
+- Le match 11-14-10-8 (2-1) entre dans l'archive des matchs joués (`validation/resultats-2026-12-06.json`, lot « nouveau », équipes et date à préciser) : **178 justes sur 283**.
+- Sur les 65 536 thèmes : la règle lève 529 égalités de vérification.
+- Elle ne repose que sur deux matchs joués (2 victoires sur 2) : elle reste en cours d'étude ; le surveillant la suit.
+
+**Chiffres mis à jour.** Les outils de cette étude mesurent désormais 283 matchs ; les chiffres écrits plus haut sont ceux de l'étude, sur 282 matchs. Nul confirmé : les égalités aux états différents passent de 26 sur 53 à 26 sur 52 (Argentine – Costa Rica n'est plus une égalité annoncée).
+
 ## Contrôles
 
 - `node outils/blocage_maisons.js` : la matrice et les chiffres de cette étude ; 0 écart.

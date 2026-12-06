@@ -3448,6 +3448,13 @@
    "origine": "propriétaire, 2026-12-06 : « Oui, vas-y »",
    "regle": "quand le moteur annonce une égalité, elle est confirmée si les deux pôles ont le même état de Terre dans leur maison : chez lui, Terre bloquée, Terre activée ou Terre saturée",
    "mesure": "outils/nul_confirme.js (0 écart) : matchs qui ont fait apparaître la règle, nul confirmé 14 égalités justes sur 19 (dev 9/9, jv 3/4, nouveau 2/6), états différents 26/53 ; nouveaux matchs joués : aucun encore. 65 536 thèmes : 19 774 égalités, 6 548 confirmées. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "NUL-LEVE-2026-12-06",
+   "statut": "adoptée dans le verdict, en cours d'étude : 178 justes sur 283 (176 sur 282 avant) ; le surveillant la suit",
+   "origine": "propriétaire, 2026-12-06 : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la faille », puis « Oui, applique-le »",
+   "regle": "quand la vérification (point fixe ou cycle de 2) vient de changer une victoire en égalité, la victoire revient si le nul n'est pas confirmé (les deux pôles n'ont pas le même état de Terre dans leur maison) et si la lecture des résultantes désigne le même vainqueur",
+   "mesure": "sur les 282 matchs d'avant : 1 cas (Argentine – Costa Rica 5-0), juste, aucun perdu (177 sur 282) ; avec 11-14-10-8 2-1 ajouté à l'archive : 2 sur 2, 178 sur 283 ; 65 536 thèmes : 529 égalités levées. Contrôle : outils/verifier_tout.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
   }
  ],
  "lectures": [

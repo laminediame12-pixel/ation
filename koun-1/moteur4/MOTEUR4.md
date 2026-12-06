@@ -104,3 +104,10 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
 - **Matchs joués :** 14 égalités justes sur 19 quand elle est confirmée, 26 sur 53 sinon (`NUL_CONFIRME_OBS`, tenu par `outils/constantes.js`).
 - La décision et l'explication ne changent pas. Le surveillant juge les nouveaux matchs (S23) et contrôle l'affichage (S10 : `nulconf`).
 - **Contrôle :** `node outils/nul_confirme.js`, 0 écart.
+
+## Nul levé (2026-12-06, dans le verdict, en cours d'étude)
+
+- **Étape :** `nul-leve`, juste après `verification`.
+- **Règle :** quand la vérification vient de changer une victoire en égalité, la victoire revient si le nul n'est pas confirmé (`nulConfirme`) et si la lecture des résultantes (`lectureResultantes`) désigne le même vainqueur. `V.decision.nulLeve` garde l'état de Terre des deux pôles.
+- **Matchs joués :** `NUL_LEVE_OBS` (2 victoires sur 2 : Argentine – Costa Rica 5-0 et 11-14-10-8 2-1). Verdict : 178 justes sur 283.
+- **Contrôle :** `node outils/verifier_tout.js` recalcule la condition à part sur les 65 536 thèmes.

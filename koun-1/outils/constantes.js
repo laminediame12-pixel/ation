@@ -147,6 +147,10 @@ if (base === 'tous') {
   const nc = { exploration: { memes: { justes: 0, sur: 0 }, differents: { justes: 0, sur: 0 } }, nouveaux: { memes: { justes: 0, sur: 0 }, differents: { justes: 0, sur: 0 } } };
   LL.forEach(({ V, r, d }) => { const x = V.nulConfirme; if (!x) return; const o = nc[d.lot === 'apres' ? 'nouveaux' : 'exploration'][x.confirme ? 'memes' : 'differents']; o.sur++; if (r === 'N') o.justes++; });
   ch('NUL_CONFIRME_OBS', 'propre', OBJ('NUL_CONFIRME_OBS'), cst('NUL_CONFIRME_OBS', nc));
+  // nul levé (2026-12-06 ; moteur : étape « nul-leve ») : sur les matchs joués où la vérification changeait la victoire en égalité et où la règle la rend
+  const nl = { juste: 0, nul: 0, faux: 0, sur: 0 };
+  LL.forEach(({ V, r }) => { if (!V.decision.nulLeve) return; nl.sur++; if (r === V.decision.resultat) nl.juste++; else if (r === 'N') nl.nul++; else nl.faux++; });
+  ch('NUL_LEVE_OBS', 'propre', OBJ('NUL_LEVE_OBS'), cst('NUL_LEVE_OBS', nl));
   // fiabilité du marquage par équipe (2026-12-06 ; M.fiabiliteMarque) : pour chaque classe (annonce × raison × maison du pôle), les annonces justes
   const mf = {}, adj = (k, ok) => { const o = mf[k] = mf[k] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; };
   LL.forEach(({ L, d }) => { const H = M.hierarchie(L); ['R1', 'R7'].forEach((p, i) => { const X = H[p], a = X.marque ? 'marque' : 'non', r = X.impose ? 'impose' : X.propre.niveau, ok = X.marque === (d.sc[i] > 0);

@@ -24,7 +24,7 @@ const controle = (L, H) => ['R1', 'R7'].forEach(p => { const x = ligne(L, H, p),
   if (F.annonce !== H[p].marque || !F.texte.startsWith((H[p].marque ? 'marque' : 'ne marque pas') + ' — ' + pct + ' % fiable (' + o.justes + ' sur ' + o.sur + ' ')) ecart(L.theme.meres.join('-') + ' ' + p + ' : texte ' + F.texte); });
 D.forEach(({ L, H }) => controle(L, H));
 for (let i = 0; i < 20000; i++) { const L = M.lire([0, 0, 0, 0].map(() => 1 + crypto.randomInt(16))); controle(L, M.hierarchie(L)); }
-console.log('  282 matchs joués et 20 000 thèmes au hasard : écarts ' + ecarts);
+console.log('  ' + C.matchs().length + ' matchs joués et 20 000 thèmes au hasard : écarts ' + ecarts);
 
 // 2. hors échantillon
 const train = lignes.filter(x => x.lot !== 'nouveau'), test = lignes.filter(x => x.lot === 'nouveau'), TA = table(train);
@@ -34,7 +34,7 @@ console.log('\n2. Hors échantillon : appris sur ' + train.length + ' pôles (21
 console.log('  erreur quadratique : annonce seule ' + bA.toFixed(4) + ', classe avec la maison du pôle ' + bC.toFixed(4) + (bC < bA ? ' (meilleure)' : ''));
 const B = {}; test.forEach(x => { const q = pr(TA, choix(TA, x)), k = q >= .85 ? 'a. 85 % et plus' : q >= .75 ? 'b. 75 à 84 %' : q >= .5 ? 'c. 50 à 74 %' : 'd. moins de 50 %'; const o = B[k] = B[k] || [0, 0, 0]; o[0]++; o[1] += x.ok ? 1 : 0; o[2] += q; });
 Object.keys(B).sort().forEach(k => console.log('  ' + k.slice(3).padEnd(14) + B[k][0] + ' pôles : annoncé ' + Math.round(100 * B[k][2] / B[k][0]) + ' %, réel ' + Math.round(100 * B[k][1] / B[k][0]) + ' %'));
-const att = { bA: '0.1893', bC: '0.1875' }; if (bA.toFixed(4) !== att.bA || bC.toFixed(4) !== att.bC) ecart('chiffres du test : ' + bA.toFixed(4) + ' / ' + bC.toFixed(4) + ' (moteur : ' + att.bA + ' / ' + att.bC + ')');
+const att = { bA: '0.1873', bC: '0.1857' }; // 70 nouveaux depuis le 2026-12-06 (11-14-10-8 ajouté ; avant : 0,1893 / 0,1875 sur 69) if (bA.toFixed(4) !== att.bA || bC.toFixed(4) !== att.bC) ecart('chiffres du test : ' + bA.toFixed(4) + ' / ' + bC.toFixed(4) + ' (moteur : ' + att.bA + ' / ' + att.bC + ')');
 
 // 3. les pourcentages du moteur
 console.log('\n3. Les pourcentages du moteur (matchs joués) :');

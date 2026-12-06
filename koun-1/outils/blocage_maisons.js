@@ -68,7 +68,7 @@ const OBS = { sur: n, verdict: v, passage: b2,
   terre: { libre: [T['B4-libre'].camps, T['B4-libre'].buts], bloquee: [T['B4-bloquee'].camps, T['B4-bloquee'].buts] },
   canaux: [0, 1, 2].map(k => [T['B1-' + k].camps, T['B1-' + k].buts]) };
 // chiffres de l'étude (validation/ETUDE-BLOCAGE-MAISONS.md)
-const ETUDE = { sur: 282, verdict: 176, passage: 119, repos: [65, 130, 29], terre: [288, 465, 276, 416] };
+const ETUDE = { sur: 283, verdict: 178, passage: 120, repos: [65, 130, 29], terre: [289, 467, 277, 417] }; // 283 matchs depuis le 2026-12-06 (nul levé ; étude faite sur 282 : 176, 119, terre 288/465, 276/416)
 if (OBS.sur !== ETUDE.sur || OBS.verdict !== ETUDE.verdict || OBS.passage !== ETUDE.passage || OBS.repos.poles !== ETUDE.repos[0] || OBS.repos.buts !== ETUDE.repos[1] || OBS.repos.victoires !== ETUDE.repos[2]
   || OBS.terre.libre.join() !== ETUDE.terre.slice(0, 2).join() || OBS.terre.bloquee.join() !== ETUDE.terre.slice(2).join()) ecart('chiffres de l\'étude : ' + JSON.stringify(OBS));
 if (json) { process.stdout.write(JSON.stringify(OBS) + '\n'); process.exit(ecarts ? 1 : 0); }

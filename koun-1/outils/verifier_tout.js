@@ -28,7 +28,12 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
     // pôles identiques (2026-11-28) : une victoire annoncée devient le verdict du thème de vérification (une égalité reste une égalité)
     if (L.R1.figure === L.R7.figure && V.decision.polesIdentiques && V.decision.resultat !== M.verdict(M.lire(M.themeVerification(L).meres), false, 1).decision.resultat) e('pôles identiques : le verdict n\'est pas celui de la vérification', s);
     if (L.R1.figure === L.R7.figure && (V.decision.resultat === '1' || V.decision.resultat === '2') && !V.decision.polesIdentiques) e('pôles identiques : victoire sans passer par la vérification', s);
-    if (cond && V.decision.resultat !== 'N' && !V.decision.frontDirect) e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
+    // nul levé (2026-12-06) : la victoire revient quand les deux pôles n'ont pas le même état de Terre dans leur maison (recalculé ici) et que la lecture des résultantes
+    // désigne le vainqueur d'avant la vérification
+    const tT = p => { const f = L[p].figure, h = L[p].maison, a = K.niveaux(f)[3], b = K.niveaux(h)[3]; return f === h ? 'chez' : a !== b ? 'bloquee' : a === 1 ? 'activee' : 'saturee'; },
+      leve = !!(cond && tT('R1') !== tT('R7') && M.lectureResultantes(L).resultat === X.avant), aLeve = V.etapes.some(x => x.etape === 'nul-leve');
+    if (leve !== aLeve) e('nul levé : l\'étape ne suit pas sa condition', s);
+    if (cond && V.decision.resultat !== 'N' && !V.decision.frontDirect && !aLeve) e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
   // égalité « pôles bloqués » (2026-11-27) : hors boucles différentes, aucun pôle ne marque et les deux pôles sont bloqués
   if (V.decision.type === 'bloques' && (BD.domaine || p1 || p7 || !M.blocages(L, 'R1').length || !M.blocages(L, 'R7').length)) e('égalité « pôles bloqués » sans sa condition', s);
   if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N' && !V.decision.frontDirect) e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
