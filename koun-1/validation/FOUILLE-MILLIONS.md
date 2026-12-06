@@ -904,3 +904,15 @@ Demande du propriétaire : « Activé : 1 + 1, un niveau actif rencontre un nive
   - `verifier_millions_statistiques` (176 sur 282) et `verifier_millions_archive` ;
   - `verifier_millions_equipes_web` et `verifier_securite`.
 - **APK :** `millions.apk` (version 2026-12-06, code 26120617, même code que la version de la saturation, construite dans la même heure).
+
+## 28. Nul confirmé (2026-12-06, fichier 1, en observation)
+
+Propriétaire : « Oui, vas-y ».
+
+- **Règle (écrite avant d'être jugée) :** quand le moteur annonce une égalité, elle est confirmée si les deux pôles ont le même état de Terre dans leur maison (chez lui, Terre bloquée, Terre activée, Terre saturée).
+- **Moteur :** `nulConfirme(L, decision)` dans `moteur4/moteur.js`, rangé dans `V.nulConfirme` ; la décision et l'explication ne changent pas.
+- **Matchs joués :** nul confirmé 14 égalités justes sur 19 ; états différents 26 sur 53. Chiffres dans `NUL_CONFIRME_OBS`, tenus par `outils/constantes.js`.
+- **Affichage :** badge « ≈ NUL CONFIRMÉ (en observation) » sous le verdict global et ligne `nulconf` du panneau Koun, contrôlée par le surveillant (S10).
+- **Surveillant :** consigne S23, qui juge chaque nouveau match joué à égalité confirmée.
+- **Contrôles :** `outils/nul_confirme.js` 0 écart ; `verifier_tout`, `verifier_affichage`, `verifier_millions`, `verifier_millions_surveillant`, `verifier_millions_statistiques` (176 sur 282), `verifier_millions_archive`, `verifier_millions_resultante`, `verifier_koun_simple`, `verifier_web_java`, `verifier_millions_equipes_web`, `constantes`, `verifier_securite` : 0 écart.
+- **APK :** `millions.apk` (version 2026-12-06, code 26120618).

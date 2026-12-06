@@ -96,3 +96,11 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   - L'erreur quadratique passe de 0,1893 (annonce seule) à 0,1875 (avec la maison du pôle).
 - La fonction ne change aucune annonce : elle la chiffre. Le verdict 1N2 est inchangé (176 sur 282).
 - **Affichage :** dans MILLIONS (fichier 1), sous le verdict global et dans le panneau Koun. Le surveillant contrôle ces deux lignes (S10 : `marque1`, `marque7`).
+
+## Nul confirmé (2026-12-06, en observation)
+
+- **Fonction :** `nulConfirme(L, decision)`, appelée par `verdict`, qui renvoie `V.nulConfirme` (seulement sur une égalité annoncée).
+- **Règle :** l'égalité est confirmée quand les deux pôles ont le même état de Terre dans leur maison (`etatTerre` : chez lui, Terre bloquée, Terre activée, Terre saturée).
+- **Matchs joués :** 14 égalités justes sur 19 quand elle est confirmée, 26 sur 53 sinon (`NUL_CONFIRME_OBS`, tenu par `outils/constantes.js`).
+- La décision et l'explication ne changent pas. Le surveillant juge les nouveaux matchs (S23) et contrôle l'affichage (S10 : `nulconf`).
+- **Contrôle :** `node outils/nul_confirme.js`, 0 écart.

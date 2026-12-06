@@ -142,6 +142,11 @@ if (base === 'tous') {
     if (x !== v) { an.differe++; if (x === r) an.ancrage++; else if (v === r) an.moteur++; else an.aucun++; }
     ['R1', 'R7'].forEach((p, i) => { const o = A[p].offense, k = o >= 7 ? 'haut' : o < 3 ? 'bas' : null; if (k) { an.buts[k].camps++; an.buts[k].buts += d.sc[i]; } }); });
   ch('ANCRAGE_OBS', 'propre', OBJ('ANCRAGE_OBS'), cst('ANCRAGE_OBS', an));
+  // nul confirmé (2026-12-06, en observation ; M.nulConfirme) : égalités annoncées justes, selon que les deux pôles ont le même état de Terre ou non ;
+  // « exploration » = matchs qui ont fait apparaître la règle (lots dev, jv, nouveau), « nouveaux » = matchs joués ensuite (lot 'apres')
+  const nc = { exploration: { memes: { justes: 0, sur: 0 }, differents: { justes: 0, sur: 0 } }, nouveaux: { memes: { justes: 0, sur: 0 }, differents: { justes: 0, sur: 0 } } };
+  LL.forEach(({ V, r, d }) => { const x = V.nulConfirme; if (!x) return; const o = nc[d.lot === 'apres' ? 'nouveaux' : 'exploration'][x.confirme ? 'memes' : 'differents']; o.sur++; if (r === 'N') o.justes++; });
+  ch('NUL_CONFIRME_OBS', 'propre', OBJ('NUL_CONFIRME_OBS'), cst('NUL_CONFIRME_OBS', nc));
   // fiabilité du marquage par équipe (2026-12-06 ; M.fiabiliteMarque) : pour chaque classe (annonce × raison × maison du pôle), les annonces justes
   const mf = {}, adj = (k, ok) => { const o = mf[k] = mf[k] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; };
   LL.forEach(({ L, d }) => { const H = M.hierarchie(L); ['R1', 'R7'].forEach((p, i) => { const X = H[p], a = X.marque ? 'marque' : 'non', r = X.impose ? 'impose' : X.propre.niveau, ok = X.marque === (d.sc[i] > 0);

@@ -3441,6 +3441,13 @@
    "origine": "propriétaire, 2026-12-06 : « activé : 1 + 1, un niveau actif rencontre un niveau actif ; fais-le »",
    "regle": "sur chaque canal Eau / Terre : activé quand un niveau actif de la figure rencontre un niveau actif de la maison (1 + 1) ; matrice d'activation : E, T, E-T, zéro ; lieu actif : maison où la figure de base active la Terre. Lectures écrites avant la mesure (comme pour la saturation) : A1 canaux activés du pôle ; A2 Terre du pôle activée ; A3 activation de la boucle (poids 2-2-1-1) en verdict ; A4 lieux actifs et buts du match",
    "mesure": "outils/activation_maisons.js (0 écart) : A1 0 canal 1,57 but, 39 % (343) ; 1 canal 1,54, 35 % (185) ; 2 canaux 1,56, 42 % (36) ; A2 Terre activée 1,65 contre 1,53 ; A3 120/282 (66, 35, 19) contre 176 ; A4 3,14 / 3,12 / 3,12 buts. Page : outils/verifier_millions_activation.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "NUL-CONFIRME-2026-12-06",
+   "statut": "en observation : affichée dans le fichier 1 (badge sous le verdict global, ligne du panneau Koun) ; la décision ne change pas ; le surveillant (S23) juge chaque nouveau match joué",
+   "origine": "propriétaire, 2026-12-06 : « Oui, vas-y »",
+   "regle": "quand le moteur annonce une égalité, elle est confirmée si les deux pôles ont le même état de Terre dans leur maison : chez lui, Terre bloquée, Terre activée ou Terre saturée",
+   "mesure": "outils/nul_confirme.js (0 écart) : matchs qui ont fait apparaître la règle, nul confirmé 14 égalités justes sur 19 (dev 9/9, jv 3/4, nouveau 2/6), états différents 26/53 ; nouveaux matchs joués : aucun encore. 65 536 thèmes : 19 774 égalités, 6 548 confirmées. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
   }
  ],
  "lectures": [

@@ -731,6 +731,19 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     var pct = Math.round(100 * o.justes / o.sur), crit = (X.impose ? 'imposé par la victoire' : 'niveau « ' + X.propre.niveau + ' »') + (k === cles[0] ? ', ' + MAI[h] : '');
     return { annonce: X.marque, classe: k, maison: h, justes: o.justes, sur: o.sur, pct: pct,
       texte: (X.marque ? 'marque' : 'ne marque pas') + ' — ' + pct + ' % fiable (' + o.justes + ' sur ' + o.sur + ' matchs joués semblables : ' + crit + ')' }; }
+  // NUL CONFIRMÉ (propriétaire, 2026-12-06 : « Oui, vas-y », à la proposition : « nul confirmé quand les deux pôles ont le même état de Terre »).
+  // Règle écrite le 2026-12-06, avant d'être jugée : quand le moteur annonce une égalité, elle est « confirmée » si les deux pôles ont le même état de Terre
+  // dans leur maison (matrices de blocage, d'activation et de saturation, validation/ETUDE-BLOCAGE-MAISONS.md) : chez lui (maison de repos), Terre bloquée
+  // (niveaux différents), Terre activée (1 + 1) ou Terre saturée (2 + 2). Vue sur les matchs qui l'ont fait apparaître (les 282 joués au 2026-12-06) :
+  // 14 égalités justes sur 19 quand les états sont les mêmes, 26 sur 53 sinon. Elle n'est jugée que sur les matchs joués ensuite (lot « apres » de
+  // outils/corpus.js) : NUL_CONFIRME_OBS.nouveaux ; le surveillant la juge sur chaque match dont le score est connu (S23). En observation : la décision ne change pas.
+  var NUL_CONFIRME_OBS = { exploration: { memes: { justes: 14, sur: 19 }, differents: { justes: 26, sur: 53 } }, nouveaux: { memes: { justes: 0, sur: 0 }, differents: { justes: 0, sur: 0 } } };
+  function etatTerre(L, p) { var f = L[p].figure, h = L[p].maison, a = K.niveaux(f)[3], b = K.niveaux(h)[3]; return f === h ? 'chez lui' : a !== b ? 'Terre bloquée' : a === 1 ? 'Terre activée' : 'Terre saturée'; }
+  function nulConfirme(L, d) { if (!d || d.resultat !== 'N') return null;
+    var e1 = etatTerre(L, 'R1'), e7 = etatTerre(L, 'R7'), oui = e1 === e7, o = NUL_CONFIRME_OBS, x = o.exploration[oui ? 'memes' : 'differents'], n = o.nouveaux[oui ? 'memes' : 'differents'];
+    return { confirme: oui, R1: e1, R7: e7, obs: o,
+      texte: (oui ? 'nul confirmé' : 'nul non confirmé') + ' (règle du 06/12, en observation : les deux pôles ont ' + (oui ? 'le même' : 'un') + ' état de Terre' + (oui ? '' : ' différent') + ' dans leur maison — R1 ' + e1 + ', R7 ' + e7 + ') — '
+        + x.justes + ' égalités justes sur ' + x.sur + ' dans ce cas sur les matchs qui l\'ont fait apparaître ; nouveaux matchs joués : ' + (n.sur ? n.justes + ' sur ' + n.sur : 'aucun encore') }; }
   // HIÉRARCHIE DU VERDICT (2026-11-27, à la demande du propriétaire ; remplace le score prévu). Chaque partie applique SES conditions et ne cède que si
   // elle contredit une partie plus haute :
   //   1. Vainqueur (décision du moteur) → le vainqueur marque.
@@ -1127,6 +1140,8 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
           : 'les deux boucles sont aussi ancrées l\'une que l\'autre : aucune ne dicte, le verdict reste') + (arA.length ? ' ; offense arrêtée faute de protecteur résistant : ' + arA.join(', ') : '')
         + ' (en tout : ' + oA.justes + ' justes sur ' + oA.sur + ' pour cette lecture, ' + oA.verdict + ' pour le verdict ; piste : les camps d\'offense 7 ou plus ont marqué ' + bpm(oA.buts.haut) + ' but par match, ceux d\'offense inférieure à 3 : ' + bpm(oA.buts.bas) + ')';
       V.decision.raison += ' · ' + AN.texte; }
+    // NUL CONFIRMÉ (voir nulConfirme ; propriétaire, 2026-12-06 ; en observation) : ne change ni la décision ni l'explication.
+    if (!sansVerification && !profondeur) V.nulConfirme = nulConfirme(L, V.decision);
     // DUEL DE TYPE 2 hors pôles identiques (propriétaire, 2026-11-29) : la vérification lit le duel ; elle confirme le verdict ou non (le surveillant le signale, S17).
     if (!sansVerification && !profondeur && V.duel.type === 2 && V.duel.sous !== 'identiques') { var Vd = verdict(lire(themeVerification(L).meres), false, 1).decision.resultat; V.duel.verification = { resultat: Vd, confirme: Vd === V.decision.resultat }; }
     V.decision.duel = V.duel.type; V.decision.raison = 'duel ' + V.duel.type + ' (' + V.duel.nom + (V.duel.type === 1 ? '' : ', ' + V.duel.sous) + ') — ' + V.decision.raison;
@@ -1337,7 +1352,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
   var INCIDENT_PARITE_OBS = { seul: { incident: 10, sur: 16 }, autres: { incident: 3, sur: 15 } };
   function pariteIncident(L) { var Q = marquage(L), a = Q.R1.parite.impairs === 3, b = Q.R7.parite.impairs === 3, pole = a !== b ? (a ? 'R1' : 'R7') : null;
     return { pole: pole, impairsR1: Q.R1.parite.impairs, impairsR7: Q.R7.parite.impairs, obs: pole ? INCIDENT_PARITE_OBS.seul : INCIDENT_PARITE_OBS.autres }; }
-  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, lectureResultantes: lectureResultantes, lectureAncrage: lectureAncrage, fiabiliteMarque: fiabiliteMarque, maisonPole: maisonPole, ancrageBoucle: ancrageBoucle, forceAncrage: forceAncrage, presences: presences, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
+  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, lectureResultantes: lectureResultantes, lectureAncrage: lectureAncrage, fiabiliteMarque: fiabiliteMarque, maisonPole: maisonPole, nulConfirme: nulConfirme, etatTerre: etatTerre, ancrageBoucle: ancrageBoucle, forceAncrage: forceAncrage, presences: presences, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
   root.KOUN4 = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1427,7 +1442,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
   }
   function attenduMillions(L, e1, e2, date) {
-    var H = M.hierarchie(L); // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
+    var H = M.hierarchie(L), NC = M.verdict(L).nulConfirme; // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
     var V = M.verdict(L), d = V.decision, r = d.resultat, j = jourDe(date), F = M.fiabilite(L, j === null ? undefined : j), p = r === '1' ? 'R1' : 'R7', nom = r === '1' ? e1 : e2;
     return {
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
@@ -1438,12 +1453,13 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       etape: REGLES[d.etape] || d.etape, raison: d.raison || '', conf: d.confirmee ? '✓ ' + d.confirmee.texte : '',
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
       fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide'),
-      marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte
+      marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte,
+      nulconf: NC ? NC.texte : undefined // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
     };
   }
   var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
     etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)',
-    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)' };
+    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.
@@ -1587,7 +1603,12 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
     { id: 'S13', etape: 10, ou: 'match', source: 'propriétaire, 2026-11-28', mots: '« on ne travaille pas sur des choses qui n\'arrivent pas encore, on travaille sur le passé ou le présent »',
       regle: 'un match pas encore joué n\'a pas de score : il ne compte dans aucune mesure',
       controle: function (c) { var m = c.match; if (!m || !m.date || !c.aujourdhui) return null;
-        return { erreurs: m.score && m.date > c.aujourdhui ? [X('le match du ' + m.date + ' (après le ' + c.aujourdhui + ') porte déjà un score (' + m.score + ')', 'étape 10 — données : un score est inscrit pour un match pas encore joué', 10)] : [] }; } }
+        return { erreurs: m.score && m.date > c.aujourdhui ? [X('le match du ' + m.date + ' (après le ' + c.aujourdhui + ') porte déjà un score (' + m.score + ')', 'étape 10 — données : un score est inscrit pour un match pas encore joué', 10)] : [] }; } },
+    // S23 (propriétaire, 2026-12-06 : « Oui, vas-y » — le nul confirmé, en observation ; moteur : nulConfirme, NUL_CONFIRME_OBS)
+    { id: 'S23', etape: 10, ou: 'match', source: 'propriétaire, 2026-12-06', mots: '« Oui, vas-y » — nul confirmé quand les deux pôles ont le même état de Terre dans leur maison',
+      regle: 'règle en observation : quand le moteur annonce une égalité et que les deux pôles ont le même état de Terre (chez lui, Terre bloquée, activée ou saturée), le nul est « confirmé » ; le surveillant la juge sur chaque match dont le score est connu',
+      controle: function (c) { var m = c.match, x = c.V.nulConfirme; if (!m || !m.score || !x || !x.confirme) return null; var s = String(m.score).split('-').map(Number); if (s.length !== 2 || isNaN(s[0]) || isNaN(s[1])) return null;
+        return s[0] === s[1] ? { erreurs: [] } : { erreurs: [], aTrancher: [X('nul confirmé (en observation ; R1 ' + x.R1 + ', R7 ' + x.R7 + ') : le score réel ' + s.join('-') + ' n\'est pas un nul', 'étape 10 — règle en observation « nul confirmé » : démentie par ce score', 10)] }; } }
   ];
 
   // ── Contrôle d'un thème. opts : { page: { affiche, e1, e2, somme }, match: { date, score }, aujourdhui: 'AAAA-MM-JJ', archive: { erreurs, aTrancher }, seulement: ['theme', …] }
@@ -1609,7 +1630,7 @@ h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 14px;font-size:1
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.5.1', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.6.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

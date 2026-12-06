@@ -226,6 +226,38 @@ Exemple : Rome – Monza 4-0.
 - Les cadres, les pôles, les lieux décisifs, les boucles, le toucher et les chiffres sont comparés au calcul.
 - 0 écart, aucune erreur de page. Sur téléphone, la matrice défile dans son cadre.
 
+## Le nul confirmé (règle du 06/12, en observation)
+
+Propriétaire, 2026-12-06 : « Oui, vas-y ».
+
+**La règle**, écrite avant d'être jugée :
+- elle ne regarde que les matchs où le moteur annonce une égalité ;
+- elle lit l'état de la Terre de chaque pôle dans sa maison : chez lui, Terre bloquée, Terre activée ou Terre saturée ;
+- l'égalité est **confirmée** quand les deux pôles sont dans le même état.
+
+**Sur les 65 536 thèmes** : 19 774 égalités annoncées, dont 6 548 confirmées (Terre bloquée 4 713, activée 592, saturée 639, chez lui 604).
+
+**Sur les matchs joués** (les matchs qui ont fait apparaître la règle)
+
+| Cas | Égalités justes |
+|---|---|
+| états identiques : nul confirmé | **14 sur 19** (dev 9 sur 9, jv 3 sur 4, nouveau 2 sur 6) |
+| états différents | 26 sur 53 |
+
+Les nouveaux matchs joués après la pose de la règle sont comptés à part ; il n'y en a pas encore.
+
+**Dans MILLIONS (fichier 1)**
+- Sous le verdict global : « ≈ NUL CONFIRMÉ (en observation) — 14 sur 19 », avec l'état de chaque pôle.
+- Dans le panneau Koun : la ligne « nul confirmé » ou « nul non confirmé ».
+- La décision 1N2 ne change pas (176 sur 282) et la règle n'entre pas dans l'explication.
+
+**Le surveillant (consigne S23)** juge chaque nouveau match joué : sur une égalité confirmée, un score nul est respecté ; un autre score est « à trancher ».
+
+**Contrôle** : `node outils/nul_confirme.js`, 0 écart.
+- Les 65 536 thèmes sont recalculés sans les fonctions du moteur.
+- Les comptes des matchs joués sont comparés à `NUL_CONFIRME_OBS`.
+- S23 est essayé sur Seattle – Salt Lake : 1-1 respecté, 2-0 à trancher.
+
 ## Contrôles
 
 - `node outils/blocage_maisons.js` : la matrice et les chiffres de cette étude ; 0 écart.
@@ -243,3 +275,4 @@ Exemple : Rome – Monza 4-0.
 - `outils/saturation_maisons.js`, `outils/millions_saturation.py`, `outils/verifier_millions_saturation.js` : la matrice de saturation.
 - `outils/fiabilite_marque.js` : la fiabilité du marquage (moteur recalculé, test hors échantillon, pourcentages).
 - `validation/hypotheses.json` : `BLOCAGE-MAISONS-2026-12-06`, `FIABILITE-MARQUE-2026-12-06`.
+- `outils/nul_confirme.js` : le nul confirmé, ses contrôles et le surveillant S23.

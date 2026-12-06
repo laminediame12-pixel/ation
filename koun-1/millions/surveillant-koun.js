@@ -25,7 +25,7 @@
     if ((x = texte($('v1n2'))) !== undefined) A.v1n2 = x;
     if ((x = texte($('mainPred'))) !== undefined) A.pred = x;
     if (q('k1n2')) {
-      ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
+      ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7', 'nulconf'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
       A.conf = texte(q('conf')) || '';
       var ol = q('trace'); if (ol) A.trace = [].map.call(ol.querySelectorAll('li'), texte).join(' | ');
     }
