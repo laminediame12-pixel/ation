@@ -69,8 +69,42 @@ du moteur n'est présente chez les uns et absente chez les autres.
 Le propriétaire voit dans ces cas une configuration évidente. Dès qu'il la nomme sur quelques matchs du catalogue, elle sera écrite telle quelle dans le
 moteur, avant toute mesure, puis testée sur les matchs qui ne l'ont pas inspirée.
 
+## La lecture du propriétaire : Rome – Monza dans la vérification
+
+Propriétaire, 2026-12-06 :
+
+> « Le thème de Rome est clair dans la vérification : le front du pôle de R7 est directement dans la maison antagoniste ; en plus, la figure miroir est bloquée
+> par Fortuna Major en M12 en résultante, alors que Laetitia, R1, est chez lui comme résultante bloqueur et en base en M3, 7, 8. M16, la sentence finale, est un
+> bloqueur parce que la figure en M16 se reflète elle-même. J'ai l'impression que la vérification est beaucoup plus fidèle au résultat réel. »
+
+La lecture se retrouve exactement dans la vérification de Rome – Monza 4-0 (mères 3-16-2-7) :
+- **R1 Laetitia (M3)** est en résultante dans sa maison de repos M2, car Populus est en base de M2. Elle est aussi en base en M3, M7 et M8.
+- **R7 Caput (M9)** :
+  - son front direct, Rubeus, est posé en M4, la maison d'Albus, son antagoniste ;
+  - Aquisitio, une autre figure de son front, est bloquée par Fortuna Major, en résultante dans sa maison de repos M12 (Populus en base) ;
+  - en M16, Caput se reflète : sa résultante est Caput.
+- **M16** : le moteur fait déjà de la figure de M16 un bloqueur permanent de sa proie (S15 : « M16 bloque toujours »).
+
+**La vérification est-elle plus fidèle ?** Quatre mesures ont été annoncées avant tout calcul. Les mêmes lectures du moteur sont faites sur le thème
+principal et sur le thème de vérification, pour les 282 matchs joués (outil : `node outils/verification_fidele.js`, 0 écart) :
+
+| Lecture | Thème principal | Thème de vérification |
+|---|---|---|
+| verdict 1N2, justes | **176** | 111 |
+| « ne marque pas » → pôle à 0 but | 32 sur 111 (29 %) | 33 sur 118 (28 %) |
+| S4 (antagoniste reproduit par Populus) → pôle à 0 but | **11 sur 22 (50 %)** | 7 sur 34 (21 %) |
+| ancrage des boucles, justes | **117** | 113 |
+| buts marqués : offense 7 ou plus / inférieure à 3 | **1,73 / 1,43** | 1,65 / 1,54 |
+
+Quand les deux verdicts diffèrent (162 matchs), le principal a raison 100 fois, la vérification 35 fois, aucun des deux 27 fois. Le principal fait mieux dans
+chaque lot : 92 contre 55, 53 contre 34, 31 contre 22.
+
+Rome – Monza est donc un cas où la vérification parle juste, mais sur l'ensemble des matchs elle est moins fidèle que le thème principal. Le signal S4 du
+propriétaire n'existe que dans le thème principal. La vérification reste ce qu'elle est dans le moteur : une confirmation du verdict.
+
 ## Fichiers
 
 - `outils/poles_zero_but.js` : exploration, règles Z1 et Z2 et leur test, catalogue (`--ecrire`).
 - `validation/POLES-ZERO-BUT.md` : le catalogue.
-- `validation/hypotheses.json` : `POLES-ZERO-BUT-2026-12-06`.
+- `outils/verification_fidele.js` : la lecture de Rome – Monza et les quatre mesures, principal contre vérification.
+- `validation/hypotheses.json` : `POLES-ZERO-BUT-2026-12-06`, `VERIFICATION-FIDELE-2026-12-06`.
