@@ -1,4 +1,4 @@
-# Le blocage des maisons : la matrice Figures × Maisons, Eau et Terre (2026-12-06)
+# Le blocage et la saturation des maisons : les matrices Figures × Maisons, Eau et Terre (2026-12-06)
 
 ## La demande
 
@@ -142,6 +142,55 @@ Exemple : Middlesbrough – Bristol City 2-0 (mères 16-2-15-10).
 
 La décision 1N2 du moteur reste la même (176 justes sur 282). Ce qui est nouveau, c'est que chaque annonce de but porte maintenant son chiffre.
 
+## Le même tableau pour la saturation : les lieux décisifs
+
+Propriétaire, 2026-12-06 : « Fais le même tableau mais pour le cas de saturation, et fais le fichier 1 APK : comme ça on verra les lieux décisifs. »
+
+**La règle.** C'est la même matrice. Sur chaque canal (Eau, Terre), la figure et la maison (lue comme la figure de même numéro) sont dans un seul de trois cas :
+
+| Cas | Ce qui se passe sur le canal | Tableau |
+|---|---|---|
+| bloqué | les niveaux sont différents | matrice de blocage |
+| activé | 1 + 1 : un niveau actif rencontre un niveau actif (règle de l'activation, 2026-11-26) | — |
+| saturé | 2 + 2 : un niveau saturé rencontre un niveau saturé | **matrice de saturation** |
+
+- Chaque case porte E, T, E-T ou zéro.
+- Dans sa maison de repos, une figure sature tous ses canaux saturés.
+- Un **lieu décisif** est une maison du thème où la figure de base sature la Terre.
+
+**Contrôles de la matrice** (`node outils/saturation_maisons.js`, 0 écart)
+- Chaque canal est dans un seul des trois cas.
+- Un canal saturé est à 2 points dans la résultante, avec un niveau saturé chez la figure.
+- Sur les 256 cases : 144 sans saturation, 96 à un canal, 16 à deux canaux.
+
+**Ce que disent les 282 matchs joués** (lectures écrites avant la mesure)
+
+| Lecture | Résultat |
+|---|---|
+| S1 — le pôle sature un canal dans sa maison | **1,64 but par match et 40 % de victoires** (236 pôles), contre 1,51 et 36 % sans saturation (296) |
+| S2 — la Terre du pôle est saturée | **40 % de victoires** (145 pôles), contre 37 % (419) |
+| S3 — saturation de la boucle, en verdict | 116 justes sur 282 : en observation, la décision reste celle du moteur (176) |
+| S4 — lieux décisifs du thème | 0 à 2 maisons : 3,33 buts par match (27 matchs) ; 3 ou 4 : 3,05 (143) ; 5 ou plus : 3,17 (112) |
+
+**Dans MILLIONS (fichier 1)**
+
+Le bloc **« CARTOGRAPHIE DE SATURATION DES MAISONS »** suit la cartographie de blocage, dans la fenêtre RÉSULTANTE. On y retrouve la même disposition, les mêmes cadres et la même lecture au toucher.
+- **Au toucher**, chaque case donne ses deux canaux, par exemple : « Albus en M16 : T — Eau bloqué, Terre saturé ».
+- **La lecture du thème** donne :
+  - l'état des canaux de chaque pôle ;
+  - les **lieux décisifs** ;
+  - la saturation de chaque boucle.
+
+Exemple : Rome – Monza 4-0.
+- Les lieux décisifs sont M2 (Populus), M4 (Rubeus) et M7 (Laetitia).
+- Laetitia, la figure de R1, sature Eau et Terre en M7.
+- La boucle de R1 a une saturation de 6, celle de R7 de 2.
+
+**Contrôle de la page** (`node outils/verifier_millions_saturation.js`)
+- 483 thèmes, soit 123 648 cases.
+- Les cadres, les pôles, les lieux décisifs, les boucles, le toucher et les chiffres sont comparés au calcul.
+- 0 écart, aucune erreur de page. Sur téléphone, la matrice défile dans son cadre.
+
 ## Contrôles
 
 - `node outils/blocage_maisons.js` : la matrice et les chiffres de cette étude ; 0 écart.
@@ -155,5 +204,6 @@ La décision 1N2 du moteur reste la même (176 justes sur 282). Ce qui est nouve
 - `outils/blocage_maisons.js` : la matrice, ses contrôles, les lectures B1 à B4 (`--json` donne les chiffres).
 - `outils/millions_blocage.py` : le bloc, son style et son script (`KOUN_BLOCAGE`), recopiés par `outils/millions_resultante.py`.
 - `outils/verifier_millions_blocage.js` : le contrôle de la page.
+- `outils/saturation_maisons.js`, `outils/millions_saturation.py`, `outils/verifier_millions_saturation.js` : la matrice de saturation.
 - `outils/fiabilite_marque.js` : la fiabilité du marquage (moteur recalculé, test hors échantillon, pourcentages).
 - `validation/hypotheses.json` : `BLOCAGE-MAISONS-2026-12-06`, `FIABILITE-MARQUE-2026-12-06`.

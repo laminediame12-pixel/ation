@@ -3427,6 +3427,13 @@
    "origine": "propriétaire, 2026-12-06 : « Ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable »",
    "regle": "fiabilité = part des matchs joués où la même annonce, dans la même classe, a été juste ; classe = annonce × raison (imposé ou niveau) × maison du pôle selon la matrice de blocage (chez lui / Terre libre / Terre bloquée) ; moins de 10 pôles → classe sans la maison, puis annonce seule (moteur4/moteur.js, fiabiliteMarque ; MARQUE_FIAB_OBS)",
    "mesure": "outils/fiabilite_marque.js (0 écart sur 282 matchs et 20 000 thèmes) ; hors échantillon (appris sur 213, jugé sur 69 nouveaux) : erreur quadratique 0,1875 contre 0,1893 pour l'annonce seule ; pourcentages : marque/possible/chez lui 100 % (12/12), marque/imposé 89 %, marque/marque/Terre bloquée 78 %, marque/marque/Terre libre 75 %, ne marque pas 36 à 50 %. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "SATURATION-MAISONS-2026-12-06",
+   "statut": "en observation : la matrice est affichée dans le fichier 1 (fenêtre RÉSULTANTE, lieux décisifs) ; saturation de la boucle en verdict 116 sur 282 contre 176",
+   "origine": "propriétaire, 2026-12-06 : « Fais le même tableau mais pour le cas de saturation, et fais le fichier 1 APK : comme ça on verra les lieux décisifs »",
+   "regle": "sur chaque canal Eau / Terre : bloqué (niveaux différents), activé (1 + 1) ou saturé (2 + 2) ; matrice de saturation : E, T, E-T, zéro ; lieu décisif : maison où la figure de base sature la Terre. Lectures écrites avant la mesure : S1 buts du pôle selon ses canaux saturés ; S2 Terre du pôle saturée ; S3 saturation de la boucle (poids 2-2-1-1) en verdict ; S4 nombre de lieux décisifs et buts du match",
+   "mesure": "outils/saturation_maisons.js (0 écart) : S1 un canal 1,64 but, 40 % de victoires (236) contre 1,51, 36 % (296) ; deux canaux 1,47 (32) ; S2 40 % contre 37 % ; S3 116/282 (62, 26, 28) contre 176 ; S4 0-2 lieux 3,33 buts (27), 3-4 3,05 (143), 5+ 3,17 (112). Page : outils/verifier_millions_saturation.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
   }
  ],
  "lectures": [

@@ -34,7 +34,7 @@ OBSERVATIONS = (
      v(T['libre'][1], T['libre'][0]), T['libre'][0], v(T['bloquee'][1], T['bloquee'][0]), T['bloquee'][0], OBS['passage'], OBS['sur'], OBS['verdict'])
 
 HTML = (
-    '<details class="kc-bloc" id="kcBlocage" open><summary>CARTOGRAPHIE DE BLOCAGE DES MAISONS</summary>'
+    '<details class="kc-bloc kc-matrice" id="kcBlocage" open><summary>CARTOGRAPHIE DE BLOCAGE DES MAISONS</summary>'
     '<details class="kc-exp"><summary>Explications</summary><p class="kc-s">Matrice Figures × Maisons (Eau / Terre). Le numéro de la maison se lit comme la '
     'figure de même numéro. On compare les niveaux Eau et Terre de la figure à ceux de la maison : un niveau différent bloque ce canal. Feu et Air donnent '
     'le front, pas ce blocage. Chaque figure a 4 maisons « zéro » ; la seule qui soit aussi de son front (case verte) est sa maison de repos. Le canal '
@@ -50,29 +50,29 @@ HTML = (
     '<div class="kc-bt" id="kcBlocTheme"></div>' + OBSERVATIONS + '</details>')
 
 STYLE = (
-    '#kcBlocage .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}'
-    '#kcBlocage details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}#kcBlocage details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}'
-    '#kcBlocage .kc-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}'
-    '#kcBlocage .kc-lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:5px}'
-    '#kcBlocage .kc-pl{display:inline-flex;align-items:center;gap:5px;font-weight:700}#kcBlocage .kc-pl i{border:3px solid;margin:0}'
-    '#kcBlocage .kc-bw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:#04121e;max-width:100%}'
-    '#kcBlocage table.kc-bm{border-collapse:collapse;width:100%;min-width:620px;font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace}'
-    '#kcBlocage .kc-bm th,#kcBlocage .kc-bm td{border:1px solid var(--ln);padding:4px 2px;text-align:center}'
-    '#kcBlocage .kc-bm thead th{background:#082238;color:#c5d0e0;font-weight:700;font-size:10.5px}'
-    '#kcBlocage .kc-bm tbody th{background:#082238;text-align:left;white-space:nowrap;padding:3px 6px;font-family:system-ui,sans-serif;font-weight:700}'
-    '#kcBlocage .kc-bm tbody th small{color:var(--mu);font-weight:400;margin-left:4px}'
-    '#kcBlocage .kc-bm td{cursor:pointer;font-weight:700}#kcBlocage .kc-bm td.kc-vt{background:#1a3d2e}'
-    '#kcBlocage .kc-bm td.kc-c0{color:#6b7280}#kcBlocage .kc-bm td.kc-ce{color:#3b82f6}#kcBlocage .kc-bm td.kc-ct{color:#d97706}#kcBlocage .kc-bm td.kc-cet{color:#ef4444}'
-    '#kcBlocage .kc-bm td.kc-po{outline:2px solid #dff7ff;outline-offset:-3px}'
-    '#kcBlocage .kc-bm td.kc-r1{outline:3px solid var(--cr1);outline-offset:-3px;background:var(--cr1t)}'
-    '#kcBlocage .kc-bm td.kc-r7{outline:3px solid var(--cr7);outline-offset:-3px;background:var(--cr7t)}'
-    '#kcBlocage .kc-bm td.kc-sel{box-shadow:inset 0 0 0 2px var(--ac)}'
-    '#kcBlocage .kc-bm .kc-g0{border-left:2px solid #56ddff}'
-    '#kcBlocage .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcBlocage .kc-ins b{color:#7ceaff}'
-    '#kcBlocage .kc-bt,#kcBlocage .kc-bo{font-size:13px;line-height:1.6;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}'
-    '#kcBlocage .kc-bt>div,#kcBlocage .kc-bo>div{margin:3px 0}#kcBlocage .kc-bo>b,#kcBlocage .kc-bt>b{color:#7ceaff}'
-    '#kcBlocage .kc-e{color:#3b82f6;font-weight:700}#kcBlocage .kc-t{color:#d97706;font-weight:700}#kcBlocage .kc-et{color:#ef4444;font-weight:700}#kcBlocage .kc-z{color:#9ca3af;font-weight:700}'
-    '@media(max-width:700px){#kcBlocage .kc-bt,#kcBlocage .kc-bo,#kcBlocage .kc-ins{font-size:12px}}')
+    '.kc-matrice .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}'
+    '.kc-matrice details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}.kc-matrice details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}'
+    '.kc-matrice .kc-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}'
+    '.kc-matrice .kc-lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:5px}'
+    '.kc-matrice .kc-pl{display:inline-flex;align-items:center;gap:5px;font-weight:700}.kc-matrice .kc-pl i{border:3px solid;margin:0}'
+    '.kc-matrice .kc-bw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:#04121e;max-width:100%}'
+    '.kc-matrice table.kc-bm{border-collapse:collapse;width:100%;min-width:620px;font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace}'
+    '.kc-matrice .kc-bm th,.kc-matrice .kc-bm td{border:1px solid var(--ln);padding:4px 2px;text-align:center}'
+    '.kc-matrice .kc-bm thead th{background:#082238;color:#c5d0e0;font-weight:700;font-size:10.5px}'
+    '.kc-matrice .kc-bm tbody th{background:#082238;text-align:left;white-space:nowrap;padding:3px 6px;font-family:system-ui,sans-serif;font-weight:700}'
+    '.kc-matrice .kc-bm tbody th small{color:var(--mu);font-weight:400;margin-left:4px}'
+    '.kc-matrice .kc-bm td{cursor:pointer;font-weight:700}.kc-matrice .kc-bm td.kc-vt{background:#1a3d2e}'
+    '.kc-matrice .kc-bm td.kc-c0{color:#6b7280}.kc-matrice .kc-bm td.kc-ce{color:#3b82f6}.kc-matrice .kc-bm td.kc-ct{color:#d97706}.kc-matrice .kc-bm td.kc-cet{color:#ef4444}'
+    '.kc-matrice .kc-bm td.kc-po{outline:2px solid #dff7ff;outline-offset:-3px}'
+    '.kc-matrice .kc-bm td.kc-r1{outline:3px solid var(--cr1);outline-offset:-3px;background:var(--cr1t)}'
+    '.kc-matrice .kc-bm td.kc-r7{outline:3px solid var(--cr7);outline-offset:-3px;background:var(--cr7t)}'
+    '.kc-matrice .kc-bm td.kc-sel{box-shadow:inset 0 0 0 2px var(--ac)}'
+    '.kc-matrice .kc-bm .kc-g0{border-left:2px solid #56ddff}'
+    '.kc-matrice .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}.kc-matrice .kc-ins b{color:#7ceaff}'
+    '.kc-matrice .kc-bt,.kc-matrice .kc-bo{font-size:13px;line-height:1.6;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}'
+    '.kc-matrice .kc-bt>div,.kc-matrice .kc-bo>div{margin:3px 0}.kc-matrice .kc-bo>b,.kc-matrice .kc-bt>b{color:#7ceaff}'
+    '.kc-matrice .kc-e{color:#3b82f6;font-weight:700}.kc-matrice .kc-t{color:#d97706;font-weight:700}.kc-matrice .kc-et{color:#ef4444;font-weight:700}.kc-matrice .kc-z{color:#9ca3af;font-weight:700}'
+    '@media(max-width:700px){.kc-matrice .kc-bt,.kc-matrice .kc-bo,.kc-matrice .kc-ins{font-size:12px}}')
 
 SCRIPT = r'''(function (root) {
   'use strict';

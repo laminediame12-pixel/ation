@@ -857,3 +857,27 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   - `verifier_millions`, `verifier_millions_surveillant`, `verifier_millions_statistiques` et `verifier_millions_archive` ;
   - `verifier_koun_simple`, `verifier_web_java`, `verifier_millions_equipes_web` et `verifier_millions_blocage` ;
   - `verifier_securite`.
+
+## 26. Cartographie de saturation des maisons : les lieux décisifs (2026-12-06, fichier 1)
+
+Demande du propriétaire : « Fais le même tableau mais pour le cas de saturation, et fais le fichier 1 APK : comme ça on verra les lieux décisifs. »
+
+- **Règle :** sur chaque canal Eau et Terre, la figure et la maison sont dans un seul de trois cas :
+  - bloqué : niveaux différents ;
+  - activé : 1 + 1 ;
+  - saturé : 2 + 2.
+
+  La nouvelle matrice montre la saturation. Un **lieu décisif** est une maison où la figure de base sature la Terre.
+- **Outils :**
+  - `outils/saturation_maisons.js` : contrôles de la matrice et lectures S1 à S4, 0 écart ;
+  - `outils/millions_saturation.py` : le bloc, recopié par `outils/millions_resultante.py` ; les deux matrices partagent le style `.kc-matrice`.
+- **Ce que disent les 282 matchs joués :**
+  - le pôle qui sature un canal dans sa maison marque 1,64 but par match et gagne 40 % de ses matchs, contre 1,51 et 36 % sans saturation ;
+  - la saturation de la boucle, en verdict, fait 116 sur 282 : elle reste en observation.
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `verifier_millions_saturation` (483 thèmes, 123 648 cases) ;
+  - `verifier_millions_blocage` et `verifier_millions_resultante` ;
+  - `verifier_millions` et `verifier_millions_surveillant` ;
+  - `verifier_millions_statistiques` (176 sur 282) et `verifier_millions_archive` ;
+  - `verifier_millions_equipes_web` et `verifier_securite`.
+- **APK :** `millions.apk` (version 2026-12-06, code 26120610).

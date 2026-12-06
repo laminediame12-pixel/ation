@@ -15,6 +15,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, '/home/user/ation/koun-1/outils')
 import millions_blocage as BLOCAGE  # cartographie de blocage des maisons (2026-12-06, fichier 1 seulement)
+import millions_saturation as SATURATION  # cartographie de saturation des maisons (2026-12-06, fichier 1 seulement)
 D = '/home/user/ation/koun-1/'
 P = D + 'millions/1.html'
 
@@ -116,6 +117,7 @@ FIN = '''
     if (root.KOUN_CERCLE) root.KOUN_CERCLE.maj(m);
     if (root.KOUN_CARTO) root.KOUN_CARTO.maj(m);
     if (root.KOUN_BLOCAGE) root.KOUN_BLOCAGE.maj(m);
+    if (root.KOUN_SATURATION) root.KOUN_SATURATION.maj(m);
     if (root.KOUN_ATOME) root.KOUN_ATOME.maj(m);
   };
   root.openResultWindow = function () {
@@ -145,6 +147,7 @@ FIN = '''
 '''
 module = (ENTETE + '\n/* ─── Cercle des fronts (koun.html) ─── */\n' + cercle.strip() + '\n\n/* ─── Cartographie des fronts (koun.html) ─── */\n' + carto.strip()
           + '\n\n/* ─── Cartographie de blocage des maisons (2026-12-06, outils/millions_blocage.py) ─── */\n' + BLOCAGE.SCRIPT.strip()
+          + '\n\n/* ─── Cartographie de saturation des maisons (2026-12-06, outils/millions_saturation.py) ─── */\n' + SATURATION.SCRIPT.strip()
           + '\n\n/* ─── Structure atomique (koun.html) ─── */\n' + atome.strip() + '\n' + FIN)
 open(D + 'millions/schemas-koun.js', 'w', encoding='utf-8').write(module)
 
@@ -250,7 +253,7 @@ FENETRE = '''<section class="theme-window result-window" id="resultWindow" aria-
   <div class="theme-window-inner result-window-inner">
     <div class="theme-window-head">
       <div>
-        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE, CARTOGRAPHIE DES FRONTS, BLOCAGE DES MAISONS ET STRUCTURE ATOMIQUE</div>
+        <div class="theme-window-title">⚙ RÉSULTANTE — CERCLE, FRONTS, BLOCAGE ET SATURATION DES MAISONS, STRUCTURE ATOMIQUE</div>
         <div class="theme-window-sub">MOTEUR KOUN · SCHÉMAS DE KOUN.HTML · BASE, RÉSULTANTE ET FRONTS · LIÉS AU THÈME PRINCIPAL</div>
       </div>
       <button class="btn blue" id="resultWindowClose" type="button">FERMER</button>
@@ -261,6 +264,7 @@ FENETRE = '''<section class="theme-window result-window" id="resultWindow" aria-
       <details class="kc-bloc" id="kcCercle" open><summary>CERCLE DES FRONTS</summary><svg id="kcCercleSvg" viewBox="-120 0 880 620" role="img" aria-label="Cercle des fronts"></svg><div class="kc-lg2"><span style="color:#ef4444">▬</span> A Feu <span style="color:#eab308">▬</span> B Air <span style="color:#3b82f6">▬</span> C Eau <span style="color:#94a3b8">▬</span> D Terre <span style="color:#16a34a">▬</span> chez elle (maison de repos)<br>Rond : la maison · à côté : la base · en dehors : « base=résultante » · anneau bleu : R1 · anneau rouge : R7 · 💔 : la figure est dans la maison de son antagoniste · trait orange plein : d'où vient la maison touchée · pointillé : ce qu'elle donne</div><div class="kc-ins" id="kcCercleIns">Touche une maison pour voir sa base, sa résultante et sa dérivation.</div></details>
       <details class="kc-bloc" id="kcCarto" open><summary>CARTOGRAPHIE DES FRONTS</summary><details class="kc-exp"><summary>Explications</summary><p class="kc-s">Chaque front est une boucle de 4 figures. Les figures miroir (k et k+8) sont face à face, avec leurs 4 niveaux d'activation (Feu, Air, Eau, Terre) en regard. Le thème principal de la page s'applique à la carte.</p></details><div class="kc-bar"><select id="kcMode" aria-label="Carte à afficher"><option value="fronts">Les 4 fronts</option><option value="sommes">Sommes de deux fronts (A+B … D+C)</option><option value="reel">Thème réel (vraies bases dans les maisons)</option></select><button type="button" id="kcRaz">Rétablir les figures</button></div><div class="kc-lg"><span><i style="background:#ef4444"></i>Feu</span><span><i style="background:#eab308"></i>Air</span><span><i style="background:#3b82f6"></i>Eau</span><span><i style="background:#94a3b8"></i>Terre</span></div><div class="kc-lg"><span class="kc-pl"><i style="border-color:var(--cr1);background:var(--cr1t)"></i>R1</span><span class="kc-pl"><i style="border-color:var(--cr7);background:var(--cr7t)"></i>R7</span></div><details class="kc-exp"><summary>Lire la carte</summary><div class="kc-lg"><span>Croix : haut f, droite f+4, bas f+8, gauche f+12 (maisons au repos). Dans chaque branche, de l'extérieur vers le centre : anneau rouge, la figure de base (l'antagoniste n−3 de la maison) ; anneau jaune, la figure de la maison au repos ; anneau vert, la résultante (base + maison). La résultante décide, niveau par niveau, si la liaison est saturée (2, trait épais) ou non (1, tireté). Les liaisons relient les résultantes opposées ; chaque moitié porte l'état de sa résultante. Le nœud Mh est l'intersection qui détermine l'action ; le niveau Terre de la résultante de la maison h la concrétise. Point plein : deux liens saturés qui se croisent et Terre de la résultante à 2 points (action concrétisée) ; anneau plein avec un point au centre : deux liens saturés mais Terre à 1 point (action en puissance, non concrétisée) ; anneau tireté : deux non saturés ; petit point : un de chaque. La Terre dévie : du haut (f) vers la droite (f+4), du bas (f+8) vers la gauche (f+12) ; le coin n'est pas une intersection. Avec un thème : cadre bleu R1, rouge R7, tireté = figure absente du thème, 💔 = l'antagoniste est bien en base dans cette maison.</span></div></details><div class="kc-grid" id="kcGrille"></div></details>
       @@BLOCAGE@@
+      @@SATURATION@@
       @@ATOME@@
     </div>
   </div>
@@ -281,7 +285,7 @@ for a, b, n in [('<details id="atome"><summary>Structure atomique</summary>', '<
     at = at.replace(a, b)
 for c in re.findall(r'class="([^"]+)"', at):
     assert c.startswith('kc-'), 'structure atomique : classe non préfixée ' + c
-FENETRE = FENETRE.replace('@@ATOME@@', at).replace('@@BLOCAGE@@', BLOCAGE.HTML)
+FENETRE = FENETRE.replace('@@ATOME@@', at).replace('@@BLOCAGE@@', BLOCAGE.HTML).replace('@@SATURATION@@', SATURATION.HTML)
 bloc('KOUN-RESULTANTE', FENETRE, '<section class="archive-panel" id="archivePanel">')
 bloc('KOUN-SCHEMAS', '<script id="koun-schemas">\n' + module + '</script>\n', '<script>\n')
 # le bloc des schémas doit suivre celui du thème (le noyau Koun est chargé avant) et précéder le script principal de la page ;
