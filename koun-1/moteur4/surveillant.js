@@ -84,6 +84,7 @@
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
   }
   function attenduMillions(L, e1, e2, date) {
+    var H = M.hierarchie(L); // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
     var V = M.verdict(L), d = V.decision, r = d.resultat, j = jourDe(date), F = M.fiabilite(L, j === null ? undefined : j), p = r === '1' ? 'R1' : 'R7', nom = r === '1' ? e1 : e2;
     return {
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
@@ -93,11 +94,13 @@
       poles: 'R1 = M' + L.R1.maison + ' · ' + N(L.R1.figure) + ' · R7 = M' + L.R7.maison + ' · ' + N(L.R7.figure) + ' · ' + (MODES[L.mode] || L.mode),
       etape: REGLES[d.etape] || d.etape, raison: d.raison || '', conf: d.confirmee ? '✓ ' + d.confirmee.texte : '',
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
-      fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide')
+      fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide'),
+      marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte
     };
   }
   var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
-    etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)' };
+    etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)',
+    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.

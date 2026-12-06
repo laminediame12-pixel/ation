@@ -78,3 +78,21 @@ Retiré parce que plus rien ne le lisait ou parce que ses règles sont réfutée
 - Piste, vue après la mesure : l'offense suit les buts marqués (offense 7 ou plus : 1,73 but par match ; moins de 3 : 1,43).
 - Chaque verdict du thème principal affiche l'ancrage des deux boucles et son bilan (`ANCRAGE_OBS`, tenu par `outils/constantes.js`). La décision ne change pas : le verdict est identique sur les 65 536 thèmes.
 - Contrôle et test sur 5 thèmes : `node outils/ancrage_boucles.js`. Étude : `validation/ETUDE-ANCRAGE-BOUCLES.md`.
+
+## Fiabilité du marquage par équipe (2026-12-06)
+
+Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable. »
+
+- **Fonction :** `fiabiliteMarque(L, p, X)`, appelée par `hierarchie`, qui renvoie `H.R1.fiabilite` et `H.R7.fiabilite`.
+- **Ce qu'elle donne :** la part des matchs joués où la même annonce, dans la même classe, a été juste.
+- **La classe** combine trois éléments :
+  - l'annonce : « marque » ou « ne marque pas » ;
+  - sa raison : imposé par la victoire, ou bien le niveau assuré, marque, possible ou non ;
+  - la maison du pôle selon la matrice de blocage (`maisonPole`) : chez lui (case verte « zéro »), canal Terre libre, ou canal Terre bloqué.
+- **Petites classes :** si une classe a moins de 10 pôles, on prend la classe sans la maison, puis l'annonce seule.
+- **Les chiffres** sont dans `MARQUE_FIAB_OBS`, tenu par `outils/constantes.js`.
+- **Contrôle :** `node outils/fiabilite_marque.js`, 0 écart.
+- **Test hors échantillon** : classes apprises sur les 213 premiers matchs, puis jugées sur les 69 nouveaux.
+  - L'erreur quadratique passe de 0,1893 (annonce seule) à 0,1875 (avec la maison du pôle).
+- La fonction ne change aucune annonce : elle la chiffre. Le verdict 1N2 est inchangé (176 sur 282).
+- **Affichage :** dans MILLIONS (fichier 1), sous le verdict global et dans le panneau Koun. Le surveillant contrôle ces deux lignes (S10 : `marque1`, `marque7`).

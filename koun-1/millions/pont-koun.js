@@ -33,7 +33,7 @@
     if (!K || !M) throw new Error('moteur Koun absent de la page');
     var m = meres(t);
     if (m.some(function (x) { return !x; })) throw new Error('mères inconnues du moteur Koun : ' + [1, 2, 3, 4].map(function (h) { return t && t[h]; }).join(', '));
-    var L = M.lire(m), V = M.verdict(L), d = V.decision, j = jourDe(info && info.date);
+    var L = M.lire(m), V = M.verdict(L), d = V.decision, j = jourDe(info && info.date), H = M.hierarchie(L);
     return {
       meres: m, version: M.version, mode: L.mode,
       R1: { maison: L.R1.maison, figure: K.nom(L.R1.figure) }, R7: { maison: L.R7.maison, figure: K.nom(L.R7.figure) },
@@ -41,7 +41,8 @@
       nette: d.force === 'nette', confirmee: d.confirmee ? d.confirmee.texte : null, contredite: !!d.contredite, appuyee: !!d.appuyee, assuree: !!d.assuree, terrainNul: !!d.terrainNul,
       etapes: (V.etapes || []).map(function (e) { return { etape: e.etape, nom: REGLES[e.etape] || e.etape, resultat: e.resultat, avant: e.avant || null, qualificatif: !!e.qualificatif }; }),
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
-      equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' }
+      equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' },
+      marque: { R1: H.R1.fiabilite, R7: H.R7.fiabilite } // fiabilité du marquage par équipe (moteur, fiabiliteMarque, 2026-12-06)
     };
   }
 
@@ -69,10 +70,18 @@
   // Les attributs data-l marquent les lignes que le surveillant lit pour sa consigne S10 (affichage = moteur ; millions/surveillant-koun.js).
   root.kounPanelUI = function (theme, e1, e4, integrityOk) {
     var host = root.document && root.document.getElementById('kounVerdictPanel'); if (!host) return;
+    var G0 = root.document.getElementById('kounMarque'); if (G0) G0.innerHTML = '';
     if (!e4 || e4.source !== 'KOUN') { host.innerHTML = '<div class="tree">En attente du thème.</div>'; return; }
     var k = e4.koun, tm = e4.tribunal || {}, h = [];
     if (!k) { host.innerHTML = '<div class="koun-verdict koun-err"><b>!</b><span>MOTEUR KOUN INDISPONIBLE</span></div><div class="tree">' + esc(e4.kounError) + '</div>'; return; }
     h.push('<div class="koun-verdict koun-' + (k.resultat === 'N' ? 'n' : 'v') + '"><b data-l="k1n2">' + k.resultat + '</b><span data-l="libelle">' + esc(libelle(k)) + '</span></div>');
+    // « Équipe 1 marque — 84 % fiable » (propriétaire, 2026-12-06) : l'annonce du moteur pour chaque équipe et sa fiabilité sur les matchs joués
+    var lm = function (p, n) { var f = k.marque[p], nom = k.equipes[p]; return 'Équipe ' + n + (nom ? ' (' + nom + ')' : '') + ' ' + f.texte; };
+    var cm = function (p) { var f = k.marque[p]; return f.annonce ? (f.pct >= 80 ? 'koun-mq-h' : 'koun-mq-m') : 'koun-mq-n'; };
+    h.push('<div class="koun-mq"><div class="' + cm('R1') + '" data-l="marque1">' + esc(lm('R1', 1)) + '</div><div class="' + cm('R7') + '" data-l="marque7">' + esc(lm('R7', 2)) + '</div></div>');
+    var G = root.document.getElementById('kounMarque');
+    if (G) G.innerHTML = integrityOk ? ['R1', 'R7'].map(function (p, i) { var f = k.marque[p], nom = k.equipes[p];
+      return '<div class="' + cm(p) + '"><b>' + esc(nom || ('Équipe ' + (i + 1))) + '</b> ' + (f.annonce ? 'MARQUE' : 'NE MARQUE PAS') + ' — <b>' + f.pct + ' % fiable</b> <small>(' + f.justes + ' sur ' + f.sur + ')</small></div>'; }).join('') : '';
     if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par Koun (FI-5) : le verdict est montré pour l’audit, il n’est pas publié.</div>');
     h.push('<div class="tree" data-l="poles">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');
     h.push('<div class="tree"><b>Étape qui décide :</b> <span data-l="etape">' + esc(k.regle) + '</span></div>');

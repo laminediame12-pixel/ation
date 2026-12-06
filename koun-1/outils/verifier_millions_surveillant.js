@@ -45,7 +45,7 @@ function panneauAttendu(Rs, m, e1, e2, date) {
   // lecture, par le vérificateur, de ce que la page affiche (sans passer par le module)
   const LIRE = () => { const t = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : undefined, P = document.getElementById('kounVerdictPanel'), q = k => P.querySelector('[data-l="' + k + '"]'), A = {};
     A.v1n2 = t(document.getElementById('v1n2')); A.pred = t(document.getElementById('mainPred'));
-    if (q('k1n2')) { ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5'].forEach(k => { A[k] = t(q(k)); }); A.conf = t(q('conf')) || ''; A.trace = [...q('trace').querySelectorAll('li')].map(t).join(' | '); }
+    if (q('k1n2')) { ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7'].forEach(k => { A[k] = t(q(k)); }); A.conf = t(q('conf')) || ''; A.trace = [...q('trace').querySelectorAll('li')].map(t).join(' | '); }
     return A; };
   for (const [lot, liste] of [['archive', archive], ['joués', joues], ['hasard', hasard]]) {
     const pages = await p.evaluate(({ L, FIG, LIRE }) => { const lire = eval('(' + LIRE + ')'); return L.map(x => {

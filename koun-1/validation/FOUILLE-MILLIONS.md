@@ -833,3 +833,27 @@ des maisons pour renforcer le moteur. Après, intègre-le à la partie cartograp
   - `verifier_millions_archive` ;
   - `verifier_millions_equipes_web` ;
   - `verifier_securite`.
+
+## 25. Fiabilité du marquage de chaque équipe dans le verdict (2026-12-06)
+
+Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable. »
+
+- **Moteur :** `fiabiliteMarque` est appelée par `hierarchie`. Pour chaque équipe, l'annonce « marque » ou « ne marque pas » reçoit son pourcentage : la part des matchs joués où la même annonce, dans la même classe, a été juste.
+  - La classe combine l'annonce, sa raison, et la case de la matrice de blocage où se trouve le pôle : chez lui, canal Terre libre, ou canal Terre bloqué.
+  - Les chiffres sont dans `MARQUE_FIAB_OBS`, tenu par `outils/constantes.js`.
+- **Test hors échantillon** (`node outils/fiabilite_marque.js`, 0 écart) : l'erreur quadratique est de 0,1875 avec la maison du pôle, contre 0,1893 pour l'annonce seule.
+- **Affichage, fichier 1 :**
+  - sous le verdict global, deux cadres : « Équipe 1 MARQUE — 100 % fiable (12 sur 12) » ;
+  - dans le panneau Koun, avec la classe ;
+  - couleurs : vert à partir de 80 %, jaune en dessous, rose pour « ne marque pas ».
+
+  Sous le verdict global, les cadres n'apparaissent que si le thème est validé (FI-5).
+- **Surveillant :** S10 compare ces deux lignes au moteur (`marque1`, `marque7`).
+- Le moteur est recollé dans koun.html et Koun Simple, sans changement d'affichage dans ces deux pages. Le verdict 1N2 reste à 176 sur 282.
+- **APK :** `millions.apk` (version 2026-12-06, code 26120609).
+- **Contrôles :** 0 écart et aucune erreur de page pour :
+  - `fiabilite_marque` et `constantes` ;
+  - `verifier_tout` (65 536 thèmes) et `verifier_affichage` ;
+  - `verifier_millions`, `verifier_millions_surveillant`, `verifier_millions_statistiques` et `verifier_millions_archive` ;
+  - `verifier_koun_simple`, `verifier_web_java`, `verifier_millions_equipes_web` et `verifier_millions_blocage` ;
+  - `verifier_securite`.

@@ -98,6 +98,50 @@ Exemple : Rome – Monza 4-0 (mères 3-16-2-7).
 - La boucle de R7 (Caput) a un passage de 4.
 - Le passage va au camp qui a gagné.
 
+## Dans le verdict : la fiabilité du marquage de chaque équipe
+
+Propriétaire, 2026-12-06 : « Ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable. »
+
+La matrice entre maintenant dans le moteur (`fiabiliteMarque`, dans `hierarchie`).
+
+**Comment le chiffre est calculé**
+- Pour chaque équipe, le moteur annonce « marque » ou « ne marque pas ».
+- La fiabilité est la part des matchs joués où la même annonce, dans la même classe, a été juste.
+- La classe combine l'annonce, sa raison (imposé par la victoire, ou le niveau assuré, marque, possible ou non) et la case de la matrice où est posé le pôle :
+  - chez lui, sur la case verte « zéro » ;
+  - canal Terre libre ;
+  - canal Terre bloqué.
+- Si une classe a moins de 10 pôles, on prend une classe plus large.
+
+**Les pourcentages du moteur sur les 282 matchs joués**
+
+| Annonce et classe | Fiabilité | Pôles |
+|---|---|---|
+| marque, niveau possible, pôle chez lui (case verte « zéro ») | **100 %** (12 sur 12) | 12 |
+| marque, imposé par la victoire | 89 % (34 sur 38) | 12 |
+| marque, imposé par la victoire, canal Terre bloqué | 88 % (23 sur 26) | 26 |
+| marque, niveau marque, pôle chez lui | 79 % (22 sur 28) | 28 |
+| marque, niveau marque, canal Terre bloqué | 78 % (95 sur 122) | 122 |
+| marque, niveau possible, canal Terre bloqué | 75 % (36 sur 48) | 48 |
+| marque, niveau marque, canal Terre libre | 75 % (125 sur 167) | 167 |
+| marque, niveau assuré (selon la maison) | 67 à 71 % | 76 |
+| ne marque pas (selon la maison) | 36 à 50 % | 73 |
+
+**Le test hors échantillon** (`node outils/fiabilite_marque.js`)
+- Les classes sont apprises sur les 213 premiers matchs, puis jugées sur les 69 nouveaux.
+- Avec la maison du pôle, l'erreur quadratique est meilleure : 0,1875, contre 0,1893 pour l'annonce seule.
+- Sur ces 69 matchs, les annonces de 50 à 84 % tombent juste dans 74 à 82 % des cas.
+
+**Où le voir dans MILLIONS**
+- Sous le verdict global : « Équipe 1 MARQUE — 100 % fiable (12 sur 12) ».
+- Dans le panneau Koun, avec la classe.
+
+Exemple : Middlesbrough – Bristol City 2-0 (mères 16-2-15-10).
+- « Équipe 1 marque — 100 % fiable » : le pôle de l'équipe 1, Populus, est chez lui en M16 ; il a marqué 2 buts.
+- « Équipe 2 ne marque pas — 50 % fiable » : elle n'a pas marqué.
+
+La décision 1N2 du moteur reste la même (176 justes sur 282). Ce qui est nouveau, c'est que chaque annonce de but porte maintenant son chiffre.
+
 ## Contrôles
 
 - `node outils/blocage_maisons.js` : la matrice et les chiffres de cette étude ; 0 écart.
@@ -111,4 +155,5 @@ Exemple : Rome – Monza 4-0 (mères 3-16-2-7).
 - `outils/blocage_maisons.js` : la matrice, ses contrôles, les lectures B1 à B4 (`--json` donne les chiffres).
 - `outils/millions_blocage.py` : le bloc, son style et son script (`KOUN_BLOCAGE`), recopiés par `outils/millions_resultante.py`.
 - `outils/verifier_millions_blocage.js` : le contrôle de la page.
-- `validation/hypotheses.json` : `BLOCAGE-MAISONS-2026-12-06`.
+- `outils/fiabilite_marque.js` : la fiabilité du marquage (moteur recalculé, test hors échantillon, pourcentages).
+- `validation/hypotheses.json` : `BLOCAGE-MAISONS-2026-12-06`, `FIABILITE-MARQUE-2026-12-06`.

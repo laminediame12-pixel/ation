@@ -3420,6 +3420,13 @@
    "origine": "propriétaire, 2026-12-06, fichier « Matrice de blocage — Figures × Maisons (E/T) » : « On travaille sur fichier 1 seulement : examine le blocage des maisons pour renforcer le moteur, après intègre-le à la partie cartographie comme cartographie de blocage de maison »",
    "regle": "le numéro de la maison est lu comme la figure de même numéro ; niveau Eau ou Terre différent de celui de la figure → canal bloqué (E, T, E-T, zéro) ; Feu et Air donnent le front (cases vertes). Lectures écrites avant la mesure : B1 buts du pôle selon ses canaux bloqués ; B2 passage de la boucle (2 − canaux bloqués, poids 2-2-1-1), le plus grand donne la victoire, à égalité le verdict reste ; B3 case verte « zéro » (maison de repos) ; B4 canal Terre du pôle.",
    "mesure": "outils/blocage_maisons.js (0 écart ; les 4 lignes du propriétaire identiques, 256 cases = résultante Eau/Terre à 1 point). B1 : 0 canal 1,65 (150), 1 canal 1,49 (257), 2 canaux 1,60 (157) ; B2 : 119/282 (58, 35, 26) contre 176 ; B3 : 65 pôles, 2,00 buts, 45 % de victoires, 18 % à 0 but, contre 499 pôles, 1,51, 37 %, 26 % (lots 2,32/1,64 ; 1,82/1,33 ; 1,59/1,49) ; B4 : Terre libre 1,61 (288), bloquée 1,51 (276). Page : outils/verifier_millions_blocage.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "FIABILITE-MARQUE-2026-12-06",
+   "statut": "adoptée dans l'affichage du verdict (fichier 1) : chaque annonce « marque » / « ne marque pas » porte sa fiabilité ; aucune annonce ni le verdict 1N2 ne changent",
+   "origine": "propriétaire, 2026-12-06 : « Ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable »",
+   "regle": "fiabilité = part des matchs joués où la même annonce, dans la même classe, a été juste ; classe = annonce × raison (imposé ou niveau) × maison du pôle selon la matrice de blocage (chez lui / Terre libre / Terre bloquée) ; moins de 10 pôles → classe sans la maison, puis annonce seule (moteur4/moteur.js, fiabiliteMarque ; MARQUE_FIAB_OBS)",
+   "mesure": "outils/fiabilite_marque.js (0 écart sur 282 matchs et 20 000 thèmes) ; hors échantillon (appris sur 213, jugé sur 69 nouveaux) : erreur quadratique 0,1875 contre 0,1893 pour l'annonce seule ; pourcentages : marque/possible/chez lui 100 % (12/12), marque/imposé 89 %, marque/marque/Terre bloquée 78 %, marque/marque/Terre libre 75 %, ne marque pas 36 à 50 %. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
   }
  ],
  "lectures": [

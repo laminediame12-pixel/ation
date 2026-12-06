@@ -40,6 +40,12 @@ def retouche(avant, apres, nom):
 
 # Style du panneau Koun (couleurs de la page)
 STYLE = '<style id="koun-style">#kounPanel{margin-top:8px;border-color:#20f39c}.koun-verdict{display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:6px 10px;border:2px solid #21f39c;border-radius:9px;color:#4bffb0}.koun-verdict b{font-size:24px;font-weight:1000;min-width:22px;text-align:center}.koun-verdict span{font-size:11px;font-weight:800;color:#dff7ec}.koun-verdict.koun-n{border-color:#ffd52b;color:#ffe16a}.koun-verdict.koun-err{border-color:#ff315e;color:#ff5e78}.koun-etapes{margin:4px 0 0;padding-left:18px}.koun-etapes li{margin:1px 0}.koun-etapes li.q{color:#8ea8bb}.koun-warn{color:#ffd52b}.koun-ok{color:#20f39c}</style>\n'
+# Fiabilité du marquage par équipe (2026-12-06) : lignes du panneau Koun et du verdict global (millions/pont-koun.js)
+STYLE = STYLE.replace('</style>', '.koun-mq{margin:2px 0 8px;display:grid;gap:4px}.koun-mq>div{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;border:1px solid}'
+  '.koun-mq-h{color:#4bffb0;border-color:#21f39c;background:rgba(33,243,156,.08)}.koun-mq-m{color:#ffd52b;border-color:rgba(255,213,43,.6);background:rgba(255,213,43,.06)}'
+  '.koun-mq-n{color:#ff8fa3;border-color:rgba(255,102,131,.55);background:rgba(255,102,131,.06)}'
+  '#kounMarque{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#kounMarque:empty{display:none}#kounMarque>div{font-size:12px;font-weight:800;padding:7px 10px;border-radius:9px;border:2px solid;text-align:center}'
+  '#kounMarque small{font-weight:600;opacity:.8}@media(max-width:600px){#kounMarque{grid-template-columns:1fr}}</style>', 1)
 # Style remplacé en entier à chaque passage : le style de la fenêtre THÈME (outils/millions_theme.py) se place lui aussi avant </head>.
 m = re.search(r'<style id="koun-style">.*?</style>\n', s, re.S)
 if m:
@@ -49,6 +55,9 @@ else:
     s = s.replace('</head>', STYLE + '</head>')
 
 # Textes fixes du verdict global, et panneau Koun sous le verdict global
+retouche('<div class="vcard"><div class="vlabel">ROUGE / PENALTY</div><div class="vvalue warn" id="vIncident">EN ATTENTE</div><div class="vsub" id="vIncidentSub">Niveau incident</div></div>\n</div>\n<div id="finalVerdictAudit"',
+         '<div class="vcard"><div class="vlabel">ROUGE / PENALTY</div><div class="vvalue warn" id="vIncident">EN ATTENTE</div><div class="vsub" id="vIncidentSub">Niveau incident</div></div>\n</div>\n<div id="kounMarque" class="koun-mq"></div>\n<div id="finalVerdictAudit"',
+         'verdict global : fiabilité du marquage')
 retouche('<div class="vsub">TRIBUNAL 1N2 · MOTEUR SOUVERAIN</div>', '<div class="vsub">MOTEUR KOUN · VERDICT</div>', 'sous-titre du verdict')
 retouche('SOURCE : TRIBUNAL 1N2 · CRITÈRE DÉCISIF : EN ATTENTE', 'SOURCE : MOTEUR KOUN · EXPLICATION : EN ATTENTE', 'source initiale')
 retouche('<span style="font-size:9px;color:#9bcbb7">Tribunal 1N2<br>', '<span style="font-size:9px;color:#9bcbb7">Moteur Koun<br>', 'sous-ligne du verdict final')

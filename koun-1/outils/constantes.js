@@ -142,6 +142,12 @@ if (base === 'tous') {
     if (x !== v) { an.differe++; if (x === r) an.ancrage++; else if (v === r) an.moteur++; else an.aucun++; }
     ['R1', 'R7'].forEach((p, i) => { const o = A[p].offense, k = o >= 7 ? 'haut' : o < 3 ? 'bas' : null; if (k) { an.buts[k].camps++; an.buts[k].buts += d.sc[i]; } }); });
   ch('ANCRAGE_OBS', 'propre', OBJ('ANCRAGE_OBS'), cst('ANCRAGE_OBS', an));
+  // fiabilité du marquage par équipe (2026-12-06 ; M.fiabiliteMarque) : pour chaque classe (annonce × raison × maison du pôle), les annonces justes
+  const mf = {}, adj = (k, ok) => { const o = mf[k] = mf[k] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; };
+  LL.forEach(({ L, d }) => { const H = M.hierarchie(L); ['R1', 'R7'].forEach((p, i) => { const X = H[p], a = X.marque ? 'marque' : 'non', r = X.impose ? 'impose' : X.propre.niveau, ok = X.marque === (d.sc[i] > 0);
+    [a + '|' + r + '|' + M.maisonPole(L, p), a + '|' + r, a].forEach(k => adj(k, ok)); }); });
+  const mfo = {}; Object.keys(mf).sort().forEach(k => { mfo[k] = mf[k]; });
+  ch('MARQUE_FIAB_OBS', 'propre', /\bMARQUE_FIAB_OBS = \{[^;]*\};/g, cst('MARQUE_FIAB_OBS', mfo) + ';');
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }
