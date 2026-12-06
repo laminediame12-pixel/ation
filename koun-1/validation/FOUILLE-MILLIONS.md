@@ -880,4 +880,4 @@ Demande du propriétaire : « Fais le même tableau mais pour le cas de saturati
   - `verifier_millions` et `verifier_millions_surveillant` ;
   - `verifier_millions_statistiques` (176 sur 282) et `verifier_millions_archive` ;
   - `verifier_millions_equipes_web` et `verifier_securite`.
-- **APK :** `millions.apk` (version 2026-12-06, code 26120610).
+- **APK :** `millions.apk` (version 2026-12-06, code 26120617).
