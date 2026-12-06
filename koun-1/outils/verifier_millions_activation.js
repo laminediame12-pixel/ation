@@ -3,7 +3,7 @@
 // Pour les thèmes joués, 200 thèmes tirés au hasard et quelques thèmes particuliers, la page est lancée sur le thème (run), la fenêtre RÉSULTANTE est
 // ouverte, puis :
 //   · les 256 cases de la matrice (étiquette, couleur, case verte) sont comparées à la règle recalculée ici avec le noyau Koun (activé = 1 + 1) ;
-//   · les cadres (figure posée en base dans sa maison, R1 bleu, R7 rouge) sont comparés au thème : 16 cadres, un par maison ;
+//   · les cadres (figure posée en base dans sa maison, R1 bleu, R7 jaune, les deux en zoom) sont comparés au thème : 16 cadres, un par maison ;
 //   · la lecture du thème (pôles, lieux actifs, compte des 16 maisons, activation des boucles) est comparée au calcul fait ici ;
 //   · toucher une case donne sa lecture ; les chiffres des matchs joués affichés sont ceux de outils/activation_maisons.js --json ;
 //   · aucun débordement de page sur ordinateur (1400 px) et sur téléphone (390 px) : la matrice défile dans son cadre.

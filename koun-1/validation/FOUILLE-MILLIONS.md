@@ -928,3 +928,12 @@ Propriétaire : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la
 - **Surveillant :** version 1.7.0, l'étape « nul levé » est rangée après la vérification dans l'ordre des règles et dans l'approche des trois duels.
 - **Contrôles :** `verifier_tout` (65 536 thèmes, la règle recalculée à part), `constantes` (39 chiffres), `nul_confirme`, `fiabilite_marque`, `blocage_maisons`, `activation_maisons`, `saturation_maisons`, `verification_fidele` : 0 écart ; les outils d'étude mesurent désormais 283 matchs.
 - **APK :** `millions.apk` (version 2026-12-06, code 26120619).
+
+## 30. Cartographies de blocage, d'activation et de saturation : R1 en bleu, R7 en jaune, en zoom (2026-12-06, fichier 1)
+
+Propriétaire : « colorées en bleu pour les figures occupantes les maisons pour R1 et jaune celle R7. Mais R1 et R7 se zoome et se dezoome. »
+
+- Dans les trois matrices de la fenêtre RÉSULTANTE, la case du pôle R1 (sa figure dans sa maison) est en bleu, celle de R7 en jaune (au lieu du rouge, qui se confondait avec les cases E-T).
+- Les deux cases s'agrandissent et se resserrent sans cesse (zoom de 1 à 1,35 en 1,4 seconde, avec un halo de leur couleur) ; la légende R1 / R7 bat au même rythme.
+- Style commun : `outils/millions_blocage.py` (`.kc-matrice`, animation `kcZoom`), recopié par `outils/millions_resultante.py`.
+- Contrôles : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`, `verifier_millions_resultante`, `verifier_millions`, `verifier_securite`.
