@@ -952,3 +952,20 @@ Propriétaire : « Les figures du thème principal doivent être dans les cases 
 - Les cases des pôles restent pleines (R1 bleu, R7 jaune) et en zoom.
 - Les vérificateurs recalculent les rôles à part : `verifier_millions_blocage`, `verifier_millions_activation`, `verifier_millions_saturation`.
 - APK : `millions.apk` (version 2026-12-06, code 26120620, reconstruite avec les couleurs des rôles) ; `verifier_securite` : 0 écart.
+
+## 32. Volume de buts par les tableaux des maisons (2026-12-06, mesure)
+
+Propriétaire : « À travers les tableaux, peux-tu renforcer le calcul du volume de buts ? » Outil : `outils/volume_maisons.js` (lectures écrites avant la mesure, chaque match jugé sans lui-même).
+
+| Lecture | Erreur moyenne (buts) | Plus / moins de 2,5 justes | Plus / moins de 3,5 justes |
+|---|---|---|---|
+| V0 — moyenne des autres matchs | 1,521 | 168 / 283 | 165 / 283 |
+| K — moteur Koun (arrêts × M11, Populus) | **1,476** | **173 / 283** | **169 / 283** |
+| V1 — tableaux : classe de maison de chaque pôle | 1,526 | 168 / 283 | 169 / 283 |
+| V2 — moyenne de K et V1 | 1,495 | 168 / 283 | 168 / 283 |
+| V3 — tableaux : maisons du thème à Terre ouverte | 1,529 | 168 / 283 | 165 / 283 |
+| M — carte « 2,5 BUTS » du fichier 1 (satellite) | — | 168 / 283 | — |
+
+- Les tableaux ne battent pas le calcul Koun : V1 à V3 restent en observation.
+- Signal le plus net des tableaux : un pôle **chez lui** (sa maison de repos) marque 2,00 buts par match (65 pôles), contre 1,36 à 1,71 dans les autres classes.
+- La carte « 2,5 BUTS » du fichier 1 annonce « EXTRÊME » (OVER 4.5 / 5.5) sur 234 matchs sur 283, pour 3,23 buts en moyenne : elle dit presque toujours « plus », d'où 168 / 283, comme la moyenne seule.
