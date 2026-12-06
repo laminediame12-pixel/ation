@@ -24,6 +24,8 @@
     var P = $('kounVerdictPanel'), q = function (k) { return P ? P.querySelector('[data-l="' + k + '"]') : null; }, A = {}, x;
     if ((x = texte($('v1n2'))) !== undefined) A.v1n2 = x;
     if ((x = texte($('mainPred'))) !== undefined) A.pred = x;
+    if ((x = texte($('vGoals'))) !== undefined) A.buts = x; // carte « 2,5 BUTS » (2026-12-06)
+    if ((x = texte($('detailGoalsCalc'))) !== undefined) A.butscalc = x;
     if (q('k1n2')) {
       ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7', 'nulconf'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
       A.conf = texte(q('conf')) || '';

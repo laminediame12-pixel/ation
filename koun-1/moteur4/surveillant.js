@@ -84,7 +84,7 @@
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
   }
   function attenduMillions(L, e1, e2, date) {
-    var H = M.hierarchie(L), NC = M.verdict(L).nulConfirme; // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
+    var H = M.hierarchie(L), NC = M.verdict(L).nulConfirme, VF = M.volumeFronts(L); // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
     var V = M.verdict(L), d = V.decision, r = d.resultat, j = jourDe(date), F = M.fiabilite(L, j === null ? undefined : j), p = r === '1' ? 'R1' : 'R7', nom = r === '1' ? e1 : e2;
     return {
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
@@ -96,12 +96,13 @@
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
       fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide'),
       marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte,
-      nulconf: NC ? NC.texte : undefined // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
+      nulconf: NC ? NC.texte : undefined, // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
+      buts: VF.ligne, butscalc: VF.texte // carte « 2,5 BUTS » : volume par la disposition des 4 fronts (2026-12-06, M.volumeFronts)
     };
   }
   var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
     etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)',
-    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)' };
+    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)', buts: 'carte 2,5 BUTS (volume, 4 fronts)', butscalc: 'détail du volume (4 fronts)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.
@@ -272,7 +273,7 @@
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.7.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.8.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

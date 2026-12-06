@@ -12,6 +12,9 @@
 //   F4  le total de buts monte avec les maisons colorées dans les tableaux (fronts des deux pôles et leurs antagonistes, sans doublon) : 0–9, 10–12, 13–16 ;
 //   F5  estimation par équipe : moyenne des équipes de même classe (propre × cible), sans le match lui-même ; total = somme — comparée au calcul Koun
 //       (erreur moyenne 1,476, plus / moins de 2,5 : 173 sur 283, outils/volume_maisons.js) ; elle ne le remplace que si elle fait mieux sur les deux.
+//   F6  (après la mesure, adopté le 2026-12-06 dans le moteur : M.volumeFronts) sens de l'attaque entre les fronts des deux pôles — lien = (front de R1 − front
+//       de R7 + 4) mod 4 : même front, R1 attaque R7, fronts binômes, R7 attaque R1 ; volume = calcul Koun + (buts moyens du sens − moyenne de tous).
+//       Contrôle ici : le moteur retrouve le sens et le volume recalculés à part, et le jugement sans le match lui-même.
 // Usage : node outils/fronts_buts.js
 const M = require('../moteur4/moteur.js'), C = require('./corpus.js');
 const fr = g => (g - 1) % 4, cl3 = n => n <= 2 ? '0-2' : n <= 4 ? '3-4' : '5+', cl4 = n => n <= 9 ? '0-9' : n <= 12 ? '10-12' : '13-16';
@@ -33,3 +36,14 @@ console.log('  F5 — estimation propre × cible : erreur ' + (err / lignes.leng
 // le thème du propriétaire
 { const L = M.lire([15, 1, 10, 3]), b = L.theme.bases, nb = z => { let c = 0; for (let h = 1; h <= 16; h++) if (fr(b[h]) === z) c++; return c; }, z1 = fr(L.R1.figure), z7 = fr(L.R7.figure);
   console.log('\n15-1-10-3 (Atlético – Betis 5-5) : R1 propre ' + nb(z1) + ', cible ' + nb((z1 + 3) % 4) + ', menace ' + nb((z1 + 1) % 4) + ' · R7 propre ' + nb(z7) + ', cible ' + nb((z7 + 3) % 4) + ', menace ' + nb((z7 + 1) % 4)); }
+// F6 : le moteur (M.volumeFronts) contre un calcul indépendant, et le jugement de chaque match sans lui-même
+{ const S = ['meme', 'r1', 'binomes', 'r7'], X = lignes.map(l => { const L = M.lire(l.d.m); return { l, L, v: M.volumeFronts(L), s: S[(fr(L.R1.figure) - fr(L.R7.figure) + 4) % 4], k: M.butsEstimes(L).attendus }; });
+  const moyT = X.reduce((a, x) => a + x.l.tot, 0) / X.length; let ecarts = 0;
+  X.forEach(x => { const m = X.filter(y => y.s === x.s), c = Math.round(100 * (m.reduce((a, y) => a + y.l.tot, 0) / m.length - moyT)) / 100;
+    if (x.v.sens !== x.s || Math.abs(x.v.brut - Math.max(0, x.k + c)) > 1e-9) { ecarts++; if (ecarts <= 5) console.log('  ÉCART ' + x.l.d.m.join('-') + ' : moteur ' + x.v.sens + ' ' + x.v.brut + ', calcul ' + x.s + ' ' + (x.k + c)); } });
+  const juge = est => { let e = 0, a = 0, b = 0; X.forEach((x, i) => { e += Math.abs(est[i] - x.l.tot); if ((est[i] > 2.5) === (x.l.tot > 2.5)) a++; if ((est[i] > 3.5) === (x.l.tot > 3.5)) b++; }); return 'erreur ' + (e / X.length).toFixed(3) + ' · 2,5 : ' + a + '/' + X.length + ' · 3,5 : ' + b + '/' + X.length; };
+  const loo = X.map((x, i) => { const a = X.filter((y, j) => j !== i), s = a.filter(y => y.s === x.s), mo = z => z.reduce((t, y) => t + y.l.tot, 0) / z.length; return x.k + ((s.length >= 8 ? mo(s) : mo(a)) - mo(a)); });
+  console.log('\n  F6 — moteur (volumeFronts) : ' + (ecarts ? ecarts + ' écart(s) avec le calcul indépendant' : 'sens et volume identiques au calcul indépendant sur les ' + X.length + ' matchs'));
+  console.log('       chaque match jugé sans lui-même : fronts + Koun ' + juge(loo) + ' | Koun seul ' + juge(X.map(x => x.k)));
+  S.forEach(k => { const m = X.filter(x => x.s === k); console.log('       ' + k.padEnd(8) + m.length + ' matchs, ' + (m.reduce((a, x) => a + x.l.tot, 0) / m.length).toFixed(2) + ' buts'); });
+  if (ecarts) process.exitCode = 1; }

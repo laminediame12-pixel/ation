@@ -981,3 +981,45 @@ Propriétaire, sur 15-1-10-3 (Atlético – Betis 5-5, la carte « 2,5 BUTS » a
   - La carte n'a vu que la masse de R7 ; les deux équipes ont marqué 5 buts.
 - **Matchs joués (283)** — buts d'une équipe selon les maisons de son front : 0–2 maisons 1,25 but (51 équipes), 3–4 maisons 1,63 (208), 5 et plus 1,56 (307). Le front qu'elle attaque, le front qui l'attaque et le nombre de maisons colorées ne séparent pas les buts (1,47 à 1,61 ; total 2,89 à 3,25). L'estimation par ces classes (erreur 1,525, 2,5 : 167 sur 283) ne bat pas le calcul Koun (1,476, 173).
 - **La mention « unilatéral » de la carte** : annoncée sur 19 matchs joués ; les deux équipes ont marqué dans 11 d'entre eux et le côté annoncé n'a gagné que 9 fois.
+
+## 34. Volume de buts par la disposition des 4 fronts, dans le moteur et sur la carte « 2,5 BUTS » (2026-12-06)
+
+Propriétaire : « La disposition des 4 fronts (283 matchs joués) dans les tableaux montre carrément le motif des buts ; il reste à le faire appliquer au moteur. »
+
+- **Le motif — le sens de l'attaque entre le front de R1 et celui de R7.**
+  - On calcule lien = (front de R1 − front de R7 + 4) mod 4. Pour rappel, un front k attaque le front k + 3.
+
+    | Sens | Matchs | Buts | Équipe 1 / équipe 2 | Plus de 2,5 | Plus de 3,5 |
+    |---|---|---|---|---|---|
+    | Le front de R1 attaque celui de R7 | 88 | 3,44 | 1,94 / 1,50 | 69 % | 53 % |
+    | Fronts binômes | 83 | 3,18 | 1,99 / 1,19 | 59 % | 37 % |
+    | Même front | 48 | 2,92 | 1,58 / 1,33 | 52 % | 35 % |
+    | Le front de R7 attaque celui de R1 | 64 | 2,77 | 1,47 / 1,30 | 52 % | 36 % |
+
+  - Le même ordre se retrouve dans chaque lot (R1 attaque R7 contre R7 attaque R1) :
+    - dev : 3,81 contre 3,29 ;
+    - jv : 3,07 contre 1,67 ;
+    - nouveaux : 3,11 contre 2,78.
+- **Moteur (`M.volumeFronts`).**
+  - Volume = calcul Koun (`butsEstimes` : arrêts × M11, Populus) + l'écart entre les buts moyens du sens et la moyenne de tous les matchs.
+  - Le volume est réparti entre les équipes dans la proportion observée pour ce sens.
+  - La ligne (OVER 3.5 / OVER 2.5 / UNDER 2.5 / UNDER 1.5) se lit sur la valeur exacte.
+  - Chiffres : `FRONTS_BUTS_OBS`, tenu par `outils/constantes.js`.
+- **Mesure (chaque match jugé sans lui-même).**
+
+  | Lecture | Erreur moyenne | Plus / moins de 2,5 | Plus / moins de 3,5 |
+  |---|---|---|---|
+  | Fronts + Koun | 1,477 | 170 sur 283 | **175 sur 283** |
+  | Koun seul | 1,476 | 173 | 169 |
+  | Ancienne carte (satellite) | — | 168 | — |
+
+  - Appris sur 213 matchs et jugé sur les 70 nouveaux, l'avantage tient sur le 2,5 : 42 sur 70, contre 40 pour Koun seul.
+  - Contrôle : `node outils/fronts_buts.js` (F6). Le moteur retrouve le calcul indépendant sur les 283 matchs.
+- **Carte « 2,5 BUTS » du fichier 1.**
+  - La carte vient du moteur Koun (`kounVolume25`, `millions/pont-koun.js`). Exemple de détail : « le front de R1 attaque celui de R7 · 3,9 buts attendus (Koun 3,6, fronts +0,32) · équipe 1 2,2 / équipe 2 1,7 · … ».
+  - Le satellite d'ouverture reste dans l'objet pour l'audit. La mention « unilatéral » disparaît.
+  - Sur les 283 matchs joués, la carte affichée est juste 171 fois sur le 2,5, contre 168 avant (`outils/volume_maisons.js`).
+  - Le surveillant (S10) compare la carte et son détail au moteur (`buts`, `butscalc`).
+- **15-1-10-3 (Atlético – Betis 5-5) :**
+  - le front de R1 (D) attaque celui de R7 (C) ;
+  - la carte annonce **OVER 3.5**, 3,9 buts, équipe 1 2,2 / équipe 2 1,7 (avant : « unilatéral 0-3 / 0-4 »).

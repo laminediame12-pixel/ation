@@ -111,3 +111,18 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
 - **Règle :** quand la vérification vient de changer une victoire en égalité, la victoire revient si le nul n'est pas confirmé (`nulConfirme`) et si la lecture des résultantes (`lectureResultantes`) désigne le même vainqueur. `V.decision.nulLeve` garde l'état de Terre des deux pôles.
 - **Matchs joués :** `NUL_LEVE_OBS` (2 victoires sur 2 : Argentine – Costa Rica 5-0 et 11-14-10-8 2-1). Verdict : 178 justes sur 283.
 - **Contrôle :** `node outils/verifier_tout.js` recalcule la condition à part sur les 65 536 thèmes.
+
+## Volume de buts par la disposition des 4 fronts (2026-12-06)
+
+- **Fonction :** `volumeFronts(L)`.
+  - Sens de l'attaque : lien = (front de R1 − front de R7 + 4) mod 4. Valeurs : `meme`, `r1` (R1 attaque R7), `binomes`, `r7` (R7 attaque R1).
+  - Volume = `butsEstimes(L).attendus` + (buts moyens du sens − moyenne de tous), d'après `FRONTS_BUTS_OBS`.
+  - Sorties : `brut`, `attendus`, `equipe1`, `equipe2`, `ligne`, `texte`.
+- **Matchs joués :**
+  - R1 attaque R7 : 3,44 buts (88 matchs) ;
+  - fronts binômes : 3,18 (83) ;
+  - même front : 2,92 (48) ;
+  - R7 attaque R1 : 2,77 (64).
+- **Mesure (sans le match lui-même) :** plus / moins de 3,5 juste 175 fois sur 283 (Koun seul 169), plus / moins de 2,5 170 fois (Koun seul 173).
+- **Affichage :** carte « 2,5 BUTS » du fichier 1, contrôlée par le surveillant (S10, lignes `buts` et `butscalc`).
+- **Contrôles :** `node outils/fronts_buts.js` (F6) et `node outils/constantes.js`.

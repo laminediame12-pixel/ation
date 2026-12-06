@@ -43,9 +43,18 @@
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
       equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' },
       nulConfirme: V.nulConfirme || null, // nul confirmé (2026-12-06, en observation ; moteur, nulConfirme)
-      marque: { R1: H.R1.fiabilite, R7: H.R7.fiabilite } // fiabilité du marquage par équipe (moteur, fiabiliteMarque, 2026-12-06)
+      marque: { R1: H.R1.fiabilite, R7: H.R7.fiabilite }, // fiabilité du marquage par équipe (moteur, fiabiliteMarque, 2026-12-06)
+      volume: M.volumeFronts(L) // volume de buts par la disposition des 4 fronts (moteur, volumeFronts, 2026-12-06)
     };
   }
+
+  // Carte « 2,5 BUTS » : le volume vient du moteur Koun (disposition des 4 fronts + arrêts × M11 / Populus, M.volumeFronts) ; l'ancien satellite
+  // d'ouverture MILLIONS reste dans l'objet (satellite) pour l'audit. Sans lecture Koun, la carte garde le satellite.
+  root.kounVolume25 = function (vol, e4) {
+    var v = e4 && e4.koun && e4.koun.volume; if (!v) return vol;
+    return { available: true, koun: true, label: v.ligne, band: 'FRONTS · ' + v.sensTexte, lineHint: v.ligne, unilateral: false, sideOpen: 'BILATÉRAL', gEst: v.brut, attendus: v.attendus,
+      equipe1: v.equipe1, equipe2: v.equipe2, sens: v.sens, calc: v.texte, satellite: vol || null };
+  };
 
   // Remplace la direction du Tribunal par celle du moteur Koun. L'objet du Tribunal reste entier dans e4.tribunal (audit) ;
   // duelForce et duelDirection restent ceux du Tribunal, seule entrée du score exact R1/R7 qui en dépend.

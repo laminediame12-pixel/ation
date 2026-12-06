@@ -151,6 +151,11 @@ if (base === 'tous') {
   const nl = { juste: 0, nul: 0, faux: 0, sur: 0 };
   LL.forEach(({ V, r }) => { if (!V.decision.nulLeve) return; nl.sur++; if (r === V.decision.resultat) nl.juste++; else if (r === 'N') nl.nul++; else nl.faux++; });
   ch('NUL_LEVE_OBS', 'propre', OBJ('NUL_LEVE_OBS'), cst('NUL_LEVE_OBS', nl));
+  // volume de buts par la disposition des 4 fronts (2026-12-06 ; M.volumeFronts) : buts, buts de chaque équipe, plus de 2,5 / 3,5 et résultats selon le sens
+  const fb = {}; ['meme', 'r1', 'binomes', 'r7', 'tous'].forEach(k => fb[k] = { sur: 0, buts: 0, e1: 0, e2: 0, plus25: 0, plus35: 0, v1: 0, nul: 0, v7: 0 });
+  LL.forEach(({ L, d, r }) => { const g = d.sc[0] + d.sc[1]; [M.volumeFronts(L).sens, 'tous'].forEach(k => { const o = fb[k]; o.sur++; o.buts += g; o.e1 += d.sc[0]; o.e2 += d.sc[1];
+    if (g > 2.5) o.plus25++; if (g > 3.5) o.plus35++; o[r === '1' ? 'v1' : r === '2' ? 'v7' : 'nul']++; }); });
+  ch('FRONTS_BUTS_OBS', 'propre', OBJ('FRONTS_BUTS_OBS'), cst('FRONTS_BUTS_OBS', fb));
   // fiabilité du marquage par équipe (2026-12-06 ; M.fiabiliteMarque) : pour chaque classe (annonce × raison × maison du pôle), les annonces justes
   const mf = {}, adj = (k, ok) => { const o = mf[k] = mf[k] || { justes: 0, sur: 0 }; o.sur++; if (ok) o.justes++; };
   LL.forEach(({ L, d }) => { const H = M.hierarchie(L); ['R1', 'R7'].forEach((p, i) => { const X = H[p], a = X.marque ? 'marque' : 'non', r = X.impose ? 'impose' : X.propre.niveau, ok = X.marque === (d.sc[i] > 0);

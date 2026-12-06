@@ -446,7 +446,7 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 <div class="verdict-grid">
 <div class="vcard"><div class="vlabel">VERDICT FINAL · 1N2</div><div class="vvalue" id="v1n2">EN ATTENTE</div><div class="vsub">MOTEUR KOUN · VERDICT</div></div>
 <div class="vcard"><div class="vlabel">BTTS</div><div class="vvalue" id="vBtts">—</div><div class="vsub">Moteur BTTS</div></div>
-<div class="vcard"><div class="vlabel">2,5 BUTS</div><div class="vvalue" id="vGoals">—</div><div class="vsub">Moteur 2,5 buts</div></div>
+<div class="vcard"><div class="vlabel">2,5 BUTS</div><div class="vvalue" id="vGoals">—</div><div class="vsub">Moteur Koun · 4 fronts</div></div>
 <div class="vcard"><div class="vlabel">ROUGE / PENALTY</div><div class="vvalue warn" id="vIncident">EN ATTENTE</div><div class="vsub" id="vIncidentSub">Niveau incident</div></div>
 </div>
 <div id="kounMarque" class="koun-mq"></div>
@@ -464,7 +464,7 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 </div>
 <div class="btts-audit-rule" id="bttsRuleUI">Somme présente + Binôme présent + Somme angulaire + Binôme angulaire.</div>
 </div>
-<div class="detail-card"><div class="detail-title">◉ 2,5 BUTS DÉTAIL</div><div class="detail-value" id="detailGoals">—</div><div class="detail-row"><span>G_est</span><b id="detailGoalsCalc">—</b></div><div class="progress purple"><i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR 2,5</b></div></div>
+<div class="detail-card"><div class="detail-title">◉ 2,5 BUTS DÉTAIL</div><div class="detail-value" id="detailGoals">—</div><div class="detail-row"><span style="margin-right:10px">Fronts</span><b id="detailGoalsCalc">—</b></div><div class="progress purple"><i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR KOUN · 4 FRONTS</b></div></div>
 <div class="detail-card"><div class="detail-title">◈ ROUGE / PENALTY</div><div class="detail-value" id="detailIncident">—</div><div class="detail-row"><span>Niveau</span><b id="detailIncidentLevel">—</b></div><div class="progress red"><i id="barIncident" style="width:0%"></i></div><div class="detail-row"><span>Foyers</span><b id="detailIncidentCount">0</b></div></div>
 </section>
 <section class="bottom-panels"><div class="mini-panel"><h4>⚙ SYNTHÈSE DU MOTEUR</h4><p id="motorSummary">Le dossier structurel attend les quatre moteurs.</p><p id="scoreR1R7Audit" style="margin-top:7px;color:#a8c5d7;font-size:8px;line-height:1.45">Score exact R1/R7 : en attente.</p></div><div class="mini-panel"><h4>▣ CONTEXTE DU MATCH</h4><p>R1 / R7 · lecture structurelle</p><p>Thème : EN ATTENTE</p><p>Incidents · moteur satellite</p></div></section>
@@ -1154,6 +1154,25 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
   function butsEstimes(L) { var A = arrets(L), e = K.niveaux(L.theme.resultantes[11])[2] === 2, k = A.nombre ? (e ? 'AE' : 'A') : (e ? 'E' : 'rien'), o = BUTS_OBS[k];
     var b = L.theme.bases, chez = []; for (var h = 1; h <= 15; h++) if (b[h] === h) chez.push(h); var pop = b.slice(1).indexOf(16) >= 0, kp = pop ? 'P' + Math.min(chez.length, 2) : 'S', pc = POP_CHEZ_OBS[kp];
     return { arrets: A, m11Plein: e, cas: k, populus: pop, chezElles: chez, casPopulus: kp, ecartPopulus: pc.ecart, base: Math.round(10 * o.buts / o.sur) / 10, attendus: Math.max(0, Math.round(10 * (o.buts / o.sur + pc.ecart)) / 10), plus25: o.plus25 / o.sur, plus35: o.plus35 / o.sur, obs: o }; }
+  // VOLUME DE BUTS PAR LA DISPOSITION DES 4 FRONTS (propriétaire, 2026-12-06, Atlético – Betis 15-1-10-3, 5-5 : « La disposition des 4 fronts (283 matchs
+  // joués) dans les tableaux montre carrément le motif des buts ; il reste à le faire appliquer au moteur »). Front d'une figure g : (g − 1) mod 4 ; un front k
+  // attaque le front k + 3. Lien = (front de R1 − front de R7 + 4) mod 4 : 0 même front, 1 le front de R1 attaque celui de R7, 2 fronts binômes, 3 le front de R7
+  // attaque celui de R1. Sur 283 matchs joués : R1 attaque R7 3,44 buts (88), fronts binômes 3,18 (83), même front 2,92 (48), R7 attaque R1 2,77 (64) ; le même
+  // ordre R1 attaque R7 > R7 attaque R1 dans chaque lot (dev 3,81 / 3,29, jv 3,07 / 1,67, nouveaux 3,11 / 2,78). Le volume du moteur = butsEstimes (arrêts × M11,
+  // Populus) + l'écart du sens des fronts à la moyenne. Chaque match jugé sans lui-même : erreur 1,477 (Koun seul 1,476), plus / moins de 3,5 : 175 sur 283
+  // (Koun seul 169), plus / moins de 2,5 : 170 (Koun seul 173, ancienne carte du fichier 1 168) ; appris sur 213 et jugé sur les 70 nouveaux : 2,5 42 sur 70
+  // (Koun seul 40). Chiffres à jour : FRONTS_BUTS_OBS (outils/constantes.js) ; contrôle : outils/fronts_buts.js.
+  var FRONTS_BUTS_OBS = { meme: { sur: 48, buts: 140, e1: 76, e2: 64, plus25: 25, plus35: 17, v1: 25, nul: 7, v7: 16 }, r1: { sur: 88, buts: 303, e1: 171, e2: 132, plus25: 61, plus35: 47, v1: 36, nul: 19, v7: 33 }, binomes: { sur: 83, buts: 264, e1: 165, e2: 99, plus25: 49, plus35: 31, v1: 45, nul: 22, v7: 16 }, r7: { sur: 64, buts: 177, e1: 94, e2: 83, plus25: 33, plus35: 23, v1: 21, nul: 22, v7: 21 }, tous: { sur: 283, buts: 884, e1: 506, e2: 378, plus25: 168, plus35: 118, v1: 127, nul: 70, v7: 86 } };
+  var SENS_FRONTS = ['meme', 'r1', 'binomes', 'r7'], SENS_TEXTE = { meme: 'même front', r1: 'le front de R1 attaque celui de R7', binomes: 'fronts binômes', r7: 'le front de R7 attaque celui de R1' };
+  function volumeFronts(L) { var fr = function (g) { return (g - 1) % 4; }, z1 = fr(L.R1.figure), z7 = fr(L.R7.figure), lien = (z1 - z7 + 4) % 4, sens = SENS_FRONTS[lien];
+    var o = FRONTS_BUTS_OBS[sens], T = FRONTS_BUTS_OBS.tous, B = butsEstimes(L), r1 = function (x) { return Math.round(10 * x) / 10; };
+    var correction = Math.round(100 * (o.buts / o.sur - T.buts / T.sur)) / 100, brut = Math.max(0, B.attendus + correction), att = r1(brut); // la ligne se lit sur la valeur exacte
+    var e1 = r1(brut * o.e1 / o.buts), e2 = r1(att - e1), ligne = brut > 3.5 ? 'OVER 3.5' : brut > 2.5 ? 'OVER 2.5' : brut >= 1.5 ? 'UNDER 2.5' : 'UNDER 1.5';
+    var vf = function (x) { return String(x).replace('.', ','); }, pc = function (a) { return Math.round(100 * a / o.sur); };
+    return { lien: lien, sens: sens, sensTexte: SENS_TEXTE[sens], fronts: { R1: 'ABCD'[z1], R7: 'ABCD'[z7] }, koun: B.attendus, correction: correction, brut: brut, attendus: att, equipe1: e1, equipe2: e2, ligne: ligne,
+      plus25: o.plus25 / o.sur, plus35: o.plus35 / o.sur, obs: o,
+      texte: SENS_TEXTE[sens] + ' · ' + vf(att) + ' buts attendus (Koun ' + vf(B.attendus) + ', fronts ' + (correction >= 0 ? '+' : '−') + vf(Math.abs(correction).toFixed(2)) + ') · équipe 1 ' + vf(e1) + ' / équipe 2 ' + vf(e2) +
+        ' · matchs joués de ce sens : ' + o.sur + ', ' + vf((o.buts / o.sur).toFixed(2)) + ' buts, plus de 2,5 ' + pc(o.plus25) + ' %, plus de 3,5 ' + pc(o.plus35) + ' %' }; }
   // FIABILITÉ DU MARQUAGE PAR ÉQUIPE (propriétaire, 2026-12-06 : « ajoute dans le verdict : équipe 1 marque 100 % fiable, équipe 2 marque 45 % fiable »),
   // avec le blocage des maisons (matrice Eau/Terre du propriétaire, validation/ETUDE-BLOCAGE-MAISONS.md). Le moteur annonce, pour chaque équipe, « marque » ou
   // « ne marque pas » (hiérarchie : règle de marquage, ou imposé par la victoire) ; sa fiabilité est la part des matchs joués où la même annonce, dans la même
@@ -1803,7 +1822,7 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
   var INCIDENT_PARITE_OBS = { seul: { incident: 10, sur: 16 }, autres: { incident: 3, sur: 15 } };
   function pariteIncident(L) { var Q = marquage(L), a = Q.R1.parite.impairs === 3, b = Q.R7.parite.impairs === 3, pole = a !== b ? (a ? 'R1' : 'R7') : null;
     return { pole: pole, impairsR1: Q.R1.parite.impairs, impairsR7: Q.R7.parite.impairs, obs: pole ? INCIDENT_PARITE_OBS.seul : INCIDENT_PARITE_OBS.autres }; }
-  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, lectureResultantes: lectureResultantes, lectureAncrage: lectureAncrage, fiabiliteMarque: fiabiliteMarque, maisonPole: maisonPole, nulConfirme: nulConfirme, etatTerre: etatTerre, ancrageBoucle: ancrageBoucle, forceAncrage: forceAncrage, presences: presences, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
+  var API = { duel: duel, themeVerification: themeVerification, themeSomme: themeSomme, migrationPoles: migrationPoles, migrationDerives: migrationDerives, themesDerives: themesDerives, sommeSymetrique: sommeSymetrique, axeAngulaireFilles: axeAngulaireFilles, terrainNul: terrainNul, lectureCombinaison: lectureCombinaison, combinaisonsListe: combinaisonsListe, boucles: boucles, egalite: egalite, blocages: blocages, bloqueurs: bloqueurs, lectureResultantes: lectureResultantes, lectureAncrage: lectureAncrage, fiabiliteMarque: fiabiliteMarque, maisonPole: maisonPole, nulConfirme: nulConfirme, etatTerre: etatTerre, ancrageBoucle: ancrageBoucle, forceAncrage: forceAncrage, presences: presences, zoneBlocage: zoneBlocage, hierarchie: hierarchie, butsEstimes: butsEstimes, volumeFronts: volumeFronts, marquePole: marquePole, canauxTerre: canauxTerre, victoireConvergence: victoireConvergence, incidentVerdict: incidentVerdict, arrets: arrets, defense: defense, m1m10: m1m10, diagonales: diagonales, pariteIncident: pariteIncident, secondeMiTemps: secondeMiTemps, rythme: rythme, equivalences: equivalences, coordonnees: coordonnees, incident: incident, marquage: marquage, chaine: chaine,  repos: repos, verdict: verdict, temoins: temoins, interactions: interactions, terreSaturee: terreSaturee, paralysie: paralysie, paralysieFigure: paralysieFigure, liaisonsTerre: liaisonsTerre, multiplicite: multiplicite, connexions: connexions, activation: activation, faits: faits, noeuds: noeuds, poles: poles, version: '4.2.0-revise', lire: lire, fiabilite: fiabilite, equilibre: equilibre, analyser: function (meres, jour) { var L = lire(meres); return { lecture: L, fiabilite: fiabilite(L, jour) }; } };
   root.KOUN4 = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1852,9 +1871,18 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
       fiabilite: M.fiabilite(L, j === null ? undefined : j), jour: j === null ? null : JOURS[j],
       equipes: { R1: (info && info.home) || '', R7: (info && info.away) || '' },
       nulConfirme: V.nulConfirme || null, // nul confirmé (2026-12-06, en observation ; moteur, nulConfirme)
-      marque: { R1: H.R1.fiabilite, R7: H.R7.fiabilite } // fiabilité du marquage par équipe (moteur, fiabiliteMarque, 2026-12-06)
+      marque: { R1: H.R1.fiabilite, R7: H.R7.fiabilite }, // fiabilité du marquage par équipe (moteur, fiabiliteMarque, 2026-12-06)
+      volume: M.volumeFronts(L) // volume de buts par la disposition des 4 fronts (moteur, volumeFronts, 2026-12-06)
     };
   }
+
+  // Carte « 2,5 BUTS » : le volume vient du moteur Koun (disposition des 4 fronts + arrêts × M11 / Populus, M.volumeFronts) ; l'ancien satellite
+  // d'ouverture MILLIONS reste dans l'objet (satellite) pour l'audit. Sans lecture Koun, la carte garde le satellite.
+  root.kounVolume25 = function (vol, e4) {
+    var v = e4 && e4.koun && e4.koun.volume; if (!v) return vol;
+    return { available: true, koun: true, label: v.ligne, band: 'FRONTS · ' + v.sensTexte, lineHint: v.ligne, unilateral: false, sideOpen: 'BILATÉRAL', gEst: v.brut, attendus: v.attendus,
+      equipe1: v.equipe1, equipe2: v.equipe2, sens: v.sens, calc: v.texte, satellite: vol || null };
+  };
 
   // Remplace la direction du Tribunal par celle du moteur Koun. L'objet du Tribunal reste entier dans e4.tribunal (audit) ;
   // duelForce et duelDirection restent ceux du Tribunal, seule entrée du score exact R1/R7 qui en dépend.
@@ -2955,7 +2983,7 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return isNaN(d.getTime()) ? null : d.getUTCDay();
   }
   function attenduMillions(L, e1, e2, date) {
-    var H = M.hierarchie(L), NC = M.verdict(L).nulConfirme; // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
+    var H = M.hierarchie(L), NC = M.verdict(L).nulConfirme, VF = M.volumeFronts(L); // fiabilité du marquage par équipe (2026-12-06) : « Équipe 1 marque — 84 % fiable (…) »
     var V = M.verdict(L), d = V.decision, r = d.resultat, j = jourDe(date), F = M.fiabilite(L, j === null ? undefined : j), p = r === '1' ? 'R1' : 'R7', nom = r === '1' ? e1 : e2;
     return {
       v1n2: F.valide ? r : 'THÈME NON VALIDÉ',
@@ -2967,12 +2995,13 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
       trace: (V.etapes || []).map(function (x) { return (REGLES[x.etape] || x.etape) + ' → ' + x.resultat + (x.avant && x.avant !== x.resultat ? ' (avant : ' + x.avant + ')' : ''); }).join(' | '),
       fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide'),
       marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte,
-      nulconf: NC ? NC.texte : undefined // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
+      nulconf: NC ? NC.texte : undefined, // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
+      buts: VF.ligne, butscalc: VF.texte // carte « 2,5 BUTS » : volume par la disposition des 4 fronts (2026-12-06, M.volumeFronts)
     };
   }
   var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
     etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)',
-    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)' };
+    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)', buts: 'carte 2,5 BUTS (volume, 4 fronts)', butscalc: 'détail du volume (4 fronts)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.
@@ -3143,7 +3172,7 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
       trace: (V.etapes || []).map(function (x) { return { etape: x.etape, nom: REGLES[x.etape] || x.etape, resultat: x.resultat, avant: x.avant, qualificatif: !!x.qualificatif, derapages: D.filter(function (d) { return d.regleMoteur === x.etape; }).map(function (d) { return { id: d.id, etat: d.etat }; }) }; }), decidePar: V.decision.etape };
   }
 
-  var API = { version: '1.7.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
+  var API = { version: '1.8.0', X: X, APPROCHE: APPROCHE, DUELS: DUELS, ETAPES: ETAPES, REGLES: REGLES, ORDRE: ORDRE, CONSIGNES: CONSIGNES, controler: controler, attendu: attendu, attenduMillions: attenduMillions };
   root.KOUN_SURVEILLANT = API;
   if (NODE && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3173,6 +3202,8 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
     var P = $('kounVerdictPanel'), q = function (k) { return P ? P.querySelector('[data-l="' + k + '"]') : null; }, A = {}, x;
     if ((x = texte($('v1n2'))) !== undefined) A.v1n2 = x;
     if ((x = texte($('mainPred'))) !== undefined) A.pred = x;
+    if ((x = texte($('vGoals'))) !== undefined) A.buts = x; // carte « 2,5 BUTS » (2026-12-06)
+    if ((x = texte($('detailGoalsCalc'))) !== undefined) A.butscalc = x;
     if (q('k1n2')) {
       ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7', 'nulconf'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
       A.conf = texte(q('conf')) || '';
@@ -7223,6 +7254,7 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   let vol={available:false,label:'INDÉTERMINÉ'};
   try{ vol=satelliteVolume25(theme,e1,e4)||vol; }
   catch(err){ console.warn('MILLIONS 2,5 UI',err); }
+  try{ if(typeof kounVolume25==='function') vol=kounVolume25(vol,e4); }catch(err){ console.warn('KOUN 2,5',err); }
 
   const mainPredEl = document.getElementById('mainPred');
   if (mainPredEl && mainPredEl.parentElement) {
@@ -7244,12 +7276,13 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   setUIWidth('barBtts',btts.available?Math.round(((btts.team1?1:0)+(btts.team2?1:0))/2*100)+'%':'0%');
   try{ renderBttsAudit(btts); }catch(err){ console.warn('MILLIONS BTTS audit UI',err); }
   setUI('detailGoals','textContent',vol.available?vol.label:'INDÉTERMINÉ');
-  setUI('detailGoalsCalc','textContent', vol.available
+  setUI('detailGoalsCalc','textContent', vol.koun ? vol.calc : vol.available
     ? `${vol.band||''} · ${vol.lineHint||''} · O R1 ${vol.openness?.R1??'—'} / R7 ${vol.openness?.R7??'—'} · ${vol.unilateral?'UNILAT '+vol.sideOpen:'BILAT'} · G ${Number(vol.gEst||0).toFixed(2)}`
     : '—');
   /* Barre : bilatéral sur avg ; unilatéral sur max ; plafond échelle extrême */
   setUIWidth('barGoals', (()=>{
     if(!vol.available) return '0%';
+    if(vol.koun) return Math.min(100, Math.round(Number(vol.gEst||0)/5*100))+'%';
     const o = vol.openness||{};
     const raw = vol.unilateral ? Number(o.max||0) : Number(o.avg||0);
     return Math.min(100, Math.round(raw/1.1*100))+'%';
@@ -7505,6 +7538,7 @@ function run(options={}){
        window.MILLIONS.last.parityDisplacement=e1.parityDisplacement||null;
        try{ window.MILLIONS.last.btts=satelliteBtts(t,e1); }catch(_e){ window.MILLIONS.last.btts=null; }
        try{ window.MILLIONS.last.volume=satelliteVolume25(t,e1,e4); }catch(_e){ window.MILLIONS.last.volume=null; }
+       try{ if(typeof kounVolume25==='function') window.MILLIONS.last.volume=kounVolume25(window.MILLIONS.last.volume,e4); }catch(_e){}
      }
    }
    catch(err){

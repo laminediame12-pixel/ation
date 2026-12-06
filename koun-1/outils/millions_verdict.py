@@ -118,5 +118,18 @@ retouche("['11','TRIBUNAL']", "['11','VERDICT KOUN']", 'panneau central : étape
 retouche("rule:'Les moteurs produisent des preuves ; le Tribunal reste la source souveraine du 1N2.'",
          "rule:'Les moteurs MILLIONS produisent des preuves ; le verdict 1N2 vient du moteur Koun, le Tribunal reste calculé pour l’audit.'", 'panneau central : règle')
 
+# Carte « 2,5 BUTS » (2026-12-06) : le volume vient du moteur Koun (disposition des 4 fronts, M.volumeFronts, via kounVolume25 de millions/pont-koun.js)
+retouche("  try{ vol=satelliteVolume25(theme,e1,e4)||vol; }\n  catch(err){ console.warn('MILLIONS 2,5 UI',err); }\n",
+         "  try{ vol=satelliteVolume25(theme,e1,e4)||vol; }\n  catch(err){ console.warn('MILLIONS 2,5 UI',err); }\n"
+         "  try{ if(typeof kounVolume25==='function') vol=kounVolume25(vol,e4); }catch(err){ console.warn('KOUN 2,5',err); }\n", 'carte 2,5 : volume Koun')
+retouche("setUI('detailGoalsCalc','textContent', vol.available\n    ? `", "setUI('detailGoalsCalc','textContent', vol.koun ? vol.calc : vol.available\n    ? `", 'carte 2,5 : détail')
+retouche("    if(!vol.available) return '0%';\n    const o = vol.openness||{};", "    if(!vol.available) return '0%';\n    if(vol.koun) return Math.min(100, Math.round(Number(vol.gEst||0)/5*100))+'%';\n    const o = vol.openness||{};", 'carte 2,5 : barre')
+retouche("       try{ window.MILLIONS.last.volume=satelliteVolume25(t,e1,e4); }catch(_e){ window.MILLIONS.last.volume=null; }",
+         "       try{ window.MILLIONS.last.volume=satelliteVolume25(t,e1,e4); }catch(_e){ window.MILLIONS.last.volume=null; }\n"
+         "       try{ if(typeof kounVolume25==='function') window.MILLIONS.last.volume=kounVolume25(window.MILLIONS.last.volume,e4); }catch(_e){}", 'carte 2,5 : dernier calcul')
+retouche('<div class="vsub">Moteur 2,5 buts</div>', '<div class="vsub">Moteur Koun · 4 fronts</div>', 'carte 2,5 : sous-titre')
+retouche('<div class="detail-row"><span>G_est</span><b id="detailGoalsCalc">', '<div class="detail-row"><span style="margin-right:10px">Fronts</span><b id="detailGoalsCalc">', 'carte 2,5 : nom du détail')
+retouche('<i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR 2,5</b>', '<i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR KOUN · 4 FRONTS</b>', 'carte 2,5 : source')
+
 open(P, 'w', encoding='utf-8').write(s)
 print('millions/1.html :', len(s.encode('utf-8')), 'octets ; moteur', re.search(r"version: '([^']+)'", moteur).group(1))

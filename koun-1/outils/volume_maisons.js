@@ -50,6 +50,6 @@ const CL = {}; poles.forEach(p => { const o = CL[p.cl] = CL[p.cl] || { poles: 0,
   log(n + ' matchs joués — erreur moyenne sur le total de buts, plus / moins de 2,5 et de 3,5 justes (chaque match jugé sans lui-même)');
   [['V0', 'moyenne des autres matchs'], ['K', 'calcul actuel du moteur Koun (arrêts × M11)'], ['V1', 'tableaux : classe de maison de chaque pôle'], ['V2', 'moyenne de K et V1'], ['V3', 'tableaux : maisons du thème à Terre ouverte']]
     .forEach(([k, t]) => log('  ' + k.padEnd(3) + t.padEnd(46) + ' erreur ' + R[k].erreur.toFixed(3) + ' · 2,5 : ' + R[k].plus25 + '/' + n + ' · 3,5 : ' + R[k].plus35 + '/' + n));
-  if (R.M) { log('  M  carte « 2,5 BUTS » du fichier 1 (satellite)      2,5 : ' + R.M.plus25 + '/' + R.M.lus); Object.entries(R.M.bandes).forEach(([k, t]) => log('       ' + k.padEnd(24) + t.matchs + ' matchs, ' + (t.buts / t.matchs).toFixed(2) + ' buts, plus de 2,5 : ' + t.plus25)); }
+  if (R.M) { log('  M  carte « 2,5 BUTS » du fichier 1 (affichée)       2,5 : ' + R.M.plus25 + '/' + R.M.lus); Object.entries(R.M.bandes).forEach(([k, t]) => log('       ' + k.padEnd(44) + ' ' + t.matchs + ' matchs, ' + (t.buts / t.matchs).toFixed(2) + ' buts, plus de 2,5 : ' + t.plus25)); }
   log('\nClasses de maison des pôles (V1) :'); Object.entries(CL).sort((a, b) => b[1].buts / b[1].poles - a[1].buts / a[1].poles).forEach(([k, o]) => log('  ' + k.padEnd(5) + o.poles + ' pôles, ' + (o.buts / o.poles).toFixed(2) + ' buts'));
 })();

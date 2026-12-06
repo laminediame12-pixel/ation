@@ -3455,6 +3455,13 @@
    "origine": "propriétaire, 2026-12-06 : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la faille », puis « Oui, applique-le »",
    "regle": "quand la vérification (point fixe ou cycle de 2) vient de changer une victoire en égalité, la victoire revient si le nul n'est pas confirmé (les deux pôles n'ont pas le même état de Terre dans leur maison) et si la lecture des résultantes désigne le même vainqueur",
    "mesure": "sur les 282 matchs d'avant : 1 cas (Argentine – Costa Rica 5-0), juste, aucun perdu (177 sur 282) ; avec 11-14-10-8 2-1 ajouté à l'archive : 2 sur 2, 178 sur 283 ; 65 536 thèmes : 529 égalités levées. Contrôle : outils/verifier_tout.js. Étude : validation/ETUDE-BLOCAGE-MAISONS.md."
+  },
+  {
+   "id": "VOLUME-FRONTS-2026-12-06",
+   "statut": "adoptée dans le moteur (volumeFronts) et sur la carte « 2,5 BUTS » du fichier 1 ; le surveillant la suit (S10)",
+   "origine": "propriétaire, 2026-12-06 : 15-1-10-3, Atlético – Betis 5-5, « Regarde la disposition des figures de fronts de R1 et R7 », puis « La disposition des 4 fronts (283 matchs joués) montre le motif des buts ; il reste à le faire appliquer au moteur »",
+   "regle": "sens de l'attaque entre le front de R1 et celui de R7 (lien = (front R1 − front R7 + 4) mod 4) ; volume = calcul Koun + écart des buts moyens du sens à la moyenne",
+   "mesure": "283 matchs joués : R1 attaque R7 3,44 buts (88), fronts binômes 3,18 (83), même front 2,92 (48), R7 attaque R1 2,77 (64) ; chaque match jugé sans lui-même : erreur 1,477 (Koun 1,476), 3,5 : 175 sur 283 (Koun 169), 2,5 : 170 (Koun 173, ancienne carte 168) ; appris sur 213, jugé sur 70 : 2,5 42 contre 40. Carte affichée : 171 sur 283. Contrôle : outils/fronts_buts.js (F6). Étude : validation/FOUILLE-MILLIONS.md § 34."
   }
  ],
  "lectures": [
