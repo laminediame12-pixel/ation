@@ -3462,6 +3462,13 @@
    "origine": "propriétaire, 2026-12-06 : 15-1-10-3, Atlético – Betis 5-5, « Regarde la disposition des figures de fronts de R1 et R7 », puis « La disposition des 4 fronts (283 matchs joués) montre le motif des buts ; il reste à le faire appliquer au moteur »",
    "regle": "sens de l'attaque entre le front de R1 et celui de R7 (lien = (front R1 − front R7 + 4) mod 4) ; volume = calcul Koun + écart des buts moyens du sens à la moyenne",
    "mesure": "283 matchs joués : R1 attaque R7 3,44 buts (88), fronts binômes 3,18 (83), même front 2,92 (48), R7 attaque R1 2,77 (64) ; chaque match jugé sans lui-même : erreur 1,477 (Koun 1,476), 3,5 : 175 sur 283 (Koun 169), 2,5 : 170 (Koun 173, ancienne carte 168) ; appris sur 213, jugé sur 70 : 2,5 42 contre 40. Carte affichée : 171 sur 283. Contrôle : outils/fronts_buts.js (F6). Étude : validation/FOUILLE-MILLIONS.md § 34."
+  },
+  {
+   "id": "BOUCLES-NIVEAUX-2026-12-07",
+   "statut": "en observation : aucune lecture ne bat le verdict actuel (178 sur 283) ; verdict inchangé",
+   "origine": "propriétaire, 2026-12-07 : feuille boucles-pair-impair.html (notation 0 / −), « Étudie les boucles pour booster le moteur dans la précision du verdict »",
+   "regle": "Feu · Air = front, Air = boucle (déjà lus par les trois duels) ; lectures testées sur la part libre Eau · Terre des pôles et la boucle : B1 à B8 (outils/boucles_niveaux.js)",
+   "mesure": "283 matchs joués : désignations justes 34 % à 38 % (B7 48 % sur 33, B8 24 % sur 42) ; meilleur usage 178 (B7, aucun gain) ; B8 inversée (le pôle le moins ouvert gagne, en même boucle binômes) 22 sur 42 mais 3 sur 10 sur les nouveaux, verdict 172 : à suivre. Étude : validation/ETUDE-BOUCLES-NIVEAUX.md."
   }
  ],
  "lectures": [
