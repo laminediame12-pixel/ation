@@ -1023,3 +1023,32 @@ Propriétaire : « La disposition des 4 fronts (283 matchs joués) dans les tabl
 - **15-1-10-3 (Atlético – Betis 5-5) :**
   - le front de R1 (D) attaque celui de R7 (C) ;
   - la carte annonce **OVER 3.5**, 3,9 buts, équipe 1 2,2 / équipe 2 1,7 (avant : « unilatéral 0-3 / 0-4 »).
+
+## 35. Fenêtre « PYRAMIDE » : thème au repos initial, maisons modifiables au clic (2026-12-07, fichier 1)
+
+Propriétaire : « Crée un bouton qui ouvre une page pour un thème pyramidal (base et résultante visibles), le thème au repos initial, avec la possibilité de modifier les figures dans les maisons en y cliquant. »
+
+- **Bouton :** « △ PYRAMIDE », après ARCHIVES dans la barre. Sur grand écran, la barre passe à 10 colonnes ; sur petit écran, elle garde 4 colonnes égales et tient dès 320 px.
+- **Thème au repos initial :**
+  - chaque figure est dans sa maison de repos (figure n en Mn) ;
+  - la résultante d'une maison est sa base additionnée à la figure de même numéro (comme le noyau). Au repos, toutes les résultantes sont donc Populus. En M16, la résultante est la base ;
+  - les pôles suivent le noyau : R1 = M1, R7 = M7.
+- **Modifier une maison :**
+  - un clic sur la maison ouvre le choix des 16 figures (dessin, numéro, nom, front) ;
+  - un clic sur une figure change la base, et la résultante est recalculée ;
+  - les pôles suivent la figure de M1 (R1 = maison dont le numéro est la figure de M1, R7 = R1 + 6) ;
+  - une maison modifiée porte ✎ ; « Remettre au repos » la rend à sa figure.
+- **Boutons :**
+  - REPOS INITIAL remet les 16 maisons au repos ;
+  - THÈME CALCULÉ pose les 16 bases du thème calculé sur la page.
+- **Lignes sous la pyramide :**
+  - les maisons modifiées ;
+  - R1 et R7 (maison, figure, front) ;
+  - si le thème posé suit la construction des quatre mères. Les maisons restent libres : M9 à M16 ne sont pas recalculées.
+- **Dessin :** même dessin que la fenêtre THÈME (losanges, niveaux activés colorés selon le front de R1 et de R7), avec en plus le nom des figures sur grand écran.
+- **Mémoire et fermeture :**
+  - le thème posé est gardé dans le navigateur (stockage local) et retrouvé à la réouverture ;
+  - Échap et le bouton Retour d'Android ferment d'abord le choix des figures, puis la fenêtre.
+- **Fichiers et contrôle :**
+  - module `millions/pyramide-koun.js`, recopié par `python3 outils/millions_pyramide.py` (à passer après `outils/millions_theme.py`) ;
+  - contrôle : `node outils/verifier_millions_pyramide.js`. Le vérificateur relit les points dessinés et les compare à un calcul indépendant : 40 changements au clic, rechargement, boutons, Retour, 390 et 1400 px.

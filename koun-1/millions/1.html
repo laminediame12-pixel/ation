@@ -254,6 +254,7 @@
 <style id="koun-carre-style">.square-board-wrap{padding:8px 0 4px}#squareBoard .sq-cell{justify-content:center;gap:2px;padding:5px 3px}#squareBoard .sq-num{margin-bottom:2px}#squareBoard .k-part{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:5px 0}#squareBoard .k-res{border-top:1px solid #2f6688}#squareBoard .k-pts{width:auto!important;gap:3px;margin:0 auto!important;transform:none}#squareBoard .k-pts .dot-row{height:8px}#squareBoard .k-pts .dot-row.two{gap:7px!important}#squareBoard .k-pts .dot-row .dot{width:7px;height:7px}#squareBoard .k-pts .dot.k-act{box-shadow:0 0 6px currentColor}#squareWindow .k-note{max-width:720px;margin:2px auto 10px}#squareWindow .k-leg{color:#8ea9b8;font-size:9px;line-height:1.8;text-align:center}#squareWindow .k-leg b{color:#dff7ff}#squareWindow .k-sw{display:inline-block;width:7px;height:7px;transform:rotate(45deg);margin:0 3px 0 2px;vertical-align:0;box-shadow:0 0 5px currentColor}@media(max-width:700px){.square-board-wrap{padding:4px 0}#squareBoard{gap:5px;padding:6px}#squareBoard .sq-cell{padding:3px 1px;gap:1px}#squareBoard .sq-num{font-size:7px;margin-bottom:0}#squareBoard .k-part{padding:3px 0}#squareBoard .k-pts{gap:2px}#squareBoard .k-pts .dot-row{height:5px}#squareBoard .k-pts .dot-row.two{gap:5px!important}#squareBoard .k-pts .dot-row .dot{width:4px;height:4px}}</style>
 <style id="koun-resultante-style">#resultWindow,#kcPk{--card:#061a2a;--ln:#1d4f6e;--tx:#dff7ff;--mu:#8ea9b8;--ac:#56ddff;--cr1:#6b8ff0;--cr7:#e06666;--cr1t:rgba(107,143,240,.18);--cr7t:rgba(224,102,102,.18)}#resultWindow .kc-vide{color:#ff6683;text-align:center;padding:30px;font-weight:900}#resultWindow .kc-theme{color:#8ea9b8;font-size:11px;text-align:center;margin:-4px 0 2px;letter-spacing:.04em}#resultWindow .kc-bloc{margin-top:12px;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:0 12px;color:var(--tx)}#resultWindow .kc-bloc>summary{cursor:pointer;padding:10px 0;font-weight:900;font-size:12px;letter-spacing:.08em;color:#7ceaff;list-style:none}#resultWindow .kc-bloc>summary::-webkit-details-marker{display:none}#resultWindow .kc-bloc>summary::after{content:"⌃";float:right;transform:rotate(180deg);transition:transform .15s}#resultWindow .kc-bloc[open]>summary::after{transform:none}#resultWindow .kc-bloc[open]{padding-bottom:12px}#kcCercle svg{width:100%;max-width:860px;height:auto;display:block;margin:0 auto}#kcCercle svg text{fill:var(--tx);font-family:system-ui,sans-serif}#kcCercle .kc-lg2{font-size:12px;color:var(--mu);text-align:center;line-height:1.6}#kcCercle .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcCercle .kc-ins b{color:#7ceaff}#kcCercle g.kc-m{cursor:pointer}#kcCarto details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}#kcCarto details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}#kcCarto .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}#kcCarto .kc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}#kcCarto .kc-bar select{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 9px;font:inherit;font-size:13px;max-width:100%}#kcCarto .kc-bar button{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}#kcCarto .kc-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:12px}#kcCarto .kc-lg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}#kcCarto .kc-pl{display:inline-flex;align-items:center;gap:5px;font-weight:700}#kcCarto .kc-pl i{width:14px;height:14px;border-radius:3px;border:3px solid;display:inline-block;margin:0}#kcCarto .kc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}#kcCarto .kc-fr{min-width:0;background:#04121e;border:1px solid var(--ln);border-radius:10px;padding:8px}#kcCarto .kc-fr h2{font-size:15px;margin:2px 4px 0;color:var(--tx)}#kcCarto .kc-fr h2 small{color:var(--mu);font-weight:400;font-size:12px;margin-left:6px}#kcCarto .kc-fr .kc-rs{color:var(--mu);font-size:12px;margin:0 4px 2px}#kcCarto .kc-tbn{color:var(--mu);font-size:12px;margin:8px 4px 4px}#kcCarto svg{width:100%;height:auto;display:block}#kcCarto svg text{fill:var(--tx);font-family:system-ui,sans-serif}#kcCarto g.kc-pk{cursor:pointer}#kcCarto g.kc-pk:hover rect{stroke:var(--ac)}.kc-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:6000;display:flex;align-items:flex-end;justify-content:center}.kc-ov[hidden]{display:none}.kc-sh{background:#03111d;color:var(--tx);width:100%;max-width:640px;max-height:88vh;overflow:auto;border:1px solid #0873b6;border-bottom:0;border-radius:16px 16px 0 0;padding:14px 16px 24px;font-family:Inter,Roboto,Arial,sans-serif}.kc-sh h2{font-size:15px;margin:0 0 8px;color:#7ceaff}.kc-sm{font-size:12px;color:var(--mu);margin-bottom:8px}.kc-pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}.kc-pkb{display:flex;align-items:center;gap:8px;font:inherit;font-size:12px;padding:6px 8px;border:2px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer;text-align:left}.kc-pkb.on{border-color:var(--ac);font-weight:700}.kc-pkb:hover{border-color:var(--ac)}.kc-pkd{display:flex;flex-direction:column;gap:2px;min-width:20px}.kc-rw{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.kc-b{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}#kcAtome svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}#kcAtome svg text{fill:var(--tx);font-family:system-ui,sans-serif}#kcAtome g.kc-ap{cursor:pointer}#kcAtome details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}#kcAtome details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}#kcAtome .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}#kcAtome .kc-lg2{font-size:12px;color:var(--mu);text-align:center;line-height:1.6}#kcAtome .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcAtome .kc-ins>b:first-child{color:#7ceaff}#kcAtome .kc-atl{font-size:13px;line-height:1.7;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}#kcAtome .kc-atl div>b:first-child{color:#7ceaff}.kc-matrice .kc-s{color:var(--mu);margin:6px 0 10px;font-size:13px}.kc-matrice details.kc-exp{margin:6px 0;font-size:12.5px;color:var(--mu)}.kc-matrice details.kc-exp>summary{cursor:pointer;font-weight:600;color:var(--ac)}.kc-matrice .kc-lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}.kc-matrice .kc-lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-right:5px}.kc-matrice .kc-pl{display:inline-flex;align-items:center;gap:5px;font-weight:700}.kc-matrice .kc-pl i{border:3px solid;margin:0}.kc-matrice .kc-bw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:#04121e;max-width:100%}.kc-matrice table.kc-bm{border-collapse:collapse;width:100%;min-width:620px;font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace}.kc-matrice .kc-bm th,.kc-matrice .kc-bm td{border:1px solid var(--ln);padding:4px 2px;text-align:center}.kc-matrice .kc-bm thead th{background:#082238;color:#c5d0e0;font-weight:700;font-size:10.5px}.kc-matrice .kc-bm tbody th{background:#082238;text-align:left;white-space:nowrap;padding:3px 6px;font-family:system-ui,sans-serif;font-weight:700}.kc-matrice .kc-bm tbody th small{color:var(--mu);font-weight:400;margin-left:4px}.kc-matrice .kc-bm td{cursor:pointer;font-weight:700}.kc-matrice .kc-bm td.kc-vt{background:#1a3d2e}.kc-matrice .kc-bm td.kc-c0{color:#6b7280}.kc-matrice .kc-bm td.kc-ce{color:#3b82f6}.kc-matrice .kc-bm td.kc-ct{color:#d97706}.kc-matrice .kc-bm td.kc-cet{color:#ef4444}.kc-matrice .kc-bm td.kc-po{outline:2px solid #dff7ff;outline-offset:-3px}.kc-matrice{--kr1:#4f7df5;--kr1t:rgba(79,125,245,.4);--kr7:#facc15;--kr7t:rgba(250,204,21,.34)}.kc-matrice .kc-bm td.kc-r1,.kc-matrice .kc-bm td.kc-r7{position:relative;z-index:2;outline-offset:-3px;animation:kcZoom 1.4s ease-in-out infinite}.kc-matrice .kc-bm td.kc-r1{outline:3px solid var(--kr1);background:var(--kr1t);--kz:rgba(79,125,245,.85)}.kc-matrice .kc-bm td.kc-r7{outline:3px solid var(--kr7);background:var(--kr7t);--kz:rgba(250,204,21,.85)}.kc-matrice .kc-pr1,.kc-matrice .kc-pr7{animation:kcZoom 1.4s ease-in-out infinite}.kc-matrice .kc-pl i.kc-pr1{border-color:var(--kr1);background:var(--kr1t);--kz:rgba(79,125,245,.85)}.kc-matrice .kc-pl i.kc-pr7{border-color:var(--kr7);background:var(--kr7t);--kz:rgba(250,204,21,.85)}.kc-matrice{--kf1:#93c5fd;--kf7:#fde68a;--ka1:#ef4444;--ka7:#fb923c}.kc-matrice .kc-bm td.kc-f1,.kc-matrice .kc-bm td.kc-f7,.kc-matrice .kc-bm td.kc-a1,.kc-matrice .kc-bm td.kc-a7{color:#0b1320}.kc-matrice .kc-bm td.kc-f1{background:var(--kf1)}.kc-matrice .kc-bm td.kc-f7{background:var(--kf7)}.kc-matrice .kc-bm td.kc-a1{background:var(--ka1)}.kc-matrice .kc-bm td.kc-a7{background:var(--ka7)}.kc-matrice .kc-bm td.kc-f1.kc-f7{background:linear-gradient(135deg,var(--kf1) 50%,var(--kf7) 50%)}.kc-matrice .kc-bm td.kc-a1.kc-a7{background:linear-gradient(135deg,var(--ka1) 50%,var(--ka7) 50%)}.kc-matrice .kc-bm td.kc-f7.kc-a1{background:linear-gradient(135deg,var(--kf7) 50%,var(--ka1) 50%)}.kc-matrice .kc-bm td.kc-f1.kc-a7{background:linear-gradient(135deg,var(--kf1) 50%,var(--ka7) 50%)}.kc-matrice .kc-lg i.kc-lf1{background:var(--kf1)}.kc-matrice .kc-lg i.kc-lf7{background:var(--kf7)}.kc-matrice .kc-lg i.kc-la1{background:var(--ka1)}.kc-matrice .kc-lg i.kc-la7{background:var(--ka7)}.kc-matrice .kc-bm td.kc-r1{background:#2563eb;color:#fff}.kc-matrice .kc-bm td.kc-r7{background:#eab308;color:#0b1320}@keyframes kcZoom{0%,100%{transform:scale(1);box-shadow:0 0 0 0 transparent}50%{transform:scale(1.35);box-shadow:0 0 10px 2px var(--kz)}}.kc-matrice .kc-bm td.kc-sel{box-shadow:inset 0 0 0 2px var(--ac)}.kc-matrice .kc-bm .kc-g0{border-left:2px solid #56ddff}.kc-matrice .kc-ins{font-size:13px;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}.kc-matrice .kc-ins b{color:#7ceaff}.kc-matrice .kc-bt,.kc-matrice .kc-bo{font-size:13px;line-height:1.6;margin-top:8px;border-top:1px dashed var(--ln);padding-top:8px}.kc-matrice .kc-bt>div,.kc-matrice .kc-bo>div{margin:3px 0}.kc-matrice .kc-bo>b,.kc-matrice .kc-bt>b{color:#7ceaff}.kc-matrice .kc-e{color:#3b82f6;font-weight:700}.kc-matrice .kc-t{color:#d97706;font-weight:700}.kc-matrice .kc-et{color:#ef4444;font-weight:700}.kc-matrice .kc-z{color:#9ca3af;font-weight:700}@media(max-width:700px){.kc-matrice .kc-bt,.kc-matrice .kc-bo,.kc-matrice .kc-ins{font-size:12px}}@media(max-width:700px){#kcCarto .kc-grid{grid-template-columns:1fr}#resultWindow .kc-bloc{padding:0 8px}#kcCarto .kc-fr{padding:6px}#kcCercle .kc-lg2{font-size:11px}#kcCercle .kc-ins{font-size:12px}#kcAtome .kc-lg2{font-size:11px}#kcAtome .kc-ins,#kcAtome .kc-atl{font-size:12px}}</style>
 <style id="koun-barre-style">@media(max-width:800px){.nav{width:calc(100vw - 14px);height:auto;top:7px}.nav .item{height:38px}}.theme-window{padding-top:max(76px,calc(var(--koun-nav-bas,56px) + 14px))}.app{padding-top:max(64px,calc(var(--koun-nav-bas,56px) + 8px))}</style>
+<style id="koun-pyramide-style">@media(min-width:801px){.nav{grid-template-columns:repeat(10,1fr)!important}}#navPyramide{cursor:pointer}@media(max-width:800px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}.nav .item{min-width:0}}@media(max-width:380px){.nav .item{letter-spacing:-.02em;font-size:9px;padding-left:2px;padding-right:2px}}@media(max-width:340px){.nav .item{font-size:8.5px}}#pyramideWindow .kp-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}#pyramideWindow .kp-bar .btn{padding:6px 10px;font-size:9px;letter-spacing:.05em}#pyramideWindow .k-cap{color:#9eb8c7;font-size:10px;line-height:1.5;margin:0 0 6px}#pyramideWindow .k-cap b{color:#dff7ff}#pyramideKoun{row-gap:14px}#pyramideKoun .pyr-row .k-cell{width:calc(100% - 6px);min-height:0;padding:4px 2px 5px;justify-content:flex-start;cursor:pointer;font:inherit;color:inherit}#pyramideKoun .kp-cell:hover{border-color:#56ddff;box-shadow:0 0 10px rgba(86,221,255,.25)}#pyramideKoun .kp-cell:focus-visible{outline:2px solid #56ddff;outline-offset:1px}#pyramideKoun .kp-cell.kp-mod{background:linear-gradient(145deg,#0b2a3d,#04131f)}#pyramideKoun .kp-cell.kp-mod .pyr-num::after{content:" ✎";color:#56ddff}#pyramideKoun .kp-cell.kp-sel{border-color:#22c55e!important;box-shadow:0 0 12px rgba(34,197,94,.45)}#pyramideKoun .k-cell .pyr-num{font-size:8px;margin-bottom:1px;white-space:nowrap}#pyramideKoun .pyr-num .k-t1,#pyramideKoun .pyr-num .k-t7{font-weight:1000}#pyramideKoun .k-part{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;padding:4px 0}#pyramideKoun .k-res{border-top:1px solid #2f6688}#pyramideKoun .k-pts{width:auto!important;gap:3px;margin:0 auto!important;transform:none}#pyramideKoun .k-pts .dot-row{height:8px}#pyramideKoun .k-pts .dot-row.two{gap:7px!important}#pyramideKoun .k-pts .dot-row .dot{width:7px;height:7px}#pyramideKoun .k-pts .dot.k-act{box-shadow:0 0 6px currentColor}#pyramideKoun .kp-nom{display:block;font-size:7px;color:#8ea9b8;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pyramideChoix:empty{display:none}#pyramideChoix{position:sticky;bottom:0;z-index:3;margin-top:8px}#pyramideWindow .kp-choix{border:1px solid #22c55e;border-radius:9px;background:#03121d;padding:8px;box-shadow:0 -6px 24px rgba(0,0,0,.6)}#pyramideWindow .kp-choix-t{display:flex;align-items:center;gap:8px;color:#dff7ff;font-size:11px;margin-bottom:7px}#pyramideWindow .kp-x{margin-left:auto;padding:3px 9px}#pyramideWindow .kp-grille{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}#pyramideWindow .kp-fig{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #174a68;border-radius:7px;background:#061a29;color:#cfe3ee;padding:6px 2px;cursor:pointer;font:inherit;min-width:0}#pyramideWindow .kp-fig:hover{border-color:#56ddff}#pyramideWindow .kp-fig.on{border-color:#22c55e;background:#0a2a1c}#pyramideWindow .kp-fig.kp-repos small{color:#56ddff}#pyramideWindow .kp-fig span{font-size:8px;line-height:1.15;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}#pyramideWindow .kp-fig span b{color:#fff}#pyramideWindow .kp-fig small{font-size:7px;color:#8ea9b8}#pyramideWindow .kp-fig .k-pts{width:auto!important;gap:3px;margin:0 auto!important}#pyramideWindow .kp-fig .k-pts .dot-row{height:7px}#pyramideWindow .kp-fig .k-pts .dot-row.two{gap:6px!important}#pyramideWindow .kp-fig .k-pts .dot-row .dot{width:6px;height:6px}#pyramideWindow .kp-choix-b{margin-top:7px;text-align:right}#pyramideWindow .kp-choix-b .btn{font-size:9px;padding:5px 9px}#pyramideEtat{border:1px solid #164a68;border-radius:8px;background:#061522;padding:8px 10px;margin-top:8px;color:#cfe3ee;font-size:10px;line-height:1.7}#pyramideEtat b{color:#dff7ff}#pyramideEtat .k-vert{color:#22c55e;font-weight:900}#pyramideEtat .kp-gris{color:#8ea9b8}#pyramideEtat .k-warn{color:#ff6683;font-weight:900}#pyramideWindow .k-leg{color:#8ea9b8;font-size:9px;line-height:1.8;text-align:center;margin:6px 0 0}#pyramideWindow .k-leg b{color:#dff7ff}#pyramideWindow .k-sw{display:inline-block;width:7px;height:7px;transform:rotate(45deg);margin:0 3px 0 2px;vertical-align:0;box-shadow:0 0 5px currentColor}@media(max-width:700px){#pyramideKoun{row-gap:10px}#pyramideKoun .pyr-row .k-cell{width:calc(100% - 2px);padding:3px 0 4px;border-radius:5px}#pyramideKoun .k-cell .pyr-num{font-size:7px}#pyramideKoun .k-cell .pyr-num b{display:block}#pyramideKoun .k-part{padding:3px 0}#pyramideKoun .k-pts{gap:2px}#pyramideKoun .k-pts .dot-row{height:5px}#pyramideKoun .k-pts .dot-row.two{gap:4px!important}#pyramideKoun .k-pts .dot-row .dot{width:4px;height:4px}#pyramideKoun .kp-nom{display:none}#pyramideWindow .kp-grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#pyramideWindow .kp-fig span{font-size:8px}}</style>
 </head>
 <body>
 <div class="app">
@@ -262,7 +263,7 @@
   <div class="brand-wrap"><div class="brand-logo">△</div><div><div class="brand">MILLIONS</div><div style="color:#8fb4c8;font-size:10px;font-weight:800">SYSTÈME GÉOMANTIQUE FOOTBALL</div></div></div>
   <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px"><div class="top-valid" id="topThemeStatus">⏳ THÈME EN ATTENTE</div></div>
 </header>
-<nav class="nav"><div class="item" id="navAccueil" role="button" tabindex="0">⌂ ACCUEIL</div><div class="item" id="navTheme" role="button" tabindex="0">◈ THÈME</div><div class="item" id="navSquare" role="button" tabindex="0">▣ CARRÉ</div><div class="item" id="navBase" role="button" tabindex="0">▱ BASE</div><div class="item" id="navResultante" role="button" tabindex="0">⚙ RÉSULTANTE</div><div class="item">✣ RÉSEAU</div><div class="item active">⚠ INCIDENTS</div><div class="item">◷ STATISTIQUES</div><div class="item" id="archivesNav" role="button" tabindex="0">▤ ARCHIVES</div></nav>
+<nav class="nav"><div class="item" id="navAccueil" role="button" tabindex="0">⌂ ACCUEIL</div><div class="item" id="navTheme" role="button" tabindex="0">◈ THÈME</div><div class="item" id="navSquare" role="button" tabindex="0">▣ CARRÉ</div><div class="item" id="navBase" role="button" tabindex="0">▱ BASE</div><div class="item" id="navResultante" role="button" tabindex="0">⚙ RÉSULTANTE</div><div class="item">✣ RÉSEAU</div><div class="item active">⚠ INCIDENTS</div><div class="item">◷ STATISTIQUES</div><div class="item" id="archivesNav" role="button" tabindex="0">▤ ARCHIVES</div><div class="item" id="navPyramide" role="button" tabindex="0">△ PYRAMIDE</div></nav>
 <!--KOUN-BARRE-->
 <script id="koun-barre">
 /* Bas réel de la barre de navigation fixe (trois rangées sur téléphone) : les fenêtres et le haut de la page commencent dessous.
@@ -292,6 +293,7 @@ window.kounRetour = function () {
 </script>
 <!--/KOUN-BARRE-->
 <section class="theme-window" id="themeWindow" aria-hidden="true"><div class="theme-window-inner"><div class="theme-window-head"><div><div class="theme-window-title">◈ THÈME — REPRÉSENTATION PYRAMIDALE</div><div class="theme-window-sub">MOTEUR KOUN · BASE ET RÉSULTANTE DANS CHAQUE MAISON · NIVEAUX ACTIVÉS · THÈMES DÉRIVÉS · FIGURES ABSENTES</div></div><button class="btn blue" id="themeWindowClose" type="button">FERMER</button></div><div id="kounThemeBar" class="k-bar"></div><div id="themePyramid" class="theme-pyramid"></div><div id="kounThemeNote" class="k-note"></div><div id="themeWindowInfo" class="theme-window-info"></div></div></section>
+<section class="theme-window" id="pyramideWindow" aria-hidden="true"><div class="theme-window-inner"><div class="theme-window-head"><div><div class="theme-window-title">△ PYRAMIDE — THÈME AU REPOS INITIAL</div><div class="theme-window-sub">BASE ET RÉSULTANTE DANS CHAQUE MAISON · CLIQUEZ UNE MAISON POUR CHANGER SA FIGURE</div></div><button class="btn blue" type="button" data-act="quitter">FERMER</button></div><div class="kp-bar"><button class="btn" type="button" data-act="repos">↺ REPOS INITIAL</button><button class="btn" type="button" data-act="calcule">◈ THÈME CALCULÉ</button></div><div class="k-cap">Au repos, chaque figure est dans sa maison (figure n en M<i>n</i>). La <b>résultante</b> d’une maison est sa base additionnée à la figure de même numéro que la maison ; au repos, toutes les résultantes sont Populus. Cliquez une maison, puis une figure : la base change et la résultante est recalculée. R1 = maison dont le numéro est la figure de M1, R7 = R1 + 6.</div><div id="pyramideKoun" class="theme-pyramid"></div><div id="pyramideChoix"></div><div id="pyramideEtat"></div><div class="k-leg">Haut de chaque case : <b>base</b> · sous le trait : <b>résultante</b> (en M16, la base) · <b>niveau activé</b> : 2 points dans la résultante nés d’un niveau à 1 point de la base, coloré selon le front de la figure de base — <i class="k-sw k-a1"></i> front de R1 · <i class="k-sw k-a7"></i> front de R7 · <i class="k-sw k-a17"></i> R1 et R7 du même front · <i class="k-sw k-aj"></i> autre front · cadre <span class="k-t1">jaune</span> : R1 · cadre <span class="k-t7">violet</span> : R7 · ✎ maison modifiée</div></div></section>
 <section class="theme-window square-window" id="squareWindow" aria-hidden="true">
   <div class="theme-window-inner square-window-inner">
     <div class="theme-window-head">
@@ -2248,6 +2250,147 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <!--/KOUN-THEME-->
+<!--KOUN-PYRAMIDE-->
+<script id="koun-pyramide">
+/* Fenêtre PYRAMIDE recopiée par outils/millions_pyramide.py depuis millions/pyramide-koun.js. Ne pas modifier ici. */
+/* FENÊTRE « PYRAMIDE » DU FICHIER 1 (propriétaire, 2026-12-07 : « Crée un bouton qui ouvre une page pour un thème pyramidal (base et résultante
+   visibles), le thème au repos initial, avec la possibilité de modifier les figures dans les maisons en y cliquant »).
+   - Thème au repos initial : chaque figure dans sa maison de repos (figure n en Mn). La résultante d'une maison est la base additionnée à la
+     figure de même numéro que la maison (noyau : resultantes[h] = base[h] + h) ; au repos, toutes les résultantes sont Populus (n + n),
+     et en M16 la résultante est la base (Populus est le neutre).
+   - Clic sur une maison : choix de la figure parmi les 16 ; la résultante de la maison est recalculée. Les maisons sont libres (on ne recalcule
+     pas M9 à M16 depuis les mères) ; une ligne dit si le thème posé suit la construction des quatre mères.
+   - Pôles comme dans le noyau : R1 = maison dont le numéro est la figure de M1, R7 = R1 + 6 ; leur figure est la base de leur maison.
+   - Même dessin que la fenêtre THÈME (losanges, 1 ou 2 points par niveau, niveaux activés colorés selon le front de R1 et de R7).
+   Recopié dans millions/1.html par outils/millions_pyramide.py. Contrôle : node outils/verifier_millions_pyramide.js */
+(function (root) {
+  'use strict';
+  var K = root.KOUN_NOYAU, d = root.document;
+  var POS = { 8: [1, 1], 7: [3, 1], 6: [5, 1], 5: [7, 1], 4: [9, 1], 3: [11, 1], 2: [13, 1], 1: [15, 1], 12: [2, 2], 11: [6, 2], 10: [10, 2], 9: [14, 2], 14: [4, 3], 13: [12, 3], 15: [8, 4], 16: [10, 5] };
+  var RANGS = [[8, 7, 6, 5, 4, 3, 2, 1], [12, 11, 10, 9], [14, 13], [15], [16]];
+  var NIVEAUX = ['Feu', 'Air', 'Eau', 'Terre'], FRONTS = ['A', 'B', 'C', 'D'], CLE = 'koun-pyramide-bases';
+  var bases = repos(), choix = null;
+
+  function repos() { var b = [null]; for (var h = 1; h <= 16; h++) b.push(h); return b; }
+  function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function resu(h) { return h === 16 ? bases[16] : K.additionner(bases[h], h); }
+  function poles() { var h1 = bases[1], h7 = (h1 + 6 - 1) % 16 + 1; return { R1: { maison: h1, figure: bases[h1] }, R7: { maison: h7, figure: bases[h7] } }; }
+  function lecture() { var P = poles(); return { base: function (h) { return bases[h]; }, resu: resu, R1: P.R1, R7: P.R7 }; }
+  function actives(b, r) { var vb = K.niveaux(b), vr = K.niveaux(r), a = []; for (var i = 0; i < 4; i++) if (vb[i] === 1 && vr[i] === 2) a.push(i); return a; }
+  function classeActivation(b, L) { var z = (b - 1) % 4, z1 = (L.R1.figure - 1) % 4, z7 = (L.R7.figure - 1) % 4; return z === z1 && z === z7 ? 'k-a17' : z === z1 ? 'k-a1' : z === z7 ? 'k-a7' : 'k-aj'; }
+  function points(n, act, cl) {
+    return '<div class="mini-dots k-pts">' + K.niveaux(n).map(function (x, i) {
+      if (x === 1) return '<div class="dot-row one"><span class="dot"></span></div>';
+      var c = act && act.indexOf(i) >= 0 ? ' k-act ' + cl : '';
+      return '<div class="dot-row two"><span class="dot' + c + '"></span><span class="dot' + c + '"></span></div>';
+    }).join('') + '</div>';
+  }
+  // le thème posé suit-il la construction des quatre mères (M5 à M16 calculées depuis M1 à M4) ?
+  function construit() { try { var T = K.construire([bases[1], bases[2], bases[3], bases[4]]).bases; for (var h = 5; h <= 16; h++) if (T[h] !== bases[h]) return h; return 0; } catch (e) { return -1; } }
+  function sauver() { try { root.localStorage.setItem(CLE, bases.slice(1).join('-')); } catch (e) { /* stockage indisponible : le thème reste en mémoire */ } }
+  function charger() {
+    try { var v = root.localStorage.getItem(CLE), t = v && v.split('-').map(Number);
+      if (t && t.length === 16 && t.every(function (n) { return n >= 1 && n <= 16 && n % 1 === 0; })) bases = [null].concat(t);
+    } catch (e) { /* rien */ }
+  }
+
+  function cellule(L, h) {
+    var b = bases[h], r = resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r), mod = b !== h;
+    var tip = 'M' + h + ' · base : ' + K.nom(b) + (mod ? '' : ' (au repos)') + ' · résultante : ' + K.nom(r) + (h === 16 ? ' (en M16, la base)' : '') +
+      (act.length ? ' · ' + (act.length > 1 ? 'niveaux activés : ' : 'niveau activé : ') + act.map(function (i) { return NIVEAUX[i]; }).join(', ') : '') + ' — cliquez pour changer la figure';
+    return '<button type="button" class="pyr-cell k-cell kp-cell' + (p1 ? ' r1' : p7 ? ' r7' : '') + (mod ? ' kp-mod' : '') + (choix === h ? ' kp-sel' : '') + '" data-h="' + h + '" style="grid-column:' + pos[0] + ';grid-row:' + pos[1] + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' +
+      '<div class="k-part k-base">' + points(b) + '<small class="kp-nom">' + esc(K.nom(b)) + '</small></div>' +
+      '<div class="k-part k-res">' + points(r, act, classeActivation(b, L)) + '<small class="kp-nom">' + esc(K.nom(r)) + '</small></div></button>';
+  }
+
+  function selecteur() {
+    if (!choix) return '';
+    var h = choix, b = bases[h], items = [];
+    for (var n = 1; n <= 16; n++) {
+      var r = h === 16 ? n : K.additionner(n, h);
+      items.push('<button type="button" class="kp-fig' + (n === b ? ' on' : '') + (n === h ? ' kp-repos' : '') + '" data-f="' + n + '" title="' + esc(n + ' · ' + K.nom(n) + ' — résultante en M' + h + ' : ' + K.nom(r)) + '">' +
+        points(n) + '<span><b>' + n + '</b> ' + esc(K.nom(n)) + '</span><small>front ' + FRONTS[(n - 1) % 4] + (n === h ? ' · repos' : '') + '</small></button>');
+    }
+    return '<div class="kp-choix" role="dialog" aria-label="Figure de la maison M' + h + '"><div class="kp-choix-t">Figure de <b>M' + h + '</b> — actuelle : ' + esc(K.nom(b)) +
+      ' <button type="button" class="btn kp-x" data-act="fermer" aria-label="Fermer">✕</button></div><div class="kp-grille">' + items.join('') + '</div>' +
+      '<div class="kp-choix-b"><button type="button" class="btn" data-act="repos-maison">Remettre M' + h + ' au repos (' + esc(K.nom(h)) + ')</button></div></div>';
+  }
+
+  function rendre() {
+    var w = d.getElementById('pyramideWindow'); if (!w || !K) return;
+    var L = lecture(), P = poles(), mods = [], c = construit();
+    for (var h = 1; h <= 16; h++) if (bases[h] !== h) mods.push('M' + h + ' ' + K.nom(bases[h]));
+    d.getElementById('pyramideKoun').innerHTML = RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h); }).join('') + '</div>'; }).join('');
+    d.getElementById('pyramideChoix').innerHTML = selecteur();
+    d.getElementById('pyramideEtat').innerHTML =
+      '<div><b>' + (mods.length ? mods.length + ' maison' + (mods.length > 1 ? 's' : '') + ' modifiée' + (mods.length > 1 ? 's' : '') : 'Thème au repos initial') + '</b>' +
+      (mods.length ? ' : ' + esc(mods.join(' · ')) : ' : chaque figure dans sa maison (figure n en Mn) ; toutes les résultantes sont Populus') + '</div>' +
+      '<div>R1 = M' + P.R1.maison + ' · ' + esc(K.nom(P.R1.figure)) + ' (front ' + FRONTS[(P.R1.figure - 1) % 4] + ') · R7 = M' + P.R7.maison + ' · ' + esc(K.nom(P.R7.figure)) + ' (front ' + FRONTS[(P.R7.figure - 1) % 4] + ')</div>' +
+      '<div class="' + (c === 0 ? 'k-vert' : 'kp-gris') + '">' + (c === 0 ? 'Ce thème suit la construction des quatre mères (M1 à M4).' : 'Thème libre : M' + c + ' ne suit pas la construction des quatre mères (M1 à M4).') + '</div>';
+  }
+
+  function ouvrir() {
+    ['closeThemeWindow', 'closeResultWindow', 'closeSquareWindow', 'closeBaseWindow'].forEach(function (f) { if (typeof root[f] === 'function') try { root[f](); } catch (e) { /* rien */ } });
+    var w = d.getElementById('pyramideWindow'); if (!w) return;
+    rendre(); w.classList.add('open'); w.setAttribute('aria-hidden', 'false');
+    var n = d.getElementById('navPyramide'); if (n) n.classList.add('active');
+  }
+  function fermer() {
+    var w = d.getElementById('pyramideWindow'); if (w) { w.classList.remove('open'); w.setAttribute('aria-hidden', 'true'); }
+    var n = d.getElementById('navPyramide'); if (n) n.classList.remove('active');
+    choix = null;
+  }
+  function poser(h, f) { if (h >= 1 && h <= 16 && f >= 1 && f <= 16) { bases[h] = f; sauver(); } }
+
+  root.kounPyramide = {
+    ouvrir: ouvrir, fermer: fermer, rendre: rendre,
+    bases: function () { return bases.slice(1); },
+    resultantes: function () { var r = []; for (var h = 1; h <= 16; h++) r.push(resu(h)); return r; },
+    poles: poles,
+    poser: function (h, f) { poser(+h, +f); rendre(); },
+    repos: function () { bases = repos(); choix = null; sauver(); rendre(); },
+    themeCalcule: function () {
+      var t = root.MILLIONS && root.MILLIONS.last && root.MILLIONS.last.theme; if (!t) return false;
+      var b = [null]; for (var h = 1; h <= 16; h++) { var n = K.numero(t[h]); if (!n) return false; b.push(n); }
+      bases = b; choix = null; sauver(); rendre(); return true;
+    }
+  };
+
+  function brancher() {
+    charger();
+    var w = d.getElementById('pyramideWindow'), nav = d.getElementById('navPyramide');
+    if (nav) {
+      nav.addEventListener('click', function () { if (w && w.classList.contains('open')) fermer(); else ouvrir(); });
+      nav.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nav.click(); } });
+    }
+    // une autre fenêtre de la barre s'ouvre : la pyramide se ferme
+    [].forEach.call(d.querySelectorAll('.nav .item'), function (it) { if (it !== nav) it.addEventListener('click', function () { if (w && w.classList.contains('open')) fermer(); }); });
+    if (!w) return;
+    w.addEventListener('click', function (e) {
+      var t = e.target, cell = t.closest && t.closest('.kp-cell'), fig = t.closest && t.closest('.kp-fig'), act = t.closest && t.closest('[data-act]');
+      if (cell) { var h = +cell.getAttribute('data-h'); choix = choix === h ? null : h; rendre(); return; }
+      if (fig && choix) { poser(choix, +fig.getAttribute('data-f')); choix = null; rendre(); return; }
+      if (!act) return;
+      var a = act.getAttribute('data-act');
+      if (a === 'fermer') { choix = null; rendre(); }
+      else if (a === 'repos-maison' && choix) { poser(choix, choix); choix = null; rendre(); }
+      else if (a === 'repos') root.kounPyramide.repos();
+      else if (a === 'calcule') { if (!root.kounPyramide.themeCalcule()) { var e2 = d.getElementById('pyramideEtat'); if (e2) e2.insertAdjacentHTML('afterbegin', '<div class="k-warn">Aucun thème calculé : lancez d’abord le thème principal.</div>'); } }
+      else if (a === 'quitter') fermer();
+    });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && w.classList.contains('open')) { if (choix) { choix = null; rendre(); } else fermer(); } });
+    // bouton Retour d'Android (application MILLIONS, window.kounRetour de la barre) : d'abord le choix des figures, puis la fenêtre PYRAMIDE
+    var retour = root.kounRetour;
+    root.kounRetour = function () {
+      if (w.classList.contains('open')) { if (choix) { choix = null; rendre(); } else fermer(); return true; }
+      return typeof retour === 'function' ? retour() : false;
+    };
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', brancher); else brancher();
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<!--/KOUN-PYRAMIDE-->
 <!--KOUN-VALIDATION-->
 <script id="koun-validation">
 /* Validation du thème recopiée par outils/millions_validation.py depuis millions/validation-koun.js. Ne pas modifier ici. */
