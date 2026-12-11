@@ -1,0 +1,1198 @@
+{
+ "note": "Scores et incidents des matchs du 28/11/2026 de l'archive (lot du 24 au 30, thèmes tirés avant les matchs). Real Salt Lake – Vancouver fourni par le propriétaire ; les autres cherchés sur le web le 2026-11-29 (chaque score par au moins deux sources concordantes : ESPN, Sky Sports, CBS Sports, Ouest-France, Foot Mercato, LaLiga, Infobae, Sky TG24, bundesliga.com, hessenschau, Sporza, RTBF, NOS, O Jogo, VAVEL, Gazzetta, The National, MLS…). Penalty et rouge : temps réglementaire ; cherchés le 2026-11-29 ; « Non » quand un compte rendu du match ne rapporte aucun incident ; null = sources insuffisantes (pas de compte rendu trouvé). mi_temps : score à la pause, déduit quand les minutes des buts sont connues. Swansea – Cardiff n'est pas joué le 28 (programmé le dimanche 29) ; Columbus – Inter Miami s'est joué le vendredi 27 (date_reelle), son thème a été tiré pour le 28. Ces matchs n'ont servi à régler aucune règle : ils jugent le moteur à l'aveugle.",
+ "matchs": [
+  {
+   "match": "Real Salt Lake – Vancouver",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    6,
+    9,
+    2,
+    8
+   ],
+   "score": [
+    0,
+    1
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": [
+     "58'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "propriétaire (2026-11-28) : « Real Salt Lake vs Vancouver est déjà joué, score 0-1 à la 58e » ; seul but à la 58e, donc 0-0 à la pause. Match joué la nuit précédente, heure européenne."
+  },
+  {
+   "match": "Leeds – Coventry",
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "theme": [
+    2,
+    2,
+    5,
+    16
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "doublé de Sean Longstaff (ESPN, CBS Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Football360, Flashscore)"
+  },
+  {
+   "match": "Manchester United – Brentford",
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "theme": [
+    3,
+    2,
+    10,
+    14
+   ],
+   "score": [
+    0,
+    4
+   ],
+   "mi_temps": [
+    0,
+    2
+   ],
+   "buts": {
+    "R1": [],
+    "R7": [
+     "19'",
+     "32'",
+     "82'",
+     "90+1'"
+    ]
+   },
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Wilson 19e et 32e, Ajer 82e, Schade 90e+1 (ESPN, CBS Sports, Yahoo Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Flashscore, Onefootball)"
+  },
+  {
+   "match": "Ipswich – Aston Villa",
+   "date": "2026-11-28",
+   "championnat": "Premier League",
+   "theme": [
+    5,
+    12,
+    1,
+    16
+   ],
+   "score": [
+    2,
+    2
+   ],
+   "mi_temps": [
+    1,
+    2
+   ],
+   "buts": {
+    "R1": [
+     "18'",
+     "56'"
+    ],
+    "R7": [
+     "16'",
+     "27'"
+    ]
+   },
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Alysson 16e, Emersonn 18e, Gomes 27e, Palacios 56e (Football Web Pages, CBS Sports) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans les comptes rendus (Onefootball, Football360)"
+  },
+  {
+   "match": "Lincoln City – Wolverhampton",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    6,
+    6,
+    6,
+    4
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "Preston – Norwich",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    1,
+    11,
+    16,
+    15
+   ],
+   "score": [
+    1,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "Blackburn – Charlton",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    3,
+    8,
+    10,
+    1
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Ewood Park, 12 388 spectateurs (Sky Sports, ESPN)"
+  },
+  {
+   "match": "Derby County – Watford",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    9,
+    2,
+    6,
+    10
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "Millwall – Burnley",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    9,
+    8,
+    3,
+    1
+   ],
+   "score": [
+    0,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "West Ham – Stoke City",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    12,
+    16,
+    16,
+    3
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "London Stadium (Sky Sports, ESPN) · incidents (cherchés le 2026-11-29) : Mavropanos 71e ; seulement des jaunes (Sky Sports, VAVEL)"
+  },
+  {
+   "match": "Wrexham – Portsmouth",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    15,
+    8,
+    7,
+    9
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "West Bromwich – Bristol City",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    8,
+    7,
+    2,
+    4
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "QPR – Sheffield United",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    5,
+    8,
+    2,
+    9
+   ],
+   "score": [
+    1,
+    1
+   ],
+   "penalty": null,
+   "rouge": "R7",
+   "source": "Sky Sports, ESPN · incidents (cherchés le 2026-11-29) : Kalvin Phillips (Sheffield United) expulsé à la 77e (Sky Sports, Dave Sport)"
+  },
+  {
+   "match": "Birmingham – Bolton",
+   "date": "2026-11-28",
+   "championnat": "Championship",
+   "theme": [
+    15,
+    1,
+    5,
+    8
+   ],
+   "score": [
+    2,
+    4
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Sky Sports, ESPN"
+  },
+  {
+   "match": "Angers – Lens",
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "theme": [
+    2,
+    16,
+    13,
+    2
+   ],
+   "score": [
+    2,
+    5
+   ],
+   "mi_temps": [
+    1,
+    1
+   ],
+   "buts": {
+    "R1": [
+     "20'",
+     "48'"
+    ],
+    "R7": [
+     "43'",
+     "64'",
+     "70'",
+     "76'",
+     "81'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "El Ouazzani 20e et 48e ; quintuplé d'Abdallah Sima 43e, 64e, 70e, 76e, 81e (Foot Mercato, RC Lens, Ouest-France)"
+  },
+  {
+   "match": "PSG – Lorient",
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "theme": [
+    9,
+    13,
+    6,
+    7
+   ],
+   "score": [
+    2,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Foot Mercato, Footeo"
+  },
+  {
+   "match": "Le Mans – Lille",
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "theme": [
+    6,
+    6,
+    9,
+    8
+   ],
+   "score": [
+    2,
+    1
+   ],
+   "mi_temps": [
+    1,
+    0
+   ],
+   "buts": {
+    "R1": [
+     "45+2'",
+     "88'"
+    ],
+    "R7": [
+     "61'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Mafouta 45e+2, Ueda 61e, Rabillard 88e (ESPN, Ouest-France)"
+  },
+  {
+   "match": "Le Havre – Strasbourg",
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "theme": [
+    4,
+    12,
+    4,
+    6
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "buts": {
+    "R1": [
+     "90'"
+    ],
+    "R7": [
+     "7'",
+     "58'",
+     "88'"
+    ]
+   },
+   "penalty": null,
+   "rouge": "R1",
+   "source": "Harder 7e, Nanasi 58e, El Mourabet 88e, Nakamura 90e ; Samatta (Le Havre) expulsé juste après la pause (Ouest-France, Sofascore, Matrix News) · incidents (cherchés le 2026-11-29) : rouge de Samatta à la 49e pour jeu dangereux (Ouest-France)"
+  },
+  {
+   "match": "Nice – Troyes",
+   "date": "2026-11-28",
+   "championnat": "Ligue 1",
+   "theme": [
+    7,
+    2,
+    5,
+    5
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "triplé de Wahi (36e, 65e, 69e) ; les sources ne s'accordent pas sur les autres buteurs (Sofascore, Ouest-France Made in Foot, Homme du match) · incidents (cherchés le 2026-11-29) : aucun penalty ni rouge dans le compte rendu (Ouest-France)"
+  },
+  {
+   "match": "Betis – Rayo Vallecano",
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "theme": [
+    9,
+    7,
+    11,
+    15
+   ],
+   "score": [
+    0,
+    1
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": [
+     "72'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "De Frutos 72e (LaLiga, Infobae, AFP)"
+  },
+  {
+   "match": "Málaga – Athletic",
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "theme": [
+    9,
+    12,
+    3,
+    1
+   ],
+   "score": [
+    3,
+    4
+   ],
+   "mi_temps": [
+    1,
+    4
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Athletic mène 4-1 à la pause (propriétaire, 2026-11-28), Málaga revient à 3-4 ; Sancet, Berenguer, Nico Williams, Rincón (LaLiga, site du Málaga, Infobae)"
+  },
+  {
+   "match": "Elche – Atlético",
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "theme": [
+    2,
+    16,
+    14,
+    7
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "penalty": "R7",
+   "rouge": null,
+   "source": "Neto, Sangaré ; Grimaldo (penalty), Lee, Julián Álvarez (AFP, ESPN)"
+  },
+  {
+   "match": "Real Madrid – Alavés",
+   "date": "2026-11-28",
+   "championnat": "Liga",
+   "theme": [
+    3,
+    13,
+    7,
+    14
+   ],
+   "score": [
+    1,
+    2
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "buts": {
+    "R1": [
+     "69'"
+    ],
+    "R7": [
+     "22'",
+     "61'"
+    ]
+   },
+   "penalty": "Non (penalty pour R1 annulé par la VAR, simulation)",
+   "rouge": "R1",
+   "source": "Toni Martínez 22e, Ángel Pérez 61e, Mbappé 69e ; Bellingham expulsé (88e) ; fin d'une série de dix victoires du Real (TNT Sports, AllFootball) · incidents (cherchés le 2026-11-29) : penalty sifflé pour Bellingham puis annulé par la VAR : second jaune pour simulation (El Universal, Sud Radio)"
+  },
+  {
+   "match": "Frosinone – Parma",
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "theme": [
+    1,
+    12,
+    10,
+    13
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "triplé de Bobcek (Sky TG24, Calciomagazine)"
+  },
+  {
+   "match": "Torino – Lazio",
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "theme": [
+    3,
+    11,
+    10,
+    14
+   ],
+   "score": [
+    1,
+    2
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "la Lazio reste seule en tête (Lazionews24, Sky TG24)"
+  },
+  {
+   "match": "Inter – Genoa",
+   "date": "2026-11-28",
+   "championnat": "Serie A",
+   "theme": [
+    13,
+    13,
+    5,
+    3
+   ],
+   "score": [
+    4,
+    0
+   ],
+   "penalty": "R1",
+   "rouge": null,
+   "source": "San Siro (Sky TG24, Calciomagazine) · incidents (cherchés le 2026-11-29) : 3-0 de Sucic sur penalty juste avant la pause (Sky TG24, Football Italia, ANSA)"
+  },
+  {
+   "match": "Mainz – Union Berlin",
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "theme": [
+    13,
+    10,
+    1,
+    2
+   ],
+   "score": [
+    2,
+    1
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Union mène 1-0 à la pause ; Tietz 85e, Caci 90e+2 (hessenschau, Sportschau)"
+  },
+  {
+   "match": "Hambourg – Bayern",
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "theme": [
+    4,
+    15,
+    8,
+    8
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": []
+   },
+   "penalty": "Non",
+   "rouge": "R7",
+   "source": "Kimmich expulsé (44e) (bundesliga.com, hessenschau) · incidents (cherchés le 2026-11-29) : Kimmich expulsé (44e) pour un coup sur Røssing-Lelesiit ; plusieurs penalties examinés par la VAR, aucun accordé (Sportschau, weltfussball)"
+  },
+  {
+   "match": "Cologne – Elversberg",
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "theme": [
+    12,
+    14,
+    13,
+    3
+   ],
+   "score": [
+    5,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "triplé de Bülter, doublé d'El Mala (bundesliga.com, hessenschau)"
+  },
+  {
+   "match": "Paderborn – Schalke 04",
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "theme": [
+    6,
+    5,
+    12,
+    8
+   ],
+   "score": [
+    8,
+    1
+   ],
+   "mi_temps": [
+    3,
+    0
+   ],
+   "penalty": "R1",
+   "rouge": null,
+   "source": "8-1 (3-0 à la pause) (hessenschau, Sportschau) · incidents (cherchés le 2026-11-29) : penalty accordé par la VAR à Paderborn (weltfussball)"
+  },
+  {
+   "match": "Stuttgart – Eintracht Francfort",
+   "date": "2026-11-28",
+   "championnat": "Bundesliga",
+   "theme": [
+    11,
+    10,
+    1,
+    15
+   ],
+   "score": [
+    2,
+    2
+   ],
+   "mi_temps": [
+    1,
+    1
+   ],
+   "buts": {
+    "R1": [
+     "42'",
+     "53'"
+    ],
+    "R7": [
+     "45+2'",
+     "62'"
+    ]
+   },
+   "penalty": null,
+   "rouge": "Non (rouge à Koch, 21e, annulé)",
+   "source": "Prömel 42e, Knauff 45e+2, Jaquez 53e, Ebnoutalib 62e ; carton rouge à Robin Koch (21e) annulé (ESPN, hessenschau, bundesliga.com)"
+  },
+  {
+   "match": "Westerlo – La Louvière",
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "theme": [
+    3,
+    6,
+    2,
+    3
+   ],
+   "score": [
+    0,
+    2
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "RTBF, Sporza"
+  },
+  {
+   "match": "Lommel – Zulte Waregem",
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "theme": [
+    3,
+    3,
+    10,
+    3
+   ],
+   "score": [
+    0,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "RTBF, Sporza"
+  },
+  {
+   "match": "Charleroi – Beveren",
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "theme": [
+    5,
+    8,
+    13,
+    12
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": []
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Charleroi touche le poteau (Sporza, RTBF)"
+  },
+  {
+   "match": "Cercle Bruges – Malines",
+   "date": "2026-11-28",
+   "championnat": "Belgique",
+   "theme": [
+    7,
+    11,
+    10,
+    5
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "triplé de Ngoura (Sporza, RTBF)"
+  },
+  {
+   "match": "Excelsior – Telstar",
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "theme": [
+    15,
+    16,
+    9,
+    4
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Voetbalprimeur, FCUpdate"
+  },
+  {
+   "match": "PSV – Go Ahead Eagles",
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "theme": [
+    1,
+    7,
+    4,
+    12
+   ],
+   "score": [
+    4,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Eredivisie.nl"
+  },
+  {
+   "match": "Cambuur – Sparta Rotterdam",
+   "date": "2026-11-28",
+   "championnat": "Pays-Bas",
+   "theme": [
+    14,
+    14,
+    7,
+    1
+   ],
+   "score": [
+    2,
+    2
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Hamache 16e ; Sparta revient deux fois au score (NOS, ESPN)"
+  },
+  {
+   "match": "Moreirense – Santa Clara",
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "theme": [
+    9,
+    10,
+    11,
+    15
+   ],
+   "score": [
+    0,
+    2
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "buts": {
+    "R1": [],
+    "R7": [
+     "38'",
+     "64'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "but contre son camp de Gilberto Batista 38e, Brenner 64e (O Jogo, VAVEL)"
+  },
+  {
+   "match": "Arouca – Rio Ave",
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "theme": [
+    8,
+    12,
+    8,
+    14
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": []
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Sapo, VSports"
+  },
+  {
+   "match": "Académico Viseu – Alverca",
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "theme": [
+    2,
+    16,
+    12,
+    15
+   ],
+   "score": [
+    1,
+    2
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "buts": {
+    "R1": [
+     "89'"
+    ],
+    "R7": [
+     "43'",
+     "61'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Dawda Camara 43e, Ian Luccas 61e, Paulinho 89e (ESPN, O Jogo, VAVEL)"
+  },
+  {
+   "match": "Vitória Guimarães – Estrela Amadora",
+   "date": "2026-11-28",
+   "championnat": "Portugal",
+   "theme": [
+    3,
+    1,
+    8,
+    15
+   ],
+   "score": [
+    1,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "VSports"
+  },
+  {
+   "match": "Iraklis – Panetolikos",
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "theme": [
+    10,
+    11,
+    10,
+    6
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "in.gr, Gazzetta, Goalpost"
+  },
+  {
+   "match": "Volos – Asteras Tripolis",
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "theme": [
+    6,
+    8,
+    11,
+    3
+   ],
+   "score": [
+    0,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [],
+    "R7": []
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "premier point de Volos (Newsbreak, Goalpost)"
+  },
+  {
+   "match": "Kifisia – Kalamata",
+   "date": "2026-11-28",
+   "championnat": "Grèce",
+   "theme": [
+    11,
+    8,
+    15,
+    8
+   ],
+   "score": [
+    2,
+    2
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "in.gr, Gazzetta"
+  },
+  {
+   "match": "Al Hazem – Al Nassr",
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "theme": [
+    3,
+    10,
+    9,
+    13
+   ],
+   "score": [
+    0,
+    1
+   ],
+   "mi_temps": [
+    0,
+    1
+   ],
+   "buts": {
+    "R1": [],
+    "R7": [
+     "26'"
+    ]
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Samu Costa 26e ; Ronaldo touche la barre (The National, 101 Great Goals)"
+  },
+  {
+   "match": "Al Ettifaq – Al Hilal",
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "theme": [
+    12,
+    7,
+    15,
+    5
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "doublé d'Ollie Watkins, coup franc de Milinković-Savić (The National, Terrikon)"
+  },
+  {
+   "match": "Al Ahli – Al Taawoun",
+   "date": "2026-11-28",
+   "championnat": "Arabie saoudite",
+   "theme": [
+    2,
+    12,
+    15,
+    4
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "doublé d'Ivan Toney, Al Ahli revient au score (The National, Terrikon)"
+  },
+  {
+   "match": "Columbus – Inter Miami",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    14,
+    7,
+    13,
+    13
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [
+     "90+2'"
+    ],
+    "R7": []
+   },
+   "penalty": null,
+   "rouge": null,
+   "date_reelle": "2026-11-27",
+   "source": "Santiago Rodríguez 90e+2 ; Columbus élimine Inter Miami (2-0 dans la série). ATTENTION : match joué le vendredi 27, le thème a été tiré pour le 28 (Yahoo Sports, Soccerway)"
+  },
+  {
+   "match": "Charlotte – Chicago",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    2,
+    1,
+    4,
+    10
+   ],
+   "score": [
+    2,
+    1
+   ],
+   "penalty": "Non",
+   "rouge": "Non",
+   "source": "Saint-Maximin, Haile-Selassie, Toklomati dans le temps additionnel (MLS) · incidents (cherchés le 2026-11-29) : compte rendu du match 2 sans penalty ni rouge (Chicago Fire FC, MLS)"
+  },
+  {
+   "match": "Houston – San Jose",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    13,
+    16,
+    14,
+    13
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "mi_temps": [
+    2,
+    0
+   ],
+   "penalty": null,
+   "rouge": null,
+   "source": "Bogusz et Halter ; Bouda et Marie après la pause ; Foster 90e+4, match d'appui mercredi (beIN Sports, ABC News, Wisevoter ; une source donne 2-1)"
+  },
+  {
+   "match": "Philadelphie – New England",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    3,
+    9,
+    15,
+    8
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [
+     "86'"
+    ],
+    "R7": []
+   },
+   "penalty": "R1",
+   "rouge": null,
+   "source": "penalty d'Iloski 86e, match d'appui le 2 décembre (FOX 29, New England Revolution)"
+  },
+  {
+   "match": "FC Cincinnati – Nashville",
+   "date": "2026-11-28",
+   "championnat": "MLS",
+   "theme": [
+    14,
+    4,
+    11,
+    11
+   ],
+   "score": [
+    1,
+    0
+   ],
+   "mi_temps": [
+    0,
+    0
+   ],
+   "buts": {
+    "R1": [
+     "88'"
+    ],
+    "R7": []
+   },
+   "penalty": null,
+   "rouge": null,
+   "source": "Gidi 88e ; Cincinnati élimine Nashville (Yahoo Sports, Playoffstatus)"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "note": "Score donné par le propriétaire le 2026-12-06 : thème 11-14-10-8, « 2-1 mais le moteur affiche nul ; trouve la faille ; le thème n'est pas dans l'archive ». Équipes et date non données (équipe 1 = R1, à domicile, d'abord). Mi-temps, penalty et rouge : non donnés. Ce match a servi au réglage du 2026-12-06 (nul levé) : il entre dans les matchs nouveaux d'outils/corpus.js (lot 'nouveau'), pas dans le lot 'apres'.",
+ "matchs": [
+  {
+   "match": "équipes et date à préciser (11-14-10-8)",
+   "date": null,
+   "championnat": null,
+   "theme": [11, 14, 10, 8],
+   "score": [2, 1],
+   "mi_temps": null,
+   "penalty": null,
+   "rouge": null,
+   "source": "propriétaire, 2026-12-06"
+  }
+ ]
+}

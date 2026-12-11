@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Koun pour Android : la page koun.html (moteur, surveillant, archive) dans une WebView plein écran, sans connexion internet et sans permission.
+     MILLIONS (même manifeste) : les boutons 🌐 des équipes ouvrent leur recherche dans le navigateur du téléphone (intention ACTION_VIEW, sans permission) ;
+     le champ « 5 derniers matchs » lit football-data.org : android/construire_apk.sh ajoute la permission INTERNET à MILLIONS seulement.
+     Sécurité (propriétaire, 2026-12-05) : pas de sauvegarde automatique des données de l'application (allowBackup), aucune connexion en clair (http)
+     permise (usesCleartextTraffic) ; le reste est dans MainActivity et Garde.
+     Construction : android/construire_apk.sh (le numéro de version est donné par le script). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.koun.app">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+
+    <application
+        android:label="Koun"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
