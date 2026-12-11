@@ -1211,7 +1211,7 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - hors vainqueur annoncé : 14 pôles (moins de 15) : « ne marque pas » juste 3 fois, l'annonce actuelle 12 ; la règle reste en observation, rien n'est changé ;
   - l'exemple 13-13-14-15 est le thème de vérification de Genk – La Louvière (13-10-14-13, 3-0) : R7 (Puella, M3) est touché dans les deux thèmes et n'a pas marqué ;
   - étude : `validation/ETUDE-INCAPACITE-VERIFICATION.md` (`node outils/incapacite_verification.js --ecrire`).
-- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
+- **L'application Android** MILLIONS l'a depuis la version 2026-12-11 (26121115), § 43.
 - **Contrôles :**
   - `node outils/fiabilite_marque.js` : présence exacte, texte et bilan de l'incapacité sur les matchs joués et 20 000 thèmes ; une règle cassée est détectée ;
   - `node outils/constantes.js` : 43 chiffres, 0 périmé ;
@@ -1230,7 +1230,7 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - la maison qui porte le carré a un peu plus de marge en bas : sur téléphone, les maisons sont trop étroites pour qu'il tienne à côté des points.
 - **Calcul :** `frontMaisonAntagoniste` du moteur (moteur4/moteur.js), appelée par `millions/theme-koun.js`. C'est un repère d'affichage : verdict, annonces, BTTS et notes ne changent pas.
 - **Exemple 13-13-14-15 :** aucun carré, ni dans le principal ni dans la vérification 13-15-13-13.
-- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
+- **L'application Android** MILLIONS l'a depuis la version 2026-12-11 (26121115), § 43.
 - **Contrôle :** `node outils/verifier_millions_theme.js` recalcule à part les maisons, le côté, l'infobulle et la légende, et vérifie, sur ordinateur et sur téléphone, que le carré reste dans le coin sans couvrir les points, y compris dans la maison d'un pôle (12-6-1-9, 7-16-3-12).
 
 ## 42. ÉTUDE, sous-onglet Fronts : le front de chaque pôle et le marquage (2026-12-11, fichier 1)
@@ -1252,4 +1252,13 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - module partagé `millions/fronts-poles-koun.js` (définitions en tête), recopié avec l'onglet par `python3 outils/millions_etude.py` ;
   - étude écrite : `validation/ETUDE-FRONTS-POLES.md` (`node outils/etude_fronts_poles.js --ecrire`) ; registre FRONTS-POLES-2026-12-11.
 - **Contrôle :** `node outils/verifier_millions_etude.js` compare les 69 essais lus dans la page à ceux de l'outil, sur les mêmes matchs qu'`outils/corpus.js`, et vérifie qu'à 390 px les tableaux dépliés ne font pas défiler la page en largeur.
-- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
+- **L'application Android** MILLIONS l'a depuis la version 2026-12-11 (26121115), § 43.
+
+## 43. Application MILLIONS refaite (2026-12-11, 26121115)
+
+- **Demande du propriétaire :** « Maintenant crée l'application ».
+- `bash android/construire_apk.sh millions` → `android/sortie/millions.apk`, version 2026-12-11 (26121115).
+- **Contient**, en plus de la version 26121108 (§ 39) : l'incapacité de marquage et son contrôle par la vérification (§ 40), le carré rouge dans le thème et dans la vérification (§ 41), la recherche « le front de chaque pôle et le marquage » de l'onglet ÉTUDE (§ 42).
+- **Même clé de signature** (`android/cle/koun.keystore` inchangée ; certificat SHA-256 d40547630515066350d08efc713b1427fb08dd7b8cd9168bb1e147dfdca448f5, le même que la version 26121108) : l'application s'installe par-dessus l'ancienne sans perdre les scores saisis ni les notes. Permission : INTERNET seulement.
+- **Contrôles :** la page chiffrée dans l'APK redonne `millions/1.html` octet pour octet ; `node outils/verifier_securite.js` : 0 écart.
+- Les applications Koun et Koun Simple restent à la version 2026-12-06 (26120601).
