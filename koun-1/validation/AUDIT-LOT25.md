@@ -90,7 +90,7 @@ La correction M11 Conjunctio ne touche qu'un seul match sur notre moteur (9-3-7-
 
 ## 6. Ajouts du lot 25
 
-- **Onglet ▦ ÉTUDE.** Équilibre actif et passif des 16 maisons du thème de repos, en 12 sous-onglets. Il est affiché seulement et ne change pas le moteur.
+- **Onglet ▦ ÉTUDE.** 17 sous-onglets : 16 études (de l'équilibre actif et passif des 16 maisons du thème de repos à l'audit du moteur) et la démarche guidée. Il est affiché seulement et ne change pas le moteur.
 - **Module DÉMARCHE (lot 25).** Lecture guidée en 8 étapes. Il est éteint par défaut (`KOUN_DEMARCHE_ACTIF = false`).
 - **Autres blocs de lecture :**
   - extension de Hadamard ;
@@ -142,3 +142,14 @@ La correction M11 Conjunctio ne touche qu'un seul match sur notre moteur (9-3-7-
    - B4 (179/283) ;
    - la définition du binôme ;
    - lesquels des deux thèmes sont vos lancers, pour les 55 matchs à venir.
+
+## 10. Suite donnée (2026-12-11)
+
+Propriétaire : « Oui, intègre B4 et l'onglet ÉTUDE ».
+
+- **B4 :** dans le verdict, étape `b4` après l'axe angulaire. Résultat : 179 justes sur 283 (dev 92, jv 52, nouveau 35). Détail : `moteur4/MOTEUR4.md`, section B4.
+  - Contrôles : le surveillant (S24) et `outils/verifier_tout.js` (65 536 thèmes, 0 écart).
+  - À trancher : sur deux matchs joués finis 0-0, B4 donne la victoire alors que la somme symétrique (8-7-16-2, S19) ou l'axe angulaire (4-15-8-8, S22) demande l'égalité. Garder l'égalité dans ces cas donnerait 181, mais c'est vu après les scores.
+- **Onglet ÉTUDE :** dans la page MILLIONS, avec ses 16 études. Détail : `validation/FOUILLE-MILLIONS.md` § 36.
+  - Le sous-onglet « Démarche guidée » est laissé de côté : son module, une fois activé, remplace le verdict et le 1N2 de la page.
+- **Pas encore repris :** le module DÉMARCHE, l'unification des noms d'équipes et les 51 nouveaux matchs. La définition du binôme et le choix des lancers restent à votre décision.

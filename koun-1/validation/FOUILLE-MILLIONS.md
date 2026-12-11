@@ -1052,3 +1052,42 @@ Propriétaire : « Crée un bouton qui ouvre une page pour un thème pyramidal (
 - **Fichiers et contrôle :**
   - module `millions/pyramide-koun.js`, recopié par `python3 outils/millions_pyramide.py` (à passer après `outils/millions_theme.py`) ;
   - contrôle : `node outils/verifier_millions_pyramide.js`. Le vérificateur relit les points dessinés et les compare à un calcul indépendant : 40 changements au clic, rechargement, boutons, Retour, 390 et 1400 px.
+
+## 36. Onglet « ▦ ÉTUDE » : les études de la mise à jour « lot 25 » (2026-12-11, fichier 1)
+
+Propriétaire : « Oui, intègre B4 et l'onglet ÉTUDE » (après l'audit `validation/AUDIT-LOT25.md`).
+
+- **Bouton :** « ▦ ÉTUDE », après PYRAMIDE. Sur grand écran, la barre passe à 11 colonnes ; sur petit écran, elle garde 4 colonnes égales (3 rangées). Contrôlée de 320 à 1920 px.
+- **Provenance :** le module « koun-etude » de `MillionsKoun_lot25.html` (travaux des lots 10 à 25, 9 et 10 décembre). Il ne lit que le noyau (`KOUN_NOYAU`) et ne touche pas au verdict.
+- **Note en tête de l'onglet :** les chiffres, les matchs et le « moteur » cités sont ceux de ces travaux ; le verdict de la page reste celui du moteur Koun actuel (bilan sur les matchs joués : onglet STATISTIQUES).
+- **16 sous-onglets :**
+  1. Équilibre ;
+  2. Vérification ;
+  3. Boucles et canaux ;
+  4. Accouplement ;
+  5. Fronts ;
+  6. Décalages ;
+  7. Zones d'ombre ;
+  8. Résultats ;
+  9. Rotation ;
+  10. Filiation ;
+  11. Fonctions des maisons ;
+  12. Fixe × mobile ;
+  13. Lecture complète ;
+  14. Gros écarts ;
+  15. Carré royal ;
+  16. Audit du moteur.
+- **Laissé de côté :** « 17 · Démarche guidée ». Une fois activé, son module (`KOUN_DEMARCHE`) remplace le verdict et le 1N2 de la page.
+- **Fermeture et mémoire :**
+  - FERMER, Échap et le bouton Retour d'Android ferment l'onglet ;
+  - THÈME et ARCHIVES le ferment aussi, et l'ouvrir ferme PYRAMIDE ;
+  - le dernier sous-onglet ouvert est gardé dans le navigateur (`koun_etude_onglet`).
+- **Sécurité :** aucun accès réseau, aucun `eval`.
+- **Fichiers et contrôle :**
+  - module `millions/etude-koun.js`, recopié par `python3 outils/millions_etude.py` (à passer après `outils/millions_pyramide.py`) ;
+  - contrôle : `node outils/verifier_millions_etude.js`. Il vérifie :
+    - les 16 sous-onglets sans erreur ;
+    - les verdicts identiques avant et après l'ouverture ;
+    - la fermeture et la mémoire du sous-onglet ;
+    - l'affichage à 390 et 1400 px ;
+    - aucune requête réseau.

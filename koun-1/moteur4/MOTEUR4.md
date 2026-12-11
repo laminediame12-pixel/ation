@@ -126,3 +126,13 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
 - **Mesure (sans le match lui-même) :** plus / moins de 3,5 juste 175 fois sur 283 (Koun seul 169), plus / moins de 2,5 170 fois (Koun seul 173).
 - **Affichage :** carte « 2,5 BUTS » du fichier 1, contrôlée par le surveillant (S10, lignes `buts` et `butscalc`).
 - **Contrôles :** `node outils/fronts_buts.js` (F6) et `node outils/constantes.js`.
+
+## B4 : pôle bloqué au repos (2026-12-11, dans le verdict)
+
+- **Origine :** règle du propriétaire du 2026-12-09 (travaux « énergie des maisons » de la mise à jour lot 25), intégrée le 2026-12-11 sur sa réponse « Oui, intègre B4 » (`validation/AUDIT-LOT25.md`).
+- **Fonction :** `b4Bloque(L, pole)`. Le pôle de figure g est bloqué quand son antagoniste A = g − 3 est reproduit dans sa maison de repos, MA, par Populus en base (`bases[A] === 16`). C'est le bloqueur « populus » déjà lu, sans l'exception de la figure chez elle.
+- **Étape :** `b4`, juste après `axe-angulaire`. Quand le verdict final est une égalité et qu'un seul des deux pôles est bloqué, l'autre pôle gagne. `V.decision.b4` garde le pôle bloqué, l'antagoniste et l'étape qui avait donné l'égalité (`typeAvant`). La règle joue sur le thème et sur les thèmes dérivés, pas dans les appels de vérification ni de pôles identiques.
+- **Matchs joués :** `B4_OBS` (7 matchs : 4 victoires du pôle libre, 3 nuls, 0 victoire du pôle bloqué), tenu par `outils/constantes.js`. Verdict : 179 justes sur 283 (178 avant) : dev 92, jv 52, nouveau 35.
+- **65 536 thèmes :** 2 245 égalités deviennent des victoires. Elles venaient de la vérification (1 627), de l'axe angulaire (309), de la somme symétrique (207), des pôles bloqués (52) et de n-n (50).
+- **Contrôles :** `node outils/verifier_tout.js` recalcule la condition à part ; le surveillant la contrôle sur chaque thème (S24) ; `node outils/constantes.js` tient `B4_OBS`.
+- **À trancher par le propriétaire :** quand B4 donne la victoire dans un thème où la somme symétrique (S19) ou l'axe angulaire (S22) demande l'égalité, le surveillant le signale. Sur les matchs joués, deux cas, tous deux finis 0-0 : 8-7-16-2 (S19) et 4-15-8-8 (S22, et S17). Si ces deux règles gardaient l'égalité face à B4, le verdict serait de 181 justes sur 283, mais c'est vu après les scores. (Ne pas appliquer B4 aux égalités posées par les étapes somme symétrique et axe angulaire du moteur donnerait 178 : ce n'est pas la même condition.)

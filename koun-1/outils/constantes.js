@@ -6,7 +6,7 @@
 // Depuis le 2026-12-04, tous ces chiffres portent sur les mêmes matchs joués (avant : 80, 117, 126 ou 213 selon la date de la règle). Restent sur leurs
 // propres données : la 2e mi-temps (tous les matchs à mi-temps connue), la parité de l'incident (scores réels où penalty et rouge sont connus) et INCIDENT_OBS
 // (124 matchs à incidents connus, non contrôlé ici ; les 68 matchs du lot n'ont pas d'incidents cherchés).
-// NOUVEAUX_OBS : le verdict sur les matchs nouveaux, joués après le dernier changement des règles du verdict (2026-12-05), affiché avec chaque verdict
+// NOUVEAUX_OBS : le verdict sur les matchs nouveaux, joués après le dernier changement des règles du verdict (2026-12-11, B4), affiché avec chaque verdict
 // (lot 'apres' d'outils/corpus.js, liste APRES). Si une règle du verdict change, ces matchs ne sont plus nouveaux pour elle : les passer dans un lot du réglage
 // et vider la liste APRES jusqu'aux prochains matchs joués (ainsi le 2026-12-05 : les 69 du lot 'nouveau' ont servi à l'axe angulaire du thème des filles).
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), C = require('./corpus.js');
@@ -151,6 +151,10 @@ if (base === 'tous') {
   const nl = { juste: 0, nul: 0, faux: 0, sur: 0 };
   LL.forEach(({ V, r }) => { if (!V.decision.nulLeve) return; nl.sur++; if (r === V.decision.resultat) nl.juste++; else if (r === 'N') nl.nul++; else nl.faux++; });
   ch('NUL_LEVE_OBS', 'propre', OBJ('NUL_LEVE_OBS'), cst('NUL_LEVE_OBS', nl));
+  // B4 (règle du propriétaire du 2026-12-09, intégrée le 2026-12-11 ; moteur : étape « b4 ») : matchs joués où une égalité devient la victoire du pôle non bloqué
+  const b4 = { juste: 0, nul: 0, faux: 0, sur: 0 };
+  LL.forEach(({ V, r }) => { if (!V.decision.b4) return; b4.sur++; if (r === V.decision.resultat) b4.juste++; else if (r === 'N') b4.nul++; else b4.faux++; });
+  ch('B4_OBS', 'propre', OBJ('B4_OBS'), cst('B4_OBS', b4));
   // volume de buts par la disposition des 4 fronts (2026-12-06 ; M.volumeFronts) : buts, buts de chaque équipe, plus de 2,5 / 3,5 et résultats selon le sens
   const fb = {}; ['meme', 'r1', 'binomes', 'r7', 'tous'].forEach(k => fb[k] = { sur: 0, buts: 0, e1: 0, e2: 0, plus25: 0, plus35: 0, v1: 0, nul: 0, v7: 0 });
   LL.forEach(({ L, d, r }) => { const g = d.sc[0] + d.sc[1]; [M.volumeFronts(L).sens, 'tous'].forEach(k => { const o = fb[k]; o.sur++; o.buts += g; o.e1 += d.sc[0]; o.e2 += d.sc[1];

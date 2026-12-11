@@ -3469,6 +3469,13 @@
    "origine": "propriétaire, 2026-12-07 : feuille boucles-pair-impair.html (notation 0 / −), « Étudie les boucles pour booster le moteur dans la précision du verdict »",
    "regle": "Feu · Air = front, Air = boucle (déjà lus par les trois duels) ; lectures testées sur la part libre Eau · Terre des pôles et la boucle : B1 à B8 (outils/boucles_niveaux.js)",
    "mesure": "283 matchs joués : désignations justes 34 % à 38 % (B7 48 % sur 33, B8 24 % sur 42) ; meilleur usage 178 (B7, aucun gain) ; B8 inversée (le pôle le moins ouvert gagne, en même boucle binômes) 22 sur 42 mais 3 sur 10 sur les nouveaux, verdict 172 : à suivre. Étude : validation/ETUDE-BOUCLES-NIVEAUX.md."
+  },
+  {
+   "id": "B4-2026-12-11",
+   "statut": "adoptée dans le verdict : 179 justes sur 283 (178 avant) ; le surveillant la contrôle (S24) et signale ses conflits avec la somme symétrique (S19) et l'axe angulaire (S22)",
+   "origine": "propriétaire, règle du 2026-12-09 (mise à jour « lot 25 », énergie des maisons), intégrée le 2026-12-11 : « Oui, intègre B4 et l'onglet ÉTUDE »",
+   "regle": "le pôle de figure g est bloqué quand son antagoniste A = g − 3 est reproduit dans sa maison de repos MA par Populus en base ; sur une égalité finale, si un seul pôle est bloqué, l'autre gagne",
+   "mesure": "283 matchs joués : 7 cas, 4 victoires du pôle libre, 3 nuls, 0 victoire du pôle bloqué (B4_OBS) ; verdict 179 sur 283 (dev 92, jv 52, nouveau 35) ; 65 536 thèmes : 2 245 égalités deviennent des victoires. À trancher : 8-7-16-2 (S19) et 4-15-8-8 (S22), tous deux 0-0. Contrôles : outils/verifier_tout.js, outils/constantes.js. Audit : validation/AUDIT-LOT25.md."
   }
  ],
  "lectures": [

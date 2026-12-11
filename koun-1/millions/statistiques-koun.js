@@ -19,7 +19,7 @@
   var JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
   var NQ = { assuree: 'assurée', appuyee: 'appuyée', nette: 'nette', contredite: 'contredite', 'terrain-nul': 'terrain de nul', aucun: 'sans qualificatif' };
   var NR = { confirmee: 'confirmée', 'n-n': 'n-n', appel: 'appel', domicile: 'domicile', boucles: 'boucles', 'somme-symetrique': 'somme symétrique', verification: 'vérification', 'nul-leve': 'nul levé',
-    bloques: 'pôles bloqués', marquage: 'marquage', 'contre-boucles': 'contre-boucles', m1m10: 'M1-M10', 'front-direct': 'front direct', 'axe-angulaire': 'axe angulaire', 'poles-identiques': 'pôles identiques' };
+    bloques: 'pôles bloqués', marquage: 'marquage', 'contre-boucles': 'contre-boucles', m1m10: 'M1-M10', 'front-direct': 'front direct', 'axe-angulaire': 'axe angulaire', 'poles-identiques': 'pôles identiques', b4: 'B4' };
   var TYPE_N = { bloques: 'pôles bloqués', contradiction: 'contradiction vérif.', verification: 'vérification', 'somme-symetrique': 'somme symétrique', 'axe-angulaire': 'axe angulaire', 'n-n': 'n-n' };
   var LOTS = { dev: 'réglage', jv: 'jamais vus (26–28/11)', nouveau: 'nouveaux (28/11–4/12)', apres: 'après le dernier changement des règles' };
   var GROUPES = [['p', 'Principaux'], ['b', 'Buts'], ['m', 'Mi-temps'], ['i', 'Incidents']];

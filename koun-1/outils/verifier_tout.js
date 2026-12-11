@@ -3,7 +3,9 @@
 //   mi-temps : seulement des pôles qui marquent ; buts ≥ nombre de pôles qui marquent ; même front : le départage par le front direct ;
 //   migration des pôles sur toute la chaîne des dérivés : maisons fixes, premier pas = principal → vérification, pas et fermeture de la boucle ;
 //   victoire assurée : le qualificatif exactement dans ses deux cas, recalculés sans le code du moteur ;
-//   axe angulaire du thème des filles (règle « → égalité ») et terrain de nul (qualificatif) : recalculés depuis le noyau seul. Usage : node outils/verifier_tout.js
+//   axe angulaire du thème des filles (règle « → égalité ») et terrain de nul (qualificatif) : recalculés depuis le noyau seul ;
+//   B4 (2026-12-11) : une égalité finale seulement quand les deux pôles sont bloqués de la même façon (Populus en base dans la maison de repos de l'antagoniste), et
+//   l'étape « b4 » exactement quand un seul l'est, avec la victoire de l'autre ; recalculé depuis le noyau seul. Usage : node outils/verifier_tout.js
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), err = {}, e = (k, t) => { err[k] = err[k] || { n: 0, ex: t }; err[k].n++; }; let n = 0;
 for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <= 16; c++) for (let d = 1; d <= 16; d++) { const t = [a, b, c, d], s = t.join('-'); n++;
   let L, H; try { L = M.lire(t); H = M.hierarchie(L); M.verdict(L); M.incidentVerdict(L); } catch (x) { e('plantage : ' + x.message, s); continue; }
@@ -12,13 +14,13 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
   // marquage : la règle partout ; seule exception, le vainqueur des boucles différentes marque (imposé)
   for (const [p, q] of [['R1', p1], ['R7', p7]]) { const ok = H[p].marque === q ? !H[p].impose : (p === w && H[p].marque && !q && /imposé par la victoire/.test(H[p].impose || '')); if (!ok) e('marquage remplacé hors de l\'exception des boucles différentes', s); }
   // décision : boucles différentes → la règle du propriétaire (sauf égalité, ou indice à −2 ou moins contre son vainqueur : l'autre pôle) ; même boucle → un seul pôle marque, il gagne
-  if (BD.domaine) { if (H.decision !== 'N' && w !== BD.gagnant && !V.decision.contreBoucles) e('boucles différentes : la décision n\'est pas celle de la règle', s);
+  if (BD.domaine) { if (H.decision !== 'N' && w !== BD.gagnant && !V.decision.contreBoucles && !V.decision.b4) e('boucles différentes : la décision n\'est pas celle de la règle', s);
     if (V.decision.contreBoucles && ((BD.gagnant === 'R1' ? 1 : -1) * M.victoireConvergence(L).score > -2 || w === BD.gagnant)) e('indice contre les boucles sans indice à −2 contre le vainqueur des boucles', s); if (w && !H[w].marque) e('boucles différentes : le vainqueur ne marque pas', s); }
-  else if (p1 !== p7 && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique' && V.decision.type !== 'axe-angulaire' && !V.decision.polesIdentiques && !V.decision.frontDirect && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
+  else if (p1 !== p7 && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique' && V.decision.type !== 'axe-angulaire' && !V.decision.polesIdentiques && !V.decision.frontDirect && !V.decision.b4 && H.decision !== (p1 && !M.marquePole(L, 'R1').positions.m11 ? '1' : p1 ? '2' : '1')) e('même boucle : un seul pôle marque, la règle corrigée n\'est pas appliquée', s);
   if (H.decision === 'N' && !V.egalite.oui && V.decision.type !== 'bloques' && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique' && V.decision.type !== 'axe-angulaire') e('égalité annoncée sans la condition d\'égalité', s);
   // somme symétrique M10/M11 du thème double (2026-11-29) : base de M11 qui reprend M10 dans le thème somme → jamais R7, sauf départage du même front ou pôles identiques
   { const SS = M.sommeSymetrique(L), gS = V.decision.frontDirect || V.decision.polesIdentiques || (V.departageFront && V.departageFront.gagnant === '2');
-    if (SS.cote === 'base' && V.decision.resultat === '2' && !gS) e('somme symétrique : la base de M11 reprend M10, mais victoire de R7', s);
+    if (SS.cote === 'base' && V.decision.resultat === '2' && !gS && !V.decision.b4) e('somme symétrique : la base de M11 reprend M10, mais victoire de R7', s);
     if (V.decision.type === 'somme-symetrique' && (SS.cote !== 'base' || V.decision.avant !== '2')) e('égalité « somme symétrique » sans sa condition', s); }
   // victoire confirmée (2026-11-28, renforcée puis affinée) : exactement quand la chaîne est en cycle de 2 ou de 4, qu'aucun thème du cycle n'annonce le perdant et que la vérification elle-même ne l'annonce pas
   { const cf = !!(V.verification && (V.verification.cycle === 2 || V.verification.cycle === 4) && V.decision.resultat !== 'N' && !V.verification.verdictsCycle.includes(V.decision.resultat === '1' ? '2' : '1') && V.verification.decision !== (V.decision.resultat === '1' ? '2' : '1')); if (cf !== !!V.decision.confirmee) e('victoire confirmée hors de sa condition', s); }
@@ -33,10 +35,10 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
     const tT = p => { const f = L[p].figure, h = L[p].maison, a = K.niveaux(f)[3], b = K.niveaux(h)[3]; return f === h ? 'chez' : a !== b ? 'bloquee' : a === 1 ? 'activee' : 'saturee'; },
       leve = !!(cond && tT('R1') !== tT('R7') && M.lectureResultantes(L).resultat === X.avant), aLeve = V.etapes.some(x => x.etape === 'nul-leve');
     if (leve !== aLeve) e('nul levé : l\'étape ne suit pas sa condition', s);
-    if (cond && V.decision.resultat !== 'N' && !V.decision.frontDirect && !aLeve) e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
+    if (cond && V.decision.resultat !== 'N' && !V.decision.frontDirect && !aLeve && !V.decision.b4) e('condition de l\'égalité « vérification » remplie, mais pas d\'égalité', s); }
   // égalité « pôles bloqués » (2026-11-27) : hors boucles différentes, aucun pôle ne marque et les deux pôles sont bloqués
   if (V.decision.type === 'bloques' && (BD.domaine || p1 || p7 || !M.blocages(L, 'R1').length || !M.blocages(L, 'R7').length)) e('égalité « pôles bloqués » sans sa condition', s);
-  if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N' && !V.decision.frontDirect) e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
+  if (!BD.domaine && !p1 && !p7 && M.blocages(L, 'R1').length && M.blocages(L, 'R7').length && H.decision !== 'N' && !V.decision.frontDirect && !V.decision.b4) e('les deux pôles bloqués sans marquer, mais pas d\'égalité', s);
   if (H.decision === 'N' && p1 !== p7 && V.decision.type !== 'verification' && V.decision.type !== 'somme-symetrique' && V.decision.type !== 'axe-angulaire') e('égalité alors qu\'un seul pôle marque', s);
   // départage du même front (2026-11-28) : R1 et R7 dans le même front, l'un a plus de points (figure chez elle, front direct chez lui) → il gagne ; jamais hors du même front
   { const mf = L.R1.front === L.R7.front, b = L.theme.bases, pt = p => { const g = L[p].figure, fd = ((g + 3) % 16) + 1; return (b[g] === g ? 1 : 0) + (b[fd] === fd ? 1 : 0); }, w = mf && pt('R1') !== pt('R7') ? (pt('R1') > pt('R7') ? '1' : '2') : null;
@@ -66,9 +68,15 @@ for (let a = 1; a <= 16; a++) for (let b = 1; b <= 16; b++) for (let c = 1; c <=
     const B = bz(t), F = bz([B[5], B[6], B[7], B[8]]), Vp = bz([B[1], B[4], B[7], B[10]]), VF = bz([F[1], F[4], F[7], F[10]]), d = V.decision;
     const cas = rl(r7(B), r7(F)) === 3 && (rl(r7(Vp), r7(VF)) === 1 || rl(B[10], F[10]) === 0), garde = d.verrouille || d.polesIdentiques || d.frontDirect || (V.departageFront && V.departageFront.gagnant === d.resultat) || !!d.assuree;
     if (cas !== !!(V.axeAngulaire && V.axeAngulaire.oui)) e('axe angulaire : le cas du moteur ne suit pas sa condition', s);
-    if (cas && d.resultat !== 'N' && !garde) e('axe angulaire : cas de l\'axe, victoire sans règle qui la garde', s);
+    if (cas && d.resultat !== 'N' && !garde && !d.b4) e('axe angulaire : cas de l\'axe, victoire sans règle qui la garde', s);
     if (d.type === 'axe-angulaire' && (!cas || !d.avant || d.avant === 'N')) e('égalité « axe angulaire » sans sa condition', s);
-    if (V.etapes.some(x => x.etape === 'axe-angulaire') !== (d.type === 'axe-angulaire')) e('axe angulaire : étape de la trace sans l\'égalité de l\'axe', s); }
+    if (V.etapes.some(x => x.etape === 'axe-angulaire') !== (d.type === 'axe-angulaire' || !!(d.b4 && d.b4.typeAvant === 'axe-angulaire'))) e('axe angulaire : étape de la trace sans l\'égalité de l\'axe', s); }
+  // B4 (2026-12-11) : recalculé ici depuis le noyau seul — le pôle de figure g est bloqué quand Populus est en base dans la maison g − 3 (son antagoniste,
+  // reproduit au repos) ; l'égalité finale n'est possible que si les deux pôles sont dans le même état, et l'étape « b4 » change une égalité en victoire du pôle libre
+  { const B = K.construire(t).bases, bq = p => B[((L[p].figure - 4) % 16 + 16) % 16 + 1] === 16, q1 = bq('R1'), q7 = bq('R7'), iB = V.etapes.findIndex(x => x.etape === 'b4'), d = V.decision;
+    if (d.resultat === 'N' && q1 !== q7) e('B4 : égalité alors qu\'un seul pôle est bloqué', s);
+    if (iB >= 0 && (q1 === q7 || V.etapes[iB].avant !== 'N' || V.etapes[iB].resultat !== (q1 ? '2' : '1') || d.resultat !== V.etapes[iB].resultat || !d.b4)) e('B4 : étape sans sa condition ou sans la victoire du pôle libre', s);
+    if (!!d.b4 !== (iB >= 0)) e('B4 : décision et trace en désaccord', s); }
   // terrain de nul (2026-12-05, qualificatif) : recalculé ici depuis le noyau — aucun niveau simple à la fois dans M13 et dans M14 ; sur toute décision ; jamais une étape qui décide
   { const B = K.construire(t).bases, q = [0, 1, 2, 3].filter(l => K.niveaux(B[13])[l] === 1 && K.niveaux(B[14])[l] === 1).length;
     if (!!V.decision.terrainNul !== (q === 0)) e('terrain de nul : le qualificatif ne suit pas sa condition', s);

@@ -4,8 +4,9 @@
 // validation/resultats-2026-12-04.json) = 282, + le thème 11-14-10-8, 2-1 (score donné par le propriétaire le 6/12, équipes et date à préciser,
 // validation/resultats-2026-12-06.json) = 283. Un même thème n'est compté qu'une fois (le premier lu).
 // lot : 'dev' (126 premiers), 'jv' (jamais vus, 26/11 au 28/11), 'nouveau' (joués du 28/11 au 4/12, après le changement des règles du verdict du
-// 2026-11-29 ; ils ont servi au réglage du 2026-12-05, l'axe angulaire du thème des filles ; 11-14-10-8 a servi au réglage du 2026-12-06, le nul levé), 'apres' (joués après le dernier changement des règles du verdict,
-// le 2026-12-05 : les seuls qui n'ont servi à aucun réglage ; fichiers de la liste APRES, vide tant qu'aucun match n'a été joué depuis).
+// 2026-11-29 ; ils ont servi au réglage du 2026-12-05, l'axe angulaire du thème des filles ; 11-14-10-8 a servi au réglage du 2026-12-06, le nul levé ; les 283 ont jugé B4,
+// intégrée le 2026-12-11), 'apres' (joués après le dernier changement des règles du verdict, le 2026-12-11 (B4) : les seuls qui n'ont servi à aucun réglage ; fichiers de
+// la liste APRES, vide tant qu'aucun match n'a été joué depuis).
 // Usage : const C = require('./corpus.js'); C.matchs() → 283 ; C.matchs({ nouveaux: false }) → les 213 du réglage.
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));

@@ -13,7 +13,7 @@
 //   B6  pôle dont la RÉSULTANTE est la plus ouverte (nombre de 0 sur les 4 niveaux) ;
 //   B7  même front (Feu · Air identiques) : le pôle le plus ouvert en Eau · Terre (B1 restreinte au duel 2, où Feu · Air ne départagent rien) ;
 //   B8  même boucle, fronts binômes : le pôle le plus ouvert en Eau · Terre (B1 restreinte au duel 1).
-// Pour chaque lecture : désignations justes / nul / fausses, par lot ; puis trois usages, comparés au verdict actuel (178 sur 283) :
+// Pour chaque lecture : désignations justes / nul / fausses, par lot ; puis trois usages, comparés au verdict du moteur (178 sur 283 le 2026-12-07, 179 depuis B4 le 2026-12-11) :
 //   U1 remplace le verdict partout où elle désigne ; U2 tranche seulement les égalités du moteur ; U3 change en égalité une victoire qu'elle contredit.
 // Une lecture n'entre dans le moteur que si un usage fait mieux que 178 ET ne recule dans aucun des trois lots.
 // Usage : node outils/boucles_niveaux.js
