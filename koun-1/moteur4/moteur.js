@@ -36,9 +36,12 @@
     return { ecartBase: eb, ecartRes: er, equilibre: eb + er === 0 };
   }
   // FI-5 : binôme de M1 en maison angulaire ; somme de l'axe angulaire présente (son emplacement est ignoré) ; somme 3-5-11-15 présente ; figure du jour présente (si jour donné).
+  // Propriétaire, 2026-12-11 : « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. »
+  // Une maison angulaire (1, 4, 7, 10) doit le porter, en base ou en résultante ; 3-5-11-15 ne la remplace pas.
   // criteres (2026-12-04, pour l'affichage) : pour chaque critère, la figure, ses maisons (base ou résultante) et celles qui sont dans l'axe angulaire ou en 3-5-11-15.
-  // Propriétaire : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour le binôme de M1 et la somme de l'axe angulaire, « dans cet axe-là ou axe
-  // angulaire » pour la somme 3-5-11-15 (adequate). La place adéquate est montrée ; elle ne change pas la validation ci-dessus.
+  // Propriétaire, 2026-12-04 : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour la somme de l'axe angulaire, « dans cet axe-là ou axe
+  // angulaire » pour la somme 3-5-11-15 (adequate) ; pour le binôme de M1, seule la maison angulaire compte (2026-12-11). La place adéquate est montrée ;
+  // elle ne change pas la validation ci-dessus.
   var FIGURE_DU_JOUR = [[12], [16, 5], [1, 7], [11], [15, 3], [6, 3], [10, 8]], AXE_ANGULAIRE = [1, 4, 7, 10], AXE_3_5_11_15 = [3, 5, 11, 15];
   function fiabilite(L, jour) {
     var ANG = AXE_ANGULAIRE, Q = AXE_3_5_11_15, T = L.theme.bases;
@@ -58,7 +61,7 @@
     var cr = [{ id: 'binome', nom: 'binôme de M1', regle: 'en maison angulaire', figures: [place(bin)], ok: c[0] },
       { id: 'sommeAngulaire', nom: 'somme de l\'axe angulaire (M1+M4+M7+M10)', regle: 'présente', figures: [place(sa)], ok: c[1] },
       { id: 'somme3_5_11_15', nom: 'somme de 3-5-11-15 (M3+M5+M11+M15)', regle: 'présente', figures: [place(sq)], ok: c[2] }];
-    cr.forEach(function (x) { var p = x.figures[0]; x.adequate = p.angulaire.length + p.axe3_5_11_15.length > 0; });
+    cr.forEach(function (x) { var p = x.figures[0]; x.adequate = x.id === 'binome' ? p.angulaire.length > 0 : p.angulaire.length + p.axe3_5_11_15.length > 0; });
     if (aJour) cr.push({ id: 'jour', nom: 'figure du jour', regle: 'présente', jour: jour, figures: FIGURE_DU_JOUR[jour].map(place), ok: c[3] });
     return { niveau: n, total: c.length, valide: n === c.length, criteres: cr };
   }

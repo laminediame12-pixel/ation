@@ -2,6 +2,8 @@
 # « La validation du thème prend celle de koun pour le fichier 1 : figure du jour ; binôme de M1 (présence plus adéquate en axe angulaire ou en 3-5-11-15) ;
 #   figure somme de l'axe angulaire (présence plus adéquate en axe angulaire ou 3-5-11-15) ; figure somme de 3-5-11-15 (présence plus adéquate dans cet axe-là
 #   ou axe angulaire) ».
+# Propriétaire, 2026-12-11 : « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. »
+#   Le panneau montre la maison angulaire exigée pour le binôme ; la « présence plus adéquate » ne reste que pour les deux sommes.
 # 1) Recopie millions/validation-koun.js dans un bloc de script placé après le moteur Koun et la fenêtre THÈME (outils/millions_verdict.py doit être passé avant).
 #    Relancer l'outil après une mise à jour du module remplace le bloc.
 # 2) Retouches de la page (texte exact ; déjà faite → ignorée ; sinon le texte d'origine doit être présent une seule fois) :

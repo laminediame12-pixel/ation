@@ -2,12 +2,14 @@
    Propriétaire, 2026-12-04 : « La validation du thème prend celle de koun pour le fichier 1 : figure du jour ; binôme de M1 (présence plus adéquate en axe
    angulaire ou en 3-5-11-15) ; figure somme de l'axe angulaire (présence plus adéquate en axe angulaire ou 3-5-11-15) ; figure somme de 3-5-11-15 (présence
    plus adéquate dans cet axe-là ou axe angulaire) ».
+   Propriétaire, 2026-12-11 : « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. »
    · La validation est celle du moteur Koun (KOUN4.fiabilite, FI-5), la même que dans koun.html et que pour les lots de l'archive : binôme de M1 en maison
      angulaire, somme de l'axe angulaire présente, somme de 3-5-11-15 présente, figure du jour présente quand la date est saisie (jour de la semaine de la date,
      figures du jour de Koun). Sans date, la figure du jour n'est pas vérifiée, comme dans koun.html.
    · Une figure est présente si elle est en base ou en résultante dans une des 16 maisons.
-   · Le panneau VALIDATION DU THÈME montre, pour chaque critère, la figure, ses maisons, et si sa présence est à la place que le propriétaire juge la plus
-     adéquate (axe angulaire ou 3-5-11-15). Cette place est montrée ; elle ne change pas la validation de Koun.
+   · Le panneau VALIDATION DU THÈME montre, pour chaque critère, la figure et ses maisons. Pour les deux sommes, il montre aussi si leur présence est à la
+     place que le propriétaire juge la plus adéquate (axe angulaire ou 3-5-11-15) ; cette place ne change pas la validation de Koun. Pour le binôme de M1, il
+     montre la maison angulaire exigée : 3-5-11-15 ne la remplace pas (2026-12-11).
    · verifyTheme16, la validation de la page, renvoie ce résultat avec les champs que la page lit (ok, complete, invalid, axes, validation, validationRules) :
      publication du verdict, tirage 4D, statut du haut, archive. L'ancienne validation MILLIONS reste dans la page sous le nom verifyTheme16Millions, inutilisée.
    Recopié dans 1.html par outils/millions_validation.py, après le moteur Koun. */
@@ -75,8 +77,13 @@
     if (!p.maisons.length) return '';
     if (c.id === 'somme3_5_11_15') { if (q.length) o.push(q.join(', ') + ' (3-5-11-15)'); if (a.length) o.push(a.join(', ') + ' (angulaire)'); }
     else { if (a.length) o.push(a.join(', ') + ' (angulaire)'); if (q.length) o.push(q.join(', ') + ' (3-5-11-15)'); }
-    var note = c.id === 'binome' && !c.ok && q.length ? ' · la validation Koun demande la maison angulaire' : '';
-    return '<div class="kv-a">présence plus adéquate (' + axes + ') : ' + (o.length ? '<b style="color:' + VERT + '">✓ ' + o.join(' · ') + '</b>' : '<span>— hors de ces axes</span>') + note + '</div>';
+    return '<div class="kv-a">présence plus adéquate (' + axes + ') : ' + (o.length ? '<b style="color:' + VERT + '">✓ ' + o.join(' · ') + '</b>' : '<span>— hors de ces axes</span>') + '</div>';
+  }
+  // binôme de M1 : la maison angulaire est exigée (propriétaire, 2026-12-11) ; 3-5-11-15 ne la remplace pas
+  function exigee(c) {
+    var p = c.figures[0], a = p.angulaire.map(function (h) { return 'M' + h; });
+    if (!p.maisons.length) return '';
+    return '<div class="kv-a">maison angulaire exigée (1, 4, 7, 10) : ' + (a.length ? '<b style="color:' + VERT + '">✓ ' + a.join(', ') + '</b>' : '<b style="color:' + ROUGE + '">✗ aucune</b>') + '</div>';
   }
   root.kounValidationHTML = function (integrity) {
     var k = integrity && integrity.koun;
@@ -93,7 +100,7 @@
     }
     var b = c.binome.figures[0];
     h += ligne('BINÔME DE M1', esc(K.nom(b.figure)) + (b.maisons.length ? ' · ' + esc(lieux(b)) : ''),
-      c.binome.ok ? '✓ EN MAISON ANGULAIRE' : b.maisons.length ? '✗ HORS MAISON ANGULAIRE' : '✗ ABSENT', c.binome.ok ? VERT : ROUGE) + adequation(c.binome, 'axe angulaire ou 3-5-11-15');
+      c.binome.ok ? '✓ EN MAISON ANGULAIRE' : b.maisons.length ? '✗ HORS MAISON ANGULAIRE' : '✗ ABSENT', c.binome.ok ? VERT : ROUGE) + exigee(c.binome);
     [['sommeAngulaire', 'SOMME DE L’AXE ANGULAIRE', 'M1+M4+M7+M10', 'axe angulaire ou 3-5-11-15'], ['somme3_5_11_15', 'SOMME DE 3-5-11-15', 'M3+M5+M11+M15', '3-5-11-15 ou axe angulaire']].forEach(function (s) {
       var x = c[s[0]], p = x.figures[0];
       h += ligne(s[1], s[2] + ' = ' + esc(K.nom(p.figure)) + (p.maisons.length ? ' · ' + esc(lieux(p)) : ''), x.ok ? '✓ PRÉSENTE' : '✗ ABSENTE', x.ok ? VERT : ROUGE) + adequation(x, s[3]);

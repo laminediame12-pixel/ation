@@ -281,15 +281,16 @@ Propriétaire : « La validation du thème prend celle de koun pour le fichier 1
 | Critère | Règle de Koun (valide si tous sont remplis) |
 |---|---|
 | Figure du jour | présente (base ou résultante), quand la date est saisie ; sans date, non vérifiée, comme dans koun.html ; le tirage 4D exige la date |
-| Binôme de M1 | en maison angulaire (1, 4, 7, 10) |
+| Binôme de M1 | impérativement en maison angulaire (1, 4, 7, 10), en base ou en résultante ; 3-5-11-15 ne compte pas (propriétaire, 2026-12-11) |
 | Somme de l'axe angulaire (M1+M4+M7+M10) | présente dans le thème |
 | Somme de 3-5-11-15 (M3+M5+M11+M15) | présente dans le thème |
 
-- **Panneau VALIDATION DU THÈME :** les quatre critères avec la figure, ses maisons (B base, R résultante), le résultat, puis pour le binôme et les deux sommes la « présence plus adéquate » : maisons de la figure dans l'axe angulaire et dans 3-5-11-15 (3-5-11-15 d'abord pour sa propre somme). Cette place est montrée ; elle ne change pas la validation de Koun.
+- **Panneau VALIDATION DU THÈME :** les quatre critères avec la figure, ses maisons (B base, R résultante), le résultat, puis pour les deux sommes la « présence plus adéquate » : maisons de la figure dans l'axe angulaire et dans 3-5-11-15 (3-5-11-15 d'abord pour sa propre somme). Cette place est montrée ; elle ne change pas la validation de Koun. Pour le binôme de M1, le panneau montre la « maison angulaire exigée » (depuis le 2026-12-11 ; avant, il proposait aussi 3-5-11-15).
 - **Statut d'un thème refusé :** les raisons de Koun, par exemple « binôme de M1 (Via) absent » ou « binôme de M1 (…) hors des maisons angulaires (B M3) ».
 - **L'ancienne validation MILLIONS** (axe du verdict ∧ (succédent ∨ cadent) ∧ binôme ∧ figure planétaire du jour) reste dans la page sous le nom verifyTheme16Millions, inutilisée.
 - **Sur les 281 thèmes joués** (avec leur date quand elle est connue) : la page valide 255 thèmes ; l'ancienne validation en validait 139. 128 thèmes sont validés en plus, 12 ne le sont plus.
 - **Sur les 65 536 thèmes, avec chacun des 7 jours :** FI-5 valide 25,5 % des cas (26,4 % sans la figure du jour). Le binôme de M1 est hors des maisons angulaires dans 52,3 % des thèmes. Si le binôme en 3-5-11-15 validait aussi, la part valide passerait à 47,1 %. Ce n'est pas la règle de Koun, et la page ne l'applique pas : la question est posée au propriétaire.
+- **Réponse du propriétaire (2026-12-11) :** « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. » La règle de Koun reste donc la seule : 3-5-11-15 ne valide pas le binôme. Aucun thème ne change de validation ; seul le panneau change.
 
 **Maisons de calcul : somme des figures (fenêtre THÈME, sous les figures absentes).** C'est l'outil de koun.html, avec le même calcul et les mêmes textes, appliqué au thème affiché (le principal, un dérivé, ou le principal dans la vue superposée) :
 

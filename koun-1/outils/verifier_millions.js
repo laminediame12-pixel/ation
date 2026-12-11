@@ -5,7 +5,7 @@
 //   · la validation FI-5 affichée à celle du moteur ;
 //   · la validation de la page (validation Koun, millions/validation-koun.js) : thème validé = FI-5 du moteur avec le jour de la date ; critères de la page
 //     = critères du moteur ; panneau VALIDATION DU THÈME (figure du jour, binôme de M1, sommes de l'axe angulaire et de 3-5-11-15, maisons de chaque figure,
-//     place la plus adéquate, résultat) et statut du haut tels que le moteur les donne.
+//     maison angulaire exigée du binôme, place la plus adéquate des deux sommes, résultat) et statut du haut tels que le moteur les donne.
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions.js
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
 const R = path.join(__dirname, '..'), N = require('../moteur3/noyau.js'), M = require('../moteur4/moteur.js');
@@ -29,8 +29,9 @@ function panneauAttendu(fi, j) {
   l.push(['BINÔME DE M1 · ' + nom(b.figure) + (b.maisons.length ? ' · ' + lieux(b) : ''), c.binome.ok ? '✓ EN MAISON ANGULAIRE' : b.maisons.length ? '✗ HORS MAISON ANGULAIRE' : '✗ ABSENT']);
   const ad = (x, axes, q1) => { const p = x.figures[0]; if (!p.maisons.length) return; const A = p.angulaire.map(h => 'M' + h).join(', '), Q = p.axe3_5_11_15.map(h => 'M' + h).join(', '), o = [];
     const pa = A ? A + ' (angulaire)' : '', pq = Q ? Q + ' (3-5-11-15)' : ''; (q1 ? [pq, pa] : [pa, pq]).forEach(t => { if (t) o.push(t); });
-    a.push('présence plus adéquate (' + axes + ') : ' + (o.length ? '✓ ' + o.join(' · ') : '— hors de ces axes') + (x.id === 'binome' && !x.ok && Q ? ' · la validation Koun demande la maison angulaire' : '')); };
-  ad(c.binome, 'axe angulaire ou 3-5-11-15', false);
+    a.push('présence plus adéquate (' + axes + ') : ' + (o.length ? '✓ ' + o.join(' · ') : '— hors de ces axes')); };
+  // binôme de M1 : maison angulaire exigée (propriétaire, 2026-12-11), 3-5-11-15 ne la remplace pas
+  if (b.maisons.length) a.push('maison angulaire exigée (1, 4, 7, 10) : ' + (b.angulaire.length ? '✓ ' + b.angulaire.map(h => 'M' + h).join(', ') : '✗ aucune'));
   [['sommeAngulaire', 'SOMME DE L’AXE ANGULAIRE', 'M1+M4+M7+M10', 'axe angulaire ou 3-5-11-15', false], ['somme3_5_11_15', 'SOMME DE 3-5-11-15', 'M3+M5+M11+M15', '3-5-11-15 ou axe angulaire', true]].forEach(z => {
     const x = c[z[0]], p = x.figures[0]; l.push([z[1] + ' · ' + z[2] + ' = ' + nom(p.figure) + (p.maisons.length ? ' · ' + lieux(p) : ''), x.ok ? '✓ PRÉSENTE' : '✗ ABSENTE']); ad(x, z[3], z[4]); });
   return { titre: 'VALIDATION DU THÈME · KOUN (FI-5) · ' + fi.niveau + '/' + fi.total + ' CRITÈRES', lignes: l, adequation: a, fin: fi.valide ? '✓ THÈME VALIDÉ' : '✗ THÈME NON VALIDÉ' };
