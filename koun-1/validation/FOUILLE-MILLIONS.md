@@ -1210,3 +1210,17 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - `node outils/constantes.js` : 43 chiffres, 0 périmé ;
   - `node outils/verifier_affichage.js` : le texte dans koun.html exactement quand le moteur le donne ;
   - suite MILLIONS (verdict, archive, surveillant, statistiques, ÉTUDE, NOTE, barre, pyramide, thème, carré, résultante), `verifier_tout`, `verifier_koun_simple` : 0 écart.
+
+## 41. Carré rouge : front direct d'un pôle dans la maison de son antagoniste (2026-12-11, fichier 1)
+
+- **Demande du propriétaire :** « Dans le thème dans une maison antagoniste plus le front direct d'un pôle se trouve dans maison mets en bas au coin de la maison un petit carré rouge toute rouge de même dans la vérification ».
+- **Lecture retenue :** le front direct F = g + 4 d'un pôle (figure g) est posé, en base ou en résultante, dans la maison de son antagoniste, M(F − 3), comme le 💔. Exemple de Rome – Monza (lecture du propriétaire du 2026-12-06) : dans la vérification 3-16-2-7, Rubeus, front direct de R7 (Caput Draconis), est en base de M4, la maison d'Albus.
+- **Fenêtre ◈ THÈME :**
+  - vue principale : carré rouge en bas à gauche de la maison ;
+  - D1 (la vérification) : carré rouge en bas à droite, infobulle « vérification · … » ;
+  - autres dérivés et superposition : pas de carré ;
+  - légende sous la pyramide quand un carré est possible.
+- **Calcul :** `frontMaisonAntagoniste` du moteur (moteur4/moteur.js), appelée par `millions/theme-koun.js`. C'est un repère d'affichage : verdict, annonces, BTTS et notes ne changent pas.
+- **Exemple 13-13-14-15 :** aucun carré, ni dans le principal ni dans la vérification 13-15-13-13.
+- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
+- **Contrôle :** `node outils/verifier_millions_theme.js` recalcule à part les maisons, le côté, l'infobulle et la légende, et vérifie que le carré reste dans le coin sans couvrir les points.

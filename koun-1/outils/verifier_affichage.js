@@ -7,6 +7,8 @@
 //   le badge « ≈ Terrain de nul » (2026-12-05) exactement quand le moteur le donne, et l'égalité « axe angulaire » (2026-12-05) ;
 //   les explications du marquage : la fréquence observée du niveau, et le signal « marquage fragile » exactement quand le moteur le donne ;
 //   l'incapacité de marquage (2026-12-11, en observation) : son texte exactement quand le moteur la donne (front direct et miroir absents du thème) ;
+//   le petit carré rouge de la pyramide (2026-12-11) : la maison M(F − 3) où le front direct F = g + 4 d'un pôle est posé (base, ou résultante hors M16),
+//   recalculée ici, avec son infobulle ; aucun carré dans la vue « thème somme » ; quatrième passe, vue double : ceux de la vérification, en bas à droite ;
 //   pour les 40 premiers thèmes, les « Maisons de calcul » : l'implication de chaque combinaison de la liste et ses remarques en rouge ;
 //   et la pyramide : base et résultante de chaque maison (lues dans les points) et les maisons de R1 et R7 ;
 //   la migration des pôles sous la pyramide (2026-12-05) : pour R1 et R7, maison, migration, « immobile », figures et fronts dans le thème principal et
@@ -17,6 +19,17 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), SV = require('../moteur4/surveillant.js');
 const MIG = ['même front', 'front prédateur', 'front protecteur', 'front proie'], NUM = {}; for (let f = 1; f <= 16; f++) NUM[K.niveaux(f).join()] = f;
 const lire = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8'));
+// Carré rouge (2026-12-11), recalculé ici : pour chaque pôle de figure g, son front direct F = g + 4 dans la maison de son antagoniste M(F − 3), en base,
+// ou en résultante hors M16 ; une maison peut porter les deux pôles (même front direct).
+function antaAttendu(Ls) { const m = new Map();
+  ['R1', 'R7'].forEach(q => { const g = Ls[q].figure, F = (g + 3) % 16 + 1, A = (F + 12) % 16 + 1, couche = Ls.theme.bases[A] === F ? 'base' : A < 16 && Ls.theme.resultantes[A] === F ? 'résultante' : null; if (!couche) return;
+    const e = m.get(A) || { h: A, poles: [], textes: [] }; e.poles.push(q); e.textes.push('front direct de ' + q + ' (' + K.nom(g) + ') : ' + K.nom(F) + ' en ' + couche + ' de M' + A); m.set(A, e); });
+  return [...m.values()].sort((a, b) => a.h - b.h); }
+// Le coin se mesure au bord intérieur de la maison : la bordure des maisons des pôles est plus épaisse (3 px au lieu de 2).
+const lireCarres = () => [...document.querySelectorAll('#py .ht .sq')].map(x => { const c = x.closest('.ht'), a = x.getBoundingClientRect(), z0 = c.getBoundingClientRect(), s = getComputedStyle(c), pr = x.classList.contains('sqp');
+  const z = { top: z0.top + parseFloat(s.borderTopWidth), left: z0.left + parseFloat(s.borderLeftWidth), right: z0.right - parseFloat(s.borderRightWidth), bottom: z0.bottom - parseFloat(s.borderBottomWidth) };
+  return { h: +c.dataset.h, c: pr ? 'p' : x.classList.contains('sqv') ? 'v' : '?', vis: getComputedStyle(x).display !== 'none' && a.width > 0, p: x.dataset.anta || '', t: x.title,
+    coin: a.top >= z.top && a.left >= z.left - 0.5 && a.right <= z.right + 0.5 && a.bottom <= z.bottom + 0.5 && z.bottom - a.bottom <= 4 && (pr ? a.left - z.left <= 4 : z.right - a.right <= 4) }; }).sort((a, b) => a.h - b.h || (a.c < b.c ? -1 : 1));
 // Migration des pôles sur toute la chaîne, recalculée ici : chaîne des dérivés (mères M1, M4, M7, M10 du précédent) jusqu'au retour ; pour chaque thème, figure et
 // front de R1 et de R7, migration depuis le thème précédent (« immobile » si la figure ne change pas) et relation des deux pôles ; puis la fermeture de la boucle.
 const DUEL = ['même front', 'R7 attaque R1', 'fronts binômes', 'R1 attaque R7'];
@@ -44,6 +57,9 @@ for (let i = 0; i < 100; i++) T.add([0, 1, 2, 3].map(() => 1 + Math.floor(Math.r
     [['R1', aff.m1s], ['R7', aff.m7s]].forEach(([q, s]) => { const P = H[q].propre; veut(q + ' : fréquence observée', s.includes(' · observé : ' + P.obs.oui + ' pôles sur ' + P.obs.sur + ' ont marqué dans ce cas'), true);
       veut(q + ' : marquage fragile', P.fragile ? s.includes(P.fragile.texte) : !s.includes('marquage fragile'), true);
       veut(q + ' : incapacité de marquage', H[q].incapacite ? s.includes(' · ' + H[q].incapacite.texte) : !s.includes('incapacité de marquage'), true); });
+    { const sq = await p.evaluate('(' + lireCarres.toString() + ')()'), att = somme ? [] : antaAttendu(LL);
+      veut('carrés rouges (front direct dans la maison antagoniste)', sq.map(x => 'M' + x.h + x.c + (x.vis ? '' : ' caché') + (x.coin ? '' : ' hors du coin') + ' ' + x.p).join(', '), att.map(x => 'M' + x.h + 'p ' + x.poles.join(' ')).join(', '));
+      sq.forEach(x => { const a = att.find(y => y.h === x.h); if (a) veut('infobulle du carré rouge M' + x.h, a.textes.every(t => x.t.includes(t)) && !x.t.startsWith('vérification'), true); }); }
     if (k <= 40) { const cells = await p.evaluate(() => [...document.querySelectorAll('#py .ht')].map(c => { const lv = pt => pt ? [...pt.querySelectorAll(':scope > i')].map(i => i.querySelectorAll('b').length).join() : null;
         return { h: +c.getAttribute('data-h'), b: lv(c.querySelector(':scope > .dd > .pt')), r: lv(c.querySelector(':scope > .rs > .dd > .pt')), p1: c.classList.contains('p1'), p7: c.classList.contains('p7') }; }));
       veut('pyramide : nombre de maisons', cells.length, 16); cells.forEach(c => { veut('pyramide M' + c.h + ' base', NUM[c.b], LL.theme.bases[c.h]); veut('pyramide M' + c.h + ' résultante', NUM[c.r], c.h === 16 ? LL.theme.bases[16] : LL.theme.resultantes[c.h]); veut('pyramide M' + c.h + ' pôles', (c.p1 ? 'R1' : '') + (c.p7 ? 'R7' : ''), (LL.R1.maison === c.h ? 'R1' : '') + (LL.R7.maison === c.h ? 'R7' : '')); }); }
@@ -73,5 +89,21 @@ for (let i = 0; i < 100; i++) T.add([0, 1, 2, 3].map(() => 1 + Math.floor(Math.r
       if (!f.includes('revient sur ' + A.retour + ' ') || !f.endsWith('migration qui referme la boucle : ' + A.ferme)) ec.push('fermeture : page « ' + f + ' », attendu « ' + A.ferme + ' »');
       if (ec.length) ko.push(t0 + ' → ' + ec.join(' ; ')); else ok++; }
     bilan.push(ko.length); console.log('vue thèmes dérivés · ' + (k - (k > 80 ? 1 : 0)) + ' thèmes : migration des pôles sur toute la chaîne, ' + ok + ' identiques, ' + ko.length + ' différents' + (ko.length ? '\n  ' + ko.slice(0, 10).join('\n  ') : '')); await p.close(); }
+  // Quatrième passe, vue double (« Afficher le thème de vérification », 2026-12-11) : les carrés rouges du principal (en bas à gauche) et ceux de la vérification
+  // (en bas à droite), recalculés ici (vérification : mères M1, M4, M7, M10), visibles, dans le coin de leur maison, avec leur infobulle ; Rome – Monza
+  // (3-9-7-16 : Rubeus, front direct de Caput, en M4, maison d'Albus, dans la vérification), son thème de vérification, trois thèmes où le carré tombe dans
+  // la maison d'un pôle (bordure plus épaisse ; 12-9-8-11 : deux carrés de la vérification en M12) et 60 thèmes.
+  { const p = await b.newPage(); p.on('pageerror', x => err.push(x.message)); await p.addInitScript(() => { try { localStorage.setItem('koun_vue', 'double'); } catch (e) {} });
+    let ok = 0, n = 0; const ko = [], liste = [...new Set(['3-9-7-16', '3-16-2-7', '12-6-1-9', '12-9-8-11', '3-6-8-5'].concat([...T].slice(0, 60)))];
+    for (const t0 of liste) { await p.goto('file://' + path.join(R, 'koun.html') + '?theme=' + t0 + '&e1=EQ1&e2=EQ2');
+      const sq = await p.evaluate('(' + lireCarres.toString() + ')()'), LL = M.lire(t0.split('-').map(Number)), bb = LL.theme.bases, LV = M.lire([bb[1], bb[4], bb[7], bb[10]]), ec = [];
+      const att = antaAttendu(LL).map(x => Object.assign({ c: 'p' }, x)).concat(antaAttendu(LV).map(x => Object.assign({ c: 'v' }, x))).sort((a, b) => a.h - b.h || (a.c < b.c ? -1 : 1));
+      const lu = sq.map(x => 'M' + x.h + x.c + ' ' + x.p).join(', '), at = att.map(x => 'M' + x.h + x.c + ' ' + x.poles.join(' ')).join(', ');
+      if (lu !== at) ec.push('carrés « ' + lu + ' », attendus « ' + at + ' »');
+      sq.forEach(x => { const a = att.find(y => y.h === x.h && y.c === x.c); if (!x.vis || !x.coin) ec.push('M' + x.h + x.c + ' : carré ' + (x.vis ? 'hors de son coin' : 'caché'));
+        if (a && !(a.textes.every(t => x.t.includes(t)) && (x.c === 'v') === x.t.startsWith('vérification · '))) ec.push('M' + x.h + x.c + ' : infobulle « ' + x.t + ' »'); });
+      if (t0 === '3-9-7-16' && lu !== 'M4v R7') ec.push('Rome – Monza : « ' + lu + ' » au lieu de Rubeus en M4 dans la vérification');
+      n += sq.length; if (ec.length) ko.push(t0 + ' → ' + ec.join(' ; ')); else ok++; }
+    bilan.push(ko.length); console.log('vue double · ' + liste.length + ' thèmes : ' + n + ' carrés rouges (front direct dans la maison antagoniste, principal et vérification), ' + ok + ' identiques, ' + ko.length + ' différents' + (ko.length ? '\n  ' + ko.slice(0, 10).join('\n  ') : '')); await p.close(); }
   console.log('erreurs de page : ' + (err.length ? err.slice(0, 3) : 'aucune'));
   await b.close(); process.exit(bilan.some(x => x) || err.length ? 1 : 0); })();

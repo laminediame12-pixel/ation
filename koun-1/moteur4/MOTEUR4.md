@@ -147,3 +147,18 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
 - **65 536 thèmes :** 2 245 égalités deviennent des victoires. Elles venaient de la vérification (1 627), de l'axe angulaire (309), de la somme symétrique (207), des pôles bloqués (52) et de n-n (50).
 - **Contrôles :** `node outils/verifier_tout.js` recalcule la condition à part ; le surveillant la contrôle sur chaque thème (S24) ; `node outils/constantes.js` tient `B4_OBS`.
 - **À trancher par le propriétaire :** quand B4 donne la victoire dans un thème où la somme symétrique (S19) ou l'axe angulaire (S22) demande l'égalité, le surveillant le signale. Sur les matchs joués, deux cas, tous deux finis 0-0 : 8-7-16-2 (S19) et 4-15-8-8 (S22, et S17). Si ces deux règles gardaient l'égalité face à B4, le verdict serait de 181 justes sur 283, mais c'est vu après les scores. (Ne pas appliquer B4 aux égalités posées par les étapes somme symétrique et axe angulaire du moteur donnerait 178 : ce n'est pas la même condition.)
+
+## Carré rouge : front direct d'un pôle dans la maison de son antagoniste (2026-12-11, affichage)
+
+- **Demande du propriétaire :** « Dans le thème dans une maison antagoniste plus le front direct d'un pôle se trouve dans maison mets en bas au coin de la maison un petit carré rouge toute rouge de même dans la vérification ».
+- **Lecture retenue :** pour chaque pôle de figure g, son front direct F = g + 4 est posé dans la maison de son antagoniste, M(F − 3) = M(g + 1), en base ou en résultante (hors M16), comme le 💔. Précédent : la lecture de Rome – Monza du 2026-12-06 (`validation/ETUDE-POLES-ZERO-BUT.md`), « le front du pôle de R7 est directement dans la maison antagoniste » : dans la vérification 3-16-2-7, Rubeus, front direct de Caput Draconis, est en base de M4, la maison d'Albus.
+- **Fonction :** `frontMaisonAntagoniste(L)` rend la liste des cas : pôle, figure, front, maison, couche (base ou résultante) et texte. Repère d'affichage seulement : le verdict, les annonces et le surveillant ne changent pas.
+- **Affichage :**
+  - petit carré rouge plein, en bas de la maison : à gauche pour le thème principal, à droite pour le thème de vérification ;
+  - koun.html : vue simple (principal), vue double (principal et vérification), vue des dérivés (principal) ; pas de carré en vue somme ;
+  - MILLIONS, fenêtre THÈME : vue principale (à gauche) et D1, la vérification (à droite) ; pas de carré pour les autres dérivés ni pour la superposition ;
+  - infobulle : le texte du moteur, précédé de « vérification · » pour la vérification ; légende sous la pyramide.
+- **65 536 thèmes :** 13 029 thèmes ont au moins un carré dans le principal (1 019 en ont deux) : 7 136 cas en base, 6 912 en résultante. 12 824 thèmes en ont dans leur vérification.
+- **Contrôles :**
+  - `node outils/verifier_affichage.js` : vues simple, somme et double ; maisons, côtés, coins et infobulles recalculés à part ; Rome – Monza donne M4 à droite pour R7 ;
+  - `node outils/verifier_millions_theme.js` : vue principale, D1, autres dérivés et superposition ; le carré reste dans le coin sans couvrir les points.

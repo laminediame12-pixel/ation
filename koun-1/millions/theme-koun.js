@@ -18,6 +18,10 @@
    · Migration des pôles (propriétaire, 2026-12-05 : « Pour les deux thèmes indique les migrations des pôles de R ») : dans la vue du thème principal
      et dans celle du thème de vérification (D1), une petite fenêtre à gauche de M15 et M16 donne, pour R1 et R7, la figure et le front du pôle dans
      chaque thème et sa migration (KOUN4.migrationPoles) : même front, front prédateur, front protecteur ou front proie ; « immobile » : même figure.
+   · Front direct dans la maison antagoniste (propriétaire, 2026-12-11 : « Dans le thème dans une maison antagoniste plus le front direct d'un pôle se
+     trouve dans maison mets en bas au coin de la maison un petit carré rouge toute rouge de même dans la vérification ») : dans la vue du thème principal
+     et dans celle du thème de vérification (D1), la maison M(f − 3) où le front direct f d'un pôle est posé (base ou résultante) porte un petit carré
+     rouge en bas, à gauche dans le principal et à droite dans la vérification (KOUN4.frontMaisonAntagoniste ; l'infobulle dit lequel).
    Recopié dans 1.html par outils/millions_theme.py. */
 (function (root) {
   'use strict';
@@ -100,7 +104,7 @@
       (act.length ? ' · ' + (act.length > 1 ? 'niveaux activés : ' : 'niveau activé : ') + act.map(function (i) { return NIVEAUX[i]; }).join(', ') : '');
   }
   // Une maison : base, trait, résultante ; en vue superposée, les figures des dérivés (D1 … Dn) à côté de celles du principal.
-  function cellule(L, h, D) {
+  function cellule(L, h, D, AN) {
     var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r), tip = infobulle(L, h);
     function sup(k) {
       if (!D) return '';
@@ -110,12 +114,17 @@
       }).join('') + '</div>';
     }
     return '<div class="pyr-cell k-cell' + (p1 ? ' r1' : p7 ? ' r7' : '') + (D ? ' k-cell-sup' : '') + '" data-h="' + h + '" style="grid-column:' + pos[0] + ';grid-row:' + pos[1] + '" title="' + esc(tip) + '">' +
-      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' +
+      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' + carre(AN, h) +
       '<div class="k-part k-base">' + points(b) + sup('b') + '</div>' +
       '<div class="k-part k-res">' + points(r, act, classeActivation(b, L)) + sup('r') + '</div></div>';
   }
-  function pyramide(L, D, fenetre) {
-    return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D); }).join('') + '</div>'; }).join('') + (fenetre || '');
+  function pyramide(L, D, fenetre, AN) {
+    return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D, AN); }).join('') + '</div>'; }).join('') + (fenetre || '');
+  }
+  // Petit carré rouge de la maison antagoniste où un pôle a son front direct (AN : { liste : KOUN4.frontMaisonAntagoniste, cote : 'g' principal, 'd' vérification }).
+  function carre(AN, h) {
+    var x = AN ? AN.liste.filter(function (y) { return y.maison === h; }) : [];
+    return x.length ? '<i class="k-anta k-anta-' + AN.cote + '" data-anta="' + x.map(function (y) { return y.pole; }).join(' ') + '" title="' + esc((AN.cote === 'd' ? 'vérification · ' : '') + x.map(function (y) { return y.texte; }).join(' ; ')) + '"></i>' : '';
   }
 
   function legende(suite) {
@@ -284,10 +293,10 @@
         return '<button type="button" class="btn k-tab' + (o[0] === vue ? ' on' : '') + '" aria-pressed="' + (o[0] === vue) + '" title="' + esc(o[2]) + '" onclick="kounThemeVue(\'' + o[0] + '\')">' + o[1] + '</button>';
       }).join('') + '</div><div class="k-cap">' + cap + '</div>' +
         (ecart.length ? '<div class="k-cap k-warn">⚠ Maisons de la page différentes du moteur Koun : ' + ecart.join(' ') + ' (la fenêtre montre le calcul du moteur)</div>' : '');
-      var E = equipes();
-      out.innerHTML = pyramide(L, D, (vue === 'P' || k === 1 ? fenetreMigration(L0, E) : '') + (k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : ''));
+      var E = equipes(), AN = vue === 'P' || k === 1 ? { liste: M.frontMaisonAntagoniste(L), cote: k === 1 ? 'd' : 'g' } : null;
+      out.innerHTML = pyramide(L, D, (vue === 'P' || k === 1 ? fenetreMigration(L0, E) : '') + (k ? fenetreVerdict('D' + k, L, E) : D ? fenetreVerdicts(D, E) : ''), AN);
       note.className = 'k-note';
-      note.innerHTML = legende() + (vue !== 'P' ? chaine(L0, TD, E) : '');
+      note.innerHTML = legende(AN ? '<i class="k-sw k-anta-sw"></i> carré rouge en bas ' + (AN.cote === 'd' ? 'à droite' : 'à gauche') + ' : front direct d’un pôle dans la maison de son antagoniste (base ou résultante)' : '') + (vue !== 'P' ? chaine(L0, TD, E) : '');
       calc.L = vue === 'S' ? L0 : L; calc.titre = k ? 'D' + k : 'THÈME PRINCIPAL';
       if (info) { info.className = 'theme-window-info k-info'; info.innerHTML = absentes(calc.L, calc.titre) + calcBloc(); }
     } catch (e) {

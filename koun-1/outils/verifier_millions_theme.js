@@ -13,7 +13,10 @@
 //     quand la vue change.
 //   · la fenêtre de la migration des pôles (2026-12-05), dans les vues du principal et de D1 seulement : pour R1 et R7, la maison, l'équipe, la figure et le
 //     front dans le thème principal puis dans le thème de vérification, la migration et « immobile », recalculés ici (mères M1, M4, M7, M10 ; front = (n − 1) mod 4).
-// Puis la mise en page : aucun débordement horizontal ; la fenêtre du verdict et celle de la migration ne couvrent aucune maison ni l'une l'autre,
+//   · le petit carré rouge (propriétaire, 2026-12-11) : dans les vues du principal (en bas à gauche) et de D1, la vérification (en bas à droite), la maison
+//     M(F − 3) où le front direct F = g + 4 d'un pôle est posé (base, ou résultante hors M16), recalculée ici, avec son infobulle et la légende ; aucun
+//     carré dans les autres vues.
+// Puis la mise en page : aucun débordement horizontal ; le carré rouge dans le coin bas de sa maison, sans toucher les points ; la fenêtre du verdict et celle de la migration ne couvrent aucune maison ni l'une l'autre,
 // sur ordinateur (1400 px) et sur téléphone (390 px).
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_theme.js
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
@@ -67,9 +70,25 @@ function lireVue() {
     avert: !!document.querySelector('#kounThemeBar .k-warn'), err: !!document.querySelector('#themePyramid .k-err'),
     verdict: (v => v ? { r: v.dataset.r, txt: v.textContent } : null)(document.querySelector('#themePyramid .k-vd:not(.k-vd-liste)')),
     liste: [...document.querySelectorAll('#themePyramid .k-vd-li')].map(x => ({ r: x.dataset.r, txt: x.textContent })),
-    mgFen: document.querySelectorAll('#themePyramid .k-mg').length, migration: [...document.querySelectorAll('#themePyramid .k-mg-p')].map(x => ({ p: x.dataset.p, txt: x.textContent }))
+    mgFen: document.querySelectorAll('#themePyramid .k-mg').length, migration: [...document.querySelectorAll('#themePyramid .k-mg-p')].map(x => ({ p: x.dataset.p, txt: x.textContent })),
+    anta: [...document.querySelectorAll('#themePyramid .k-anta')].map(x => ({ h: +x.closest('.k-cell').dataset.h, cote: x.classList.contains('k-anta-g') ? 'g' : x.classList.contains('k-anta-d') ? 'd' : '?', p: x.dataset.anta || '', t: x.title })),
+    leg: (document.querySelector('#kounThemeNote .k-leg') || {}).textContent || ''
   };
 }
+
+// Carré rouge (2026-12-11), recalculé ici : pour chaque pôle de figure g, son front direct F = g + 4 dans la maison de son antagoniste M(F − 3), en base,
+// ou en résultante hors M16 ; une maison peut porter les deux pôles (même front direct).
+function antaAttendu(Ls) { const m = new Map();
+  ['R1', 'R7'].forEach(q => { const g = Ls[q].figure, F = (g + 3) % 16 + 1, A = (F + 12) % 16 + 1, couche = Ls.base(A) === F ? 'base' : A < 16 && Ls.resu(A) === F ? 'résultante' : null; if (!couche) return;
+    const e = m.get(A) || { h: A, poles: [], textes: [] }; e.poles.push(q); e.textes.push('front direct de ' + q + ' (' + N.nom(g) + ') : ' + N.nom(F) + ' en ' + couche + ' de M' + A); m.set(A, e); });
+  return [...m.values()].sort((a, b) => a.h - b.h); }
+function controlerAnta(nom, q, Ls, cote, ecarts) {
+  const att = cote ? antaAttendu(Ls) : [], lu = q.anta.slice().sort((a, b) => a.h - b.h);
+  if (lu.map(x => 'M' + x.h + x.cote + ' ' + x.p).join(', ') !== att.map(x => 'M' + x.h + cote + ' ' + x.poles.join(' ')).join(', ')) ecarts.push(nom + ' : carrés rouges « ' + lu.map(x => 'M' + x.h + x.cote + ' ' + x.p).join(', ') + ' », attendus « ' + att.map(x => 'M' + x.h + cote + ' ' + x.poles.join(' ')).join(', ') + ' »');
+  lu.forEach(x => { const a = att.find(y => y.h === x.h); if (a && !(a.textes.every(t => x.t.includes(t)) && (cote === 'd') === x.t.startsWith('vérification · '))) ecarts.push(nom + ' : infobulle du carré rouge M' + x.h + ' « ' + x.t + ' »'); });
+  const leg = cote ? 'carré rouge en bas ' + (cote === 'd' ? 'à droite' : 'à gauche') + ' : front direct d’un pôle dans la maison de son antagoniste (base ou résultante)' : null;
+  if (leg ? !q.leg.includes(leg) : q.leg.includes('carré rouge')) ecarts.push(nom + ' : légende du carré rouge « ' + q.leg.slice(-140) + ' »');
+  return lu.length; }
 
 // Textes attendus du verdict : l'équipe 1 (domicile) est R1, l'équipe 2 (extérieur) est R7 ; sans nom saisi, « équipe 1 », « équipe 2 »
 const nomEq = (E, c) => E[c === '1' ? 0 : 1] || 'équipe ' + c;
@@ -125,7 +144,7 @@ function controler(nom, q, Ls, D, ecarts) {
   await p.goto('file://' + path.join(R, 'millions/1.html'), { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof run === 'function' && typeof kounThemeWindowUI === 'function' && window.KOUN4, null, { timeout: 30000 });
   let vues = 0;
-  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0, migrations: 0, chaines: 0 };
+  const stats = { themes: 0, derives: {}, absentes: {}, actives: 0, fenetres: 0, migrations: 0, chaines: 0, carres: 0 };
   const EQUIPES = { 'spéciaux': ['', ''], 'joués': ['Barcelone', 'Real Madrid'], 'hasard': ['Al Ahly', ''] };
   for (const [lot, liste] of [['spéciaux', speciaux], ['joués', joues], ['hasard', hasard]]) {
     const E = EQUIPES[lot];
@@ -146,7 +165,7 @@ function controler(nom, q, Ls, D, ecarts) {
       stats.themes++; stats.derives[nD] = (stats.derives[nD] || 0) + 1;
       const att = ['THÈME PRINCIPAL*'].concat(TD.derives.map((x, k) => 'D' + (k + 1))).concat(nD ? ['DÉRIVÉS SUPERPOSÉS'] : []);
       if (r.P.onglets.join('|') !== att.join('|')) ecarts.push(nom + ' : onglets ' + r.P.onglets.join('|') + ', attendus ' + att.join('|'));
-      controler(nom + ' principal', r.P, L0, null, ecarts); vues++;
+      controler(nom + ' principal', r.P, L0, null, ecarts); vues++; stats.carres += controlerAnta(nom + ' principal', r.P, L0, 'g', ecarts);
       if (r.P.verdict || r.P.liste.length) ecarts.push(nom + ' : fenêtre de verdict dans la vue du thème principal');
       controlerMigration(nom + ' principal', r.P, L0, E, ecarts); stats.migrations++;
       if (!/THÈME PRINCIPAL/.test(r.P.absTitre)) ecarts.push(nom + ' : titre des figures absentes « ' + r.P.absTitre + ' »');
@@ -156,7 +175,7 @@ function controler(nom, q, Ls, D, ecarts) {
       LD.forEach((Lk, k) => {
         const q = r['D' + (k + 1)];
         if (!q) { ecarts.push(nom + ' : vue D' + (k + 1) + ' non affichée'); return; }
-        controler(nom + ' D' + (k + 1), q, Lk, null, ecarts); vues++;
+        controler(nom + ' D' + (k + 1), q, Lk, null, ecarts); vues++; stats.carres += controlerAnta(nom + ' D' + (k + 1), q, Lk, k === 0 ? 'd' : null, ecarts);
         controlerFenetre(nom + ' D' + (k + 1), q, M.verdict(Lk).decision.resultat, E, ecarts); stats.fenetres++;
         if (k === 0) { controlerMigration(nom + ' D1', q, L0, E, ecarts); stats.migrations++; }
         else if (q.mgFen) ecarts.push(nom + ' D' + (k + 1) + ' : fenêtre de la migration hors des deux thèmes');
@@ -164,7 +183,7 @@ function controler(nom, q, Ls, D, ecarts) {
         if (!q.absTitre.includes('D' + (k + 1))) ecarts.push(nom + ' : titre des figures absentes de D' + (k + 1) + ' « ' + q.absTitre + ' »');
       });
       if (nD) {
-        controler(nom + ' superposition', r.S, L0, LD, ecarts); vues++;
+        controler(nom + ' superposition', r.S, L0, LD, ecarts); vues++; controlerAnta(nom + ' superposition', r.S, L0, null, ecarts);
         const lignes = [L0].concat(LD), meres = [m].concat(TD.derives), CA = chaineAttendue(m);
         if (r.S.verdict) ecarts.push(nom + ' : fenêtre d\'un seul verdict dans la vue superposée');
         if (r.S.mgFen) ecarts.push(nom + ' : fenêtre de la migration dans la vue superposée');
@@ -262,7 +281,7 @@ function controler(nom, q, Ls, D, ecarts) {
   const mesures = [];
   for (const [nomE, vp] of [['ordinateur', { width: 1400, height: 1000 }], ['téléphone', { width: 390, height: 844 }]]) {
     await p.setViewportSize(vp);
-    for (const m of [[1, 1, 3, 1], [4, 6, 2, 2], [12, 3, 7, 9]]) {
+    for (const m of [[1, 1, 3, 1], [4, 6, 2, 2], [12, 3, 7, 9], [3, 9, 7, 16], [3, 16, 2, 7], [12, 6, 1, 9], [7, 16, 3, 12]]) { // les deux derniers : carré rouge dans la maison d'un pôle
       const r = await p.evaluate(({ m, FIG }) => {
         run({ mothersOverride: m.map(n => FIG[n - 1]) }); openThemeWindow();
         const out = [], vues = ['P'].concat([...document.querySelectorAll('#kounThemeBar .k-tab')].slice(1).map((b, i, a) => i === a.length - 1 && /SUPER/.test(b.textContent) ? 'S' : String(i + 1)));
@@ -278,12 +297,19 @@ function controler(nom, q, Ls, D, ecarts) {
           if (mr && fr && sur(mr, fr)) couvreM.push('la fenêtre du verdict');
           if (mr && (mr.left < py.left - 1 || mr.right > py.right + 1 || fm.scrollWidth > fm.clientWidth + 1 || [...fm.querySelectorAll('div')].some(x => x.scrollWidth > x.clientWidth + 1))) couvreM.push('hors de la pyramide ou texte qui déborde');
           const kc = document.getElementById('kounCalc'), calc = kc ? kc.scrollWidth - kc.clientWidth + [...kc.querySelectorAll('.k-calc-m,.k-calc-b')].filter(x => x.scrollWidth > x.clientWidth + 1).length : -1;
-          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height), calc, couvreM, migration: !!fm });
+          // coin mesuré au bord intérieur de la maison (la bordure des maisons des pôles peut être plus épaisse)
+          const sq = [...document.querySelectorAll('#themePyramid .k-anta')].map(x => { const c = x.closest('.k-cell'), a = x.getBoundingClientRect(), z0 = c.getBoundingClientRect(), s = getComputedStyle(c), g = x.classList.contains('k-anta-g');
+            const z = { top: z0.top + parseFloat(s.borderTopWidth), left: z0.left + parseFloat(s.borderLeftWidth), right: z0.right - parseFloat(s.borderRightWidth), bottom: z0.bottom - parseFloat(s.borderBottomWidth) };
+            const coin = a.width >= 5 && a.top >= z.top && a.left >= z.left - 0.5 && a.right <= z.right + 0.5 && a.bottom <= z.bottom + 0.5 && z.bottom - a.bottom <= 4 && (g ? a.left - z.left <= 4 : z.right - a.right <= 4);
+            const touche = [...c.querySelectorAll('.dot')].some(d => { const e = d.getBoundingClientRect(); return e.width && a.left < e.right && a.right > e.left && a.top < e.bottom && a.bottom > e.top; });
+            return 'M' + c.dataset.h + (coin ? '' : ' hors du coin') + (touche ? ' sur les points' : ''); });
+          out.push({ v, page: document.documentElement.scrollWidth - window.innerWidth, fenetre: w.scrollWidth - w.clientWidth, deb, couvre, verdict: !!fv, haut: Math.round(py.height), calc, couvreM, migration: !!fm, sq });
         }
         closeThemeWindow(); return out;
       }, { m, FIG });
       r.forEach(x => {
-        mesures.push(nomE + ' ' + m.join('-') + ' ' + x.v + ' : pyramide ' + x.haut + ' px');
+        mesures.push(nomE + ' ' + m.join('-') + ' ' + x.v + ' : pyramide ' + x.haut + ' px' + (x.sq.length ? ', carré rouge ' + x.sq.join(' ') : ''));
+        x.sq.filter(s => / hors du coin| sur les points/.test(s)).forEach(s => ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : carré rouge ' + s));
         if (x.fenetre > 0) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : la fenêtre déborde de ' + x.fenetre + ' px');
         if (x.calc !== 0) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : maisons de calcul ' + (x.calc < 0 ? 'absentes' : 'qui débordent (' + x.calc + ')'));
         if (x.deb.length) ecarts.push(nomE + ' ' + m.join('-') + ' vue ' + x.v + ' : figures qui sortent de leur case ' + x.deb.join(' '));
@@ -295,7 +321,7 @@ function controler(nom, q, Ls, D, ecarts) {
     }
   }
   await b.close();
-  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés, ' + stats.migrations + ' fenêtres de la migration des pôles, ' + stats.chaines + ' chaînes avec la migration des pôles sur tous les dérivés');
+  console.log(stats.themes + ' thèmes lancés dans la page, ' + vues + ' vues de la fenêtre comparées au moteur, ' + stats.fenetres + ' fenêtres de verdict des dérivés, ' + stats.migrations + ' fenêtres de la migration des pôles, ' + stats.chaines + ' chaînes avec la migration des pôles sur tous les dérivés, ' + stats.carres + ' carrés rouges (principal et D1)');
   console.log('  thèmes dérivés par thème : ' + JSON.stringify(stats.derives) + ' · figures absentes par thème : ' + JSON.stringify(stats.absentes) + ' · niveaux activés (M1 à M15, thèmes principaux) : ' + stats.actives);
   console.log('Maisons de calcul : ' + statsCalc.themes + ' thèmes, ' + statsCalc.resultats + ' résultats comparés à koun.html (combinaisons proposées et maisons au hasard, couches base et résultante)');
   mesures.forEach(x => console.log('  ' + x));
