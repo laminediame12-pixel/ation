@@ -291,6 +291,7 @@ Propriétaire : « La validation du thème prend celle de koun pour le fichier 1
 - **Sur les 281 thèmes joués** (avec leur date quand elle est connue) : la page valide 255 thèmes ; l'ancienne validation en validait 139. 128 thèmes sont validés en plus, 12 ne le sont plus.
 - **Sur les 65 536 thèmes, avec chacun des 7 jours :** FI-5 valide 25,5 % des cas (26,4 % sans la figure du jour). Le binôme de M1 est hors des maisons angulaires dans 52,3 % des thèmes. Si le binôme en 3-5-11-15 validait aussi, la part valide passerait à 47,1 %. Ce n'est pas la règle de Koun, et la page ne l'applique pas : la question est posée au propriétaire.
 - **Réponse du propriétaire (2026-12-11) :** « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. » La règle de Koun reste donc la seule : 3-5-11-15 ne valide pas le binôme. Aucun thème ne change de validation ; seul le panneau change.
+- **Précision du propriétaire (2026-12-11) :** « exiger qu'il soit en maison angulaire par sa base ou résultantes ». C'est la règle du moteur (FI-5 : base ou résultante dans une maison 1, 4, 7 ou 10) ; rien ne change.
 
 **Maisons de calcul : somme des figures (fenêtre THÈME, sous les figures absentes).** C'est l'outil de koun.html, avec le même calcul et les mêmes textes, appliqué au thème affiché (le principal, un dérivé, ou le principal dans la vue superposée) :
 
@@ -1100,3 +1101,18 @@ Propriétaire : « Oui, intègre B4 et l'onglet ÉTUDE » (après l'audit `valid
     - la fermeture et la mémoire du sous-onglet ;
     - l'affichage à 390 et 1400 px ;
     - aucune requête réseau.
+
+## 37. Carte « BTTS » : moteur Koun (2026-12-11, fichier 1)
+
+Demande du propriétaire : « Corrige la carte BTTS avec le moteur Koun. »
+
+- **Avant :** la carte venait de l'ancien satellite MILLIONS (somme + binôme de chaque équipe). Elle pouvait contredire les cadres « Équipe 1 / 2 MARQUE » du verdict global : sur Lyon – Union Saint-Gilloise (9-4-5-15, 2-2), les deux équipes étaient annoncées marquer et la carte disait NON.
+- **Maintenant :** la carte dit OUI quand le moteur Koun annonce que R1 et R7 marquent, NON sinon. C'est la hiérarchie du verdict : le vainqueur annoncé marque par imposition de la victoire, l'autre équipe selon la règle de marquage.
+  - Le détail donne l'annonce et la fiabilité de chaque équipe, avec le marquage inévitable quand il y en a un : « Lyon marque (75 % fiable, marquage inévitable) · Union Saint-Gilloise marque (76 % fiable) ».
+  - Sous-titre de la carte : « Moteur Koun · R1 et R7 marquent » ; source du détail : « MOTEUR KOUN · R1 ET R7 MARQUENT ».
+  - L'ancien satellite reste calculé : son panneau d'audit s'appelle « ANCIEN SATELLITE BTTS (AUDIT) » et dit que la carte vient du moteur Koun. Sans lecture Koun, la carte garde le satellite.
+  - Code : `kounBtts` (`millions/pont-koun.js`), branché par `outils/millions_verdict.py` ; `outils/fouille_millions.js` lit toujours l'ancien satellite pour son étude.
+- **Surveillant :** S10 compare la carte et son détail au moteur (`btts`, `bttscalc`).
+- **Sur les matchs joués (284) :** quand la carte Koun dit OUI, les deux équipes ont marqué 124 fois sur 216 (57 %) ; quand elle dit NON, 35 fois sur 68 (51 %).
+  - Sur les 213 matchs de l'étude du satellite (§ 3) : Koun OUI 93/165 (56 %), NON 21/48 (44 %) ; ancien satellite OUI 67/127 (53 %), NON 47/86 (55 %).
+- Le verdict, les annonces de marquage et leur fiabilité ne changent pas. APK non construit.

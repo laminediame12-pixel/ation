@@ -1,6 +1,7 @@
 /* koun — pont vers la page MILLIONS (millions/1.html).
    Le verdict 1N2 de la page vient du moteur Koun (KOUN4.verdict). Le Tribunal MILLIONS (engine4) reste calculé et affiché pour l'audit ;
-   les satellites (BTTS, 2,5 buts, score exact, incidents) gardent leurs propres entrées. Le pont ne contient aucune règle de verdict :
+   les satellites (score exact, incidents) gardent leurs propres entrées ; les cartes « 2,5 BUTS » (2026-12-06) et « BTTS » (2026-12-11) viennent du moteur Koun,
+   leurs satellites restent dans l'objet pour l'audit. Le pont ne contient aucune règle de verdict :
    il lit le thème de la page, appelle le moteur et affiche ce que le moteur a calculé.
    Recopié dans 1.html par outils/millions_verdict.py, juste après moteur3/noyau.js et moteur4/moteur.js. */
 (function (root) {
@@ -54,6 +55,18 @@
     var v = e4 && e4.koun && e4.koun.volume; if (!v) return vol;
     return { available: true, koun: true, label: v.ligne, band: 'FRONTS · ' + v.sensTexte, lineHint: v.ligne, unilateral: false, sideOpen: 'BILATÉRAL', gEst: v.brut, attendus: v.attendus,
       equipe1: v.equipe1, equipe2: v.equipe2, sens: v.sens, calc: v.texte, satellite: vol || null };
+  };
+
+  // Carte « BTTS » (propriétaire, 2026-12-11 : « Corrige la carte BTTS avec le moteur Koun ») : « les deux équipes marquent » vient de la hiérarchie du moteur
+  // Koun (R1 et R7 marquent ; le vainqueur annoncé marque par imposition de la victoire), comme les cadres « Équipe 1 / 2 MARQUE » du verdict global : la carte
+  // ne peut plus les contredire. L'ancien satellite BTTS (somme + binôme) reste dans l'objet (satellite) et dans son panneau d'audit ; sans lecture Koun, la
+  // carte garde le satellite. Le détail reprend l'annonce et la fiabilité de chaque équipe (moteur, fiabiliteMarque) ; le surveillant le recalcule (S10 : btts, bttscalc).
+  function bttsLigne(f, nom, n) { return (nom || ('Équipe ' + n)) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')'); }
+  root.kounBtts = function (btts, e4) {
+    var k = e4 && e4.koun; if (!k || !k.marque) return btts;
+    var f1 = k.marque.R1, f2 = k.marque.R7, oui = !!(f1.annonce && f2.annonce);
+    return { available: true, koun: true, yes: oui, label: oui ? 'OUI' : 'NON', team1: !!f1.annonce, team2: !!f2.annonce,
+      calc: bttsLigne(f1, k.equipes.R1, 1) + ' · ' + bttsLigne(f2, k.equipes.R7, 2), satellite: btts || null };
   };
 
   // Remplace la direction du Tribunal par celle du moteur Koun. L'objet du Tribunal reste entier dans e4.tribunal (audit) ;

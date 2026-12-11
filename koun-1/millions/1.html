@@ -449,7 +449,7 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 <section class="card global-verdict"><div class="global-head"><span>♛</span> VERDICT GLOBAL</div>
 <div class="verdict-grid">
 <div class="vcard"><div class="vlabel">VERDICT FINAL · 1N2</div><div class="vvalue" id="v1n2">EN ATTENTE</div><div class="vsub">MOTEUR KOUN · VERDICT</div></div>
-<div class="vcard"><div class="vlabel">BTTS</div><div class="vvalue" id="vBtts">—</div><div class="vsub">Moteur BTTS</div></div>
+<div class="vcard"><div class="vlabel">BTTS</div><div class="vvalue" id="vBtts">—</div><div class="vsub">Moteur Koun · R1 et R7 marquent</div></div>
 <div class="vcard"><div class="vlabel">2,5 BUTS</div><div class="vvalue" id="vGoals">—</div><div class="vsub">Moteur Koun · 4 fronts</div></div>
 <div class="vcard"><div class="vlabel">ROUGE / PENALTY</div><div class="vvalue warn" id="vIncident">EN ATTENTE</div><div class="vsub" id="vIncidentSub">Niveau incident</div></div>
 </div>
@@ -459,9 +459,9 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 <section class="card" id="kounSurvPanel"><div class="card-title cyan">🛡 SURVEILLANT</div><div class="body"><div class="ks-tete"><span class="ks-badge" id="kounSurvBadge">…</span><span class="ks-sous" id="kounSurvSous">En attente du thème.</span></div><div class="ks-theme" id="kounSurvTheme"></div><details id="kounSurvDetails"><summary>Étapes et consignes du surveillant</summary><div id="kounSurvCorps"></div></details></div></section>
 <section class="detail-grid">
 <div class="detail-card"><div class="detail-title">◉ 1N2 DÉTAIL</div><div class="detail-value" id="detail1n2">—</div><div class="detail-row"><span>R1</span><b id="detailR1">—</b></div><div class="progress"><i id="barR1" style="width:50%"></i></div><div class="detail-row"><span>R7</span><b id="detailR7">—</b></div><div class="progress"><i id="barR7" style="width:50%"></i></div></div>
-<div class="detail-card"><div class="detail-title">⚽ BTTS DÉTAIL</div><div class="detail-value" id="detailBtts">—</div><div class="detail-row"><span>Marquage R1 / R7</span><b id="detailBttsCalc">—</b></div><div class="progress"><i id="barBtts" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR BTTS</b></div></div>
+<div class="detail-card"><div class="detail-title">⚽ BTTS DÉTAIL</div><div class="detail-value" id="detailBtts">—</div><div class="detail-row"><span style="margin-right:10px">Équipes</span><b id="detailBttsCalc">—</b></div><div class="progress"><i id="barBtts" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR KOUN · R1 ET R7 MARQUENT</b></div></div>
 <div class="btts-audit-panel">
-<div class="btts-audit-title">⚽ VALIDATION BTTS — SOMME + BINÔME + POSITION</div>
+<div class="btts-audit-title">⚽ ANCIEN SATELLITE BTTS (AUDIT) — SOMME + BINÔME + POSITION</div>
 <div class="btts-audit-grid">
 <div class="btts-pole"><div class="btts-pole-title">ÉQUIPE 1 · M1 + M4 + M13 + M15</div><div id="bttsPole1Lines">—</div><div class="btts-pole-verdict" id="bttsPole1Verdict">EN ATTENTE</div></div>
 <div class="btts-pole"><div class="btts-pole-title">ÉQUIPE 2 · M7 + M10 + M14 + M15</div><div id="bttsPole2Lines">—</div><div class="btts-pole-verdict" id="bttsPole2Verdict">EN ATTENTE</div></div>
@@ -657,7 +657,8 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
   }
   // FI-5 : binôme de M1 en maison angulaire ; somme de l'axe angulaire présente (son emplacement est ignoré) ; somme 3-5-11-15 présente ; figure du jour présente (si jour donné).
   // Propriétaire, 2026-12-11 : « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. »
-  // Une maison angulaire (1, 4, 7, 10) doit le porter, en base ou en résultante ; 3-5-11-15 ne la remplace pas.
+  // Une maison angulaire (1, 4, 7, 10) doit le porter, en base ou en résultante ; 3-5-11-15 ne la remplace pas. Précision du propriétaire, même jour :
+  // « exiger qu'il soit en maison angulaire par sa base ou résultantes » — c'est cette règle, inchangée.
   // criteres (2026-12-04, pour l'affichage) : pour chaque critère, la figure, ses maisons (base ou résultante) et celles qui sont dans l'axe angulaire ou en 3-5-11-15.
   // Propriétaire, 2026-12-04 : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour la somme de l'axe angulaire, « dans cet axe-là ou axe
   // angulaire » pour la somme 3-5-11-15 (adequate) ; pour le binôme de M1, seule la maison angulaire compte (2026-12-11). La place adéquate est montrée ;
@@ -1864,7 +1865,8 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
 })(typeof window !== 'undefined' ? window : globalThis);
 /* koun — pont vers la page MILLIONS (millions/1.html).
    Le verdict 1N2 de la page vient du moteur Koun (KOUN4.verdict). Le Tribunal MILLIONS (engine4) reste calculé et affiché pour l'audit ;
-   les satellites (BTTS, 2,5 buts, score exact, incidents) gardent leurs propres entrées. Le pont ne contient aucune règle de verdict :
+   les satellites (score exact, incidents) gardent leurs propres entrées ; les cartes « 2,5 BUTS » (2026-12-06) et « BTTS » (2026-12-11) viennent du moteur Koun,
+   leurs satellites restent dans l'objet pour l'audit. Le pont ne contient aucune règle de verdict :
    il lit le thème de la page, appelle le moteur et affiche ce que le moteur a calculé.
    Recopié dans 1.html par outils/millions_verdict.py, juste après moteur3/noyau.js et moteur4/moteur.js. */
 (function (root) {
@@ -1918,6 +1920,18 @@ var COMPETITIONS = /* COMPETITIONS:DEBUT */[["Simulation",["FIFA simulation"]],[
     var v = e4 && e4.koun && e4.koun.volume; if (!v) return vol;
     return { available: true, koun: true, label: v.ligne, band: 'FRONTS · ' + v.sensTexte, lineHint: v.ligne, unilateral: false, sideOpen: 'BILATÉRAL', gEst: v.brut, attendus: v.attendus,
       equipe1: v.equipe1, equipe2: v.equipe2, sens: v.sens, calc: v.texte, satellite: vol || null };
+  };
+
+  // Carte « BTTS » (propriétaire, 2026-12-11 : « Corrige la carte BTTS avec le moteur Koun ») : « les deux équipes marquent » vient de la hiérarchie du moteur
+  // Koun (R1 et R7 marquent ; le vainqueur annoncé marque par imposition de la victoire), comme les cadres « Équipe 1 / 2 MARQUE » du verdict global : la carte
+  // ne peut plus les contredire. L'ancien satellite BTTS (somme + binôme) reste dans l'objet (satellite) et dans son panneau d'audit ; sans lecture Koun, la
+  // carte garde le satellite. Le détail reprend l'annonce et la fiabilité de chaque équipe (moteur, fiabiliteMarque) ; le surveillant le recalcule (S10 : btts, bttscalc).
+  function bttsLigne(f, nom, n) { return (nom || ('Équipe ' + n)) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')'); }
+  root.kounBtts = function (btts, e4) {
+    var k = e4 && e4.koun; if (!k || !k.marque) return btts;
+    var f1 = k.marque.R1, f2 = k.marque.R7, oui = !!(f1.annonce && f2.annonce);
+    return { available: true, koun: true, yes: oui, label: oui ? 'OUI' : 'NON', team1: !!f1.annonce, team2: !!f2.annonce,
+      calc: bttsLigne(f1, k.equipes.R1, 1) + ' · ' + bttsLigne(f2, k.equipes.R7, 2), satellite: btts || null };
   };
 
   // Remplace la direction du Tribunal par celle du moteur Koun. L'objet du Tribunal reste entier dans e4.tribunal (audit) ;
@@ -3181,12 +3195,16 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
       fi5: F.niveau + '/' + F.total + ' critères' + (j !== null ? ' (figure du jour : ' + JOURS[j] + ')' : ' (sans date : la figure du jour n’est pas vérifiée)') + ' → ' + (F.valide ? 'valide' : 'non valide'),
       marque1: 'Équipe 1' + (e1 ? ' (' + e1 + ')' : '') + ' ' + H.R1.fiabilite.texte, marque7: 'Équipe 2' + (e2 ? ' (' + e2 + ')' : '') + ' ' + H.R7.fiabilite.texte,
       nulconf: NC ? NC.texte : undefined, // nul confirmé (2026-12-06, en observation) : la ligne n'existe que sur une égalité
-      buts: VF.ligne, butscalc: VF.texte // carte « 2,5 BUTS » : volume par la disposition des 4 fronts (2026-12-06, M.volumeFronts)
+      buts: VF.ligne, butscalc: VF.texte, // carte « 2,5 BUTS » : volume par la disposition des 4 fronts (2026-12-06, M.volumeFronts)
+      // carte « BTTS » (2026-12-11) : les deux équipes marquent selon la hiérarchie du moteur, et le détail de chaque équipe (annonce, fiabilité, marquage inévitable)
+      btts: H.R1.marque && H.R7.marque ? 'OUI' : 'NON', bttscalc: [['R1', e1, 1], ['R7', e2, 2]].map(function (x) { var X = H[x[0]], f = X.fiabilite;
+        return (x[1] || 'Équipe ' + x[2]) + ' ' + (X.marque ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')'); }).join(' · ')
     };
   }
   var LIGNES_MILLIONS = { v1n2: 'verdict final 1N2', pred: 'verdict final (ligne du bas)', k1n2: 'verdict du panneau Koun', libelle: 'libellé du verdict Koun', poles: 'pôles R1 et R7',
     etape: 'étape qui décide', raison: 'explication du moteur', conf: 'confirmation par la vérification', trace: 'trace du moteur', fi5: 'validation Koun (FI-5)',
-    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)', buts: 'carte 2,5 BUTS (volume, 4 fronts)', butscalc: 'détail du volume (4 fronts)' };
+    marque1: 'équipe 1 marque (fiabilité)', marque7: 'équipe 2 marque (fiabilité)', nulconf: 'nul confirmé (observation)', buts: 'carte 2,5 BUTS (volume, 4 fronts)', butscalc: 'détail du volume (4 fronts)',
+    btts: 'carte BTTS (R1 et R7 marquent, moteur Koun)', bttscalc: 'détail BTTS (chaque équipe)' };
 
   // ── Les consignes. ou : 'theme' (chaque thème, page et 65 536), 'page' (affichage), 'match' (match joué, score connu), 'archive' (données, par l'outil).
   // controle(c) rend { erreurs: [...], aTrancher: [...] } ; null = sans objet. c = { meres, L, V, H, page, match, aujourdhui, archive }.
@@ -3397,6 +3415,8 @@ window.KOUN_ATOME={maj:function(meres){A={theme:K.construire(meres)};dessiner()}
     if ((x = texte($('mainPred'))) !== undefined) A.pred = x;
     if ((x = texte($('vGoals'))) !== undefined) A.buts = x; // carte « 2,5 BUTS » (2026-12-06)
     if ((x = texte($('detailGoalsCalc'))) !== undefined) A.butscalc = x;
+    if ((x = texte($('vBtts'))) !== undefined) A.btts = x; // carte « BTTS » (2026-12-11)
+    if ((x = texte($('detailBttsCalc'))) !== undefined) A.bttscalc = x;
     if (q('k1n2')) {
       ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7', 'nulconf'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
       A.conf = texte(q('conf')) || '';
@@ -6494,7 +6514,7 @@ function renderBttsAudit(btts){
   }
   renderPole(btts.pole1,'bttsPole1Lines','bttsPole1Verdict');
   renderPole(btts.pole2,'bttsPole2Lines','bttsPole2Verdict');
-  setUI('bttsRuleUI','textContent',`BTTS ${btts.label} · E1 ${btts.team1?'validée':'non validée'} · E2 ${btts.team2?'validée':'non validée'} · Moteur BTTS : Somme + Binôme en Base ou Résultante. Aucun effet sur le 1N2.`);
+  setUI('bttsRuleUI','textContent',`Ancien satellite (audit ; la carte BTTS vient du moteur Koun) : BTTS ${btts.label} · E1 ${btts.team1?'validée':'non validée'} · E2 ${btts.team2?'validée':'non validée'} · Moteur BTTS : Somme + Binôme en Base ou Résultante. Aucun effet sur le 1N2.`);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -7444,6 +7464,7 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   let btts={available:false,label:'INDÉTERMINÉ'};
   try{ btts=satelliteBtts(theme,e1)||btts; }
   catch(err){ console.warn('MILLIONS BTTS UI',err); }
+  try{ if(typeof kounBtts==='function') btts=kounBtts(btts,e4); }catch(err){ console.warn('KOUN BTTS',err); }
   let vol={available:false,label:'INDÉTERMINÉ'};
   try{ vol=satelliteVolume25(theme,e1,e4)||vol; }
   catch(err){ console.warn('MILLIONS 2,5 UI',err); }
@@ -7465,9 +7486,9 @@ function renderVerdicts(theme,e1,e2,e3,e4,inc,integrityOk=true){
   setUI('vBtts','textContent',btts.available?btts.label:'INDÉTERMINÉ');
   setUI('vGoals','textContent',vol.available?vol.label:'INDÉTERMINÉ');
   setUI('detailBtts','textContent',btts.available?btts.label:'INDÉTERMINÉ');
-  setUI('detailBttsCalc','textContent',btts.available?`E1 ${btts.team1?'✓':'✗'} · E2 ${btts.team2?'✓':'✗'} · Σ1 ${btts.pole1?.sum||'—'} / Binôme ${btts.pole1?.binome||'—'} · Σ2 ${btts.pole2?.sum||'—'} / Binôme ${btts.pole2?.binome||'—'}`:'—');
+  setUI('detailBttsCalc','textContent',btts.koun ? btts.calc : btts.available?`E1 ${btts.team1?'✓':'✗'} · E2 ${btts.team2?'✓':'✗'} · Σ1 ${btts.pole1?.sum||'—'} / Binôme ${btts.pole1?.binome||'—'} · Σ2 ${btts.pole2?.sum||'—'} / Binôme ${btts.pole2?.binome||'—'}`:'—');
   setUIWidth('barBtts',btts.available?Math.round(((btts.team1?1:0)+(btts.team2?1:0))/2*100)+'%':'0%');
-  try{ renderBttsAudit(btts); }catch(err){ console.warn('MILLIONS BTTS audit UI',err); }
+  try{ renderBttsAudit(btts.koun ? btts.satellite : btts); }catch(err){ console.warn('MILLIONS BTTS audit UI',err); }
   setUI('detailGoals','textContent',vol.available?vol.label:'INDÉTERMINÉ');
   setUI('detailGoalsCalc','textContent', vol.koun ? vol.calc : vol.available
     ? `${vol.band||''} · ${vol.lineHint||''} · O R1 ${vol.openness?.R1??'—'} / R7 ${vol.openness?.R7??'—'} · ${vol.unilateral?'UNILAT '+vol.sideOpen:'BILAT'} · G ${Number(vol.gEst||0).toFixed(2)}`
@@ -7730,6 +7751,7 @@ function run(options={}){
        window.MILLIONS.last.cohabitation=e1.cohabitation||null;
        window.MILLIONS.last.parityDisplacement=e1.parityDisplacement||null;
        try{ window.MILLIONS.last.btts=satelliteBtts(t,e1); }catch(_e){ window.MILLIONS.last.btts=null; }
+       try{ if(typeof kounBtts==='function') window.MILLIONS.last.btts=kounBtts(window.MILLIONS.last.btts,e4); }catch(_e){}
        try{ window.MILLIONS.last.volume=satelliteVolume25(t,e1,e4); }catch(_e){ window.MILLIONS.last.volume=null; }
        try{ if(typeof kounVolume25==='function') window.MILLIONS.last.volume=kounVolume25(window.MILLIONS.last.volume,e4); }catch(_e){}
      }

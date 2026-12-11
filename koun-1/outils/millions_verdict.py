@@ -132,5 +132,21 @@ retouche('<div class="vsub">Moteur 2,5 buts</div>', '<div class="vsub">Moteur Ko
 retouche('<div class="detail-row"><span>G_est</span><b id="detailGoalsCalc">', '<div class="detail-row"><span style="margin-right:10px">Fronts</span><b id="detailGoalsCalc">', 'carte 2,5 : nom du détail')
 retouche('<i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR 2,5</b>', '<i id="barGoals" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR KOUN · 4 FRONTS</b>', 'carte 2,5 : source')
 
+# Carte « BTTS » (propriétaire, 2026-12-11 : « Corrige la carte BTTS avec le moteur Koun ») : les deux équipes marquent selon la hiérarchie du moteur Koun
+# (kounBtts de millions/pont-koun.js) ; l'ancien satellite reste calculé et montré dans son panneau d'audit, renommé.
+retouche("  try{ btts=satelliteBtts(theme,e1)||btts; }\n  catch(err){ console.warn('MILLIONS BTTS UI',err); }\n",
+         "  try{ btts=satelliteBtts(theme,e1)||btts; }\n  catch(err){ console.warn('MILLIONS BTTS UI',err); }\n"
+         "  try{ if(typeof kounBtts==='function') btts=kounBtts(btts,e4); }catch(err){ console.warn('KOUN BTTS',err); }\n", 'carte BTTS : moteur Koun')
+retouche("setUI('detailBttsCalc','textContent',btts.available?`E1 ", "setUI('detailBttsCalc','textContent',btts.koun ? btts.calc : btts.available?`E1 ", 'carte BTTS : détail')
+retouche("  try{ renderBttsAudit(btts); }catch(err)", "  try{ renderBttsAudit(btts.koun ? btts.satellite : btts); }catch(err)", 'carte BTTS : audit du satellite')
+retouche("       try{ window.MILLIONS.last.btts=satelliteBtts(t,e1); }catch(_e){ window.MILLIONS.last.btts=null; }",
+         "       try{ window.MILLIONS.last.btts=satelliteBtts(t,e1); }catch(_e){ window.MILLIONS.last.btts=null; }\n"
+         "       try{ if(typeof kounBtts==='function') window.MILLIONS.last.btts=kounBtts(window.MILLIONS.last.btts,e4); }catch(_e){}", 'carte BTTS : dernier calcul')
+retouche('<div class="vsub">Moteur BTTS</div>', '<div class="vsub">Moteur Koun · R1 et R7 marquent</div>', 'carte BTTS : sous-titre')
+retouche('<i id="barBtts" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR BTTS</b>', '<i id="barBtts" style="width:0%"></i></div><div class="detail-row"><span>Source</span><b>MOTEUR KOUN · R1 ET R7 MARQUENT</b>', 'carte BTTS : source')
+retouche('<div class="detail-row"><span>Marquage R1 / R7</span><b id="detailBttsCalc">', '<div class="detail-row"><span style="margin-right:10px">Équipes</span><b id="detailBttsCalc">', 'carte BTTS : nom du détail')
+retouche('<div class="btts-audit-title">⚽ VALIDATION BTTS — SOMME + BINÔME + POSITION</div>', '<div class="btts-audit-title">⚽ ANCIEN SATELLITE BTTS (AUDIT) — SOMME + BINÔME + POSITION</div>', 'carte BTTS : titre de l\'audit')
+retouche("setUI('bttsRuleUI','textContent',`BTTS ${btts.label} · ", "setUI('bttsRuleUI','textContent',`Ancien satellite (audit ; la carte BTTS vient du moteur Koun) : BTTS ${btts.label} · ", 'carte BTTS : règle de l\'audit')
+
 open(P, 'w', encoding='utf-8').write(s)
 print('millions/1.html :', len(s.encode('utf-8')), 'octets ; moteur', re.search(r"version: '([^']+)'", moteur).group(1))

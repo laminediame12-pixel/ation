@@ -37,7 +37,8 @@
   }
   // FI-5 : binôme de M1 en maison angulaire ; somme de l'axe angulaire présente (son emplacement est ignoré) ; somme 3-5-11-15 présente ; figure du jour présente (si jour donné).
   // Propriétaire, 2026-12-11 : « Le binôme de M1, pour la validation du thème, doit impérativement être en maison angulaire, c'est pour éviter les faux thèmes. »
-  // Une maison angulaire (1, 4, 7, 10) doit le porter, en base ou en résultante ; 3-5-11-15 ne la remplace pas.
+  // Une maison angulaire (1, 4, 7, 10) doit le porter, en base ou en résultante ; 3-5-11-15 ne la remplace pas. Précision du propriétaire, même jour :
+  // « exiger qu'il soit en maison angulaire par sa base ou résultantes » — c'est cette règle, inchangée.
   // criteres (2026-12-04, pour l'affichage) : pour chaque critère, la figure, ses maisons (base ou résultante) et celles qui sont dans l'axe angulaire ou en 3-5-11-15.
   // Propriétaire, 2026-12-04 : la présence est « plus adéquate en axe angulaire ou en 3-5-11-15 » pour la somme de l'axe angulaire, « dans cet axe-là ou axe
   // angulaire » pour la somme 3-5-11-15 (adequate) ; pour le binôme de M1, seule la maison angulaire compte (2026-12-11). La place adéquate est montrée ;

@@ -38,7 +38,7 @@ lire('validation/incidents-2026-11.json').matchs.forEach(([n, pen, rouge]) => { 
       nul: engineNulStructurel(t, e1, z.e2, z.e3, e4, z.portee, s4).mechanism, conf: engineConfrontationR1R7(t, e1).advantage,
       sup: (engineRelationMatrixR1R7(t, e1).superiority || {}).winner || null,
       score: z.scoreR1R7 && z.scoreR1R7.available ? [z.scoreR1R7.goals.R1, z.scoreR1R7.goals.R7] : null,
-      btts: z.btts && z.btts.available ? { oui: !!z.btts.yes, e1: !!z.btts.team1, e2: !!z.btts.team2 } : null,
+      btts: (b => b && b.available ? { oui: !!b.yes, e1: !!b.team1, e2: !!b.team2 } : null)(z.btts && z.btts.koun ? z.btts.satellite : z.btts), // l'ancien satellite (la carte vient de Koun depuis le 2026-12-11)
       vol: z.volume && z.volume.available ? { label: z.volume.label, g: z.volume.gEst, uni: !!z.volume.unilateral, cote: z.volume.sideOpen || null } : null,
       inc: z.inc ? { niveau: z.inc.niveau, nature: z.inc.nature, camp: z.inc.camp } : null,
       meute: (z.meute && z.meute.vector || []).map(([n, a, c]) => [n, +a > +c ? 'R1' : +a < +c ? 'R7' : 'N']) };

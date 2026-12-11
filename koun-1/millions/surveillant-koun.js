@@ -26,6 +26,8 @@
     if ((x = texte($('mainPred'))) !== undefined) A.pred = x;
     if ((x = texte($('vGoals'))) !== undefined) A.buts = x; // carte « 2,5 BUTS » (2026-12-06)
     if ((x = texte($('detailGoalsCalc'))) !== undefined) A.butscalc = x;
+    if ((x = texte($('vBtts'))) !== undefined) A.btts = x; // carte « BTTS » (2026-12-11)
+    if ((x = texte($('detailBttsCalc'))) !== undefined) A.bttscalc = x;
     if (q('k1n2')) {
       ['k1n2', 'libelle', 'poles', 'etape', 'raison', 'fi5', 'marque1', 'marque7', 'nulconf'].forEach(function (k) { var v = texte(q(k)); if (v !== undefined) A[k] = v; });
       A.conf = texte(q('conf')) || '';
