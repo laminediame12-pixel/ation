@@ -1160,10 +1160,15 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - ▶ CHARGER rouvre le thème d'une note dans la page ;
   - ⬇ EXPORTER et ⬆ IMPORTER (fichier JSON). L'import ajoute les nouvelles notes et ne remplace une note que par une version plus récente ;
   - le choix du style.
-- **Trois styles :** Néon (celui de la page), Carnet (police à empattements, lignes et marge de cahier), Couleurs (fond violet, onglets et étiquettes pleins). Le choix est gardé. Néon par défaut, en attendant le choix du propriétaire.
+- **Trois styles :** Néon (celui de la page), Carnet (police à empattements, lignes et marge de cahier), Couleurs (fond violet, onglets et étiquettes pleins).
+  - **Carnet par défaut** (propriétaire, 2026-12-11 : « Prend le style Carnet par défaut et garde le choix »). Le choix reste dans CARNET et il est gardé.
+  - Seul un style choisi est gardé : le style Néon, gardé jusque-là avec l'onglet sans avoir été choisi, laisse la place à Carnet.
 - **Aucune règle ici :** tout vient du moteur (`KOUN4.lire`, `verdict`, `hierarchie`, `incidentVerdict`, `fiabilite`). Les notes ne changent ni le moteur ni le verdict : elles servent à observer les figures.
 - **Stockage :** dans le navigateur (clés `millions_notes`, `millions_notes_brouillons`, `millions_notes_ui`). Pour garder les notes ailleurs ou les passer d'un appareil à l'autre : ⬇ EXPORTER puis ⬆ IMPORTER.
-- **Application Android :** l'export passe par le pont `KounApp.enregistrer` (fichier `notes-koun-AAAA-MM-JJ.json` dans Téléchargements), que la classe `Garde` accepte déjà. L'APK n'est pas reconstruit : le propriétaire décide quand.
+- **Application Android :** l'export passe par le pont `KounApp.enregistrer` (fichier `notes-koun-AAAA-MM-JJ.json` dans Téléchargements), que la classe `Garde` accepte déjà.
+  - APK MILLIONS refait le 2026-12-11 à la demande du propriétaire (« Et crée l'application ») : `bash android/construire_apk.sh millions` → `android/sortie/millions.apk`, version 2026-12-11 (26121108).
+  - Il contient tout ce qui précède : la fenêtre ✎ NOTE (style Carnet), l'image du thème (§ 38, enregistrée dans Images/Koun), la carte BTTS du moteur (§ 37), le binôme de M1 en maison angulaire pour FI-5.
+  - Même clé de signature qu'avant : il s'installe par-dessus l'ancien, sans perdre les scores saisis ni les notes. Permission : INTERNET seulement. Contrôle de sécurité : 0 écart.
 - **Fichiers :**
   - module `millions/notes-koun.js` (`KOUN_NOTES`), recopié dans la page par `python3 outils/millions_notes.py`, à lancer après `outils/millions_etude.py` ;
   - `millions/archive-koun.js` donne `window.kounArchive.charger`, le même chemin que ▶ CHARGER de l'archive.

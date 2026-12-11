@@ -10,7 +10,8 @@
 //     ANNULER ; brouillon gardé à la fermeture, quand l'application passe en arrière-plan et au rechargement ; compteurs des onglets ; « vos notes sur les figures de ce thème » ; PAR FIGURE
 //     (compte par figure et par sous-partie = notes, détail filtré) ; CARNET (recherche sans accents, filtre) ; ▶ CHARGER rouvre le thème d'une note ;
 //   - export JSON (nom, contenu) et import (fusion : nouvelles, mises à jour, déjà là, refusées ; fichier qui n'est pas du JSON refusé) ;
-//   - les trois styles (Néon, Carnet, Couleurs), gardés au rechargement ;
+//   - les trois styles (Néon, Carnet, Couleurs) : Carnet par défaut (propriétaire, 2026-12-11), le style choisi gardé au rechargement ; un style gardé
+//     sans avoir été choisi (avant le 2026-12-11, le défaut Néon était gardé avec l'onglet) ne compte pas ;
 //   - un texte ou une étiquette avec du HTML reste du texte ;
 //   - affichage seulement : KOUN4.verdict et KOUN4.hierarchie restent les fonctions du moteur ;
 //   - de 320 à 1920 px : la fenêtre commence sous la barre, tient dans l'écran, sans défilement horizontal ; les onglets se lisent en entier ;
@@ -71,6 +72,7 @@ const bases = t => M.lire(t).theme.bases;
   if (!await ouvert(p)) E('le bouton NOTE n’ouvre pas la fenêtre');
   const vide = await p.evaluate(() => document.getElementById('notesCorps').textContent);
   if (!/Aucun thème calculé dans la page/.test(vide)) E('sans thème calculé, la fenêtre ne le dit pas');
+  veut('style par défaut : Carnet', await p.evaluate(() => [document.getElementById('notesPanel').getAttribute('data-style'), KOUN_NOTES.STYLE_DEFAUT, getComputedStyle(document.getElementById('notesPanel')).fontFamily.indexOf('Georgia') >= 0]), ['carnet', 'carnet', true]);
   for (const o of ['incidents', 'marquage', 'victoire', 'figures', 'carnet']) await onglet(p, o); // aucun onglet ne casse sans thème
   await onglet(p, 'incidents');
   await p.click('#notesNav'); if (await ouvert(p)) E('le bouton NOTE ne referme pas la fenêtre');
@@ -282,6 +284,13 @@ const bases = t => M.lire(t).theme.bases;
       ['Score : 3-1 (score saisi)', 'Penalty : ' + lp + juge(eu, aL.inc.pen), 'Rouge : ' + lr + juge(eu, aL.inc.rouge)]);
     await onglet(p, 'victoire');
     veut('score saisi : victoire', (await textes(p, '#notesPanel .no-match li'))[1], 'Victoire de Lyon ' + (aL.resultat === '1' ? '✓ comme le moteur' : '≠ autre que le moteur'));
+    await ctx.close();
+  }
+
+  // ── 8 bis. style gardé dans le navigateur : seulement s'il a été choisi
+  for (const [ui, att] of [[{ onglet: 'marquage', style: 'neon', figure: null }, 'carnet'], [{ style: 'couleurs', choix: true }, 'couleurs'], [{ style: 'neon', choix: true }, 'neon'], [{ style: 'autre', choix: true }, 'carnet']]) {
+    const { ctx, p } = await ouvrirPage(1280, 900, `try { localStorage.setItem('millions_notes_ui', ${JSON.stringify(JSON.stringify(ui))}); } catch (e) {}`);
+    veut('style à l’ouverture avec ' + JSON.stringify(ui), await p.evaluate(() => document.getElementById('notesPanel').getAttribute('data-style')), att);
     await ctx.close();
   }
 

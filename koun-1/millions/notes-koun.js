@@ -8,7 +8,7 @@
    - Accessoires : figures concernées (on touche les maisons du thème : la note garde la maison et sa figure), étiquettes rapides ou libres,
      importance (étoiles), brouillon gardé, modification, suppression avec annulation ; « vos notes sur les figures de ce thème » (ce que les notes de
      tous les thèmes disent de ces figures) ; PAR FIGURE (les notes d'une figure, par sous-partie et par maison) ; CARNET (recherche, export et
-     import JSON, ▶ CHARGER pour rouvrir le thème d'une note) ; trois styles au choix (Néon, Carnet, Couleurs).
+     import JSON, ▶ CHARGER pour rouvrir le thème d'une note) ; trois styles au choix (Néon, Carnet, Couleurs), Carnet par défaut.
    - Aucune règle ici : la lecture du moteur vient de KOUN4 (verdict, hierarchie, incidentVerdict, fiabilite), avec les mêmes textes que la page.
    - Stockage dans le navigateur (clé millions_notes) ; dans l'application, l'export passe par le pont KounApp (fichier JSON).
    Recopié dans la page par outils/millions_notes.py. Contrôle : node outils/verifier_millions_notes.js */
@@ -39,6 +39,7 @@
   ];
   var ONGLETS = ['incidents', 'marquage', 'victoire', 'figures', 'carnet'];
   var STYLES = [['neon', 'Néon'], ['carnet', 'Carnet'], ['couleurs', 'Couleurs']];
+  var STYLE_DEFAUT = 'carnet'; // propriétaire, 2026-12-11 : « Prend le style Carnet par défaut et garde le choix »
 
   // ---------- outils ----------
   function $(id) { return d.getElementById(id); }
@@ -161,9 +162,10 @@
   // ---------- état de la fenêtre (gardé dans le navigateur) ----------
   var ui = lireLS(CLE_UI) || {};
   var onglet = ONGLETS.indexOf(ui.onglet) >= 0 ? ui.onglet : 'incidents';
-  var style = STYLES.some(function (s) { return s[0] === ui.style; }) ? ui.style : 'neon';
+  // le style n'est gardé que s'il a été choisi (bouton Style du CARNET) : avant le 2026-12-11, le style par défaut était gardé sans avoir été choisi
+  var choix = ui.choix === true && STYLES.some(function (s) { return s[0] === ui.style; }), style = choix ? ui.style : STYLE_DEFAUT;
   var figureSel = entier(ui.figure, 1, 16) ? ui.figure : null, filtreCat = '', recherche = '';
-  function garderUi() { ecrireLS(CLE_UI, { onglet: onglet, style: style, figure: figureSel }); }
+  function garderUi() { ecrireLS(CLE_UI, { onglet: onglet, style: choix ? style : null, choix: choix, figure: figureSel }); }
   // brouillons : un par match et par sous-partie (texte, maisons, étiquettes, étoiles ; id de la note en cours de modification)
   var brouillons = lireLS(CLE_BR) || {}, tBr = null;
   if (typeof brouillons !== 'object' || Array.isArray(brouillons)) brouillons = {};
@@ -559,7 +561,7 @@
     if (b.hasAttribute('data-fig')) { var f = +b.getAttribute('data-fig'); figureSel = figureSel === f ? null : f; garderUi(); rendre(); return; }
     if (b.hasAttribute('data-voir')) { figureSel = +b.getAttribute('data-voir'); filtreCat = b.getAttribute('data-cat') || ''; onglet = 'figures'; garderUi(); rendre(); panneau.scrollTop = 0; return; }
     if (b.hasAttribute('data-fc')) { filtreCat = b.getAttribute('data-fc'); rendre(); return; }
-    if (b.hasAttribute('data-style')) { style = b.getAttribute('data-style'); garderUi(); rendre(); return; }
+    if (b.hasAttribute('data-style')) { style = b.getAttribute('data-style'); choix = true; garderUi(); rendre(); return; }
     var a = b.getAttribute('data-act');
     if (a === 'garder' && T && c) enregistrer(T, c);
     else if (a === 'annuler' && T && c) { delete brouillons[cleBr(T, c)]; garderBr(); rendre(); }
@@ -592,5 +594,5 @@
   root.kounRetour = function () { if (estOuvert()) { fermer(); return true; } return typeof retour === 'function' ? retour() : false; };
 
   root.KOUN_NOTES = { ouvrir: ouvrir, fermer: fermer, rendre: rendre, courant: courant, moteur: moteur, resultat: resultat, compter: compter, fusionner: fusionner,
-    notes: function () { return JSON.parse(JSON.stringify(notes)); }, CATS: CATS, STYLES: STYLES };
+    notes: function () { return JSON.parse(JSON.stringify(notes)); }, CATS: CATS, STYLES: STYLES, STYLE_DEFAUT: STYLE_DEFAUT };
 })(typeof window !== 'undefined' ? window : this);
