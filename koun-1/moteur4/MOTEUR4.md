@@ -107,6 +107,7 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   - Fonction `incapaciteMarquage(L, p, vainqueur)`, appelée par `hierarchie` : elle pose `H[p].incapacite` et `H[p].fiabilite.incapacite`, et ajoute son texte à la fin de `H[p].fiabilite.texte`. Le vainqueur annoncé garde son but (partie 1 de la hiérarchie) : son texte le dit.
   - Sur les matchs joués, 92 pôles touchés, 69 ont marqué (75 %, comme les autres). Hors vainqueur annoncé (62), « ne marque pas » est juste 20 fois, l'annonce actuelle 42 : elle reste en observation (protocole). Chiffres : `INCAPACITE_MARQUAGE_OBS`, tenu par `outils/constantes.js` ; étude : `validation/ETUDE-INCAPACITE-MARQUAGE.md`.
   - Affichage seulement : verdict, annonces, classes, « deux marquent », buts et mi-temps inchangés sur les 65 536 thèmes. Contrôle : `node outils/fiabilite_marque.js`, 0 écart.
+  - Contrôle par le thème de vérification (propriétaire, 2026-12-11 : « Verifie bien leur vérification pour celles qui sont valide ») : règle posée avant les chiffres (INCAPACITE-VERIFIEE-2026-12-11), l'incapacité n'est valide que si elle se retrouve dans la vérification, pour la figure du pôle dans ce thème. Sur les 92 pôles touchés, 19 ont une incapacité valide, et 15 d'entre eux ont marqué (79 %, contre 74 % pour les autres) ; hors vainqueur annoncé, 14 pôles, moins de 15 : en observation, rien n'est changé. Étude : `validation/ETUDE-INCAPACITE-VERIFICATION.md` (`node outils/incapacite_verification.js --ecrire`).
 
 ## Nul confirmé (2026-12-06, en observation)
 

@@ -1204,6 +1204,13 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - moteur : `incapaciteMarquage` (moteur4/moteur.js), chiffres `INCAPACITE_MARQUAGE_OBS` tenus par `outils/constantes.js` ;
   - étude : `validation/ETUDE-INCAPACITE-MARQUAGE.md` (`node outils/incapacite_marquage.js --ecrire`) ;
   - registre : `INCAPACITE-MARQUAGE-2026-12-11` (validation/hypotheses.json), à tenir sur les matchs joués après le 2026-12-11.
+- **Contrôle par la vérification** (propriétaire, 2026-12-11 : « Verifie bien leur vérification pour celles qui sont valide ») :
+  - règle posée avant les chiffres (INCAPACITE-VERIFIEE-2026-12-11) : l'incapacité n'est valide que si elle se retrouve dans le thème de vérification, pour la figure du pôle dans ce thème ;
+  - 19 des 92 pôles touchés ont une incapacité valide ; 15 d'entre eux ont marqué (79 %, contre 74 % pour les autres) ;
+  - des 23 pôles touchés qui n'ont pas marqué, 4 ont une incapacité valide dans la vérification (17 %), contre 15 des 69 qui ont marqué (22 %) ;
+  - hors vainqueur annoncé : 14 pôles (moins de 15) : « ne marque pas » juste 3 fois, l'annonce actuelle 12 ; la règle reste en observation, rien n'est changé ;
+  - l'exemple 13-13-14-15 est le thème de vérification de Genk – La Louvière (13-10-14-13, 3-0) : R7 (Puella, M3) est touché dans les deux thèmes et n'a pas marqué ;
+  - étude : `validation/ETUDE-INCAPACITE-VERIFICATION.md` (`node outils/incapacite_verification.js --ecrire`).
 - **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
 - **Contrôles :**
   - `node outils/fiabilite_marque.js` : présence exacte, texte et bilan de l'incapacité sur les matchs joués et 20 000 thèmes ; une règle cassée est détectée ;
