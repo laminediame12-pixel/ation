@@ -42,6 +42,13 @@ const D = C.matchs().map(d => {
 });
 const N = D.length, NUL = D.filter(x => x.nul).length, pc = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—';
 const LOTS = [['dev', x => x.lot === 'dev'], ['jv', x => x.lot === 'jv'], ['nouveau et après', x => x.lot === 'nouveau' || x.lot === 'apres']];
+// poids de chaque motif sur tous les matchs joués, puis les motifs « forts » (poids 1,5 ou plus, au moins 5 matchs ; lecture après coup)
+const poids = MOTIFS.map((x, i) => { const A = D.filter(z => z.motifs[i]), a = A.filter(z => z.nul).length, B = D.filter(z => !z.motifs[i]), b = B.filter(z => z.nul).length;
+  return { cle: x[0], n: A.length, nuls: a, w: A.length && B.length && b ? (a / A.length) / (b / B.length) : null, parLot: LOTS.map(([, f]) => { const Z = A.filter(f); return Z.filter(z => z.nul).length + ' / ' + Z.length; }) }; });
+const forts = poids.map((p, i) => p.w !== null && p.w >= 1.5 && p.n >= 5 ? i : -1).filter(i => i >= 0);
+// lu par outils/nul_sans_motif.js : les mêmes matchs, les mêmes motifs
+module.exports = { MOTIFS, D, forts, poids };
+if (require.main !== module) return;
 const out = [], dire = s => out.push(s);
 
 dire('# Motifs du nul et leur poids (2026-12-11)\n');
@@ -53,14 +60,9 @@ dire('## 1. Chaque motif, seul\n');
 dire('Poids = part de nuls quand le motif est là ÷ part de nuls quand il n\'y est pas (1 = aucun effet). Par lot : nuls / matchs avec le motif.\n');
 dire('| Motif | Matchs | Nuls | Part de nuls | Poids | dev | jv | nouveau et après |');
 dire('|---|---|---|---|---|---|---|---|');
-const poids = MOTIFS.map((x, i) => { const A = D.filter(z => z.motifs[i]), a = A.filter(z => z.nul).length, B = D.filter(z => !z.motifs[i]), b = B.filter(z => z.nul).length;
-  const w = A.length && B.length && b ? (a / A.length) / (b / B.length) : null;
-  const parLot = LOTS.map(([, f]) => { const Z = A.filter(f); return Z.filter(z => z.nul).length + ' / ' + Z.length; });
-  dire('| ' + x[1] + ' | ' + A.length + ' | ' + a + ' | ' + pc(a, A.length) + ' | ' + (w === null ? '—' : w.toFixed(2).replace('.', ',')) + ' | ' + parLot.join(' | ') + ' |');
-  return { cle: x[0], n: A.length, nuls: a, w }; });
+poids.forEach((p, i) => dire('| ' + MOTIFS[i][1] + ' | ' + p.n + ' | ' + p.nuls + ' | ' + pc(p.nuls, p.n) + ' | ' + (p.w === null ? '—' : p.w.toFixed(2).replace('.', ',')) + ' | ' + p.parLot.join(' | ') + ' |'));
 
-// 2) couverture par les motifs qui portent le nul (poids ≥ 1,5 sur tous les matchs ; lecture après coup)
-const forts = poids.map((p, i) => p.w !== null && p.w >= 1.5 && p.n >= 5 ? i : -1).filter(i => i >= 0);
+// 2) couverture par les motifs qui portent le nul (les motifs « forts »)
 const avec = D.filter(z => forts.some(i => z.motifs[i]));
 dire('\n## 2. Couverture des nuls\n');
 dire('Motifs de poids 1,5 ou plus (au moins 5 matchs) : ' + forts.map(i => MOTIFS[i][1]).join(' ; ') + '.\n');
