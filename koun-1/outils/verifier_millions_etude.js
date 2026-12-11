@@ -1,6 +1,6 @@
 // Contrôle de l'onglet « ▦ ÉTUDE » de la page MILLIONS (millions/1.html ; outils/millions_etude.py, millions/etude-koun.js), repris de la mise à jour
 // « lot 25 » (propriétaire, 2026-12-11). Vérifie, réseau coupé :
-//   - le bouton « ▦ ÉTUDE » en fin de barre ; l'onglet s'ouvre, avec la ligne qui situe ces études ; ses 16 sous-onglets (sans la « Démarche guidée »)
+//   - le bouton « ▦ ÉTUDE » dans la barre (11e, avant « ✎ NOTE ») ; l'onglet s'ouvre, avec la ligne qui situe ces études ; ses 16 sous-onglets (sans la « Démarche guidée »)
 //     se dessinent chacun sans erreur ; le sous-onglet choisi revient après un rechargement ;
 //   - FERMER, la touche Échap, le bouton Retour d'Android (window.kounRetour) et les autres boutons de la barre le ferment ; l'ouvrir ferme PYRAMIDE ;
 //   - affichage seulement : KOUN4.verdict et KOUN4.hierarchie restent les fonctions du moteur, et les verdicts de la page sont les mêmes avant et après ;
@@ -32,9 +32,10 @@ const ATTENDUS = ['1 · Équilibre', '2 · Vérification', '3 · Boucles et cana
   { const { ctx, p } = await ouvrirPage(1400);
     await p.evaluate(() => { window.__kv = KOUN4.verdict; window.__kh = KOUN4.hierarchie; });
     const avant = await verdicts(p);
-    const nav = await p.evaluate(() => { const it = [...document.querySelectorAll('nav.nav .item')]; return { n: it.length, dernier: it[it.length - 1].id, texte: it[it.length - 1].textContent.trim() }; });
-    if (nav.dernier !== 'etudeNav' || nav.texte !== '▦ ÉTUDE') E('barre : le dernier bouton est « ' + nav.texte + ' » (' + nav.dernier + ')');
-    if (nav.n !== 11) E('barre : ' + nav.n + ' boutons au lieu de 11');
+    // ÉTUDE est le 11e bouton de la barre ; depuis le 2026-12-11, « ✎ NOTE » le suit (outils/millions_notes.py, contrôlé par outils/verifier_millions_notes.js)
+    const nav = await p.evaluate(() => { const it = [...document.querySelectorAll('nav.nav .item')], e = it[10] || {}; return { n: it.length, onze: e.id, texte: (e.textContent || '').trim() }; });
+    if (nav.onze !== 'etudeNav' || nav.texte !== '▦ ÉTUDE') E('barre : le 11e bouton est « ' + nav.texte + ' » (' + nav.onze + ')');
+    if (nav.n !== 12) E('barre : ' + nav.n + ' boutons au lieu de 12');
     await p.click('#etudeNav'); await p.waitForTimeout(300);
     let s = await etat(p); if (!s.ouvert) E('le bouton ÉTUDE n\'ouvre pas l\'onglet');
     const note = await p.evaluate(() => (document.getElementById('etudeNote') || {}).textContent || '');

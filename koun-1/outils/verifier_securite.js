@@ -5,7 +5,7 @@
 //   2. les deux pages, avec les règles CSP que l'application leur ajoute (Garde.avecCsp), dans Chromium :
 //      - rien n'est refusé à l'ouverture, ni pendant le champ « 5 derniers matchs » de MILLIONS (pont KounApp simulé, comme dans l'APK) ;
 //      - le téléchargement par le pont de l'application (MainActivity.PONT_JS) passe : export JSON, et dans MILLIONS l'image du thème (bouton
-//        « ⬇ IMAGE » de l'onglet ARCHIVE KOUN, PNG 1080 × 1350) ;
+//        « ⬇ IMAGE » de l'onglet ARCHIVE KOUN, PNG 1080 × 1350) et l'export des notes (fenêtre « ✎ NOTE », CARNET, fichier JSON) ;
 //      - un script glissé dans la page ne joint pas internet (fetch, XMLHttpRequest, WebSocket, sendBeacon, image, script) ni les fichiers du
 //        téléphone ; témoin : la même page sans les règles joint bien le serveur simulé ;
 //   3. les pages ne contiennent rien que les règles refuseraient (eval, Worker, iframe, feuille ou image externe…) ;
@@ -215,6 +215,18 @@ async function sondes(p) {
             veut('MILLIONS avec CSP : l’image du thème passe par le pont (PNG 1080 × 1350), rien de refusé', [img, await p.evaluate(() => window.__csp), erreurs],
               [[[att, 'data:image/png;base64,', '137,80,78,71,13,10,26,10', 'IHDR', 1080, 1350]], [], []]);
             await p.evaluate(() => document.getElementById('archiveClose').click());
+          }
+          if (nom === 'MILLIONS') { // les notes de la fenêtre « ✎ NOTE » (CARNET, ⬇ EXPORTER) passent par le même pont : un fichier JSON
+            await p.waitForFunction(() => window.KOUN_NOTES && document.getElementById('notesNav'), null, { timeout: 30000 });
+            await p.evaluate(() => { window.__enr.length = 0;
+              KOUN_NOTES.fusionner(JSON.stringify([{ id: 'essaiPont1', cat: 'victoire', theme: [9, 4, 5, 15], e1: 'Lyon', e2: 'Union Saint-Gilloise', date: '2026-12-10', champ: 'Europa League', texte: 'note é', figures: [{ m: 9 }], tags: ['nul'], etoiles: 2 }]));
+              document.getElementById('notesNav').click(); document.querySelector('#notesPanel [data-o="carnet"]').click(); document.querySelector('#notesPanel [data-act="exporter"]').click(); });
+            await p.waitForFunction(() => window.__enr.length > 0, null, { timeout: 15000 }).catch(() => {});
+            const nt = await p.evaluate(() => window.__enr.map(([n, d]) => { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.split(',')[1]), c => c.charCodeAt(0))));
+              return [/^notes-koun-\d{4}-\d{2}-\d{2}\.json$/.test(n), d.slice(0, d.indexOf(',') + 1), j.format, j.notes.map(x => [x.id, x.texte, x.figures])]; }));
+            veut('MILLIONS avec CSP : les notes (✎ NOTE, ⬇ EXPORTER) passent par le pont (JSON), rien de refusé', [nt, await p.evaluate(() => window.__csp), erreurs],
+              [[[true, 'data:application/json;base64,', 'notes-koun', [['essaiPont1', 'note é', [{ m: 9, f: 13 }]]]]], [], []]);
+            await p.evaluate(() => KOUN_NOTES.fermer());
           }
           if (nom === 'MILLIONS') {
             await p.waitForFunction(() => typeof run === 'function' && window.kounEquipesWeb && document.getElementById('kewLigne'), null, { timeout: 30000 });

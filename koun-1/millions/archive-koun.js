@@ -30,7 +30,7 @@
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   // la clé d'un match est celle de koun.html : date|championnat|équipe 1|équipe 2|thème
   function cle(x) { return x.slice(0, 5).join('|'); }
-  function jour(dt) { var x = new Date(dt + 'T12:00:00Z'); return JOURS[x.getUTCDay()] + ' ' + dt.slice(8) + '/' + dt.slice(5, 7); }
+  function jour(dt) { var x = new Date(dt + 'T12:00:00Z'); return isNaN(x.getTime()) ? (dt || 'sans date') : JOURS[x.getUTCDay()] + ' ' + dt.slice(8) + '/' + dt.slice(5, 7); }
   function meres(x) { return x[4].split('-').map(function (n) { return window.KOUN_NOYAU.nom(+n); }); }
   function saisi(k) { var s = SAI[k]; return s && !s.edit && s.score ? s : null; }
   function logo(n) { try { return typeof logoEquipeV7 === 'function' ? logoEquipeV7(n, 16) : ''; } catch (e) { return ''; } }
@@ -200,6 +200,8 @@
     panneau.classList.remove('open');
     window.scrollTo(0, 0);
   }
+  // la fenêtre NOTE (millions/notes-koun.js) rouvre le thème d'une note par le même chemin que ▶ CHARGER : [date, championnat, équipe 1, équipe 2, thème]
+  window.kounArchive = { charger: function (x) { charger(x); } };
   function enregistrer(k, r) {
     var t = r.querySelector('[data-f=sc]').value.trim(), m = /^(\d{1,2})[\s\-–—:.,]+(\d{1,2})$/.exec(t);
     var pen = r.querySelector('[data-f=pen]').value || null, rouge = r.querySelector('[data-f=rouge]').value || null;

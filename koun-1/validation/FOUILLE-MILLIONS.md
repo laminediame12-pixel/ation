@@ -676,6 +676,7 @@ Demande du propriétaire : « Peux tu faire pour que personne ne puisse pirater 
     - Le navigateur ne s'ouvre que sur une recherche Google ou le site football-data.org, en https, sans caractère piégé.
     - Un téléchargement n'enregistre qu'un fichier JSON : nom en `.json`, contenu qui commence par `{` ou `[`, au plus 64 Mio. Jamais une application (APK) ni une page qu'on ouvrirait ensuite depuis Téléchargements.
     - Depuis le 2026-12-11 (§ 38), aussi l'image du thème : nom en `.png`, contenu qui commence par la signature PNG et le bloc IHDR, enregistrée dans Images/Koun.
+    - Les notes de la fenêtre « ✎ NOTE » (§ 39) s'exportent comme les scores saisis : un fichier JSON `notes-koun-AAAA-MM-JJ.json` dans Téléchargements, rien de plus.
   - **Manifeste :**
     - pas de sauvegarde automatique des données de l'application (`allowBackup="false"`) ;
     - aucune connexion en clair (`usesCleartextTraffic="false"`) ;
@@ -1138,3 +1139,39 @@ Demande du propriétaire : « Crée le bouton de téléchargement du thème imag
 - **Contrôles :**
   - `node outils/verifier_millions_archive.js` : un bouton par ligne ; verdict et FI-5 lus par l'image = moteur pour les 527 matchs de l'archive ; trois images téléchargées (score saisi, match joué, match sans score) avec leurs données, leur nom et tous leurs textes comparés au moteur ;
   - `node outils/verifier_securite.js` : la classe `Garde` sur la JVM (images PNG acceptées, faux PNG, JSON sous un nom en .png et autres fichiers refusés) ; dans la page avec les règles CSP de l'application, l'image passe par le pont (PNG 1080 × 1350).
+
+## 39. Fenêtre « ✎ NOTE » : incidents, marquage, victoire (2026-12-11, fichier 1)
+
+Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous partie de note : incidents, marquage, victoire. Ici je vais pouvoir enregistrer les [notes] pour chaque thème afin de comprendre le comportement de chaque Figure selon le thème […], embellir la partie note avec tout les accessoires ou propose des images afin de choisir. »
+
+- **Le bouton :** « ✎ NOTE », 12e bouton de la barre, après ÉTUDE. La fenêtre s'ouvre sous la barre. FERMER, Échap, le bouton Retour d'Android et les autres boutons de la barre la ferment ; l'ouvrir ferme ÉTUDE, PYRAMIDE, ARCHIVES et STATISTIQUES.
+- **Le thème :** celui qui est calculé dans la page (les 4 mères), avec ses équipes, sa date et son championnat. En haut : les équipes, le score, les 4 mères, R1 et R7 avec leur figure.
+- **Les trois sous-parties, INCIDENTS, MARQUAGE et VICTOIRE.** Chacune montre :
+  - « Le moteur Koun dit » : les lignes du moteur, avec les mots de la page (Penalty et Rouge ; « X marque (… % fiable) » de la carte BTTS et « Les deux marquent » ; le verdict avec nette, appuyée, assurée, et FI-5 pour le jour du match) ;
+  - « Le match » : le score saisi (▤ ARCHIVES, ✎), sinon le score de l'archive, avec penalty et rouge. Chaque ligne porte « ✓ comme le moteur » ou « ≠ autre que le moteur ».
+    Penalty et rouge se comparent comme dans les statistiques de la page : un « Oui » du moteur est juste s'il y a eu un penalty (ou un rouge), quel que soit le camp ; un « Non » est juste s'il n'y en a pas eu ; un « Possible » ne se compare pas, ni un incident non renseigné ;
+  - « Vos notes sur les figures de ce thème » : ce que les notes de tous les thèmes disent des figures présentes ici (une puce par figure, avec ses maisons dans ce thème et le nombre de notes ; la puce ouvre PAR FIGURE) ;
+  - l'éditeur : le texte, les figures concernées (on touche les maisons M1 à M16 ; la note garde la maison et sa figure), des étiquettes rapides ou libres, l'importance (1 à 3 étoiles). Le brouillon est gardé ;
+  - les notes de ce thème : étoiles, date, figures, étiquettes, ✎ MODIFIER, suppression avec ANNULER. Une note modifiée garde son match d'origine.
+- **PAR FIGURE :** les 16 figures, avec le nombre de notes en tout et par sous-partie. Une figure ouvre ses notes, avec un filtre par sous-partie, ses maisons et ses étiquettes les plus fréquentes, et ▶ CHARGER.
+- **CARNET :**
+  - toutes les notes, rangées par match ;
+  - recherche (texte, équipe, figure, étiquette ; sans tenir compte des accents) et filtre par sous-partie ;
+  - ▶ CHARGER rouvre le thème d'une note dans la page ;
+  - ⬇ EXPORTER et ⬆ IMPORTER (fichier JSON). L'import ajoute les nouvelles notes et ne remplace une note que par une version plus récente ;
+  - le choix du style.
+- **Trois styles :** Néon (celui de la page), Carnet (police à empattements, lignes et marge de cahier), Couleurs (fond violet, onglets et étiquettes pleins). Le choix est gardé. Néon par défaut, en attendant le choix du propriétaire.
+- **Aucune règle ici :** tout vient du moteur (`KOUN4.lire`, `verdict`, `hierarchie`, `incidentVerdict`, `fiabilite`). Les notes ne changent ni le moteur ni le verdict : elles servent à observer les figures.
+- **Stockage :** dans le navigateur (clés `millions_notes`, `millions_notes_brouillons`, `millions_notes_ui`). Pour garder les notes ailleurs ou les passer d'un appareil à l'autre : ⬇ EXPORTER puis ⬆ IMPORTER.
+- **Application Android :** l'export passe par le pont `KounApp.enregistrer` (fichier `notes-koun-AAAA-MM-JJ.json` dans Téléchargements), que la classe `Garde` accepte déjà. L'APK n'est pas reconstruit : le propriétaire décide quand.
+- **Fichiers :**
+  - module `millions/notes-koun.js` (`KOUN_NOTES`), recopié dans la page par `python3 outils/millions_notes.py`, à lancer après `outils/millions_etude.py` ;
+  - `millions/archive-koun.js` donne `window.kounArchive.charger`, le même chemin que ▶ CHARGER de l'archive.
+- **Contrôles :**
+  - `node outils/verifier_millions_notes.js` :
+    - le bouton et les fermetures ;
+    - pour les 527 matchs de l'archive, les lignes du moteur = moteur Koun calculé à part, et le match = score de l'archive ; ligne MARQUAGE = carte BTTS de la page ; le score saisi passe avant ; penalty et rouge saisis (R1, R1 et R7, « Non ») comparés au moteur ;
+    - les notes (écrire, modifier en gardant le match d'origine, supprimer, ANNULER), le brouillon, le rechargement, la mémoire des figures, PAR FIGURE, CARNET, ▶ CHARGER, l'export et l'import, les styles, du HTML affiché comme du texte ;
+    - de 320 à 1920 px ; aucune requête réseau, aucune erreur de page.
+  - `node outils/verifier_securite.js` : avec les règles CSP de l'application, l'export des notes passe par le pont (JSON).
+  - `node outils/verifier_millions_etude.js` : ÉTUDE est le 11e bouton, NOTE le 12e.
