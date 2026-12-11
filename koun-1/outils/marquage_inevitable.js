@@ -261,7 +261,7 @@ const echecs = QI.I.filter(j => !Y[j]).map(j => POLES[j]);
 const zero = echecs.filter(x => x.d.sc[0] === 0 && x.d.sc[1] === 0).length;
 dire('- ' + (echecs.length ? 'Équipes sans but malgré ce qualificatif : ' + echecs.map(x => x.equipe + ' (' + x.d.nom + ', ' + x.d.sc.join('-') + ', victoire ' + quals(x) + ')').join(' ; ') + '.' + (zero ? ' ' + (zero === echecs.length ? 'Tous ces matchs' : zero + ' de ces ' + echecs.length + ' matchs') + ' ont fini 0-0.' : '') : 'Aucune équipe sans but avec ce qualificatif.'));
 dire('- Le marquage du vainqueur suit sa victoire : ce n\'est pas une nouvelle règle, c\'est le bilan de l\'archive pour ces victoires.');
-dire('- **Proposition (au propriétaire de décider) :** afficher « marquage inévitable » dans la fiabilité du marquage de ce vainqueur, avec son bilan sur les matchs joués, en observation ; l\'annonce et le verdict ne changent pas.');
+dire('- **Réponse du propriétaire (2026-12-11) : « Oui ».** Le moteur affiche « marquage inévitable » dans la fiabilité du marquage de ce vainqueur, avec son bilan sur les matchs joués (`hierarchie` → `fiabilite.inevitable`, chiffres `MARQUE_INEVITABLE_OBS`), en observation ; l\'annonce et le verdict ne changent pas.');
 
 const texte = out.join('\n') + '\n';
 if (process.argv.includes('--ecrire')) { fs.writeFileSync(path.join(R, 'validation/ETUDE-MARQUAGE-INEVITABLE.md'), texte); console.log('validation/ETUDE-MARQUAGE-INEVITABLE.md écrit'); } else console.log(texte);

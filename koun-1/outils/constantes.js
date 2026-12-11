@@ -166,6 +166,12 @@ if (base === 'tous') {
     [a + '|' + r + '|' + M.maisonPole(L, p), a + '|' + r, a].forEach(k => adj(k, ok)); }); });
   const mfo = {}; Object.keys(mf).sort().forEach(k => { mfo[k] = mf[k]; });
   ch('MARQUE_FIAB_OBS', 'propre', /\bMARQUE_FIAB_OBS = \{[^;]*\};/g, cst('MARQUE_FIAB_OBS', mfo) + ';');
+  // marquage inévitable (2026-12-11 ; hierarchie → fiabilite.inevitable) : vainqueurs annoncés d'une victoire nette, appuyée ou assurée qui ont marqué ;
+  // dev = lot dev, suite = matchs joués ensuite
+  const mi = { justes: 0, sur: 0, dev: { justes: 0, sur: 0 }, suite: { justes: 0, sur: 0 } };
+  LL.forEach(({ V, d }) => { const dec = V.decision; if (dec.resultat === 'N' || !(dec.force === 'nette' || dec.appuyee || dec.assuree)) return;
+    const ok = d.sc[dec.resultat === '1' ? 0 : 1] > 0, o = d.lot === 'dev' ? mi.dev : mi.suite; mi.sur++; o.sur++; if (ok) { mi.justes++; o.justes++; } });
+  ch('MARQUE_INEVITABLE_OBS', 'propre', OBJ('MARQUE_INEVITABLE_OBS'), cst('MARQUE_INEVITABLE_OBS', mi));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }

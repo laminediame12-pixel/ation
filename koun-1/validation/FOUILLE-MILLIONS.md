@@ -854,6 +854,11 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   Sous le verdict global, les cadres n'apparaissent que si le thème est validé (FI-5).
 - **Surveillant :** S10 compare ces deux lignes au moteur (`marque1`, `marque7`).
 - Le moteur est recollé dans koun.html et Koun Simple, sans changement d'affichage dans ces deux pages. Le verdict 1N2 reste à 176 sur 282.
+- **Marquage inévitable (2026-12-11, en observation ; propriétaire : « Oui ») :** quand le moteur annonce une victoire nette, appuyée ou assurée, la fiabilité du vainqueur porte « marquage inévitable ».
+  - Sur les matchs joués, ce vainqueur a marqué 75 fois sur 79 : 34 sur 35 sur le lot dev, 41 sur 44 ensuite (`MARQUE_INEVITABLE_OBS`, tenu par `outils/constantes.js`).
+  - Dans le panneau Koun, la ligne de l'équipe porte le texte du moteur ; S10 la compare toujours (`marque1`, `marque7`).
+  - Sous le verdict global, le cadre du vainqueur ajoute « MARQUAGE INÉVITABLE (en observation : 75 sur 79) » et passe au vert.
+  - L'annonce, sa classe de fiabilité et le verdict ne changent pas. Étude : `validation/ETUDE-MARQUAGE-INEVITABLE.md`. Contrôle : `node outils/fiabilite_marque.js`, 0 écart.
 - **APK :** `millions.apk` (version 2026-12-06, code 26120609).
 - **Contrôles :** 0 écart et aucune erreur de page pour :
   - `fiabilite_marque` et `constantes` ;

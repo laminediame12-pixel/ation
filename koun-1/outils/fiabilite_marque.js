@@ -4,6 +4,8 @@
 //   2. Test hors échantillon : classes apprises sur les 213 premiers matchs (lots dev et jv), jugées sur les 69 nouveaux ; erreur quadratique (Brier)
 //      comparée à l'annonce seule, et tableau de calibration (annoncé / réel).
 //   3. Les pourcentages que le moteur donne sur les matchs joués.
+// Marquage inévitable (propriétaire, 2026-12-11 : « Oui », en observation) : au point 1, le vainqueur annoncé d'une victoire nette, appuyée ou assurée doit
+// porter fiabilite.inevitable, avec le bilan recompté ici sur les matchs joués, et lui seul.
 // Usage : node outils/fiabilite_marque.js
 const M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js'), C = require('./corpus.js'), crypto = require('crypto');
 let ecarts = 0; const ecart = t => { ecarts++; if (ecarts <= 20) console.log('  ✖ ' + t); };
@@ -15,16 +17,22 @@ const choix = (T, x) => { const c = [x.a + '|' + x.r + '|' + x.h, x.a + '|' + x.
 const D = C.matchs().map(d => { const L = M.lire(d.m), H = M.hierarchie(L); return { d, L, H }; });
 const lignes = []; D.forEach(({ d, L, H }) => ['R1', 'R7'].forEach((p, i) => lignes.push(ligne(L, H, p, i, d))));
 const TOUT = table(lignes);
+const quals = dec => [dec.force === 'nette' ? 'nette' : null, dec.appuyee ? 'appuyée' : null, dec.assuree ? 'assurée' : null].filter(Boolean);
+const MI = { justes: 0, sur: 0 }; D.forEach(({ d, L }) => { const dec = M.verdict(L).decision; if (dec.resultat === 'N' || !quals(dec).length) return; MI.sur++; if (d.sc[dec.resultat === '1' ? 0 : 1] > 0) MI.justes++; });
 
 // 1. le moteur recalculé
 console.log('1. Moteur recalculé');
 const controle = (L, H) => ['R1', 'R7'].forEach(p => { const x = ligne(L, H, p), k = choix(TOUT, x), F = H[p].fiabilite;
   if (F.classe !== k) return ecart(L.theme.meres.join('-') + ' ' + p + ' : classe ' + F.classe + ' (attendu ' + k + ')');
   const o = TOUT[k], pct = Math.round(100 * o.justes / o.sur); if (F.pct !== pct || F.justes !== o.justes || F.sur !== o.sur) ecart(L.theme.meres.join('-') + ' ' + p + ' : ' + F.pct + ' %');
-  if (F.annonce !== H[p].marque || !F.texte.startsWith((H[p].marque ? 'marque' : 'ne marque pas') + ' — ' + pct + ' % fiable (' + o.justes + ' sur ' + o.sur + ' ')) ecart(L.theme.meres.join('-') + ' ' + p + ' : texte ' + F.texte); });
+  if (F.annonce !== H[p].marque || !F.texte.startsWith((H[p].marque ? 'marque' : 'ne marque pas') + ' — ' + pct + ' % fiable (' + o.justes + ' sur ' + o.sur + ' ')) ecart(L.theme.meres.join('-') + ' ' + p + ' : texte ' + F.texte);
+  const dec = M.verdict(L).decision, q = quals(dec), attendu = (dec.resultat === '1' ? 'R1' : dec.resultat === '2' ? 'R7' : null) === p && q.length > 0;
+  if (!!F.inevitable !== attendu) return ecart(L.theme.meres.join('-') + ' ' + p + ' : marquage inévitable ' + !!F.inevitable + ' (attendu ' + attendu + ')');
+  if (attendu && (F.inevitable.justes !== MI.justes || F.inevitable.sur !== MI.sur || F.inevitable.qualificatifs.join(',') !== q.join(',') || F.texte.indexOf(' · marquage inévitable (en observation) : vainqueur d\'une victoire ') < 0
+    || F.texte.indexOf('a marqué ' + MI.justes + ' fois sur ' + MI.sur + ' sur les matchs joués') < 0)) ecart(L.theme.meres.join('-') + ' ' + p + ' : marquage inévitable ' + F.texte); });
 D.forEach(({ L, H }) => controle(L, H));
 for (let i = 0; i < 20000; i++) { const L = M.lire([0, 0, 0, 0].map(() => 1 + crypto.randomInt(16))); controle(L, M.hierarchie(L)); }
-console.log('  ' + C.matchs().length + ' matchs joués et 20 000 thèmes au hasard : écarts ' + ecarts);
+console.log('  ' + C.matchs().length + ' matchs joués et 20 000 thèmes au hasard : écarts ' + ecarts + ' (dont le marquage inévitable : vainqueur d\'une victoire nette, appuyée ou assurée, ' + MI.justes + ' sur ' + MI.sur + ' sur les matchs joués)');
 
 // 2. hors échantillon
 const train = lignes.filter(x => x.lot !== 'nouveau'), test = lignes.filter(x => x.lot === 'nouveau'), TA = table(train);

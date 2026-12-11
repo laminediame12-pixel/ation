@@ -3487,7 +3487,7 @@
   },
   {
    "id": "MARQUAGE-INEVITABLE-VAINQUEUR-2026-12-11",
-   "statut": "en observation : étude (outils/marquage_inevitable.js) ; verdict, annonces et fiabilité du marquage inchangés ; affichage « marquage inévitable » proposé au propriétaire",
+   "statut": "en observation : affiché dans la fiabilité du marquage du vainqueur (propriétaire, 2026-12-11 : « Oui » ; moteur : hierarchie → fiabilite.inevitable, MARQUE_INEVITABLE_OBS) ; verdict, annonces et classes de fiabilité inchangés",
    "origine": "propriétaire, 2026-12-11 : « Maintenant passe dans la fenêtre étude, fouille dedans pour renforcer le marquage inévitable d'un pôle, tout en te référant dans l'archive pour celle qui marque »",
    "regle": "le vainqueur annoncé d'une victoire nette, appuyée (Populus en M15) ou assurée marque au moins un but",
    "mesure": "284 matchs joués : 75 sur 79 (95 %) ; lot dev 34/35, matchs suivants 41/44 (jv 24/26, nouveau 16/17, après 1/1) ; tous les vainqueurs annoncés : 192/220 (87 %) ; hasard parmi eux p = 0,007 (loi hypergéométrique, 5 qualificatifs essayés, emboîtés). La victoire nette, posée le 2026-11-25 avant les matchs suivants, y tient 32/34 ; l'appuyée et l'assurée ont été trouvées le 2026-12-05 avec ces matchs. Échecs : 3 matchs à 0-0 et une défaite 0-1. Les 241 lectures de l'onglet ÉTUDE n'ajoutent rien au-delà du hasard. Étude : validation/ETUDE-MARQUAGE-INEVITABLE.md.",

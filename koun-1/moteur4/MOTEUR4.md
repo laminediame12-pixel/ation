@@ -97,6 +97,11 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   - L'erreur quadratique passe de 0,1893 (annonce seule) à 0,1875 (avec la maison du pôle).
 - La fonction ne change aucune annonce : elle la chiffre. Le verdict 1N2 est inchangé (176 sur 282).
 - **Affichage :** dans MILLIONS (fichier 1), sous le verdict global et dans le panneau Koun. Le surveillant contrôle ces deux lignes (S10 : `marque1`, `marque7`).
+- **Marquage inévitable (2026-12-11, en observation) :** propriétaire : « Oui », à la proposition d'afficher « marquage inévitable » dans la fiabilité du marquage du vainqueur d'une victoire nette, appuyée ou assurée.
+  - Fonction `marquageInevitable(V, p)`, appelée par `hierarchie` : elle ajoute `H[p].fiabilite.inevitable` (qualificatifs, bilan) et complète `H[p].fiabilite.texte`.
+  - Sur les matchs joués, ce vainqueur a marqué 75 fois sur 79 : 34 sur 35 sur le lot dev, 41 sur 44 ensuite. Les chiffres sont dans `MARQUE_INEVITABLE_OBS`, tenu par `outils/constantes.js`.
+  - Les 241 lectures de l'onglet ÉTUDE n'y ajoutent rien au-delà du hasard (`validation/ETUDE-MARQUAGE-INEVITABLE.md`).
+  - Affichage seulement : l'annonce « marque » du vainqueur (déjà imposée par la victoire), sa classe de fiabilité et le verdict ne changent pas. Contrôle : `node outils/fiabilite_marque.js`, 0 écart.
 
 ## Nul confirmé (2026-12-06, en observation)
 

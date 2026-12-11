@@ -197,4 +197,4 @@ Le vainqueur d'une victoire nette, appuyée ou assurée a marqué 75 fois sur 79
 - La victoire nette, posée avant les matchs suivants, y tient 32 sur 34 (94 %).
 - Équipes sans but malgré ce qualificatif : Shakhtar Donetsk (Shakhtar Donetsk – Fenerbahçe, 0-1, victoire nette) ; Sabadell (Leganés – Sabadell, 0-0, victoire appuyée, assurée) ; Charleroi (Charleroi – Beveren, 0-0, victoire nette) ; Bournemouth (Bournemouth – Brighton, 0-0, victoire nette). 3 de ces 4 matchs ont fini 0-0.
 - Le marquage du vainqueur suit sa victoire : ce n'est pas une nouvelle règle, c'est le bilan de l'archive pour ces victoires.
-- **Proposition (au propriétaire de décider) :** afficher « marquage inévitable » dans la fiabilité du marquage de ce vainqueur, avec son bilan sur les matchs joués, en observation ; l'annonce et le verdict ne changent pas.
+- **Réponse du propriétaire (2026-12-11) : « Oui ».** Le moteur affiche « marquage inévitable » dans la fiabilité du marquage de ce vainqueur, avec son bilan sur les matchs joués (`hierarchie` → `fiabilite.inevitable`, chiffres `MARQUE_INEVITABLE_OBS`), en observation ; l'annonce et le verdict ne changent pas.
