@@ -3484,6 +3484,14 @@
    "regle": "le juge M15 est dans le front prédateur de R1, celui qui l'attaque : front du juge = front de R1 + 1 (de A à D, puis D vers A)",
    "mesure": "284 matchs joués : 64 matchs, 23 nuls (36 %), contre 48 nuls sur 220 sans lui (22 %) ; poids 1,65 ; par lot dev 8/29, jv 7/17, nouveau et après 8/18 ; seul motif fort présent 2 nuls sur 28, avec au moins un autre motif fort 21 sur 36. Trouvé après coup parmi 80 lectures du juge : ces matchs ne comptent pas comme test. Étude : validation/ETUDE-MOTIFS-NUL.md.",
    "registre": "à tenir sur les matchs joués après le 2026-12-11 : nuls / matchs qui portent le motif, comparés à la part de nuls de l'ensemble (25 %)"
+  },
+  {
+   "id": "MARQUAGE-INEVITABLE-VAINQUEUR-2026-12-11",
+   "statut": "en observation : étude (outils/marquage_inevitable.js) ; verdict, annonces et fiabilité du marquage inchangés ; affichage « marquage inévitable » proposé au propriétaire",
+   "origine": "propriétaire, 2026-12-11 : « Maintenant passe dans la fenêtre étude, fouille dedans pour renforcer le marquage inévitable d'un pôle, tout en te référant dans l'archive pour celle qui marque »",
+   "regle": "le vainqueur annoncé d'une victoire nette, appuyée (Populus en M15) ou assurée marque au moins un but",
+   "mesure": "284 matchs joués : 75 sur 79 (95 %) ; lot dev 34/35, matchs suivants 41/44 (jv 24/26, nouveau 16/17, après 1/1) ; tous les vainqueurs annoncés : 192/220 (87 %) ; hasard parmi eux p = 0,007 (loi hypergéométrique, 5 qualificatifs essayés, emboîtés). La victoire nette, posée le 2026-11-25 avant les matchs suivants, y tient 32/34 ; l'appuyée et l'assurée ont été trouvées le 2026-12-05 avec ces matchs. Échecs : 3 matchs à 0-0 et une défaite 0-1. Les 241 lectures de l'onglet ÉTUDE n'ajoutent rien au-delà du hasard. Étude : validation/ETUDE-MARQUAGE-INEVITABLE.md.",
+   "registre": "à tenir sur les matchs joués après le 2026-12-11 : vainqueurs d'une victoire nette, appuyée ou assurée qui marquent / ces vainqueurs"
   }
  ],
  "lectures": [
