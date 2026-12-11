@@ -11,6 +11,10 @@
 #      son résumé ;
 #   e) ⌂ MAISONS VULNÉRABLES (deux fenêtres : colonne de gauche et colonne des incidents) : texte fixe (M6 · Terre / Air, M12 · Eau / Feu), sans calcul.
 #      Le moteur incidents garde ses maisons vulnérables (INCIDENT_VULNERABLE_HOUSES).
+#   f) THÈME — 16 MAISONS, sur téléphone (propriétaire, 2026-12-11 : « enlève les THÈME — 16 MAISONS cases qui s'affichent à l'interface au-dessus
+#      du verdict en mode mobile ») : sous 800 px, les colonnes se suivent et la grille des 16 maisons du contrôle du thème passait au-dessus du
+#      verdict. Elle est masquée sous 800 px (bloc de style koun-accueil-style) ; sur grand écran, elle reste dans la colonne de gauche. La fenêtre
+#      THÈME montre toujours les 16 maisons.
 # Chaque retrait porte sur un texte exact. Déjà fait → ignoré ; sinon le texte doit être présent le nombre de fois attendu. À la fin, plus aucune trace
 # des fenêtres ni de leurs identifiants dans la page.
 import re
@@ -88,11 +92,20 @@ retire_re(r"[ \t]*setUIHTML\('incidentListMini',sig\.length\n[^\n]*\n[^\n]*\);\n
 # e) ⌂ MAISONS VULNÉRABLES (deux fenêtres)
 retire_re(r'<section class="card"><div class="card-title cyan">⌂ MAISONS VULNÉRABLES</div>.*?</section>\n', 'fenêtres des maisons vulnérables', 2, re.S)
 
+# f) THÈME — 16 MAISONS masqué sur téléphone (le bloc de style est remplacé s'il existe déjà)
+STYLE = '<style id="koun-accueil-style">@media(max-width:800px){.control-theme-preview{display:none!important}}</style>\n'
+m = re.search(r'<style id="koun-accueil-style">.*?</style>\n', s, re.S)
+if m:
+    s = s[:m.start()] + STYLE + s[m.end():]
+else:
+    assert s.count('</head>') == 1
+    s = s.replace('</head>', STYLE + '</head>')
+
 # Contrôle : plus aucune trace des fenêtres ni de leurs identifiants ; ce qui sert ailleurs est resté
 for x in ('SOMME DE 8 MAISONS', 'INDICATEURS & TENDANCES', 'INCIDENTOGÈNES PRÉSENTES', 'MAISONS VULNÉRABLES', 'Analyse complète', '256 combinaisons', 'topR1R7Status', 'top-match',
           'sum8', 'SUM8', 'sumHouse1', 'sum-result', 'incidentListMini', "'indRes'", "'indRel'", "'indAct'", "'indVerdict'", "'indBTTS'", 'class="subtitle"', 'class="indicator'):
     assert x not in s, 'reste dans la page : ' + x
-for x in ('function combineMany8(figs){', 'id="topThemeStatus"', 'function updateTopValidationStatus(', "setUIHTML('incidentUI'", 'id="strongIndex"', 'id="incidentSummary"', 'INCIDENT_VULNERABLE_HOUSES'):
+for x in ('id="controlThemeGrid"', 'id="koun-accueil-style"', 'function combineMany8(figs){', 'id="topThemeStatus"', 'function updateTopValidationStatus(', "setUIHTML('incidentUI'", 'id="strongIndex"', 'id="incidentSummary"', 'INCIDENT_VULNERABLE_HOUSES'):
     assert x in s, 'manque dans la page : ' + x
 
 open(P, 'w', encoding='utf-8').write(s)

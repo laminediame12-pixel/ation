@@ -1,0 +1,16 @@
+{
+ "note": "Score donné par le propriétaire le 2026-12-11 : « 2-2, nul confirmé ». Match du lot du 1er au 14 décembre (validation/themes-1-14-decembre.json), thème tiré avant le match. score : temps réglementaire, dans le sens du lot (équipe 1 = R1, à domicile, d'abord). Mi-temps, penalty et rouge : non donnés. Le moteur annonçait la victoire assurée de R1, avant comme après B4 (intégrée le 2026-12-11, elle ne s'applique pas à ce thème). Le score est arrivé après le dernier changement des règles du verdict et n'a servi à aucun réglage : il entre dans le lot 'apres' d'outils/corpus.js.",
+ "matchs": [
+  {
+   "match": "Lyon – Union Saint-Gilloise",
+   "date": "2026-12-10",
+   "championnat": "Europa League",
+   "theme": [9, 4, 5, 15],
+   "score": [2, 2],
+   "mi_temps": null,
+   "penalty": null,
+   "rouge": null,
+   "source": "propriétaire, 2026-12-11"
+  }
+ ]
+}
