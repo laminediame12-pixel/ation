@@ -9,7 +9,9 @@
 // de même numéro) ; nombre de maisons qui portent le juge en base et en résultante.
 // Usage : node outils/nuls_juge.js [--ecrire]   (--ecrire : validation/ETUDE-NULS-JUGE.md)
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js');
-const { D, forts } = require('./motifs_nul.js');
+const { D, forts: tousForts, MOTIFS } = require('./motifs_nul.js');
+// groupe de l'étude du 2026-12-11 : les motifs forts d'alors. Le juge front prédateur, ajouté ensuite aux motifs (issu de validation/ETUDE-NULS-JUGE.md), n'en fait pas partie.
+const forts = tousForts.filter(i => MOTIFS[i][0] !== 'jugePredateur');
 const nom = K.nom, num = n => K.FIGURES.findIndex(f => f[0] === n) + 1, niv = f => K.niveaux(f), z = f => (f - 1) % 4, mod = x => ((x - 1) % 16 + 16) % 16 + 1;
 const MIG = ['même front', 'front prédateur', 'front protecteur', 'front proie'], NIV = ['Feu', 'Air', 'Eau', 'Terre'];
 // les six croisements (mère j au niveau k face à la mère k au niveau j) et leur figure (DECODAGE-JUGE.md, § 3)

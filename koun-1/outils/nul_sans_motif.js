@@ -14,7 +14,9 @@
 //   2. Contrôle indépendant : sur les autres matchs joués (ceux qui ont un motif fort), la lecture marque-t-elle aussi les nuls ?
 // Usage : node outils/nul_sans_motif.js [--ecrire]   (--ecrire : validation/ETUDE-NULS-SANS-MOTIF.md)
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), K = require('../moteur3/noyau.js');
-const { D, forts } = require('./motifs_nul.js');
+const { D, forts: tousForts, MOTIFS } = require('./motifs_nul.js');
+// groupe de l'étude du 2026-12-11 : les motifs forts d'alors. Le juge front prédateur, ajouté ensuite aux motifs (issu de validation/ETUDE-NULS-JUGE.md), n'en fait pas partie.
+const forts = tousForts.filter(i => MOTIFS[i][0] !== 'jugePredateur');
 const NIV = ['Feu', 'Air', 'Eau', 'Terre'], nom = K.nom, act = (f, l) => K.niveaux(f)[l] === 1;
 
 // les 255 sommes distinctes : sous-ensembles non vides de M1..M8, écrits sous leur forme la plus courte

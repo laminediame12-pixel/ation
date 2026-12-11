@@ -3476,6 +3476,14 @@
    "origine": "propriétaire, règle du 2026-12-09 (mise à jour « lot 25 », énergie des maisons), intégrée le 2026-12-11 : « Oui, intègre B4 et l'onglet ÉTUDE »",
    "regle": "le pôle de figure g est bloqué quand son antagoniste A = g − 3 est reproduit dans sa maison de repos MA par Populus en base ; sur une égalité finale, si un seul pôle est bloqué, l'autre gagne",
    "mesure": "283 matchs joués : 7 cas, 4 victoires du pôle libre, 3 nuls, 0 victoire du pôle bloqué (B4_OBS) ; verdict 179 sur 283 (dev 92, jv 52, nouveau 35) ; 65 536 thèmes : 2 245 égalités deviennent des victoires. À trancher : 8-7-16-2 (S19) et 4-15-8-8 (S22), tous deux 0-0. Contrôles : outils/verifier_tout.js, outils/constantes.js. Audit : validation/AUDIT-LOT25.md."
+  },
+  {
+   "id": "JUGE-FRONT-PREDATEUR-2026-12-11",
+   "statut": "en observation : motif du nul dans l'étude des motifs (outils/motifs_nul.js) ; verdict inchangé",
+   "origine": "propriétaire, 2026-12-11 : « Ajoute le juge front prédateur aux motifs du nul », après validation/ETUDE-NULS-JUGE.md",
+   "regle": "le juge M15 est dans le front prédateur de R1, celui qui l'attaque : front du juge = front de R1 + 1 (de A à D, puis D vers A)",
+   "mesure": "284 matchs joués : 64 matchs, 23 nuls (36 %), contre 48 nuls sur 220 sans lui (22 %) ; poids 1,65 ; par lot dev 8/29, jv 7/17, nouveau et après 8/18 ; seul motif fort présent 2 nuls sur 28, avec au moins un autre motif fort 21 sur 36. Trouvé après coup parmi 80 lectures du juge : ces matchs ne comptent pas comme test. Étude : validation/ETUDE-MOTIFS-NUL.md.",
+   "registre": "à tenir sur les matchs joués après le 2026-12-11 : nuls / matchs qui portent le motif, comparés à la part de nuls de l'ensemble (25 %)"
   }
  ],
  "lectures": [

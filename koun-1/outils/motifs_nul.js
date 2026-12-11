@@ -6,9 +6,11 @@
 // 2) Couverture : combien de nuls ont au moins un motif, et combien de matchs sans nul l'ont aussi.
 // 3) Calcul combiné : les poids de tous les motifs sont appris sur une moitié des matchs (lot dev) et jugés sur l'autre (jv, nouveau, après), puis l'inverse.
 //    Seul ce jugement sur des matchs qui n'ont pas servi à apprendre dit si la combinaison voit le nul.
+// Ajout (propriétaire, 2026-12-11 : « Ajoute le juge front prédateur aux motifs du nul ») : le juge M15 dans le front prédateur de R1, celui qui l'attaque
+// (front du juge = front de R1 + 1), trouvé après coup dans validation/ETUDE-NULS-JUGE.md.
 // Usage : node outils/motifs_nul.js [--ecrire]   (--ecrire : validation/ETUDE-MOTIFS-NUL.md)
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), M = require('../moteur4/moteur.js'), C = require('./corpus.js');
-const res = s => s[0] > s[1] ? '1' : s[0] < s[1] ? '2' : 'N';
+const res = s => s[0] > s[1] ? '1' : s[0] < s[1] ? '2' : 'N', front = f => (f - 1) % 4; // front 0 à 3 (A à D)
 
 // les motifs : [clé, libellé, fonction(contexte) → vrai / faux]
 const MOTIFS = [
@@ -32,6 +34,7 @@ const MOTIFS = [
   ['populusM15', 'Populus en M15 (lu comme contraire du nul)', c => c.L.theme.bases[15] === 16],
   ['deuxArrets', 'M1-M5 et M10-M14 : deux arrêts', c => !!c.V.m1m10.deuxArrets],
   ['lyon', 'somme symétrique en base et victoire de R1 posée par les boucles (vu après Lyon)', c => c.SS.cote === 'base' && c.V.decision.resultat === '1' && c.V.decision.etape === 'boucles'],
+  ['jugePredateur', 'juge M15 dans le front prédateur de R1, celui qui l\'attaque (vu dans l\'étude du juge)', c => ((front(c.L.theme.bases[15]) - front(c.L.R1.figure)) % 4 + 4) % 4 === 1],
 ];
 
 const D = C.matchs().map(d => {
@@ -46,13 +49,14 @@ const LOTS = [['dev', x => x.lot === 'dev'], ['jv', x => x.lot === 'jv'], ['nouv
 const poids = MOTIFS.map((x, i) => { const A = D.filter(z => z.motifs[i]), a = A.filter(z => z.nul).length, B = D.filter(z => !z.motifs[i]), b = B.filter(z => z.nul).length;
   return { cle: x[0], n: A.length, nuls: a, w: A.length && B.length && b ? (a / A.length) / (b / B.length) : null, parLot: LOTS.map(([, f]) => { const Z = A.filter(f); return Z.filter(z => z.nul).length + ' / ' + Z.length; }) }; });
 const forts = poids.map((p, i) => p.w !== null && p.w >= 1.5 && p.n >= 5 ? i : -1).filter(i => i >= 0);
-// lu par outils/nul_sans_motif.js : les mêmes matchs, les mêmes motifs
+// lu par outils/nul_sans_motif.js et outils/nuls_juge.js : les mêmes matchs ; leur groupe garde les motifs forts d'avant l'ajout du juge front prédateur
 module.exports = { MOTIFS, D, forts, poids };
 if (require.main !== module) return;
 const out = [], dire = s => out.push(s);
 
 dire('# Motifs du nul et leur poids (2026-12-11)\n');
 dire('Propriétaire, après Lyon – Union Saint-Gilloise 2-2 : « Le nul possède divers motifs, à nous de les découvrir et de comprendre leur poids dans le thème […] Base et résultante, tout compte ; un bon calcul ne peut passer à côté du nul ».\n');
+dire('Ajout du propriétaire, le même jour : « Ajoute le juge front prédateur aux motifs du nul ». Ce motif vient de `validation/ETUDE-NULS-JUGE.md` (§ 3).\n');
 dire('Outil : `node outils/motifs_nul.js --ecrire`. Étude seulement : le verdict ne change pas. Matchs joués (S13) : ' + N + ', dont ' + NUL + ' nuls (' + pc(NUL, N) + ').\n');
 
 // 1) poids de chaque motif
@@ -71,6 +75,11 @@ dire('- Matchs sans nul qui en ont au moins un : ' + avec.filter(z => !z.nul).le
 dire('- Part de nuls quand au moins un motif est là : ' + pc(avec.filter(z => z.nul).length, avec.length) + ' ; quand aucun n\'y est : ' + pc(D.filter(z => z.nul && !forts.some(i => z.motifs[i])).length, N - avec.length) + '.');
 const nb = k => D.filter(z => forts.filter(i => z.motifs[i]).length === k);
 dire('- Par nombre de motifs présents : ' + [0, 1, 2, 3].map(k => { const Z = k < 3 ? nb(k) : D.filter(z => forts.filter(i => z.motifs[i]).length >= 3); return (k < 3 ? k : '3 ou plus') + ' → ' + Z.filter(z => z.nul).length + ' nuls sur ' + Z.length + ' (' + pc(Z.filter(z => z.nul).length, Z.length) + ')'; }).join(' ; ') + '.');
+dire('\nChaque motif fort, seul ou avec au moins un autre motif fort :\n');
+dire('| Motif fort | Seul : nuls / matchs | Avec un autre ou plus : nuls / matchs |');
+dire('|---|---|---|');
+const nbForts = z => forts.filter(j => z.motifs[j]).length, case_ = Z => Z.length ? Z.filter(z => z.nul).length + ' / ' + Z.length + ' (' + pc(Z.filter(z => z.nul).length, Z.length) + ')' : '—';
+forts.forEach(i => { const A = D.filter(z => z.motifs[i]); dire('| ' + MOTIFS[i][1] + ' | ' + case_(A.filter(z => nbForts(z) === 1)) + ' | ' + case_(A.filter(z => nbForts(z) > 1)) + ' |'); });
 dire('\nCes motifs sont choisis après coup, sur les mêmes matchs : la couverture est optimiste. Le jugement honnête est celui du § 3.');
 
 // 3) calcul combiné : poids appris sur une moitié, jugés sur l'autre
@@ -102,7 +111,7 @@ for (let k = 0; k < T; k++) { const Y = D.map(z => z.nul).sort(() => alea() - 0.
   const m = [[0, 1], [1, 0]].map(([a, b]) => { const W = apprendre(Mo[a]); return auc(Mo[b].map(z => ({ nul: z.nul, s: noter(W, z) }))); }); if ((m[0] + m[1]) / 2 >= (jugements[0] + jugements[1]) / 2) depasse++; }
 dire('\nHasard (les nuls redistribués au hasard entre les matchs, ' + T + ' tirages) : une AUC moyenne au moins aussi bonne arrive ' + depasse + ' fois sur ' + T + ' (p ≈ ' + (depasse / T).toFixed(3).replace('.', ',') + ').');
 
-dire('\nRéserve : plusieurs motifs (somme symétrique, thème des filles, terrain de nul) ont été trouvés ou réglés sur ces mêmes matchs. Le partage en deux moitiés juge les poids, pas le choix des motifs : les chiffres du § 3 restent un peu optimistes. Seuls les prochains matchs joués les confirmeront.');
+dire('\nRéserve : plusieurs motifs (somme symétrique, thème des filles, terrain de nul, juge front prédateur) ont été trouvés ou réglés sur ces mêmes matchs. Le partage en deux moitiés juge les poids, pas le choix des motifs : les chiffres du § 3 restent un peu optimistes. Seuls les prochains matchs joués les confirmeront.');
 
 // 4) le dernier match
 const ly = D.find(z => z.m.join('-') === '9-4-5-15');
