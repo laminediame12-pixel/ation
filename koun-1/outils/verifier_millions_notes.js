@@ -27,7 +27,7 @@ function attendu(t, e1, e2, date) {
   const L = M.lire(t), d = M.verdict(L).decision, H = M.hierarchie(L), I = M.incidentVerdict(L), F = M.fiabilite(L, date ? jourDe(date) : undefined);
   const nm = p => p === 'R1' ? (e1 || 'Équipe 1') : (e2 || 'Équipe 2');
   const q = [d.force === 'nette' ? 'nette' : null, d.appuyee ? 'appuyée' : null, d.assuree ? 'assurée' : null].filter(Boolean);
-  const bt = (f, nom) => nom + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')');
+  const bt = (f, nom) => nom + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + (f.incapacite ? ', incapacité de marquage en observation' : '') + ')');
   const annonce = (x, veto) => veto ? 'non' : x.niveau === 'probable' ? 'oui' : x.niveau === 'possible' ? null : 'non'; // comme regler() des statistiques
   return {
     resultat: d.resultat, valide: !!F.valide, marque: { R1: !!H.R1.fiabilite.annonce, R7: !!H.R7.fiabilite.annonce }, inc: { pen: annonce(I.penalty), rouge: annonce(I.rouge, I.rouge.veto) },

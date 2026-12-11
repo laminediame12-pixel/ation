@@ -172,6 +172,14 @@ if (base === 'tous') {
   LL.forEach(({ V, d }) => { const dec = V.decision; if (dec.resultat === 'N' || !(dec.force === 'nette' || dec.appuyee || dec.assuree)) return;
     const ok = d.sc[dec.resultat === '1' ? 0 : 1] > 0, o = d.lot === 'dev' ? mi.dev : mi.suite; mi.sur++; o.sur++; if (ok) { mi.justes++; o.justes++; } });
   ch('MARQUE_INEVITABLE_OBS', 'propre', OBJ('MARQUE_INEVITABLE_OBS'), cst('MARQUE_INEVITABLE_OBS', mi));
+  // incapacité de marquage (2026-12-11, en observation ; hierarchie → fiabilite.incapacite) : pôles dont le front direct f + 4 et le miroir f + 8 ne sont posés
+  // en base dans aucune des 16 maisons ; justes = ceux qui n'ont pas marqué ; hors vainqueur annoncé : la même chose, et les justes de l'annonce actuelle
+  const ic = { justes: 0, sur: 0, horsVainqueur: { justes: 0, sur: 0, annonce: 0 } };
+  LL.forEach(({ L, d, V }) => { const H = M.hierarchie(L), dr = V.decision.resultat; ['R1', 'R7'].forEach((p, i) => { const f = L[p].figure, F = (f + 3) % 16 + 1, Mi = (f + 7) % 16 + 1;
+    if (L.theme.bases.some((x, h) => h >= 1 && h <= 16 && (x === F || x === Mi))) return;
+    const marque = d.sc[i] > 0; ic.sur++; if (!marque) ic.justes++;
+    if (dr === (p === 'R1' ? '1' : '2')) return; const o = ic.horsVainqueur; o.sur++; if (!marque) o.justes++; if (H[p].marque === marque) o.annonce++; }); });
+  ch('INCAPACITE_MARQUAGE_OBS', 'propre', OBJ('INCAPACITE_MARQUAGE_OBS'), cst('INCAPACITE_MARQUAGE_OBS', ic));
   // matchs nouveaux : joués après le dernier changement des règles du verdict (outils/corpus.js, lot 'apres') ; bilan du moteur et de l'étape qui décide
   const NV = LL.filter(x => x.d.lot === 'apres'), nv = { matchs: NV.length, justes: 0, domicile: 0, nuls: { poses: 0, justes: 0 }, etapes: {} }, et = {};
   NV.forEach(({ V, r }) => { const dec = V.decision, ok = dec.resultat === r; if (ok) nv.justes++; if (r === '1') nv.domicile++; if (dec.resultat === 'N') { nv.nuls.poses++; if (ok) nv.nuls.justes++; }

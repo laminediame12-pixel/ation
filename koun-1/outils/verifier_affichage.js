@@ -6,6 +6,7 @@
 //   le badge « ✔ Assurée » (victoire assurée, 2026-12-05) exactement quand le moteur le donne ;
 //   le badge « ≈ Terrain de nul » (2026-12-05) exactement quand le moteur le donne, et l'égalité « axe angulaire » (2026-12-05) ;
 //   les explications du marquage : la fréquence observée du niveau, et le signal « marquage fragile » exactement quand le moteur le donne ;
+//   l'incapacité de marquage (2026-12-11, en observation) : son texte exactement quand le moteur la donne (front direct et miroir absents du thème) ;
 //   pour les 40 premiers thèmes, les « Maisons de calcul » : l'implication de chaque combinaison de la liste et ses remarques en rouge ;
 //   et la pyramide : base et résultante de chaque maison (lues dans les points) et les maisons de R1 et R7 ;
 //   la migration des pôles sous la pyramide (2026-12-05) : pour R1 et R7, maison, migration, « immobile », figures et fronts dans le thème principal et
@@ -41,7 +42,8 @@ for (let i = 0; i < 100; i++) T.add([0, 1, 2, 3].map(() => 1 + Math.floor(Math.r
     veut('R1 marque', aff.m1, q1); veut('R7 marque', aff.m7, q7); veut('buts', aff.bt, '≈ ' + String(H.buts.valeur).replace('.', ',') + ' buts'); veut('1re mi-temps', aff.r, r1); veut('2e mi-temps', aff.s, r2); veut('penalty', aff.i, ri); veut('rouge', aff.rouge, rr);
     veut('explication de la victoire', aff.vs, V.decision.raison + (V.decision.confirmee ? ' · ' + V.decision.confirmee.texte : '')); veut('badge appuyée (Populus en M15)', aff.pop, V.decision.appuyee ? '✔ Appuyée (Populus en M15)' : ''); veut('badge assurée', aff.ass, V.decision.assuree ? '✔ Assurée' : ''); veut('badge terrain de nul', aff.nul, V.decision.terrainNul ? '≈ Terrain de nul' : ''); veut('badge confirmée / contredite', aff.conf, V.decision.confirmee ? '✔ Confirmée (vérification)' : V.decision.contredite ? '⚠ Contredite (vérification)' : '');
     [['R1', aff.m1s], ['R7', aff.m7s]].forEach(([q, s]) => { const P = H[q].propre; veut(q + ' : fréquence observée', s.includes(' · observé : ' + P.obs.oui + ' pôles sur ' + P.obs.sur + ' ont marqué dans ce cas'), true);
-      veut(q + ' : marquage fragile', P.fragile ? s.includes(P.fragile.texte) : !s.includes('marquage fragile'), true); });
+      veut(q + ' : marquage fragile', P.fragile ? s.includes(P.fragile.texte) : !s.includes('marquage fragile'), true);
+      veut(q + ' : incapacité de marquage', H[q].incapacite ? s.includes(' · ' + H[q].incapacite.texte) : !s.includes('incapacité de marquage'), true); });
     if (k <= 40) { const cells = await p.evaluate(() => [...document.querySelectorAll('#py .ht')].map(c => { const lv = pt => pt ? [...pt.querySelectorAll(':scope > i')].map(i => i.querySelectorAll('b').length).join() : null;
         return { h: +c.getAttribute('data-h'), b: lv(c.querySelector(':scope > .dd > .pt')), r: lv(c.querySelector(':scope > .rs > .dd > .pt')), p1: c.classList.contains('p1'), p7: c.classList.contains('p7') }; }));
       veut('pyramide : nombre de maisons', cells.length, 16); cells.forEach(c => { veut('pyramide M' + c.h + ' base', NUM[c.b], LL.theme.bases[c.h]); veut('pyramide M' + c.h + ' résultante', NUM[c.r], c.h === 16 ? LL.theme.bases[16] : LL.theme.resultantes[c.h]); veut('pyramide M' + c.h + ' pôles', (c.p1 ? 'R1' : '') + (c.p7 ? 'R7' : ''), (LL.R1.maison === c.h ? 'R1' : '') + (LL.R7.maison === c.h ? 'R7' : '')); }); }

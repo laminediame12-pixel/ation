@@ -61,7 +61,7 @@
   // Koun (R1 et R7 marquent ; le vainqueur annoncé marque par imposition de la victoire), comme les cadres « Équipe 1 / 2 MARQUE » du verdict global : la carte
   // ne peut plus les contredire. L'ancien satellite BTTS (somme + binôme) reste dans l'objet (satellite) et dans son panneau d'audit ; sans lecture Koun, la
   // carte garde le satellite. Le détail reprend l'annonce et la fiabilité de chaque équipe (moteur, fiabiliteMarque) ; le surveillant le recalcule (S10 : btts, bttscalc).
-  function bttsLigne(f, nom, n) { return (nom || ('Équipe ' + n)) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')'); }
+  function bttsLigne(f, nom, n) { return (nom || ('Équipe ' + n)) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + (f.incapacite ? ', incapacité de marquage en observation' : '') + ')'); }
   root.kounBtts = function (btts, e4) {
     var k = e4 && e4.koun; if (!k || !k.marque) return btts;
     var f1 = k.marque.R1, f2 = k.marque.R7, oui = !!(f1.annonce && f2.annonce);
@@ -101,12 +101,14 @@
     // « Équipe 1 marque — 84 % fiable » (propriétaire, 2026-12-06) : l'annonce du moteur pour chaque équipe et sa fiabilité sur les matchs joués
     var lm = function (p, n) { var f = k.marque[p], nom = k.equipes[p]; return 'Équipe ' + n + (nom ? ' (' + nom + ')' : '') + ' ' + f.texte; };
     // marquage inévitable (2026-12-11, en observation ; moteur : fiabilite.inevitable) : le vainqueur d'une victoire nette, appuyée ou assurée est montré sûr
+    // incapacité de marquage (2026-12-11, en observation ; moteur : fiabilite.incapacite) : front direct et miroir absents du thème ; la couleur de l'annonce ne change pas
     var cm = function (p) { var f = k.marque[p]; return f.annonce ? (f.pct >= 80 || f.inevitable ? 'koun-mq-h' : 'koun-mq-m') : 'koun-mq-n'; };
     h.push('<div class="koun-mq"><div class="' + cm('R1') + '" data-l="marque1">' + esc(lm('R1', 1)) + '</div><div class="' + cm('R7') + '" data-l="marque7">' + esc(lm('R7', 2)) + '</div></div>');
     if (k.nulConfirme) h.push('<div class="koun-mq"><div class="' + (k.nulConfirme.confirme ? 'koun-nc' : 'koun-mq-n') + '" data-l="nulconf">' + esc(k.nulConfirme.texte) + '</div></div>');
     var G = root.document.getElementById('kounMarque');
     if (G) G.innerHTML = integrityOk ? ['R1', 'R7'].map(function (p, i) { var f = k.marque[p], nom = k.equipes[p];
-      return '<div class="' + cm(p) + '"><b>' + esc(nom || ('Équipe ' + (i + 1))) + '</b> ' + (f.annonce ? 'MARQUE' : 'NE MARQUE PAS') + ' — <b>' + f.pct + ' % fiable</b> <small>(' + f.justes + ' sur ' + f.sur + ')</small>' + (f.inevitable ? '<span class="koun-inev">MARQUAGE INÉVITABLE <small>(en observation : ' + f.inevitable.justes + ' sur ' + f.inevitable.sur + ')</small></span>' : '') + '</div>'; }).join('') + (k.nulConfirme && k.nulConfirme.confirme ? (function (x) { var o = x.obs.exploration.memes, n = x.obs.nouveaux.memes;
+      return '<div class="' + cm(p) + '"><b>' + esc(nom || ('Équipe ' + (i + 1))) + '</b> ' + (f.annonce ? 'MARQUE' : 'NE MARQUE PAS') + ' — <b>' + f.pct + ' % fiable</b> <small>(' + f.justes + ' sur ' + f.sur + ')</small>' + (f.inevitable ? '<span class="koun-inev">MARQUAGE INÉVITABLE <small>(en observation : ' + f.inevitable.justes + ' sur ' + f.inevitable.sur + ')</small></span>' : '')
+        + (f.incapacite ? '<span class="koun-inca">INCAPACITÉ DE MARQUAGE <small>(en observation : ' + esc(K.nom(f.incapacite.front)) + ' et ' + esc(K.nom(f.incapacite.miroir)) + ' absents ; ' + f.incapacite.justes + ' sur ' + f.incapacite.sur + ')</small></span>' : '') + '</div>'; }).join('') + (k.nulConfirme && k.nulConfirme.confirme ? (function (x) { var o = x.obs.exploration.memes, n = x.obs.nouveaux.memes;
       return '<div class="koun-nc koun-nc-g">≈ <b>NUL CONFIRMÉ</b> (en observation) — ' + o.justes + ' sur ' + o.sur + ' <small>(R1 ' + esc(x.R1) + ', R7 ' + esc(x.R7) + ' ; nouveaux matchs : ' + (n.sur ? n.justes + ' sur ' + n.sur : 'aucun encore') + ')</small></div>'; })(k.nulConfirme) : '') : '';
     if (!integrityOk) h.push('<div class="tree koun-warn">Thème non validé par Koun (FI-5) : le verdict est montré pour l’audit, il n’est pas publié.</div>');
     h.push('<div class="tree" data-l="poles">R1 = M' + k.R1.maison + ' · ' + esc(k.R1.figure) + ' &nbsp;·&nbsp; R7 = M' + k.R7.maison + ' · ' + esc(k.R7.figure) + ' &nbsp;·&nbsp; ' + (MODES[k.mode] || k.mode) + '</div>');

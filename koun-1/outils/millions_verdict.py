@@ -47,7 +47,8 @@ STYLE = STYLE.replace('</style>', '.koun-mq{margin:2px 0 8px;display:grid;gap:4p
   '#kounMarque{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#kounMarque:empty{display:none}#kounMarque>div{font-size:12px;font-weight:800;padding:7px 10px;border-radius:9px;border:2px solid;text-align:center}'
   '.koun-nc{color:#7ceaff;border-color:#56ddff;background:rgba(86,221,255,.08)}#kounMarque>.koun-nc-g{grid-column:1/-1}'
   '#kounMarque small{font-weight:600;opacity:.8}@media(max-width:600px){#kounMarque{grid-template-columns:1fr}}'
-  '.koun-inev{display:block;margin-top:4px;font-size:11px;letter-spacing:.4px}</style>', 1)  # marquage inévitable (2026-12-11, en observation)
+  '.koun-inev{display:block;margin-top:4px;font-size:11px;letter-spacing:.4px}'
+  '.koun-inca{display:block;margin-top:4px;font-size:11px;letter-spacing:.4px;color:#ffb86b}</style>', 1)  # marquage inévitable, incapacité de marquage (2026-12-11, en observation)
 # Style remplacé en entier à chaque passage : le style de la fenêtre THÈME (outils/millions_theme.py) se place lui aussi avant </head>.
 m = re.search(r'<style id="koun-style">.*?</style>\n', s, re.S)
 if m:

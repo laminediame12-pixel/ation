@@ -588,6 +588,20 @@
     if (w !== p) return null; if (d.force === 'nette') q.push('nette'); if (d.appuyee) q.push('appuyée'); if (d.assuree) q.push('assurée'); if (!q.length) return null;
     return { qualificatifs: q, justes: o.justes, sur: o.sur, pct: Math.round(100 * o.justes / o.sur), obs: o,
       texte: 'marquage inévitable (en observation) : vainqueur d\'une victoire ' + (q.length > 1 ? q.slice(0, -1).join(', ') + ' et ' + q[q.length - 1] : q[0]) + ' ; le vainqueur d\'une victoire nette, appuyée ou assurée a marqué ' + o.justes + ' fois sur ' + o.sur + ' sur les matchs joués (' + o.dev.justes + ' sur ' + o.dev.sur + ' sur le lot dev, ' + o.suite.justes + ' sur ' + o.suite.sur + ' ensuite)' }; }
+  // INCAPACITÉ DE MARQUAGE (propriétaire, 2026-12-11 : « Insert l'incapacité de marquage. Si le front direct du pôle et le miroir du pôle sont toutes les deux
+  // absentes du thème ce pôle ne marque pas. Exemple ce theme mères 13-13-14-15 » ; en observation ; validation/ETUDE-INCAPACITE-MARQUAGE.md,
+  // outils/incapacite_marquage.js). Règle écrite le 2026-12-11, avant les chiffres : le front direct f + 4 et le miroir f + 8 du pôle ne sont posés en base
+  // dans aucune des 16 maisons (les résultantes ne comptent pas : dans l'exemple, Amissio, miroir de Puella, R7 en M3, n'est que la résultante de M7, et le
+  // propriétaire la compte absente). Jugée sur les matchs joués : hors vainqueur annoncé, « ne marque pas » y est moins souvent juste que l'annonce actuelle
+  // (INCAPACITE_MARQUAGE_OBS.horsVainqueur) ; elle reste donc en observation (protocole). Affichage seulement : l'annonce, sa classe de fiabilité et le verdict
+  // ne changent pas, et le vainqueur annoncé garde son but (partie 1 de la hiérarchie). Chiffres : INCAPACITE_MARQUAGE_OBS (outils/constantes.js ; matchs joués,
+  // S13 ; justes = pôles touchés qui n'ont pas marqué).
+  var INCAPACITE_MARQUAGE_OBS = { justes: 23, sur: 92, horsVainqueur: { justes: 20, sur: 62, annonce: 42 } };
+  function incapaciteMarquage(L, p, vainqueur) { var f = L[p].figure, F = mod(f + 4), Mi = mod(f + 8), b = L.theme.bases, o = INCAPACITE_MARQUAGE_OBS, h;
+    for (h = 1; h <= 16; h++) if (b[h] === F || b[h] === Mi) return null;
+    return { pole: p, figure: f, front: F, miroir: Mi, vainqueur: !!vainqueur, justes: o.justes, sur: o.sur, pct: Math.round(100 * o.justes / o.sur), obs: o,
+      texte: 'incapacité de marquage (en observation) : front direct ' + K.nom(F) + ' et miroir ' + K.nom(Mi) + ' absents du thème ; dans ce cas, le pôle n\'a pas marqué '
+        + o.justes + ' fois sur ' + o.sur + ' matchs joués' + (vainqueur ? ' ; vainqueur annoncé : il garde son but (la victoire passe avant le marquage)' : '') }; }
   // NUL CONFIRMÉ (propriétaire, 2026-12-06 : « Oui, vas-y », à la proposition : « nul confirmé quand les deux pôles ont le même état de Terre »).
   // Règle écrite le 2026-12-06, avant d'être jugée : quand le moteur annonce une égalité, elle est « confirmée » si les deux pôles ont le même état de Terre
   // dans leur maison (matrices de blocage, d'activation et de saturation, validation/ETUDE-BLOCAGE-MAISONS.md) : chez lui (maison de repos), Terre bloquée
@@ -633,6 +647,7 @@
     Y.marqueurs = Y.marqueurs.filter(mq); if (!n) Y.butAttendu = false; S.marqueurs = S.marqueurs.filter(mq);
     m.R1.fiabilite = fiabiliteMarque(L, 'R1', m.R1); m.R7.fiabilite = fiabiliteMarque(L, 'R7', m.R7);
     ['R1', 'R7'].forEach(function (p) { var iv = marquageInevitable(V, p), f = m[p].fiabilite; if (iv) { f.inevitable = iv; f.texte += (f.texte ? ' · ' : '') + iv.texte; } }); // marquage inévitable (2026-12-11, en observation)
+    ['R1', 'R7'].forEach(function (p) { var ic = incapaciteMarquage(L, p, d === (p === 'R1' ? '1' : '2')), f = m[p].fiabilite; m[p].incapacite = ic; if (ic) { f.incapacite = ic; f.texte += (f.texte ? ' · ' : '') + ic.texte; } }); // incapacité de marquage (2026-12-11, en observation)
     return { decision: d, deux: deux, R1: m.R1, R7: m.R7, buts: { valeur: v, propre: B.attendus, ajuste: aj, detail: B }, mt1: Y, mt2: S }; }
   // Indice contre les boucles (2026-11-28) : 161 matchs, cas où l'indice est à −2 ou moins contre le vainqueur des boucles (mis à jour par la mesure ci-dessous).
   var INDICE_CONTRE_BOUCLES_OBS = { autre: 11, nul: 3, boucles: 2 }; // matchs joués (outils/constantes.js), verdicts finals après la somme symétrique M10/M11

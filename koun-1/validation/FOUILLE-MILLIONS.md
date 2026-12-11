@@ -1180,3 +1180,33 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
     - de 320 à 1920 px ; aucune requête réseau, aucune erreur de page.
   - `node outils/verifier_securite.js` : avec les règles CSP de l'application, l'export des notes passe par le pont (JSON).
   - `node outils/verifier_millions_etude.js` : ÉTUDE est le 11e bouton, NOTE le 12e.
+
+## 40. Incapacité de marquage (2026-12-11, fichier 1, en observation)
+
+- **Demande du propriétaire :** « Insert l'incapacité de marquage. Si le front direct du pôle et le miroir du pôle sont toutes les deux absentes du thème ce pôle ne marque pas. Exemple ce theme mères 13-13-14-15 ».
+- **Règle**, écrite le 2026-12-11 avant les chiffres : le front direct (f + 4) et le miroir (f + 8) du pôle ne sont posés en base dans aucune des 16 maisons. Les résultantes ne comptent pas.
+- **Exemple 13-13-14-15 :**
+  - R7, Puella en M3 : Laetitia (front direct) et Amissio (miroir) sont absentes ; Amissio n'est que la résultante de M7 → incapacité de marquage.
+  - R1, Cauda Draconis en M13 : son front direct Puer est en M6 et M12 → pas touché.
+  - Le moteur annonce la victoire de R1 (nette).
+- **Mesure sur les 284 matchs joués :**
+  - 92 pôles touchés, dont 69 ont marqué (75 %, comme les autres pôles) ;
+  - hors vainqueur annoncé (62 pôles), « ne marque pas » est juste 20 fois, contre 42 pour l'annonce actuelle.
+  - La règle reste donc **en observation** (protocole) : elle est affichée avec son registre, l'annonce ne change pas.
+- **Affichage :**
+  - panneau Koun : la ligne de l'équipe se termine par « incapacité de marquage (en observation) : front direct … et miroir … absents du thème ; dans ce cas, le pôle n'a pas marqué 23 fois sur 92 matchs joués » ;
+  - sous le verdict global, le cadre de l'équipe ajoute « INCAPACITÉ DE MARQUAGE (en observation : … et … absents ; 23 sur 92) », en orange. La couleur du cadre ne change pas ;
+  - carte BTTS et fenêtre ✎ NOTE : « (… % fiable, incapacité de marquage en observation) » ;
+  - koun.html : à la fin du détail du marquage du pôle ;
+  - vainqueur annoncé touché : il garde son but (la victoire passe avant le marquage), et son texte le dit.
+- **Rien d'autre ne change :** verdict, annonces, classes de fiabilité, « deux marquent », buts, mi-temps. Contrôle : 0 écart sur les 65 536 thèmes contre le moteur d'avant.
+- **Fichiers :**
+  - moteur : `incapaciteMarquage` (moteur4/moteur.js), chiffres `INCAPACITE_MARQUAGE_OBS` tenus par `outils/constantes.js` ;
+  - étude : `validation/ETUDE-INCAPACITE-MARQUAGE.md` (`node outils/incapacite_marquage.js --ecrire`) ;
+  - registre : `INCAPACITE-MARQUAGE-2026-12-11` (validation/hypotheses.json), à tenir sur les matchs joués après le 2026-12-11.
+- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
+- **Contrôles :**
+  - `node outils/fiabilite_marque.js` : présence exacte, texte et bilan de l'incapacité sur les matchs joués et 20 000 thèmes ; une règle cassée est détectée ;
+  - `node outils/constantes.js` : 43 chiffres, 0 périmé ;
+  - `node outils/verifier_affichage.js` : le texte dans koun.html exactement quand le moteur le donne ;
+  - suite MILLIONS (verdict, archive, surveillant, statistiques, ÉTUDE, NOTE, barre, pyramide, thème, carré, résultante), `verifier_tout`, `verifier_koun_simple` : 0 écart.

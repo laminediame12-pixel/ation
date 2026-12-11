@@ -3492,6 +3492,14 @@
    "regle": "le vainqueur annoncé d'une victoire nette, appuyée (Populus en M15) ou assurée marque au moins un but",
    "mesure": "284 matchs joués : 75 sur 79 (95 %) ; lot dev 34/35, matchs suivants 41/44 (jv 24/26, nouveau 16/17, après 1/1) ; tous les vainqueurs annoncés : 192/220 (87 %) ; hasard parmi eux p = 0,007 (loi hypergéométrique, 5 qualificatifs essayés, emboîtés). La victoire nette, posée le 2026-11-25 avant les matchs suivants, y tient 32/34 ; l'appuyée et l'assurée ont été trouvées le 2026-12-05 avec ces matchs. Échecs : 3 matchs à 0-0 et une défaite 0-1. Les 241 lectures de l'onglet ÉTUDE n'ajoutent rien au-delà du hasard. Étude : validation/ETUDE-MARQUAGE-INEVITABLE.md.",
    "registre": "à tenir sur les matchs joués après le 2026-12-11 : vainqueurs d'une victoire nette, appuyée ou assurée qui marquent / ces vainqueurs"
+  },
+  {
+   "id": "INCAPACITE-MARQUAGE-2026-12-11",
+   "statut": "en observation : affichée dans la fiabilité du marquage du pôle touché (moteur : hierarchie → incapacite, fiabilite.incapacite, INCAPACITE_MARQUAGE_OBS) ; verdict, annonces, classes de fiabilité, « deux marquent », buts et mi-temps inchangés ; le vainqueur annoncé garde son but",
+   "origine": "propriétaire, 2026-12-11 : « Insert l'incapacité de marquage. Si le front direct du pôle et le miroir du pôle sont toutes les deux absentes du thème ce pôle ne marque pas. Exemple ce theme mères 13-13-14-15 »",
+   "regle": "le pôle de figure f dont le front direct f + 4 et le miroir f + 8 ne sont posés en base dans aucune des 16 maisons ne marque pas (les résultantes ne comptent pas : dans l'exemple 13-13-14-15, Amissio, miroir de Puella, R7 en M3, n'est que la résultante de M7) ; règle écrite le 2026-12-11 avant les chiffres ; adoptée dans l'annonce si, sur au moins 15 pôles touchés hors vainqueur annoncé, elle a plus de justes que l'annonce actuelle et que « marque toujours »",
+   "mesure": "284 matchs joués : 92 pôles touchés (83 matchs), 69 ont marqué (75 %, comme les 476 autres pôles : 75 %) ; hors vainqueur annoncé, 62 pôles : « ne marque pas » juste 20 fois, l'annonce actuelle 42, « marque toujours » 42 (dev 8/19/21 sur 29, jv 11/16/12 sur 23, nouveau 1/7/9 sur 10) ; vainqueurs annoncés touchés : 27 sur 30 ont marqué. 65 536 thèmes : 18 463 avec au moins un pôle touché (28 %), 21 056 pôles. Étude : validation/ETUDE-INCAPACITE-MARQUAGE.md (outils/incapacite_marquage.js).",
+   "registre": "à tenir sur les matchs joués après le 2026-12-11 : pôles touchés qui ne marquent pas / pôles touchés"
   }
  ],
  "lectures": [

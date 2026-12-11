@@ -102,6 +102,11 @@ Demande du propriétaire : « Ajoute dans le verdict : équipe 1 marque 100 % fi
   - Sur les matchs joués, ce vainqueur a marqué 75 fois sur 79 : 34 sur 35 sur le lot dev, 41 sur 44 ensuite. Les chiffres sont dans `MARQUE_INEVITABLE_OBS`, tenu par `outils/constantes.js`.
   - Les 241 lectures de l'onglet ÉTUDE n'y ajoutent rien au-delà du hasard (`validation/ETUDE-MARQUAGE-INEVITABLE.md`).
   - Affichage seulement : l'annonce « marque » du vainqueur (déjà imposée par la victoire), sa classe de fiabilité et le verdict ne changent pas. Contrôle : `node outils/fiabilite_marque.js`, 0 écart.
+- **Incapacité de marquage (2026-12-11, en observation) :** propriétaire : « Insert l'incapacité de marquage. Si le front direct du pôle et le miroir du pôle sont toutes les deux absentes du thème ce pôle ne marque pas. Exemple ce theme mères 13-13-14-15 ».
+  - Règle écrite avant les chiffres : le front direct f + 4 et le miroir f + 8 ne sont posés en base dans aucune des 16 maisons. Les résultantes ne comptent pas : dans 13-13-14-15, Amissio, miroir de Puella (R7 en M3), n'est que la résultante de M7.
+  - Fonction `incapaciteMarquage(L, p, vainqueur)`, appelée par `hierarchie` : elle pose `H[p].incapacite` et `H[p].fiabilite.incapacite`, et ajoute son texte à la fin de `H[p].fiabilite.texte`. Le vainqueur annoncé garde son but (partie 1 de la hiérarchie) : son texte le dit.
+  - Sur les matchs joués, 92 pôles touchés, 69 ont marqué (75 %, comme les autres). Hors vainqueur annoncé (62), « ne marque pas » est juste 20 fois, l'annonce actuelle 42 : elle reste en observation (protocole). Chiffres : `INCAPACITE_MARQUAGE_OBS`, tenu par `outils/constantes.js` ; étude : `validation/ETUDE-INCAPACITE-MARQUAGE.md`.
+  - Affichage seulement : verdict, annonces, classes, « deux marquent », buts et mi-temps inchangés sur les 65 536 thèmes. Contrôle : `node outils/fiabilite_marque.js`, 0 écart.
 
 ## Nul confirmé (2026-12-06, en observation)
 

@@ -89,7 +89,7 @@
     var L = M.lire(T.theme), dc = M.verdict(L).decision, H = M.hierarchie(L), I = M.incidentVerdict(L), j = jourDe(T.date), F = M.fiabilite(L, j === null ? undefined : j);
     var nm = function (p) { return p === 'R1' ? (T.e1 || 'Équipe 1') : (T.e2 || 'Équipe 2'); };
     var q = [dc.force === 'nette' ? 'nette' : null, dc.appuyee ? 'appuyée' : null, dc.assuree ? 'assurée' : null].filter(Boolean);
-    var marque = function (p) { var f = H[p].fiabilite; return nm(p) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null || f.pct === undefined ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + ')'); };
+    var marque = function (p) { var f = H[p].fiabilite; return nm(p) + ' ' + (f.annonce ? 'marque' : 'ne marque pas') + (f.pct === null || f.pct === undefined ? '' : ' (' + f.pct + ' % fiable' + (f.inevitable ? ', marquage inévitable' : '') + (f.incapacite ? ', incapacité de marquage en observation' : '') + ')'); };
     // penalty et rouge comme dans les statistiques de la page : « oui » (probable), « non », ou null (possible : pas de comparaison)
     var annonce = function (x, veto) { return veto ? 'non' : x.niveau === 'probable' ? 'oui' : x.niveau === 'possible' ? null : 'non'; };
     return {
