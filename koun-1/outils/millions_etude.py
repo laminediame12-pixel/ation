@@ -1,6 +1,7 @@
 # Onglet « ▦ ÉTUDE » de la page MILLIONS (millions/1.html), repris de la mise à jour « MillionsKoun_lot25.html » (propriétaire, 2026-12-11 :
-# « Oui, intègre B4 et l'onglet ÉTUDE » ; validation/AUDIT-LOT25.md). Affichage seulement : le module ne lit que KOUN_NOYAU.
-# 1) Recopie millions/etude-koun.js dans un bloc de script placé juste avant </body>, après tous les autres blocs : le noyau, la barre, les fenêtres,
+# « Oui, intègre B4 et l'onglet ÉTUDE » ; validation/AUDIT-LOT25.md). Affichage seulement : le module lit KOUN_NOYAU ; depuis le 2026-12-11, la
+# recherche du sous-onglet Fronts (millions/fronts-poles-koun.js) lit aussi KOUN4 et KOUN_JOUES, sans rien changer.
+# 1) Recopie millions/fronts-poles-koun.js puis millions/etude-koun.js dans un bloc de script placé juste avant </body>, après tous les autres blocs : le noyau, la barre, les fenêtres,
 #    l'archive et les statistiques sont alors en place ; le module enveloppe window.kounRetour en dernier (le bouton Retour ferme d'abord l'onglet ÉTUDE).
 # 2) Ajoute le bouton « ▦ ÉTUDE » à la barre, après PYRAMIDE (11 colonnes sur grand écran ; 4 colonnes sur petit écran, réglées par
 #    outils/millions_pyramide.py, qui donnent 3 rangées).
@@ -11,8 +12,11 @@ P = D + 'millions/1.html'
 s = open(P, encoding='utf-8').read()
 assert 'id="navPyramide"' in s, 'la fenêtre PYRAMIDE doit être recopiée avant : python3 outils/millions_pyramide.py'
 
+# Le module partagé de la recherche « le front de chaque pôle et le marquage » (2026-12-11) passe avant : l'onglet le lit (window.KOUN_FRONTS_POLES).
+partage = open(D + 'millions/fronts-poles-koun.js', encoding='utf-8').read()
 module = open(D + 'millions/etude-koun.js', encoding='utf-8').read()
-assert '</script' not in module.lower() and '<!--' not in module, 'etude-koun.js ne peut pas être recopié tel quel dans un script'
+assert '</script' not in (partage + module).lower() and '<!--' not in partage + module, 'les modules ne peuvent pas être recopiés tels quels dans un script'
+module = partage.rstrip() + '\n' + module
 DEBUT, FIN = '<!--KOUN-ETUDE-->', '<!--/KOUN-ETUDE-->'
 bloc = (DEBUT + '\n<script id="koun-etude">\n/* Onglet ÉTUDE recopié par outils/millions_etude.py depuis millions/etude-koun.js. Ne pas modifier ici. */\n'
         + module.rstrip() + '\n</script>\n' + FIN + '\n')

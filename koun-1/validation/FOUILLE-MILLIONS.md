@@ -1070,7 +1070,7 @@ Propriétaire : « Crée un bouton qui ouvre une page pour un thème pyramidal (
 Propriétaire : « Oui, intègre B4 et l'onglet ÉTUDE » (après l'audit `validation/AUDIT-LOT25.md`).
 
 - **Bouton :** « ▦ ÉTUDE », après PYRAMIDE. Sur grand écran, la barre passe à 11 colonnes ; sur petit écran, elle garde 4 colonnes égales (3 rangées). Contrôlée de 320 à 1920 px.
-- **Provenance :** le module « koun-etude » de `MillionsKoun_lot25.html` (travaux des lots 10 à 25, 9 et 10 décembre). Il ne lit que le noyau (`KOUN_NOYAU`) et ne touche pas au verdict.
+- **Provenance :** le module « koun-etude » de `MillionsKoun_lot25.html` (travaux des lots 10 à 25, 9 et 10 décembre). Il ne lit que le noyau (`KOUN_NOYAU`) et ne touche pas au verdict. Depuis le 2026-12-11, la recherche en tête du sous-onglet Fronts lit aussi, sans les changer, le moteur de la page et les matchs joués (§ 42).
 - **Note en tête de l'onglet :** les chiffres, les matchs et le « moteur » cités sont ceux de ces travaux ; le verdict de la page reste celui du moteur Koun actuel (bilan sur les matchs joués : onglet STATISTIQUES).
 - **16 sous-onglets :**
   1. Équilibre ;
@@ -1232,3 +1232,24 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
 - **Exemple 13-13-14-15 :** aucun carré, ni dans le principal ni dans la vérification 13-15-13-13.
 - **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
 - **Contrôle :** `node outils/verifier_millions_theme.js` recalcule à part les maisons, le côté, l'infobulle et la légende, et vérifie, sur ordinateur et sur téléphone, que le carré reste dans le coin sans couvrir les points, y compris dans la maison d'un pôle (12-6-1-9, 7-16-3-12).
+
+## 42. ÉTUDE, sous-onglet Fronts : le front de chaque pôle et le marquage (2026-12-11, fichier 1)
+
+- **Demande du propriétaire :** « Dans etude au niveau des front etudie pour booster la recherche » (après l'incapacité de marquage et sa vérification).
+- **Où :** en tête du sous-onglet « 5 · Fronts » de l'onglet ▦ ÉTUDE, section « Recherche sur les matchs joués : le front de chaque pôle et le marquage ». Le reste du sous-onglet ne change pas.
+- **Ce qu'elle calcule**, en direct, sur les matchs joués de la page (284, `window.KOUN_JOUES`), avec le moteur de la page :
+  - le front d'un pôle de figure f est sa croix : f, front direct f + 4, miroir f + 8, quatrième f + 12 ;
+  - 13 lectures, posées avant les chiffres : chaque figure du front en base, la figure du pôle reproduite, combien des trois autres en base, en résultante, dans la vérification, l'incapacité, les maisons qui portent le front, le lien des fronts des deux pôles, la lettre du front de la figure et de la maison ;
+  - pour chaque valeur, la part des pôles qui marquent contre les autres pôles : test exact de Fisher, correction de Holm, moitiés dev et matchs suivants ;
+  - deux tableaux dépliables : les 568 pôles (38 essais) et les 92 pôles touchés par l'incapacité (31 essais).
+- **Résultat du 2026-12-11 :**
+  - 0 signal après Holm ; 3 essais à p < 0,05 pour 1,9 attendus par hasard ;
+  - 3 pistes de même sens sur les deux moitiés : deux des trois autres figures du front en base (80 % des pôles marquent, contre 71 %) ; dans la vérification, aucune des trois en base (56 %, contre 76 %) ; dans la vérification, deux des trois (79 %, contre 72 %) ;
+  - parmi les 92 pôles touchés par l'incapacité, aucune lecture du front ne sépare les 23 qui n'ont pas marqué ;
+  - les 3 pistes sont posées le 2026-12-11 (registre FRONTS-POLES-PISTES-2026-12-11) et se jugent sur les seuls matchs joués après cette date : au moins 15 pôles avec la valeur, écart dans le sens annoncé, p de Holm sur les trois < 0,05 ; le calcul est la section 4 de `validation/ETUDE-FRONTS-POLES.md`.
+- **Descriptif :** ni le verdict ni les annonces ne changent (contrôlé : verdicts identiques avant et après l'ouverture de l'onglet).
+- **Fichiers :**
+  - module partagé `millions/fronts-poles-koun.js` (définitions en tête), recopié avec l'onglet par `python3 outils/millions_etude.py` ;
+  - étude écrite : `validation/ETUDE-FRONTS-POLES.md` (`node outils/etude_fronts_poles.js --ecrire`) ; registre FRONTS-POLES-2026-12-11.
+- **Contrôle :** `node outils/verifier_millions_etude.js` compare les 69 essais lus dans la page à ceux de l'outil, sur les mêmes matchs qu'`outils/corpus.js`, et vérifie qu'à 390 px les tableaux dépliés ne font pas défiler la page en largeur.
+- **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.

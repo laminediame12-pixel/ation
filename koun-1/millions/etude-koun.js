@@ -1,9 +1,13 @@
 /* koun — onglet « ▦ ÉTUDE » de la page MILLIONS (millions/1.html), repris de la mise à jour « MillionsKoun_lot25.html » (travaux des lots 10 à 25,
    9 et 10 décembre) à la demande du propriétaire (2026-12-11 : « Oui, intègre B4 et l'onglet ÉTUDE » ; validation/AUDIT-LOT25.md). Recopié dans la page par
-   outils/millions_etude.py. Affichage seulement : le module ne lit que KOUN_NOYAU et ne touche ni au moteur ni au verdict.
+   outils/millions_etude.py. Affichage seulement : le module lit KOUN_NOYAU (et, depuis le 2026-12-11,
+   KOUN4 et KOUN_JOUES, en lecture seule, pour la recherche du sous-onglet Fronts) et ne touche ni au moteur ni au verdict.
    Retouches par rapport au bloc du lot 25 : le sous-onglet « 17 · Démarche guidée » est retiré, avec ses données (il demande le module KOUN_DEMARCHE,
    qui remplace le verdict du moteur quand on l'allume, et qui n'est pas repris) ; une ligne dit que les chiffres et le « moteur » cités sont ceux de
    ces travaux ; l'ouverture ferme aussi la fenêtre PYRAMIDE ; la touche Échap et le bouton Retour d'Android (window.kounRetour) ferment l'onglet.
+   Ajout du 2026-12-11 (propriétaire : « Dans etude au niveau des front etudie pour booster la recherche ») : en tête du sous-onglet 5 · Fronts, la recherche
+   « le front de chaque pôle et le marquage », calculée en direct sur les matchs joués (window.KOUN_JOUES) par le moteur de la page (KOUN4, lu seulement)
+   et le module partagé KOUN_FRONTS_POLES (millions/fronts-poles-koun.js, recopié avec ce module ; le même que outils/etude_fronts_poles.js).
    Texte d'origine du bloc : */
 /* koun — onglet « ▦ ÉTUDE » (Lot 10) : étude de l'équilibre actif/passif des 16 maisons du thème de repos.
    Tout est calculé en direct à partir de KOUN_NOYAU (thème de repos : la maison h porte la figure h). Aucun changement du moteur.
@@ -217,6 +221,43 @@
     return h;
   }
 
+  // ---- RECHERCHE SUR LES MATCHS JOUÉS (propriétaire, 2026-12-11 : « Dans etude au niveau des front etudie pour booster la recherche ») : le front de
+  // chaque pôle et le marquage, en tête du sous-onglet 5 · Fronts. Calcul en direct par le moteur de la page (KOUN4) sur les matchs joués (window.KOUN_JOUES,
+  // recopiés d'outils/corpus.js), avec le module partagé KOUN_FRONTS_POLES (millions/fronts-poles-koun.js, le même que outils/etude_fronts_poles.js ;
+  // lectures posées avant les chiffres, registre FRONTS-POLES-2026-12-11). Descriptif : ni le verdict ni les annonces ne changent.
+  var FP_CACHE = null;
+  function rechercheFrontsPoles() {
+    var FP = root.KOUN_FRONTS_POLES, M4 = root.KOUN4, J = root.KOUN_JOUES || [];
+    if (!FP || !M4 || !J.length) return '';
+    if (!FP_CACHE) FP_CACHE = FP.etude(M4, J.map(function (x) { return { m: String(x[0]).split('-').map(Number), sc: x[1], lot: x[3], nom: x[2] }; }));
+    var E = FP_CACHE, pc = function (x) { return x === null ? '—' : Math.round(100 * x) + '\u00a0%'; },
+      pv = function (q) { return q < 0.001 ? '&lt; 0,001' : String(Math.round(1000 * q) / 1000).replace('.', ','); },
+      sg = function (x) { var r = Math.round(100 * x); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '\u00a0pts'; },
+      nb = function (x) { return String(x).replace('.', ','); };
+    var h = '<div id="etuFrontsPoles"><h3 class="etu-h3" style="margin-top:4px;border-top:0;padding-top:0">Recherche sur les matchs joués : le front de chaque pôle et le marquage</h3>';
+    h += '<p class="etu-p">Calculé en direct sur les <b>' + E.matchs + ' matchs joués</b> de la page (' + E.tous.poles + ' pôles), par le moteur Koun. Le front d’un pôle de figure <i>f</i> est sa croix : <i>f</i>, front direct <i>f</i> + 4, miroir <i>f</i> + 8, quatrième <i>f</i> + 12 (même lettre de front). '
+      + 'Pour chaque lecture, la part des pôles qui marquent (au moins un but) est comparée à celle des autres pôles : test exact de Fisher, correction de Holm. <b>Signal</b> : tient après Holm. <b>Piste</b> : p &lt; 0,05, même sens sur le lot dev et sur les matchs suivants, au moins 15 pôles dans chaque moitié. '
+      + 'Lectures posées avant les chiffres le 2026-12-11. Descriptif : ni le verdict ni les annonces ne changent.</p>';
+    var res = [];
+    [['tous les pôles', E.tous], ['pôles touchés par l’incapacité', E.touches]].forEach(function (x) { x[1].essais.forEach(function (e) { if (e.statut) res.push([x[0], e]); }); });
+    h += '<h4>Ce qui ressort</h4><ul class="etu-z">';
+    h += '<li>Tous les pôles : ' + E.tous.essais.length + ' essais, ' + E.tous.p05 + ' à p &lt; 0,05 pour ' + nb(E.tous.attendus) + ' attendus par hasard, ' + E.tous.signaux + ' signal après Holm. Pôles touchés par l’incapacité (' + E.touches.poles + ', dont ' + E.touches.marquent + ' ont marqué) : ' + E.touches.essais.length + ' essais, ' + E.touches.p05 + ' à p &lt; 0,05 pour ' + nb(E.touches.attendus) + ' attendus, ' + E.touches.signaux + ' signal.</li>';
+    h += res.length ? res.map(function (x) { var e = x[1]; return '<li><b style="color:' + (e.statut === 'signal' ? CA : CW) + '">' + e.statut + '</b> · ' + x[0] + ' · ' + esc(e.titre) + ' = <b>' + esc(e.valeur) + '</b> : ' + e.k + ' sur ' + e.n + ' ont marqué (' + pc(e.part) + '), autres pôles ' + pc(e.partAutres) + ' ; p = ' + pv(e.p) + ', Holm ' + pv(e.holm) + ' ; dev ' + e.dev.k + '/' + e.dev.n + ', suivants ' + e.suivants.k + '/' + e.suivants.n + '.</li>'; }).join('')
+      : '<li>Aucun signal ni piste : aucune lecture du front ne sépare les pôles qui marquent des autres plus que le hasard.</li>';
+    h += '</ul>';
+    [['Tous les pôles', E.tous, 'tous'], ['Pôles touchés par l’incapacité de marquage', E.touches, 'touches']].forEach(function (x) { var F = x[1];
+      h += '<details class="etu-fp"><summary><b>' + x[0] + '</b> : ' + F.poles + ' pôles, ' + F.marquent + ' ont marqué (' + pc(F.poles ? F.marquent / F.poles : null) + ') · ' + F.essais.length + ' essais · ' + F.pistes + ' piste' + (F.pistes > 1 ? 's' : '') + '</summary>';
+      h += '<div class="etu-sc"><table class="etu-t" data-famille="' + x[2] + '"><tr><th>Lecture</th><th>Valeur</th><th>Pôles</th><th>Marquent</th><th>Autres</th><th>Écart</th><th>p</th><th>Holm</th><th>dev</th><th>suivants</th><th>Statut</th></tr>';
+      F.essais.forEach(function (e) {
+        h += '<tr data-l="' + e.lecture + '" data-v="' + esc(e.valeur) + '" data-n="' + e.n + '" data-k="' + e.k + '" data-p="' + e.p.toFixed(6) + '" data-holm="' + e.holm.toFixed(6) + '" data-statut="' + e.statut + '"' + (e.statut ? ' style="background:#0d3a24"' : '') + '>'
+          + '<td style="text-align:left">' + esc(e.titre) + '</td><td>' + esc(e.valeur) + '</td><td class="etu-n">' + e.n + '</td><td class="etu-n">' + e.k + ' (' + pc(e.part) + ')</td><td class="etu-n">' + pc(e.partAutres) + '</td><td class="etu-n">' + sg(e.ecart) + '</td>'
+          + '<td class="etu-n">' + pv(e.p) + '</td><td class="etu-n">' + pv(e.holm) + '</td><td class="etu-n">' + e.dev.k + '/' + e.dev.n + '</td><td class="etu-n">' + e.suivants.k + '/' + e.suivants.n + '</td>'
+          + '<td>' + (e.statut ? '<b style="color:' + (e.statut === 'signal' ? CA : CW) + '">' + e.statut + '</b>' : '') + '</td></tr>'; });
+      h += '</table></div></details>'; });
+    h += '<p class="etu-p"><b>Pour la suite :</b> une piste n’est qu’une idée. Pour la juger, on la pose avant les chiffres et on la lit sur les matchs joués après le 2026-12-11 (protocole : au moins 15 essais indépendants). Étude écrite : validation/ETUDE-FRONTS-POLES.md.</p></div>';
+    return h;
+  }
+
   function vueFronts() {
     var h = '<p class="etu-p"><b>Préparation de l’étude des 4 fronts</b> (descriptif, aucune règle du moteur modifiée). Front <i>z</i> = maisons <i>n</i> ≡ <i>z</i> (mod 4) : A = 1, 5, 9, 13 · B = 2, 6, 10, 14 · C = 3, 7, 11, 15 · D = 4, 8, 12, 16. Totaux confirmés par toi : A 12/4 · B 8/8 · C 8/8 · D 4/12. Même méthode que les boucles : chaque canal (niveau) lu horizontalement sur les 4 maisons du front donne une figure ; on accouple Feu+Air et Eau+Terre.</p>';
     h += ordreRetenu();
@@ -240,7 +281,7 @@
     });
     h += '</table></div>';
     h += '<p class="etu-p"><b>Constats (à discuter)</b> : (1) la somme des 4 figures de chaque front donne <b>Populus</b>. (2) Le couplage Feu+Air vaut <b>Populus</b> pour les fronts A et D, <b>Via</b> pour B et C. (3) Le couplage Eau+Terre est différent dans les 4 fronts : Carcer (A), Conjunctio (B), Fortuna Major (C), Fortuna Minor (D). (4) Un front n’a que 4 maisons : on ne peut pas le couper en deux parties de 4 maisons comme une boucle ; les « parties » d’un front restent à définir (voir questions). (5) Les canaux d’un front sont les figures des maisons du repos lues en ligne ; en colonne ils redonnent les figures des maisons.</p>';
-    return h + dissectionFronts() + relationsCanaux() + loiTerre() + fouilleTerre();
+    return rechercheFrontsPoles() + h + dissectionFronts() + relationsCanaux() + loiTerre() + fouilleTerre();
   }
 
 
@@ -1242,6 +1283,7 @@
   style.textContent = '#etudePanel{width:min(1040px,calc(100vw - 28px))}#etudePanel .etu-in{padding:12px 15px 18px;color:#cfe9f7;font-size:12px}'
     + '#etudePanel .etu-sub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#etudePanel .etu-sub button{background:#06263a;color:#7ceaff;border:1px solid #164b6a;border-radius:8px;padding:6px 10px;font:inherit;font-weight:800;cursor:pointer}#etudePanel .etu-sub button.on{background:#168fd0;color:#001018}'
     + '#etudePanel h4{margin:14px 0 6px;color:#7ceaff;font-size:13px}#etudePanel .etu-p{line-height:1.5;margin:6px 0}#etudePanel .etu-sc{overflow-x:auto}'
+    + '#etuFrontsPoles td.etu-n{white-space:nowrap}#etuFrontsPoles td:first-child{min-width:170px}#etuFrontsPoles summary{cursor:pointer;margin:6px 0;line-height:1.5}'
     + '#etudePanel .etu-t{border-collapse:collapse;margin:4px 0;font-size:11px}#etudePanel .etu-t th,#etudePanel .etu-t td{border:1px solid #12425f;padding:3px 6px;text-align:center}#etudePanel .etu-t th{background:#06263a;color:#9fdcff}'
     + '#etudePanel .etu-c{font-weight:900;min-width:26px}#etudePanel .etu-c.a{background:rgba(53,224,161,.22);color:#35e0a1}#etudePanel .etu-c.p{background:rgba(255,180,84,.2);color:#ffb454}'
     + '#etudePanel .sep{border-left:3px solid #168fd0}#etudePanel .sep0{border:0;width:8px;padding:0;background:transparent}#etudePanel .etu-n{font-variant-numeric:tabular-nums}'

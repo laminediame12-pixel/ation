@@ -3511,10 +3511,19 @@
   },
   {
    "id": "FRONTS-POLES-2026-12-11",
-   "statut": "posée le 2026-12-11 avant les chiffres ; à mesurer (outils/etude_fronts_poles.js ; onglet ÉTUDE, sous-onglet 5 · Fronts)",
+   "statut": "mesurée (descriptif, rien n'est changé) : 0 signal après Holm, 3 pistes, posées le 2026-12-11 dans FRONTS-POLES-PISTES-2026-12-11 pour être jugées sur les matchs à venir ; affichée en tête du sous-onglet 5 · Fronts de l'onglet ÉTUDE (MILLIONS), calculée en direct",
    "origine": "propriétaire, 2026-12-11 : « Dans etude au niveau des front etudie pour booster la recherche »",
    "regle": "recherche descriptive, sans règle de verdict : pour chaque pôle d'un match joué (il marque si son équipe a marqué), 13 lectures de son front (croix f, f + 4, f + 8, f + 12) : front direct, miroir, quatrième en base, figure reproduite, nombre des trois autres figures en base, incapacité, maisons qui portent le front (≤ 2 à ≥ 6), nombre en résultante, en base ou résultante, dans la vérification, lien des fronts des deux pôles, lettre du front de la figure, front de la maison ; chaque valeur contre les autres (famille 1 : 568 pôles, 38 essais ; famille 2 : pôles touchés par l'incapacité, 31 essais), Fisher exact, Holm par famille, moitiés dev et suivants ; « signal » si Holm < 0,05, « piste » si p < 0,05 avec le même sens dans les deux moitiés et au moins 15 pôles par moitié ; une piste se pose ensuite avant les chiffres sur les matchs à venir (définitions : millions/fronts-poles-koun.js)",
-   "registre": "pistes éventuelles : à poser et juger sur les matchs joués après le 2026-12-11"
+   "registre": "les 3 pistes sont posées le 2026-12-11 dans FRONTS-POLES-PISTES-2026-12-11 et se jugent sur les matchs joués après cette date",
+   "mesure": "284 matchs joués, 568 pôles (426 ont marqué, 75 %) : 38 essais, 3 à p < 0,05 pour 1,9 attendus par hasard, 0 après Holm ; pistes (même sens sur dev et sur les matchs suivants) : deux des trois autres figures du front en base → 196 sur 246 ont marqué (80 %, autres 71 %, p = 0,025) ; dans la vérification, aucune des trois autres figures du front du pôle en base → 19 sur 34 (56 %, autres 76 %, p = 0,013 ; dev 8/16, suivants 11/18) ; dans la vérification, deux des trois → 189 sur 238 (79 %, autres 72 %, p = 0,04). Pôles touchés par l'incapacité (92, 69 ont marqué) : 31 essais, 0 à p < 0,05 : aucune lecture du front ne sépare les 23 qui n'ont pas marqué. Étude : validation/ETUDE-FRONTS-POLES.md (outils/etude_fronts_poles.js)."
+  },
+  {
+   "id": "FRONTS-POLES-PISTES-2026-12-11",
+   "statut": "posée le 2026-12-11, avant les chiffres des matchs à venir : à juger (0 match joué après le 2026-12-11 pour l'instant)",
+   "origine": "étude FRONTS-POLES-2026-12-11 (validation/ETUDE-FRONTS-POLES.md), demande du propriétaire : « Dans etude au niveau des front etudie pour booster la recherche »",
+   "regle": "trois pistes, lectures définies dans millions/fronts-poles-koun.js (n3 : combien des trois autres figures du front du pôle sont en base ; v3 : la même chose dans le thème de vérification). P1 : un pôle avec n3 = 2 marque plus souvent que les autres pôles. P2 : un pôle avec v3 = 0 marque moins souvent. P3 : un pôle avec v3 = 2 marque plus souvent. Jugement sur les seuls matchs joués datés après le 2026-12-11 (pas les 284 matchs de l'étude) : une piste est confirmée si au moins 15 pôles ont la valeur, si l'écart va dans le sens annoncé et si son p de Holm (test exact de Fisher bilatéral, correction sur les trois pistes) est < 0,05 ; sinon elle reste en observation. Confirmée, elle ne change pas le verdict : elle devient une règle à proposer au propriétaire, jugée selon validation/PROTOCOLE.md",
+   "registre": "matchs joués datés après le 2026-12-11 (outils/corpus.js, champ date) ; calcul : node outils/etude_fronts_poles.js, section 4 de validation/ETUDE-FRONTS-POLES.md",
+   "mesure": "à venir"
   }
  ],
  "lectures": [

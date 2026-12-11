@@ -5,6 +5,8 @@
 //   - FERMER, la touche Échap, le bouton Retour d'Android (window.kounRetour) et les autres boutons de la barre le ferment ; l'ouvrir ferme PYRAMIDE ;
 //   - affichage seulement : KOUN4.verdict et KOUN4.hierarchie restent les fonctions du moteur, et les verdicts de la page sont les mêmes avant et après ;
 //   - à 390 et 1400 px : l'onglet tient dans l'écran, sans défilement horizontal de la page ;
+//   - sous-onglet Fronts (2026-12-11) : la recherche « le front de chaque pôle et le marquage » donne les mêmes nombres que outils/etude_fronts_poles.js, sur
+//     les mêmes matchs joués qu'outils/corpus.js ; à 390 px, ses tableaux dépliés ne font pas défiler la page en largeur ;
 //   - aucune requête réseau, aucune erreur de page.
 // Usage : node outils/verifier_millions_etude.js [dossier où écrire les captures]
 const { chromium } = require('playwright'), path = require('path'), C = require('./corpus.js');
@@ -56,6 +58,19 @@ const ATTENDUS = ['1 · Équilibre', '2 · Vérification', '3 · Boucles et cana
     if (typeof lec !== 'number' || lec < 300) E('lecture complète : ' + lec);
     // sous-onglet gardé au rechargement
     await p.evaluate(() => [...document.querySelectorAll('#etudePanel .etu-sub button[data-et]')].find(x => x.getAttribute('data-et') === 'fronts').click());
+    // recherche « le front de chaque pôle et le marquage » (2026-12-11), en tête du sous-onglet Fronts : les mêmes nombres que outils/etude_fronts_poles.js
+    await p.waitForTimeout(150);
+    const FPn = require('../millions/fronts-poles-koun.js').etude(require('../moteur4/moteur.js'), C.matchs().map(d => ({ m: d.m, sc: d.sc, lot: d.lot, nom: d.nom })));
+    const lus = await p.evaluate(() => { const z = document.getElementById('etuFrontsPoles'); if (!z) return null;
+      return { joues: (window.KOUN_JOUES || []).length, lignes: [...z.querySelectorAll('table[data-famille] tr[data-l]')].map(r => [r.closest('table').dataset.famille, r.dataset.l, r.dataset.v, +r.dataset.n, +r.dataset.k, +r.dataset.p, +r.dataset.holm, r.dataset.statut]),
+        pistes: [...z.querySelectorAll('ul.etu-z li')].length }; });
+    const attFP = [].concat(...[['tous', FPn.tous], ['touches', FPn.touches]].map(([f, F]) => F.essais.map(e => [f, e.lecture, e.valeur, e.n, e.k, +e.p.toFixed(6), +e.holm.toFixed(6), e.statut])));
+    if (!lus) E('Fronts : la recherche « le front de chaque pôle et le marquage » manque');
+    else { if (lus.joues !== C.matchs().length) E('Fronts : ' + lus.joues + ' matchs joués dans la page, ' + C.matchs().length + ' dans outils/corpus.js');
+      if (JSON.stringify(lus.lignes) !== JSON.stringify(attFP)) E('Fronts : la recherche diffère de outils/etude_fronts_poles.js (' + lus.lignes.length + ' lignes lues, ' + attFP.length + ' attendues)');
+      const nRes = 1 + Math.max(1, FPn.tous.signaux + FPn.tous.pistes + FPn.touches.signaux + FPn.touches.pistes);
+      if (lus.pistes !== nRes) E('Fronts : « Ce qui ressort » a ' + lus.pistes + ' lignes au lieu de ' + nRes); }
+    console.log('Fronts : recherche « le front de chaque pôle et le marquage » · ' + (lus ? lus.lignes.length : 0) + ' essais lus, ' + attFP.length + ' calculés par outils/etude_fronts_poles.js');
     // fermetures
     await p.click('#etudeClose'); s = await etat(p); if (s.ouvert) E('FERMER ne ferme pas l\'onglet');
     await p.click('#etudeNav'); await p.keyboard.press('Escape'); s = await etat(p); if (s.ouvert) E('Échap ne ferme pas l\'onglet');
@@ -82,7 +97,7 @@ const ATTENDUS = ['1 · Équilibre', '2 · Vérification', '3 · Boucles et cana
   { const { ctx, p } = await ouvrirPage(390);
     await p.click('#etudeNav'); await p.waitForTimeout(300); let pire = null;
     const n = await p.evaluate(() => document.querySelectorAll('#etudePanel .etu-sub button[data-et]').length);
-    for (let i = 0; i < n; i++) { await p.evaluate(i => document.querySelectorAll('#etudePanel .etu-sub button[data-et]')[i].click(), i); await p.waitForTimeout(80);
+    for (let i = 0; i < n; i++) { await p.evaluate(i => { document.querySelectorAll('#etudePanel .etu-sub button[data-et]')[i].click(); document.querySelectorAll('#etudePanel details').forEach(x => { x.open = true; }); }, i); await p.waitForTimeout(80);
       const s = await etat(p); if (s.g < 0 || s.dr > s.l + 1 || s.defile) pire = pire || (s.onglet + ' : ' + Math.round(s.g) + ' → ' + Math.round(s.dr) + ' sur ' + s.l + (s.defile ? ', la page défile en largeur' : '')); }
     if (pire) E('390 px : ' + pire);
     if (CAP) { await p.evaluate(() => document.querySelectorAll('#etudePanel .etu-sub button[data-et]')[0].click()); await p.waitForTimeout(150); await p.screenshot({ path: path.join(CAP, 'etude-390.png') }); }
