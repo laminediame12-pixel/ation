@@ -105,7 +105,7 @@
   }
   // Une maison : base, trait, résultante ; en vue superposée, les figures des dérivés (D1 … Dn) à côté de celles du principal.
   function cellule(L, h, D, AN) {
-    var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r), tip = infobulle(L, h);
+    var b = L.base(h), r = L.resu(h), p1 = L.R1.maison === h, p7 = L.R7.maison === h, pos = POS[h], act = actives(b, r), tip = infobulle(L, h), sq = carre(AN, h);
     function sup(k) {
       if (!D) return '';
       return '<div class="k-sup">' + D.map(function (x) {
@@ -113,8 +113,8 @@
         return '<span class="k-sup-f' + (eq ? ' k-eq' : '') + '" title="' + x.id + ' : ' + esc(K.nom(n)) + (eq ? ' (comme le principal)' : '') + '">' + points(n, null, '', true) + '</span>';
       }).join('') + '</div>';
     }
-    return '<div class="pyr-cell k-cell' + (p1 ? ' r1' : p7 ? ' r7' : '') + (D ? ' k-cell-sup' : '') + '" data-h="' + h + '" style="grid-column:' + pos[0] + ';grid-row:' + pos[1] + '" title="' + esc(tip) + '">' +
-      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' + carre(AN, h) +
+    return '<div class="pyr-cell k-cell' + (p1 ? ' r1' : p7 ? ' r7' : '') + (D ? ' k-cell-sup' : '') + (sq ? ' k-cell-anta' : '') + '" data-h="' + h + '" style="grid-column:' + pos[0] + ';grid-row:' + pos[1] + '" title="' + esc(tip) + '">' +
+      '<div class="pyr-num">M' + h + (p1 ? ' <b class="k-t1">R1</b>' : p7 ? ' <b class="k-t7">R7</b>' : '') + '</div>' + sq +
       '<div class="k-part k-base">' + points(b) + sup('b') + '</div>' +
       '<div class="k-part k-res">' + points(r, act, classeActivation(b, L)) + sup('r') + '</div></div>';
   }
@@ -122,6 +122,7 @@
     return RANGS.map(function (rang) { return '<div class="pyr-row">' + rang.map(function (h) { return cellule(L, h, D, AN); }).join('') + '</div>'; }).join('') + (fenetre || '');
   }
   // Petit carré rouge de la maison antagoniste où un pôle a son front direct (AN : { liste : KOUN4.frontMaisonAntagoniste, cote : 'g' principal, 'd' vérification }).
+  // La maison qui le porte (k-cell-anta) a un peu plus de marge en bas : sur téléphone, les maisons sont trop étroites pour qu'il tienne à côté des points.
   function carre(AN, h) {
     var x = AN ? AN.liste.filter(function (y) { return y.maison === h; }) : [];
     return x.length ? '<i class="k-anta k-anta-' + AN.cote + '" data-anta="' + x.map(function (y) { return y.pole; }).join(' ') + '" title="' + esc((AN.cote === 'd' ? 'vérification · ' : '') + x.map(function (y) { return y.texte; }).join(' ; ')) + '"></i>' : '';

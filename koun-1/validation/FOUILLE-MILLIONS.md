@@ -1219,8 +1219,9 @@ Demande du propriétaire : « Crée un bouton "Note" […] on aura trois sous pa
   - vue principale : carré rouge en bas à gauche de la maison ;
   - D1 (la vérification) : carré rouge en bas à droite, infobulle « vérification · … » ;
   - autres dérivés et superposition : pas de carré ;
-  - légende sous la pyramide quand un carré est possible.
+  - légende sous la pyramide quand un carré est possible ;
+  - la maison qui porte le carré a un peu plus de marge en bas : sur téléphone, les maisons sont trop étroites pour qu'il tienne à côté des points.
 - **Calcul :** `frontMaisonAntagoniste` du moteur (moteur4/moteur.js), appelée par `millions/theme-koun.js`. C'est un repère d'affichage : verdict, annonces, BTTS et notes ne changent pas.
 - **Exemple 13-13-14-15 :** aucun carré, ni dans le principal ni dans la vérification 13-15-13-13.
 - **L'application Android** MILLIONS (version 2026-12-11, 26121108) ne l'a pas encore : il faut la refaire pour l'avoir.
-- **Contrôle :** `node outils/verifier_millions_theme.js` recalcule à part les maisons, le côté, l'infobulle et la légende, et vérifie que le carré reste dans le coin sans couvrir les points.
+- **Contrôle :** `node outils/verifier_millions_theme.js` recalcule à part les maisons, le côté, l'infobulle et la légende, et vérifie, sur ordinateur et sur téléphone, que le carré reste dans le coin sans couvrir les points, y compris dans la maison d'un pôle (12-6-1-9, 7-16-3-12).
