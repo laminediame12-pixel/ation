@@ -1,6 +1,6 @@
 # Rapport du surveillant (2026-12-11)
 
-65 536 thèmes, 283 matchs joués, 244 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
+65 536 thèmes, 284 matchs joués, 245 scores de l'archive de la page. ✔ respectée · ✖ erreur · ⚠ à trancher par le propriétaire · — sans objet.
 
 ## Ce que le moteur ne respecte pas, et où il dérape
 - ⚠ **S15** « M16 bloque toujours, car elle n'a pas de résultante : elle se reflète elle-même » — la consigne : l'antagoniste d'un pôle (sa figure − 3) posé en M16 bloque ce pôle, toujours
@@ -40,7 +40,7 @@
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 »** — 480 thèmes (ex. 1-2-14-14 — égalité posée par la règle « somme symétrique M10/M11 du thème double : la base de M11 reprend M10 → égalité au lieu de R7 », mais R1 marque et R7 ne marque pas)
   - ✖ il dérape : **étape 6 — lignes du verdict (hiérarchie) : pour une égalité, le marquage des deux pôles n'est pas accordé (la hiérarchie n'impose un but qu'au vainqueur d'une victoire) ; égalité posée par la règle « pôles identiques : la vérification tranche »** — 95 thèmes (ex. 2-4-1-13 — égalité posée par la règle « pôles identiques : la vérification tranche », mais R1 marque et R7 ne marque pas)
 - ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — la consigne : quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé (verdicts démentis par le score : ce ne sont pas des pannes, chacun dit quelle règle a décidé)
-  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 28 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
+  - ✖ il dérape : **étape 5 — règle « boucles différentes (arme et défense) » : c'est elle qui a posé le verdict démenti par le score** — 29 matchs joués (ex. thème 4-7-5-8 1-0 — score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7)
   - ✖ il dérape : **étape 5 — règle « victoire confirmée et verrouillée par la vérification (règle A) » : c'est elle qui a posé le verdict démenti par le score** — 14 matchs joués (ex. Lincoln–Wrexham 0-1 — score réel 0-1 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « aucun appel : avantage du domicile (R1) » : c'est elle qui a posé le verdict démenti par le score** — 13 matchs joués (ex. thème 13-12-8-15 0-3 — score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1)
   - ✖ il dérape : **étape 5 — règle « égalité n-n » : c'est elle qui a posé le verdict démenti par le score** — 12 matchs joués (ex. thème 9-13-2-13 2-0 — score réel 2-0 (victoire de R1) : le verdict annonçait égalité)
@@ -129,14 +129,14 @@
 - — **S10** « le verdict qui s'affiche doit suivre le calcul du moteur » — chaque ligne affichée (victoire, équilibre, deux marquent, R1 et R7 marquent, buts, mi-temps, incidents, explication, badge, titre) est celle que le moteur calcule ; dans la page MILLIONS (fichier 1) : le verdict final 1N2 et le panneau du moteur Koun (verdict, pôles, étape qui décide, explication, confirmation, trace, validation FI-5) · contrôlée dans la page à chaque calcul (et par outils/verifier_affichage.js)
 
 ## Étape 10 — Matchs joués : score réel ; on juge sur le passé et le présent seulement
-- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 179 matchs respectés, 104 en erreur
+- ✖ **S11** « il attribue des mauvaises victoires aux deux camps par rapport au score réel » — quand le score réel du match est connu, le surveillant le compare au verdict et dit quelle étape a décidé · 179 matchs respectés, 105 en erreur
   - thème 9-13-2-13 2-0 : score réel 2-0 (victoire de R1) : le verdict annonçait égalité
   - thème 13-12-8-15 0-3 : score réel 0-3 (victoire de R7) : le verdict annonçait victoire de R1
   - thème 4-7-5-8 1-0 : score réel 1-0 (victoire de R1) : le verdict annonçait victoire de R7
-- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 242 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
+- ⚠ **S12** « certains thèmes ne ciblent pas le match concerné » — le score attaché à un match est celui de ce match (mêmes équipes), jamais celui d'un autre match qui a le même thème · 243 scores de l'archive vérifiés (mêmes équipes, même thème, même date), 2 à confirmer
   - archive : Burnley – Blackburn (2026-11-22) 2-2 : la source écrit « 4·16·15·9 » (scores-reels.json)
-- ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 220 matchs respectés, 63 sans objet
-- ⚠ **S23** « Oui, vas-y » — nul confirmé quand les deux pôles ont le même état de Terre dans leur maison — règle en observation : quand le moteur annonce une égalité et que les deux pôles ont le même état de Terre (chez lui, Terre bloquée, activée ou saturée), le nul est « confirmé » ; le surveillant la juge sur chaque match dont le score est connu · 12 matchs respectés, 4 à trancher, 267 sans objet
+- ✔ **S13** « on ne travaille pas sur des choses qui n'arrivent pas encore, on travaille sur le passé ou le présent » — un match pas encore joué n'a pas de score : il ne compte dans aucune mesure · 221 matchs respectés, 63 sans objet
+- ⚠ **S23** « Oui, vas-y » — nul confirmé quand les deux pôles ont le même état de Terre dans leur maison — règle en observation : quand le moteur annonce une égalité et que les deux pôles ont le même état de Terre (chez lui, Terre bloquée, activée ou saturée), le nul est « confirmé » ; le surveillant la juge sur chaque match dont le score est connu · 12 matchs respectés, 4 à trancher, 268 sans objet
   - Al Kholood – Al Khaleej 2-1 : nul confirmé (en observation ; R1 Terre bloquée, R7 Terre bloquée) : le score réel 2-1 n'est pas un nul
   - Fulham – Bournemouth 1-2 : nul confirmé (en observation ; R1 Terre bloquée, R7 Terre bloquée) : le score réel 1-2 n'est pas un nul
   - Sunderland – Tottenham 0-2 : nul confirmé (en observation ; R1 Terre saturée, R7 Terre saturée) : le score réel 0-2 n'est pas un nul
@@ -145,7 +145,7 @@
 - appel Terre + coordination : 7 matchs, 3 justes (43 %), 2 faux camp, 2 nuls manqués
 - liaisons M1–M5 et M10–M14 en arrêt : 11 matchs, 10 justes (91 %), 1 nuls manqués
 - aucun appel : avantage du domicile (R1) : 29 matchs, 16 justes (55 %), 10 faux camp, 3 nuls manqués
-- boucles différentes (arme et défense) : 71 matchs, 43 justes (61 %), 17 faux camp, 11 nuls manqués
+- boucles différentes (arme et défense) : 72 matchs, 43 justes (60 %), 17 faux camp, 12 nuls manqués
 - même boucle : le marquage commande : 22 matchs, 13 justes (59 %), 5 faux camp, 4 nuls manqués
 - les deux pôles bloqués → égalité : 2 matchs, 1 justes (50 %), 1 égalités annoncées sans nul
 - égalité n-n : 21 matchs, 9 justes (43 %), 12 égalités annoncées sans nul
@@ -166,7 +166,7 @@
   - R7 front direct de R1 : 14 matchs, 6 justes · la vérification juste 5 fois ; elle ne confirme pas le verdict dans 9 cas (le verdict y est juste 4 fois)
   - miroir : 11 matchs, 6 justes · la vérification juste 2 fois ; elle ne confirme pas le verdict dans 7 cas (le verdict y est juste 5 fois)
   - identiques : 7 matchs, 3 justes
-- **duel 3** — boucles différentes : R1 attaque R7 ou R7 attaque R1 : 152 matchs, 98 justes (64 %)
-  - R1 attaque R7 : 88 matchs, 56 justes
+- **duel 3** — boucles différentes : R1 attaque R7 ou R7 attaque R1 : 153 matchs, 98 justes (64 %)
+  - R1 attaque R7 : 89 matchs, 56 justes
   - R7 attaque R1 : 64 matchs, 42 justes
-- en tout : 179 justes sur 283
+- en tout : 179 justes sur 284
