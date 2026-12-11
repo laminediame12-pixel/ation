@@ -42,14 +42,14 @@ import java.util.Locale;
  * La page est chiffrée dans les ressources de l'application (assets/koun.bin, voir Coffre) ; ses réglages et les scores saisis restent dans le stockage
  * de la page (localStorage), gardé par l'application d'une ouverture à l'autre. Une version peut avoir une durée d'utilisation (voir Duree, Config).
  * Sécurité (propriétaire, 2026-12-05, voir Garde) : la page ne charge rien d'internet ni des fichiers du téléphone, porte des règles CSP, n'a ni
- * caméra, ni micro, ni position ; le débogage de la page est fermé ; le pont n'ouvre que des adresses connues et n'enregistre que des fichiers JSON.
+ * caméra, ni micro, ni position ; le débogage de la page est fermé ; le pont n'ouvre que des adresses connues et n'enregistre que des fichiers JSON et des images PNG.
  */
 public class MainActivity extends Activity {
 
     private static final String BASE = "file:///android_asset/";
 
-    // Les téléchargements de la page (export des scores saisis : un lien « download » vers un blob) passent par le pont KounApp :
-    // le fichier est enregistré dans Téléchargements (Android 10 et plus) ou dans le dossier de l'application (avant).
+    // Les téléchargements de la page (export des scores saisis, image du thème : un lien « download » vers un blob) passent par le pont KounApp :
+    // le fichier est enregistré dans Téléchargements, l'image dans Images/Koun (Android 10 et plus), ou dans le dossier de l'application (avant).
     private static final String PONT_JS = "(function(){if(window.__kounApp)return;window.__kounApp=1;var c=HTMLAnchorElement.prototype.click;"
             + "HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&/^blob:/.test(this.href)&&window.KounApp){"
             + "var nom=this.getAttribute('download')||'koun.json',x=new XMLHttpRequest();x.open('GET',this.href,true);x.responseType='blob';"
@@ -269,28 +269,31 @@ public class MainActivity extends Activity {
         }
 
         /**
-         * Enregistre un fichier que la page télécharge (export des scores saisis, des thèmes, des logos) : seulement un fichier JSON (Garde),
-         * jamais une application ni une page qu'on pourrait ouvrir ensuite depuis Téléchargements.
+         * Enregistre un fichier que la page télécharge (export des scores saisis, des thèmes, des logos ; image du thème) : seulement un fichier JSON
+         * ou une image PNG (Garde), jamais une application ni une page qu'on pourrait ouvrir ensuite depuis Téléchargements.
          */
         @JavascriptInterface
         public void enregistrer(String dataUrl, String nom) {
-            String n = Garde.nomFichier(nom), msg, type = "application/json";
+            String n = Garde.nomFichier(nom), msg;
             try {
                 byte[] octets = n != null && Garde.dataUrlAcceptee(dataUrl) ? Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), Base64.DEFAULT) : null;
-                if (!Garde.jsonPlausible(octets)) throw new IllegalArgumentException("l'application n'enregistre que les fichiers JSON de la page");
+                String type = Garde.typeAccepte(n, octets);
+                if (type == null) throw new IllegalArgumentException("l'application n'enregistre que les fichiers JSON et les images PNG de la page");
+                boolean image = type.equals("image/png");
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues cv = new ContentValues();
                     cv.put("_display_name", n);
                     cv.put("mime_type", type);
-                    cv.put("relative_path", Environment.DIRECTORY_DOWNLOADS);
+                    cv.put("relative_path", image ? Environment.DIRECTORY_PICTURES + "/Koun" : Environment.DIRECTORY_DOWNLOADS);
                     ContentResolver cr = getContentResolver();
-                    Uri u = cr.insert(Uri.parse("content://media/external/downloads"), cv);
+                    Uri u = cr.insert(Uri.parse(image ? "content://media/external/images/media" : "content://media/external/downloads"), cv);
+                    if (u == null) throw new IllegalStateException("Android refuse le fichier");
                     OutputStream os = cr.openOutputStream(u);
                     os.write(octets);
                     os.close();
-                    msg = "Enregistré dans Téléchargements : " + n;
+                    msg = (image ? "Image enregistrée dans Images/Koun : " : "Enregistré dans Téléchargements : ") + n;
                 } else {
-                    File d = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    File d = getExternalFilesDir(image ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS);
                     if (d == null) d = getFilesDir();
                     File f = new File(d, n);
                     FileOutputStream os = new FileOutputStream(f);

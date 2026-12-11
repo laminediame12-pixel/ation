@@ -10,6 +10,9 @@
      match, est validé avec la date du match. Une ligne n'est marquée que si la page refuse le thème (« ✗ THÈME NON VALIDÉ ») ; la ligne du compte
      donne le nombre de thèmes validés par la page.
    - Un score peut être saisi. Il est gardé dans le navigateur (clé koun_archive_scores, la même que koun.html) et s'exporte dans le même fichier JSON.
+   - « ⬇ IMAGE » (propriétaire, 2026-12-11 : « Crée le bouton de téléchargement du thème image du thème va avec les score saisie ») télécharge l'image
+     du thème (PNG, millions/image-koun.js, recopié avant ce module) avec le score saisi, penalty et rouge compris (sinon le score de l'archive) ;
+     dans l'application, le fichier passe par le pont KounApp comme l'export des scores.
    - Le surveillant de la page (millions/surveillant-koun.js) lit le score réel du match calculé (window.KOUN_ARC, window.KOUN_SAI, comme dans koun.html) ;
      il est recalculé quand un score est saisi ou effacé. */
 (function () {
@@ -66,7 +69,7 @@
     + '.ka-match img,.ka-match svg,.ka-match span{vertical-align:middle}'
     + '.ka-score{margin-left:8px;font-size:13px;color:#20f39c}'
     + '.ka-theme{flex:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#45e4ff}'
-    + '.ka-ligne>.btn{flex:none}'
+    + '.ka-ligne>.btn{flex:none}.ka-btns{flex:none;display:flex;gap:6px}' // ▶ CHARGER et ⬇ IMAGE restent côte à côte
     + '.ka-det{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;font-size:10px;line-height:1.5;color:#b9cfdb}'
     + '.ka-det .btn{padding:5px 8px}.ka-det input{width:78px}'
     + '.ka-mu{color:#8faabd}.ka-pen{color:#ffad18}.ka-rg{color:#ff315e}.ka-non{color:#ffad18}.ka-err{flex-basis:100%;color:#ff6683;font-weight:900}'
@@ -121,7 +124,8 @@
       + '<span class="ka-champ">' + esc(x[1]) + '</span>'
       + '<span class="ka-match">' + logo(x[2]) + ' ' + esc(x[2]) + ' – ' + logo(x[3]) + ' ' + esc(x[3]) + (sc ? '<b class="ka-score">' + esc(sc) + '</b>' : '') + '</span>'
       + '<span class="ka-theme" title="' + esc(noms.join(' · ')) + '">' + esc(x[4].split('-').join(' · ')) + '</span>'
-      + '<button type="button" class="btn blue" data-charger="1">▶ CHARGER</button><div class="ka-det">';
+      + '<span class="ka-btns"><button type="button" class="btn blue" data-charger="1">▶ CHARGER</button>'
+      + '<button type="button" class="btn" data-image="1" title="Télécharger l’image du thème avec le score saisi (PNG)">⬇ IMAGE</button></span><div class="ka-det">';
     if (x[8]) h += '<span class="ka-mu" title="sources en désaccord sur le jour : le thème est valide pour chacun des jours possibles">📅 date à confirmer, ou ' + x[8].map(jour).join(', ') + '</span>';
     h += '<span class="ka-mu">' + esc(noms.join(' · ')) + '</span>';
     if (v === false) h += '<span class="ka-non" title="la validation Koun de la page refuse ce thème pour la date du match : la page affichera « thème non validé » et montrera le verdict pour l’audit">✗ THÈME NON VALIDÉ</span>';
@@ -205,6 +209,25 @@
     if (!garder()) erreurs[k] = 'Stockage du navigateur indisponible : le score ne survivra pas à la fermeture de la page.';
     rafraichir(k);
   }
+  // l'image du thème avec le score saisi (sinon celui de l'archive), penalty et rouge compris : un fichier PNG (millions/image-koun.js)
+  function image(k, x) {
+    var s = saisi(k), I = window.KOUN_IMAGE;
+    try {
+      if (!I) throw new Error('module de l’image absent de la page');
+      var m = { meres: x[4].split('-').map(Number), equipe1: x[2], equipe2: x[3], champ: x[1], date: x[0], score: s ? s.score : x[5] || null,
+        pen: s ? s.pen : x[6] || null, rouge: s ? s.rouge : x[7] || null, source: s ? 'saisi' : x[5] ? 'archive' : null };
+      var nom = I.nomFichier(m);
+      I.canvas(m).toBlob(function (b) {
+        if (!b) { erreurs[k] = 'Image du thème impossible à créer.'; rafraichir(k); return; }
+        var a = d.createElement('a'), u = URL.createObjectURL(b);
+        a.href = u; a.download = nom; d.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 60000); // l'application lit le fichier par son adresse blob: après le clic
+      }, 'image/png');
+    } catch (err) {
+      console.error('MILLIONS image du thème', err);
+      erreurs[k] = 'Image du thème impossible à créer : ' + (err.message || err); rafraichir(k);
+    }
+  }
   function exporter() {
     var o = [], vu = {};
     ARC.forEach(function (l) {
@@ -230,6 +253,7 @@
     var b = e.target.closest('button'), r = b && b.closest('.ka-ligne'), k = r && r.getAttribute('data-k'), x = k && PAR_CLE[k];
     if (!x) return;
     if (b.hasAttribute('data-charger')) { charger(x); return; }
+    if (b.hasAttribute('data-image')) { delete erreurs[k]; image(k, x); return; }
     if (b.hasAttribute('data-saisir')) { var s = saisi(k); edition[k] = { score: s ? s.score : x[5] || '', pen: s ? s.pen : x[6], rouge: s ? s.rouge : x[7] }; delete erreurs[k]; rafraichir(k, true); return; }
     if (b.hasAttribute('data-garder')) { enregistrer(k, r); return; }
     if (b.hasAttribute('data-effacer')) { delete SAI[k]; delete edition[k]; delete erreurs[k]; if (!garder()) erreurs[k] = 'Stockage du navigateur indisponible.'; rafraichir(k); return; }

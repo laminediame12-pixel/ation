@@ -675,6 +675,7 @@ Demande du propriétaire : « Peux tu faire pour que personne ne puisse pirater 
   - **Pont de l'application : trois fonctions seulement.**
     - Le navigateur ne s'ouvre que sur une recherche Google ou le site football-data.org, en https, sans caractère piégé.
     - Un téléchargement n'enregistre qu'un fichier JSON : nom en `.json`, contenu qui commence par `{` ou `[`, au plus 64 Mio. Jamais une application (APK) ni une page qu'on ouvrirait ensuite depuis Téléchargements.
+    - Depuis le 2026-12-11 (§ 38), aussi l'image du thème : nom en `.png`, contenu qui commence par la signature PNG et le bloc IHDR, enregistrée dans Images/Koun.
   - **Manifeste :**
     - pas de sauvegarde automatique des données de l'application (`allowBackup="false"`) ;
     - aucune connexion en clair (`usesCleartextTraffic="false"`) ;
@@ -1116,3 +1117,24 @@ Demande du propriétaire : « Corrige la carte BTTS avec le moteur Koun. »
 - **Sur les matchs joués (284) :** quand la carte Koun dit OUI, les deux équipes ont marqué 124 fois sur 216 (57 %) ; quand elle dit NON, 35 fois sur 68 (51 %).
   - Sur les 213 matchs de l'étude du satellite (§ 3) : Koun OUI 93/165 (56 %), NON 21/48 (44 %) ; ancien satellite OUI 67/127 (53 %), NON 47/86 (55 %).
 - Le verdict, les annonces de marquage et leur fiabilité ne changent pas. APK non construit.
+
+## 38. Image du thème : bouton « ⬇ IMAGE » de l'archive (2026-12-11, fichier 1)
+
+Demande du propriétaire : « Crée le bouton de téléchargement du thème image du thème va avec les score saisie. Propose moi des exemples image pour voir lequel prend. »
+
+- **Choix du style :** quatre exemples ont été proposés (pyramide, grille, carte de match, fiche claire ; commit 5ee90d3). Réponse du propriétaire sur la fiche : « Prend cela mais la couleur du fond change avec cela du premier image ». L'image est donc la fiche, sur le fond sombre de la pyramide.
+- **Le bouton :** « ⬇ IMAGE » sur chaque match de l'onglet ARCHIVE KOUN (panneau ▤ ARCHIVES), à côté de « ▶ CHARGER ». Les deux boutons restent côte à côte sur téléphone.
+- **L'image (PNG, 1080 × 1350) :**
+  - en-tête : championnat, date, les deux équipes (R1 à domicile, R7 à l'extérieur) ;
+  - score : le score saisi, avec penalty et rouge s'ils sont saisis ; sinon le score de l'archive ; sinon « Score non saisi » ;
+  - les 16 maisons du thème en pyramide, reliées par leurs traits de filiation ; M16 (= M15 + M1) à côté de M15, en pointillé ; R1 et R7 entourés ;
+  - pied : le verdict du moteur Koun avec ses qualificatifs (nette, appuyée, assurée), la validation FI-5 pour le jour du match et les 4 mères.
+  - Nom du fichier : `koun-theme-<date>-<équipe 1>-<équipe 2>-<score>.png`.
+- **Aucune règle dans l'image :** tout vient du moteur (`KOUN4.lire`, `KOUN4.verdict`, `KOUN4.fiabilite`), comme dans la page.
+- **Fichiers :**
+  - module `millions/image-koun.js` (`KOUN_IMAGE`), recopié dans la page par `node outils/archive_koun.js`, avant l'interface de l'archive ;
+  - bouton : `millions/archive-koun.js`.
+- **Application Android :** le pont `KounApp.enregistrer` accepte maintenant les images PNG en plus des fichiers JSON (classe `Garde` : nom en `.png` et contenu qui commence par la signature PNG et le bloc IHDR). L'image va dans Images/Koun (Android 10 et plus). Tout autre fichier reste refusé. Cela marchera sur le téléphone à la prochaine construction de l'APK, que décide le propriétaire.
+- **Contrôles :**
+  - `node outils/verifier_millions_archive.js` : un bouton par ligne ; verdict et FI-5 lus par l'image = moteur pour les 527 matchs de l'archive ; trois images téléchargées (score saisi, match joué, match sans score) avec leurs données, leur nom et tous leurs textes comparés au moteur ;
+  - `node outils/verifier_securite.js` : la classe `Garde` sur la JVM (images PNG acceptées, faux PNG, JSON sous un nom en .png et autres fichiers refusés) ; dans la page avec les règles CSP de l'application, l'image passe par le pont (PNG 1080 × 1350).

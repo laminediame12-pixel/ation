@@ -5,6 +5,9 @@
 //     = moteur Koun calculé ici (FI-5 avec le jour de la date) ; validation de la page (validation Koun) = FI-5 du moteur, panneau VALIDATION DU THÈME
 //     et ligne du compte d'accord ; case VERDICT FINAL ; étiquette « ✗ THÈME NON VALIDÉ » présente seulement quand la page refuse le thème ;
 //   · saisie d'un score : erreur sur un score mal écrit, enregistrement gardé après rechargement, export JSON (même format que koun.html), effacement ;
+//   · « ⬇ IMAGE » sur chaque ligne (2026-12-11) : lecture du thème par l'image (verdict, FI-5) = moteur Koun pour chaque match de l'archive ; fichier
+//     PNG 1080 × 1350 téléchargé sous son nom ; textes dessinés = attendus (équipes, score saisi avec penalty et rouge, sinon score de l'archive, ou
+//     « score non saisi » ; 16 maisons, R1 et R7 ; verdict, FI-5, mères) pour un score saisi, un match joué de l'archive et un match sans score ;
 //   · onglet « SAUVEGARDÉS » : la liste des thèmes sauvegardés de la page revient, et l'onglet choisi est retrouvé à la réouverture ;
 //   · de 320 à 1920 px : le panneau commence sous la barre du haut, tient dans l'écran et ne défile pas en largeur.
 // Aucune erreur de page n'est admise. Usage : node outils/verifier_millions_archive.js [--captures=dossier]
@@ -15,6 +18,24 @@ const CAPT = (process.argv.find(a => a.startsWith('--captures=')) || '').slice(1
 const K = fs.readFileSync(path.join(R, 'koun.html'), 'utf8'), i0 = K.indexOf('var ARC=', K.indexOf('<!--ARCHIVE-->')) + 8;
 let j0 = i0; for (let p = 0; j0 < K.length; j0++) { const c = K[j0]; if (c === '[' || c === '{') p++; else if (c === ']' || c === '}') { p--; if (!p) { j0++; break; } } }
 const ARC = JSON.parse(K.slice(i0, j0)), cle = x => x.slice(0, 5).join('|'), jourDe = d => new Date(d + 'T12:00:00Z').getUTCDay();
+// l'image du thème attendue (millions/image-koun.js) : les textes dessinés, dans l'ordre, calculés ici avec le moteur Koun
+const JOURS_L = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+function lectureImage(x) {
+  const t = x[4].split('-').map(Number), L = M.lire(t), V = M.verdict(L).decision, fi = M.fiabilite(L, jourDe(x[0]));
+  const q = [V.force === 'nette' ? 'nette' : null, V.appuyee ? 'appuyée' : null, V.assuree ? 'assurée' : null].filter(Boolean);
+  return { L, t, res: V.resultat, valide: !!fi.valide, verdict: V.resultat === 'N' ? 'égalité' : 'victoire de ' + (V.resultat === '1' ? x[2] : x[3]) + (q.length ? ' (' + q.join(', ') + ')' : '') };
+}
+function textesImage(x, score, pen, rouge, source) {
+  const T = lectureImage(x), sc = /^(\d+)-(\d+)$/.exec(score || ''), inc = [pen && pen !== '?' ? 'penalty : ' + pen : null, rouge && rouge !== '?' ? 'rouge : ' + rouge : null].filter(Boolean);
+  const lab = !sc ? 'Score non saisi' : source === 'archive' ? 'Score de l’archive' : 'Score saisi', o = [];
+  o.push(x[1] + ' · ' + JOURS_L[jourDe(x[0])] + ' ' + x[0].slice(8) + '/' + x[0].slice(5, 7) + '/' + x[0].slice(0, 4), sc ? sc[1] + ' – ' + sc[2] : '– : –', x[2], x[3], 'R1 · domicile', 'R7 · extérieur',
+    sc && inc.length ? lab + ' · ' + inc.join(' · ') : lab);
+  for (let h = 1; h <= 16; h++) { o.push('M' + h); if (h === T.L.R1.maison) o.push('R1'); else if (h === T.L.R7.maison) o.push('R7'); o.push(FIG[T.L.theme.bases[h] - 1]); }
+  o.push('Verdict Koun : ' + T.res + ' · ' + T.verdict, T.valide ? '✓ thème validé (FI-5)' : '✗ thème non validé (FI-5)', 'Mères : ' + T.t.map(n => FIG[n - 1]).join(' · '), 'MILLIONS · moteur Koun');
+  return o;
+}
+const nomImage = (x, score) => ['koun-theme', x[0], ...[x[2], x[3]].map(e => e.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')),
+  score ? score : null].filter(Boolean).join('-') + '.png';
 const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
 
 (async () => {
@@ -36,10 +57,11 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   for (let l = 0; l < ARC.length; l++) {
     await panneau(p); await p.selectOption('#kaLot', String(l)); await p.selectOption('#kaDate', ''); await p.selectOption('#kaChamp', ''); await p.fill('#kaQ', '');
     const lignes = await p.evaluate(() => [...document.querySelectorAll('#kaL .ka-ligne')].map(r => ({ k: r.getAttribute('data-k'), sc: (r.querySelector('.ka-score') || {}).textContent || null,
-      ok: !!r.querySelector('.ka-ok'), non: !!r.querySelector('.ka-non') })));
+      ok: !!r.querySelector('.ka-ok'), non: !!r.querySelector('.ka-non'), img: [...r.querySelectorAll('[data-image]')].map(b => b.textContent) })));
     const att = ARC[l].m, compte = await p.evaluate(() => document.getElementById('kaN').textContent);
     if (lignes.length !== att.length) ecarts.push('lot ' + ARC[l].lot + ' : ' + lignes.length + ' lignes affichées, ' + att.length + ' attendues');
     att.forEach((x, i) => { const q = lignes[i] || {}; if (q.k !== cle(x)) ecarts.push('lot ' + ARC[l].lot + ' ligne ' + (i + 1) + ' : ' + q.k + ' au lieu de ' + cle(x));
+      if (JSON.stringify(q.img) !== JSON.stringify(['⬇ IMAGE'])) ecarts.push(cle(x) + ' : bouton de l’image ' + JSON.stringify(q.img));
       if ((q.sc || null) !== (x[5] || null)) ecarts.push(cle(x) + ' : score affiché ' + q.sc + ', archive ' + x[5]); if (x[5]) st.scores++; });
     const charges = await p.evaluate(() => [...document.querySelectorAll('#kaL .ka-ligne')].map(r => {
       r.querySelector('[data-charger]').click();
@@ -77,6 +99,29 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   const der = ARC[ARC.length - 1].m[ARC[ARC.length - 1].m.length - 1];
   if (surligne.length !== 1 || surligne[0] !== cle(der)) ecarts.push('ligne surlignée après chargement : ' + JSON.stringify(surligne) + ', attendu ' + cle(der));
 
+  // l'image du thème lit le moteur comme la page : verdict et FI-5 de chaque match de l'archive
+  const lus = await p.evaluate(() => window.KOUN_ARC.map(l => l.m.map(x => { const T = window.KOUN_IMAGE.lecture({ meres: x[4].split('-').map(Number), date: x[0], equipe1: x[2], equipe2: x[3] });
+    return [T.res, T.valide, T.verdict]; })));
+  let nImg = 0;
+  ARC.forEach((l, a) => l.m.forEach((x, i) => { const T = lectureImage(x), z = (lus[a] || [])[i] || []; nImg++;
+    if (JSON.stringify(z) !== JSON.stringify([T.res, T.valide, T.verdict])) ecarts.push(cle(x) + ' : image ' + JSON.stringify(z) + ', moteur ' + JSON.stringify([T.res, T.valide, T.verdict])); }));
+  // espion de l'image : données reçues par KOUN_IMAGE.canvas et textes dessinés ; le fichier téléchargé est lu ici
+  const imageDe = async sel => {
+    await p.evaluate(() => { window.__img = { d: null, t: [] }; if (window.__imgEspion) return; window.__imgEspion = 1;
+      const c0 = window.KOUN_IMAGE.canvas; window.KOUN_IMAGE.canvas = d => { window.__img.d = JSON.parse(JSON.stringify(d)); window.__img.t = []; return c0(d); };
+      const f0 = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t) { window.__img.t.push(String(t)); return f0.apply(this, arguments); }; });
+    const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 15000 }), p.click(sel + ' [data-image]')]);
+    const o = fs.readFileSync(await dl.path()), z = await p.evaluate(() => window.__img);
+    return { nom: dl.suggestedFilename(), png: o.slice(0, 8).toString('hex') === '89504e470d0a1a0a' && o.slice(12, 16).toString() === 'IHDR', l: o.readUInt32BE(16), h: o.readUInt32BE(20), d: z.d, t: z.t };
+  };
+  const verifImage = (quoi, z, x, score, pen, rouge, source) => {
+    const dAtt = { meres: x[4].split('-').map(Number), equipe1: x[2], equipe2: x[3], champ: x[1], date: x[0], score: score || null, pen: pen || null, rouge: rouge || null, source: source };
+    if (z.nom !== nomImage(x, score) || !z.png || z.l !== 1080 || z.h !== 1350) ecarts.push(quoi + ' : fichier ' + JSON.stringify([z.nom, z.png, z.l, z.h]) + ', attendu ' + nomImage(x, score));
+    if (JSON.stringify(z.d) !== JSON.stringify(dAtt)) ecarts.push(quoi + ' : données de l’image ' + JSON.stringify(z.d) + ', attendu ' + JSON.stringify(dAtt));
+    const att = textesImage(x, score, pen, rouge, source);
+    if (JSON.stringify(z.t) !== JSON.stringify(att)) ecarts.push(quoi + ' : textes de l’image ' + JSON.stringify(z.t).slice(0, 400) + ' ; attendu ' + JSON.stringify(att).slice(0, 400));
+  };
+
   // 3. filtres (lot 1) : date, championnat, équipe
   await p.selectOption('#kaLot', '0');
   const m0 = ARC[0].m, dt = m0[Math.floor(m0.length / 2)][0], ch = m0.find(x => x[0] === dt)[1], eq = m0[3][2].slice(0, 4).toLowerCase();
@@ -112,6 +157,7 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   const fichier = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
   const attendu = [{ date: libre[0], championnat: libre[1], match: libre[2] + ' – ' + libre[3], theme: libre[4], score: '2-1', penalty: 'R1', rouge: 'Non', saisi_le: auj }];
   if (JSON.stringify(fichier) !== JSON.stringify(attendu) || dl.suggestedFilename() !== 'scores-saisis-' + auj + '.json') ecarts.push('export : ' + dl.suggestedFilename() + ' ' + JSON.stringify(fichier));
+  verifImage('image, score saisi', await imageDe(ligne), libre, '2-1', 'R1', 'Non', 'saisi');
   await ouvrir(p); await panneau(p); await p.selectOption('#kaLot', '0'); await p.selectOption('#kaDate', libre[0]);
   a = await apres(); if (a.sc !== '2-1') ecarts.push('saisie : score perdu après rechargement de la page');
   await p.click(ligne + ' [data-saisir]'); await p.click(ligne + ' [data-effacer]');
@@ -124,6 +170,11 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   if ((await p.inputValue(lj + ' input[data-f=sc]')) !== joue[5]) ecarts.push('match joué : le champ ne reprend pas le score connu ' + joue[5]);
   await p.click(lj + ' [data-annuler]');
   if (await p.$(lj + ' input')) ecarts.push('match joué : ANNULER laisse la saisie ouverte');
+  verifImage('image, match joué (score de l’archive)', await imageDe(lj), joue, joue[5], joue[6], joue[7], 'archive');
+  const vide = m0.find(x => !x[5]), lv = `#kaL .ka-ligne[data-k="${cle(vide).replace(/"/g, '\\"')}"]`;
+  await p.selectOption('#kaLot', '0'); await p.selectOption('#kaDate', vide[0]);
+  verifImage('image, match sans score', await imageDe(lv), vide, null, null, null, null);
+  if (await p.$('#kaL .ka-err')) ecarts.push('image : message d’erreur affiché ' + await p.textContent('#kaL .ka-err'));
 
   // 5. onglet SAUVEGARDÉS, mémoire de l'onglet
   await p.click('.ka-onglet[data-onglet="local"]');
@@ -154,6 +205,7 @@ const URL_PAGE = 'file://' + path.join(R, 'millions/1.html');
   await b.close();
 
   console.log('Archive MILLIONS : ' + ARC.map(l => l.lot + ' (' + l.m.length + ')').join(', ') + ' · ' + st.scores + ' scores connus');
+  console.log('Image du thème : ' + nImg + ' matchs lus comme le moteur (verdict, FI-5) ; 3 images téléchargées et contrôlées (score saisi, match joué, match sans score)');
   console.log(st.lignes + ' lignes chargées dans la page : ' + st.valides + ' thèmes validés par la page (validation Koun), ' + st.nonValides + ' non validés · FI-5 du moteur avec le jour de la date : ' + st.fiValides + ' valides');
   console.log('Écarts : ' + ecarts.length); ecarts.slice(0, 30).forEach(e => console.log('  ' + e));
   console.log('Erreurs de page : ' + erreurs.length); [...new Set(erreurs)].slice(0, 20).forEach(e => console.log('  ' + e));

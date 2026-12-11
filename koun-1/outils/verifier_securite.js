@@ -4,7 +4,8 @@
 //      le navigateur peut ouvrir, fichiers que le pont enregistre ;
 //   2. les deux pages, avec les règles CSP que l'application leur ajoute (Garde.avecCsp), dans Chromium :
 //      - rien n'est refusé à l'ouverture, ni pendant le champ « 5 derniers matchs » de MILLIONS (pont KounApp simulé, comme dans l'APK) ;
-//      - le téléchargement par le pont de l'application (MainActivity.PONT_JS) passe ;
+//      - le téléchargement par le pont de l'application (MainActivity.PONT_JS) passe : export JSON, et dans MILLIONS l'image du thème (bouton
+//        « ⬇ IMAGE » de l'onglet ARCHIVE KOUN, PNG 1080 × 1350) ;
 //      - un script glissé dans la page ne joint pas internet (fetch, XMLHttpRequest, WebSocket, sendBeacon, image, script) ni les fichiers du
 //        téléphone ; témoin : la même page sans les règles joint bien le serveur simulé ;
 //   3. les pages ne contiennent rien que les règles refuseraient (eval, Worker, iframe, feuille ou image externe…) ;
@@ -26,6 +27,8 @@ let ecarts = 0; const veut = (quoi, a, b) => { const ok = JSON.stringify(a) === 
 // ---------- 1. Garde sur la JVM (et les pages avec leurs règles CSP, écrites par Garde.avecCsp) ----------
 const TEST = String.raw`package com.koun.app;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -94,6 +97,25 @@ public class TestGarde {
         byte[][] pas = { null, new byte[0], "   ".getBytes(StandardCharsets.UTF_8), new byte[]{'P', 'K', 3, 4}, "<html><script>".getBytes(StandardCharsets.UTF_8),
             "MZ".getBytes(StandardCharsets.UTF_8), "\"texte\"".getBytes(StandardCharsets.UTF_8) };
         for (int i = 0; i < pas.length; i++) veut("pas du JSON (cas " + i + ")", Garde.jsonPlausible(pas[i]), false);
+
+        // image du thème (onglet ARCHIVE de MILLIONS, 2026-12-11) : un nom en .png et une vraie image PNG ; rien d'autre sous ce nom
+        veut("fichier : image du thème", Garde.nomFichier("koun-theme-2026-12-10-lyon-union-saint-gilloise-2-2.png"), "koun-theme-2026-12-10-lyon-union-saint-gilloise-2-2.png");
+        veut("fichier : image, majuscules", Garde.nomFichier("THEME.PNG"), "THEME.PNG");
+        String[] nomsImg = { "x.png.apk", "x.png.html", "page.svg", "image.jpg", ".png", ".x.png", "a.png", fois('a', 120) + ".png" };
+        for (String n : nomsImg) veut("fichier refusé : " + n.substring(0, Math.min(n.length(), 40)), Garde.nomFichier(n), null);
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new BufferedImage(3, 2, BufferedImage.TYPE_INT_RGB), "png", png);
+        byte[] img = png.toByteArray(), json = "{\"a\":1}".getBytes(StandardCharsets.UTF_8), tronque = Arrays.copyOf(img, 20), faux = img.clone();
+        faux[13] = 'X';
+        veut("PNG : vraie image (ImageIO)", Garde.pngPlausible(img), true);
+        byte[][] pasPng = { null, new byte[0], tronque, faux, json, new byte[]{'P', 'K', 3, 4}, "<html><script>".getBytes(StandardCharsets.UTF_8), "GIF89a".getBytes(StandardCharsets.UTF_8) };
+        for (int i = 0; i < pasPng.length; i++) veut("pas une image PNG (cas " + i + ")", Garde.pngPlausible(pasPng[i]), false);
+        veut("type : image PNG nommée .png", Garde.typeAccepte("theme.png", img), "image/png");
+        veut("type : JSON nommé .json", Garde.typeAccepte("scores.json", json), "application/json");
+        veut("type : JSON nommé .png refusé", Garde.typeAccepte("theme.png", json), null);
+        veut("type : PNG nommée .json refusée", Garde.typeAccepte("scores.json", img), null);
+        veut("type : application sous un nom .png refusée", Garde.typeAccepte("theme.png", new byte[]{'P', 'K', 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}), null);
+        veut("type : autre nom refusé", Arrays.asList(Garde.typeAccepte("page.html", json), Garde.typeAccepte(null, img), Garde.typeAccepte("theme.png", null)), Arrays.asList(null, null, null));
 
         System.out.println("GARDE JAVA : écarts : " + ecarts);
         System.exit(ecarts == 0 ? 0 : 1);
@@ -182,6 +204,18 @@ async function sondes(p) {
           await p.waitForFunction(() => window.__enr.length > 0, null, { timeout: 5000 }).catch(() => {});
           const enr = await p.evaluate(() => window.__enr.map(([n, d]) => [n, d.slice(0, d.indexOf(',') + 1), new TextDecoder().decode(Uint8Array.from(atob(d.split(',')[1]), c => c.charCodeAt(0)))]));
           veut(nom + ' avec CSP : le téléchargement par le pont passe (lecture du blob)', enr, [['scores-saisis-essai.json', 'data:application/json;base64,', '{\n "essai": "é"\n}']]);
+          if (nom === 'MILLIONS') { // l'image du thème (bouton « ⬇ IMAGE » de l'archive) passe par le même pont : une vraie image PNG, 1080 × 1350
+            await p.evaluate(() => { if (!document.getElementById('archivePanel').classList.contains('open')) document.getElementById('archivesNav').click(); });
+            await p.waitForFunction(() => window.KOUN_IMAGE && document.querySelector('#kaL [data-image]'), null, { timeout: 30000 });
+            const att = await p.evaluate(() => { window.__enr.length = 0; const r = document.querySelector('#kaL .ka-ligne'), x = window.KOUN_ARC[0].m[0];
+              r.querySelector('[data-image]').click(); return window.KOUN_IMAGE.nomFichier({ date: x[0], equipe1: x[2], equipe2: x[3], score: x[5] }); });
+            await p.waitForFunction(() => window.__enr.length > 0, null, { timeout: 15000 }).catch(() => {});
+            const img = await p.evaluate(() => window.__enr.map(([n, d]) => { const o = Uint8Array.from(atob(d.split(',')[1]), c => c.charCodeAt(0)), v = new DataView(o.buffer);
+              return [n, d.slice(0, d.indexOf(',') + 1), [...o.slice(0, 8)].join(','), String.fromCharCode(...o.slice(12, 16)), v.getUint32(16), v.getUint32(20)]; }));
+            veut('MILLIONS avec CSP : l’image du thème passe par le pont (PNG 1080 × 1350), rien de refusé', [img, await p.evaluate(() => window.__csp), erreurs],
+              [[[att, 'data:image/png;base64,', '137,80,78,71,13,10,26,10', 'IHDR', 1080, 1350]], [], []]);
+            await p.evaluate(() => document.getElementById('archiveClose').click());
+          }
           if (nom === 'MILLIONS') {
             await p.waitForFunction(() => typeof run === 'function' && window.kounEquipesWeb && document.getElementById('kewLigne'), null, { timeout: 30000 });
             await p.evaluate(() => { if (typeof setControlMode === 'function') setControlMode('4d'); }); await p.waitForTimeout(60);
@@ -229,7 +263,7 @@ async function sondes(p) {
     veut('MainActivity : un seul pont (KounApp), trois fonctions ; navigateur et fichiers filtrés par Garde',
       [(JAVA.match(/addJavascriptInterface\(/g) || []).length, [...JAVA.matchAll(/@JavascriptInterface\s+public void (\w+)/g)].map(m => m[1]),
         /if \(!Garde\.adresseNavigateur\(url\)\) return;/.test(JAVA), /String n = Garde\.nomFichier\(nom\)/.test(JAVA), /Garde\.dataUrlAcceptee\(dataUrl\)/.test(JAVA),
-        /if \(!Garde\.jsonPlausible\(octets\)\) throw/.test(JAVA), /type = "application\/json"/.test(JAVA)],
+        /String type = Garde\.typeAccepte\(n, octets\);\s*if \(type == null\) throw/.test(JAVA), /cv\.put\("mime_type", type\);/.test(JAVA)],
       [1, ['ouvrirWeb', 'lireWeb', 'enregistrer'], true, true, true, true, true]);
 
     // ---------- 5. manifeste et APK ----------

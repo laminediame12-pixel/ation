@@ -9,7 +9,8 @@ import java.util.Locale;
  * <li>la page ne charge rien d'internet ni des fichiers du téléphone (bloquee) ; MILLIONS lit football-data.org hors de la page (classe Web) ;</li>
  * <li>règles de sécurité du contenu (CSP) ajoutées à la page (avecCsp) : aucun script, aucune image, aucune connexion venus d'ailleurs ;</li>
  * <li>le navigateur du téléphone ne s'ouvre que sur une recherche Google ou le site football-data.org (adresseNavigateur) ;</li>
- * <li>un téléchargement de la page n'enregistre qu'un fichier JSON (nomFichier, dataUrlAcceptee, jsonPlausible) : jamais une application ni une page.</li>
+ * <li>un téléchargement de la page n'enregistre qu'un fichier JSON ou une image PNG (nomFichier, dataUrlAcceptee, typeAccepte) : jamais une application
+ * ni une page.</li>
  * </ul>
  */
 final class Garde {
@@ -82,13 +83,34 @@ final class Garde {
     }
 
     /**
-     * Le nom d'un fichier que la page télécharge : lettres, chiffres, point, tiret et souligné (le reste devient « _ »), terminé par « .json »,
-     * sans point au début ; null si le fichier est refusé. Sans nom : koun.json.
+     * Le nom d'un fichier que la page télécharge : lettres, chiffres, point, tiret et souligné (le reste devient « _ »), terminé par « .json » ou
+     * par « .png » (image du thème, onglet ARCHIVE de MILLIONS, 2026-12-11), sans point au début ; null si le fichier est refusé. Sans nom : koun.json.
      */
     static String nomFichier(String nom) {
-        String n = nom == null || nom.isEmpty() ? "koun.json" : nom.replaceAll("[^A-Za-z0-9._-]", "_");
-        if (n.length() > 120 || n.length() < 6 || n.startsWith(".") || !n.toLowerCase(Locale.ROOT).endsWith(".json")) return null;
+        String n = nom == null || nom.isEmpty() ? "koun.json" : nom.replaceAll("[^A-Za-z0-9._-]", "_"), b = n.toLowerCase(Locale.ROOT);
+        if (n.length() > 120 || n.length() < 6 || n.startsWith(".") || !(b.endsWith(".json") || b.endsWith(".png"))) return null;
         return n;
+    }
+
+    /**
+     * Le type du fichier enregistré : « image/png » pour un nom en .png dont le contenu est une image PNG, « application/json » pour un nom en .json
+     * dont le contenu ressemble à du JSON ; null sinon (le fichier est refusé : une application ou une page ne passe sous aucun des deux noms).
+     */
+    static String typeAccepte(String nom, byte[] o) {
+        if (nom == null || o == null) return null;
+        String b = nom.toLowerCase(Locale.ROOT);
+        if (b.endsWith(".png")) return pngPlausible(o) ? "image/png" : null;
+        if (b.endsWith(".json")) return jsonPlausible(o) ? "application/json" : null;
+        return null;
+    }
+
+    private static final byte[] SIGNATURE_PNG = { (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n' };
+
+    /** Le contenu est une image PNG : les 8 octets de la signature PNG, puis le premier bloc, IHDR. */
+    static boolean pngPlausible(byte[] o) {
+        if (o == null || o.length < 24) return false;
+        for (int i = 0; i < SIGNATURE_PNG.length; i++) if (o[i] != SIGNATURE_PNG[i]) return false;
+        return o[12] == 'I' && o[13] == 'H' && o[14] == 'D' && o[15] == 'R';
     }
 
     /** Le téléchargement est une data URL en base 64, de taille raisonnable. */

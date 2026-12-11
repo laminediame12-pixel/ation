@@ -3,7 +3,8 @@
 // Lot du 1er au 14 décembre : un match dont le jour n'est pas encore fixé porte ses autres dates possibles (x[8]) et la mention « date à confirmer ».
 // Idempotent : le bloc entre les marqueurs ARCHIVE est remplacé à chaque passage. Usage : node outils/archive_koun.js
 // Recopie aussi la même archive dans la page MILLIONS (millions/1.html, propriétaire, 2026-12-04 : « Ajoute l'archive dans le fichier 1 ») : les données
-// (window.KOUN_ARC) et l'interface millions/archive-koun.js, entre les marqueurs KOUN-ARCHIVE, juste avant </body>.
+// (window.KOUN_ARC) et l'interface millions/archive-koun.js, entre les marqueurs KOUN-ARCHIVE, juste avant </body>. L'image du thème (bouton « ⬇ IMAGE »
+// de chaque match, 2026-12-11) vient de millions/image-koun.js, recopié dans le même bloc avant l'interface.
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..'), P = path.join(R, 'koun.html');
 const LOTS = [['1er au 14 décembre', 'validation/themes-1-14-decembre.json'], ['24 au 30 novembre', 'validation/themes-25-30-novembre.json'], ['20 au 25 novembre', 'validation/themes-20-25-novembre.json']];
 // scores connus (matchs joués) : jugement à l'aveugle et scores réels, retrouvés par le thème ET la date. Correction du 2026-11-28 (propriétaire : « incohérences entre
@@ -69,11 +70,12 @@ s = s.slice(0, i) + A + css + html + js + B + s.slice(i);
 fs.writeFileSync(P, s);
 console.log('archive intégrée :', data.map(l => l.lot + ' (' + l.m.length + ')').join(', '), '·', s.length, 'octets');
 // Page MILLIONS : mêmes données, interface millions/archive-koun.js (onglet « ARCHIVE KOUN » du panneau ▤ ARCHIVES)
-{ const PM = path.join(R, 'millions/1.html'), MOD = fs.readFileSync(path.join(R, 'millions/archive-koun.js'), 'utf8').trim();
+{ const PM = path.join(R, 'millions/1.html'), MOD = fs.readFileSync(path.join(R, 'millions/archive-koun.js'), 'utf8').trim(), IMG = fs.readFileSync(path.join(R, 'millions/image-koun.js'), 'utf8').trim();
   if (/<\/script|<!--/i.test(MOD)) throw new Error('millions/archive-koun.js ne peut pas être recopié tel quel dans un script');
+  if (/<\/script|<!--/i.test(IMG)) throw new Error('millions/image-koun.js ne peut pas être recopié tel quel dans un script');
   const MA = '<!--KOUN-ARCHIVE-->', MB = '<!--/KOUN-ARCHIVE-->';
-  const bloc = MA + '\n<script id="koun-archive">\n/* Archive recopiée par outils/archive_koun.js (données des lots et des scores) depuis millions/archive-koun.js (interface). Ne pas modifier ici. */\n'
-    + 'window.KOUN_ARC = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';\n' + MOD + '\n</script>\n' + MB + '\n';
+  const bloc = MA + '\n<script id="koun-archive">\n/* Archive recopiée par outils/archive_koun.js (données des lots et des scores) depuis millions/image-koun.js (image du thème) et millions/archive-koun.js (interface). Ne pas modifier ici. */\n'
+    + 'window.KOUN_ARC = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';\n' + IMG + '\n' + MOD + '\n</script>\n' + MB + '\n';
   let m = fs.readFileSync(PM, 'utf8');
   if (m.indexOf(MA) >= 0) { const a = m.indexOf(MA), b = m.indexOf(MB, a) + MB.length + 1; m = m.slice(0, a) + bloc + m.slice(b); }
   else { const i = m.lastIndexOf('</body>'); if (i < 0) throw new Error('</body> introuvable dans millions/1.html'); m = m.slice(0, i) + bloc + m.slice(i); }
